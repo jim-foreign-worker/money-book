@@ -138,20 +138,15 @@ class TransactionRow extends ConsumerWidget {
     final account = snap.accountById[item.accountId];
     final counter = snap.accountById[item.counterAccountId];
     final category = snap.categoryById[item.categoryId];
-    final title = item.content.isNotEmpty
-        ? item.content
-        : item.kind == TransactionKind.transfer
-            ? tr(context, '이체')
-            : (category?.name ?? tr(context, '미분류'));
+    // 한 줄 배치: [분류] [내가 적은 내용 / 결제 수단] [금액]. 내가 적은 내용이 가장 눈에 띄게 한다.
+    final isTransfer = item.kind == TransactionKind.transfer;
     final accountName = account?.name ?? tr(context, '계좌 없음');
-    final String subtitle;
-    if (item.kind == TransactionKind.transfer) {
-      subtitle = '$accountName → ${counter?.name ?? '?'}';
-    } else {
-      final parent = category?.parentId == null ? null : snap.categoryById[category!.parentId];
-      final label = category == null ? tr(context, '미분류') : (parent == null ? category.name : '${parent.name} · ${category.name}');
-      subtitle = '$label · $accountName';
-    }
+    final route = '$accountName → ${counter?.name ?? '?'}';
+    final categoryLabel = isTransfer ? tr(context, '이체') : (category?.name ?? tr(context, '미분류'));
+    final hasContent = item.content.isNotEmpty;
+    // 내용이 없으면 이체는 경로를, 그 밖에는 분류 이름을 흐리게 대신 보여 준다.
+    final title = hasContent ? item.content : (isTransfer ? route : categoryLabel);
+    final String? subtitle = isTransfer ? (hasContent ? route : null) : accountName;
     final currency = account?.currency ?? snap.baseCurrency;
 
     return InkWell(
@@ -159,6 +154,13 @@ class TransactionRow extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Row(children: [
+          SizedBox(
+            width: 64,
+            child: Text(categoryLabel,
+                maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
+          ),
+          const SizedBox(width: 8),
           if (thumb != null) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(6),
@@ -170,7 +172,14 @@ class TransactionRow extends ConsumerWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Flexible(
+                  child: Text(title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: hasContent
+                          ? Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)
+                          : Theme.of(context).textTheme.bodyLarge?.copyWith(color: secondary)),
+                ),
                 if (item.sourceMessage.isNotEmpty) ...[
                   const SizedBox(width: 4),
                   Icon(Icons.sms_outlined, size: 13, color: secondary, semanticLabel: tr(context, '문자로 기록')),
@@ -185,8 +194,9 @@ class TransactionRow extends ConsumerWidget {
                   Text('${item.attachmentCount}', style: TextStyle(fontSize: 11, color: secondary)),
                 ],
               ]),
-              Text(subtitle,
-                  maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
+              if (subtitle != null)
+                Text(subtitle,
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
             ]),
           ),
           const SizedBox(width: 8),

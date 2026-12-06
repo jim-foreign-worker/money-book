@@ -25,7 +25,7 @@
       <a href="#download">{{nav.download}}</a>
       <a href="#faq">{{nav.faq}}</a>
     </nav>
-    <div class="lang">{{langswitch}}</div>
+    <details class="lang">{{langswitch}}</details>
   </div>
 </header>
 
@@ -167,9 +167,13 @@
   <div class="wrap footer-inner">
     <div class="brand"><img src="{{root}}assets/icon-128.png" alt="" width="28" height="28"><span>{{brand}}</span></div>
     <p>{{footer.made}} · © 2026 Studio417</p>
-    <div class="lang">{{langswitch}}</div>
+    <details class="lang up">{{langswitch}}</details>
   </div>
 </footer>
 
+<script>
+  document.addEventListener('click', e => document.querySelectorAll('details.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach(d => d.open = false); });
+</script>
 </body>
 </html>

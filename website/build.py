@@ -38,9 +38,13 @@ def render(template, strings, lang):
         return strings[key][lang]  # 문구에는 <br> 만 쓰므로 그대로 넣는다
 
     current = ' aria-current="true"'
-    lang_links = ''.join(
-        f'<a href="{root}{path_for(code).lstrip("/")}" hreflang="{code}"{current if code == lang else ""}>{name}</a>'
+    items = ''.join(
+        f'<a href="{root}{path_for(code).lstrip("/")}" hreflang="{code}" lang="{code}"{current if code == lang else ""}>{name}</a>'
         for code, name in LANGS.items())
+    globe = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
+             'stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9'
+             'c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
+    lang_links = f'<summary>{globe}<span>Language</span></summary><div class="lang-menu">{items}</div>'
     hreflang = '\n'.join(
         [f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_for(code)}">' for code in LANGS]
         + [f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/">',

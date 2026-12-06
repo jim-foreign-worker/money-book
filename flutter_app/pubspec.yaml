@@ -65,6 +65,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -110,3 +111,21 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# 앱 아이콘: tool/app_icon/draw.py 로 그린 원본에서 `dart run flutter_launcher_icons` 로 만든다.
+# 주의: 실행하면 ios/Runner.xcodeproj/project.pbxproj 의 ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS 를
+#       AppIcon 으로 잘못 바꾼다. YES 로 되돌릴 것.
+flutter_launcher_icons:
+  image_path: tool/app_icon/icon_full.png
+  android: true
+  adaptive_icon_background: tool/app_icon/icon_bg.png
+  adaptive_icon_foreground: tool/app_icon/icon_fg.png
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+    image_path: tool/app_icon/icon_mac.png
+  windows:
+    generate: true
+    image_path: tool/app_icon/icon_full.png
+    icon_size: 256

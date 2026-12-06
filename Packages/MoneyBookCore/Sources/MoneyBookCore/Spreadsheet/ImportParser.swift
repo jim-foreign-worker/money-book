@@ -1,9 +1,23 @@
 import Foundation
 
-/// 엑셀 템플릿의 열(F23). 순서가 곧 템플릿 열 순서다.
+/// 업로드 항목(F23).
 public enum ImportField: String, CaseIterable, Codable, Sendable {
     case date, kind, amount, currency, account, counterAccount, incomingAmount
     case category, subcategory, content, memo, tags
+    /// 은행 내역처럼 출금·입금이 열로 나뉜 경우. 금액 열 대신 쓴다(템플릿에는 없다).
+    case withdrawal, deposit
+
+    /// 열 매핑 화면에 보여 줄 순서(출금·입금은 금액 옆).
+    public static let mappingOrder: [ImportField] = [
+        .date, .kind, .amount, .withdrawal, .deposit, .currency, .account, .counterAccount, .incomingAmount,
+        .category, .subcategory, .content, .memo, .tags,
+    ]
+
+    /// 업로드 템플릿·다운로드 파일의 열(순서가 곧 열 순서).
+    public static let templateFields: [ImportField] = [
+        .date, .kind, .amount, .currency, .account, .counterAccount, .incomingAmount,
+        .category, .subcategory, .content, .memo, .tags,
+    ]
 
     /// 템플릿 머리글.
     public var title: String {
@@ -14,12 +28,14 @@ public enum ImportField: String, CaseIterable, Codable, Sendable {
         case .currency: "통화"
         case .account: "계좌"
         case .counterAccount: "상대 계좌"
-        case .incomingAmount: "입금액"
+        case .incomingAmount: "상대 계좌 입금액"
         case .category: "대분류"
         case .subcategory: "소분류"
         case .content: "내용(가맹점)"
         case .memo: "메모"
         case .tags: "태그"
+        case .withdrawal: "출금"
+        case .deposit: "입금"
         }
     }
 
@@ -32,12 +48,14 @@ public enum ImportField: String, CaseIterable, Codable, Sendable {
         case .currency: ["통화", "화폐", "currency"]
         case .account: ["계좌", "자산", "출금계좌", "결제수단", "account", "asset"]
         case .counterAccount: ["상대 계좌", "상대계좌", "입금계좌", "받는계좌", "to account", "counter account"]
-        case .incomingAmount: ["입금액", "받은금액", "incoming amount"]
+        case .incomingAmount: ["상대 계좌 입금액", "받은금액", "incoming amount"]
         case .category: ["대분류", "분류", "카테고리", "category"]
         case .subcategory: ["소분류", "subcategory"]
         case .content: ["내용(가맹점)", "내용", "가맹점", "적요", "거래처", "description", "payee", "merchant"]
         case .memo: ["메모", "비고", "memo", "note"]
         case .tags: ["태그", "tag", "tags"]
+        case .withdrawal: ["출금", "출금액", "출금금액", "찾으신금액", "지급", "지급액", "withdrawal", "debit"]
+        case .deposit: ["입금", "입금액", "입금금액", "맡기신금액", "deposit", "credit"]
         }
     }
 }
@@ -60,13 +78,28 @@ public struct ColumnMapping: Codable, Equatable, Sendable {
                 mapping.columns[field] = index
             }
         }
+        // 출금·입금 열이 둘 다 있으면 나뉜 형식으로 본다. 하나만 잡혔으면 오인식일 수 있어 버린다.
+        if mapping.columns[.withdrawal] != nil && mapping.columns[.deposit] != nil {
+            mapping.columns[.amount] = nil
+        } else {
+            mapping.columns[.withdrawal] = nil
+            mapping.columns[.deposit] = nil
+        }
         return mapping
     }
 
+    /// 필수 항목. 금액은 '금액 열' 또는 '출금·입금 열 중 하나 이상'이면 된다.
     public static let requiredFields: [ImportField] = [.date, .amount, .account]
 
+    /// 금액을 출금·입금 열로 읽는지.
+    public var usesSplitAmount: Bool {
+        columns[.amount] == nil && (columns[.withdrawal] != nil || columns[.deposit] != nil)
+    }
+
     public var missingRequired: [ImportField] {
-        Self.requiredFields.filter { columns[$0] == nil }
+        Self.requiredFields.filter { field in
+            field == .amount ? columns[.amount] == nil && !usesSplitAmount : columns[field] == nil
+        }
     }
 
     /// 항목에 열을 지정한다. 한 열은 한 항목에만 쓰므로, 그 열을 쓰던 다른 항목은 해제한다.
@@ -77,6 +110,16 @@ public struct ColumnMapping: Codable, Equatable, Sendable {
         }
         for (other, index) in columns where index == column && other != field {
             columns[other] = nil
+        }
+        // 금액 열과 출금·입금 열은 함께 쓰지 않는다.
+        switch field {
+        case .amount:
+            columns[.withdrawal] = nil
+            columns[.deposit] = nil
+        case .withdrawal, .deposit:
+            columns[.amount] = nil
+        default:
+            break
         }
         columns[field] = column
     }
@@ -93,6 +136,8 @@ public struct ColumnMapping: Codable, Equatable, Sendable {
 public enum ImportIssue: Hashable, Sendable {
     case invalidDate(String)
     case invalidAmount(String)
+    /// 한 행에 출금과 입금이 모두 적혀 있다.
+    case bothWithdrawalAndDeposit
     case unknownKind(String)
     case missingAccount
     case invalidCurrency(String)
@@ -116,6 +161,7 @@ public enum ImportIssue: Hashable, Sendable {
         switch self {
         case .invalidDate(let s): "날짜를 읽을 수 없습니다: \(s.isEmpty ? "(빈칸)" : s)"
         case .invalidAmount(let s): "금액을 읽을 수 없습니다: \(s.isEmpty ? "(빈칸)" : s)"
+        case .bothWithdrawalAndDeposit: "출금과 입금이 한 행에 모두 있습니다"
         case .unknownKind(let s): "구분은 수입·지출·이체 중 하나여야 합니다: \(s)"
         case .missingAccount: "계좌가 비어 있습니다"
         case .invalidCurrency(let s): "통화 코드를 읽을 수 없습니다: \(s)"
@@ -254,9 +300,26 @@ public enum ImportParser {
         let day = DateCellParser.parse(dateText, order: context.ambiguousDateOrder)
         if day == nil { issues.append(.invalidDate(dateText)) }
 
-        let amountText = cell(.amount)
-        var amount = DecimalText.parseAmount(amountText)
-        if amount == nil || amount == 0 { issues.append(.invalidAmount(amountText)) }
+        // 금액은 부호 있는 값으로 읽는다(음수 = 출금). 출금·입금 열이면 출금은 음수, 입금은 양수로 바꾼다.
+        var amount: Decimal?
+        if mapping.usesSplitAmount {
+            let withdrawalText = cell(.withdrawal)
+            let depositText = cell(.deposit)
+            let withdrawal = DecimalText.parseAmount(withdrawalText).flatMap { $0 == 0 ? nil : abs($0) }
+            let deposit = DecimalText.parseAmount(depositText).flatMap { $0 == 0 ? nil : abs($0) }
+            switch (withdrawal, deposit) {
+            case let (w?, nil): amount = -w
+            case let (nil, d?): amount = d
+            case (_?, _?): issues.append(.bothWithdrawalAndDeposit)
+            case (nil, nil):
+                let unreadable = [withdrawalText, depositText].first { !$0.isEmpty && DecimalText.parseAmount($0) == nil }
+                issues.append(.invalidAmount(unreadable ?? ""))
+            }
+        } else {
+            let amountText = cell(.amount)
+            amount = DecimalText.parseAmount(amountText)
+            if amount == nil || amount == 0 { issues.append(.invalidAmount(amountText)) }
+        }
 
         let kindText = cell(.kind)
         var kind: TransactionKind?

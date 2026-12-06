@@ -77,7 +77,7 @@ struct ImportPreviewView: View {
                     Text("\(index + 1)행: \(rowSummary(pending.table[index]))").tag(index)
                 }
             }
-            ForEach(ImportField.allCases, id: \.self) { field in
+            ForEach(ImportField.mappingOrder, id: \.self) { field in
                 Picker(selection: binding(for: field)) {
                     Text("사용 안 함").tag(nil as Int?)
                     ForEach(columnIndices, id: \.self) { column in
@@ -86,8 +86,8 @@ struct ImportPreviewView: View {
                 } label: {
                     HStack(spacing: 4) {
                         Text(field.title)
-                        if ColumnMapping.requiredFields.contains(field) {
-                            Text("필수").font(.caption2).foregroundStyle(.secondary)
+                        if let note = note(for: field) {
+                            Text(note).font(.caption2).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -97,11 +97,22 @@ struct ImportPreviewView: View {
             Text("열 매핑")
         } footer: {
             if missing.isEmpty {
-                Text("한 열은 한 항목에만 지정됩니다. 가져오면 이 매핑을 기억했다가 같은 머리글의 파일에 다시 씁니다. 구분 열이 없으면 금액 부호로 판단합니다(음수 = 지출).")
+                Text(mapping.usesSplitAmount
+                     ? "출금 열에 값이 있으면 지출, 입금 열에 값이 있으면 수입으로 읽습니다(구분 열이 있으면 구분이 우선). 한 열은 한 항목에만 지정되고, 가져오면 이 매핑을 기억합니다."
+                     : "한 열은 한 항목에만 지정됩니다. 가져오면 이 매핑을 기억했다가 같은 머리글의 파일에 다시 씁니다. 구분 열이 없으면 금액 부호로 판단합니다(음수 = 지출). 은행 내역처럼 출금·입금 열이 나뉘어 있으면 금액 대신 출금·입금을 지정하세요.")
             } else {
-                Text("필수 항목을 지정하세요: \(missing.map(\.title).joined(separator: ", "))")
+                Text("필수 항목을 지정하세요: \(missing.map { $0 == .amount ? "금액(또는 출금·입금)" : $0.title }.joined(separator: ", "))")
                     .foregroundStyle(.red)
             }
+        }
+    }
+
+    private func note(for field: ImportField) -> String? {
+        switch field {
+        case .date, .account: "필수"
+        case .amount: "필수 · 또는 출금/입금"
+        case .withdrawal, .deposit: "금액 대신"
+        default: nil
         }
     }
 

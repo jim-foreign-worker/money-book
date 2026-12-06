@@ -25,7 +25,7 @@ public struct ExportRow: Sendable {
 public enum ExportBuilder {
     public static let conversionHeaders = ["기준 통화", "환산 금액", "적용 환율", "환율 기준일"]
 
-    public static var header: [String] { ImportField.allCases.map(\.title) + conversionHeaders }
+    public static var header: [String] { ImportField.templateFields.map(\.title) + conversionHeaders }
 
     public static func table(rows: [ExportRow], baseCurrency: CurrencyCode, rates: ExchangeRateTable) -> [[SheetCell]] {
         let sorted = rows.sorted { ($0.record.day, $0.record.id.uuidString) < ($1.record.day, $1.record.id.uuidString) }
@@ -66,7 +66,7 @@ public enum ExportBuilder {
 
     /// 빈 업로드 템플릿(머리글 + 예시 3행).
     public static func templateXLSX() -> Data {
-        let header = ImportField.allCases.map { SheetCell.text($0.title) }
+        let header = ImportField.templateFields.map { SheetCell.text($0.title) }
         let examples: [[SheetCell]] = [
             [.text("2025-01-05"), .text("지출"), .number(12_000), .text("KRW"), .text("신용카드"), .empty, .empty,
              .text("식비"), .text("점심"), .text("김밥집"), .empty, .text("회사")],

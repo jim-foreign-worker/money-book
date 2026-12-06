@@ -130,11 +130,11 @@ private func day(_ iso: String) -> LocalDay { LocalDay(iso: iso)! }
 }
 
 @Suite struct ImportParserTests {
-    let header = ImportField.allCases.map(\.title)
+    let header = ImportField.templateFields.map(\.title)
     let context = ImportContext(baseCurrency: .krw, accounts: ["월급통장": .krw, "달러 통장": .usd])
 
     func row(_ values: [ImportField: String]) -> [String] {
-        ImportField.allCases.map { values[$0] ?? "" }
+        ImportField.templateFields.map { values[$0] ?? "" }
     }
 
     @Test func detectsTemplateAndAliases() {
@@ -327,5 +327,82 @@ private func day(_ iso: String) -> LocalDay { LocalDay(iso: iso)! }
         #expect(preview.errorCount == 0)
         #expect(preview.rows.first?.kind == .income)  // 구분 열이 없으면 부호로 판단
         #expect(preview.rows.first?.content == "커피")
+    }
+}
+
+@Suite struct SplitAmountTests {
+    let context = ImportContext(baseCurrency: .krw, accounts: ["국민은행": .krw])
+    let header = ["거래일시", "적요", "출금액", "입금액", "잔액", "계좌"]
+
+    @Test func detectsSplitColumns() {
+        let mapping = ColumnMapping.detect(header: header)
+        #expect(mapping.columns[.withdrawal] == 2)
+        #expect(mapping.columns[.deposit] == 3)
+        #expect(mapping.columns[.amount] == nil)
+        #expect(mapping.usesSplitAmount)
+        #expect(mapping.missingRequired.isEmpty)
+    }
+
+    @Test func loneColumnIsNotTreatedAsSplit() {
+        // '입금' 하나만 있으면 출금·입금 형식으로 보지 않는다.
+        let mapping = ColumnMapping.detect(header: ["날짜", "금액", "입금", "계좌"])
+        #expect(mapping.columns[.amount] == 1)
+        #expect(mapping.columns[.deposit] == nil)
+    }
+
+    @Test func templateIncomingAmountIsNotDeposit() {
+        let mapping = ColumnMapping.detect(header: ImportField.templateFields.map(\.title))
+        #expect(mapping.columns[.incomingAmount] == 6)
+        #expect(mapping.columns[.deposit] == nil)
+        #expect(!mapping.usesSplitAmount)
+    }
+
+    @Test func mergesWithdrawalAndDeposit() {
+        let preview = ImportParser.preview(table: [header,
+            ["2026-11-02 09:12", "스타벅스", "4,500", "", "95,500", "국민은행"],
+            ["2026-11-25 10:00", "급여", "0", "3,000,000", "3,095,500", "국민은행"],
+            ["2026-11-26", "오류", "1,000", "2,000", "", "국민은행"],
+            ["2026-11-27", "빈 금액", "", "", "", "국민은행"],
+            ["2026-11-28", "글자", "abc", "", "", "국민은행"],
+        ], context: context)
+        #expect(preview.rows[0].kind == .expense)
+        #expect(preview.rows[0].amount == 4_500)
+        #expect(preview.rows[0].content == "스타벅스")
+        #expect(preview.rows[1].kind == .income)
+        #expect(preview.rows[1].amount == 3_000_000)
+        #expect(preview.rows[2].issues == [.bothWithdrawalAndDeposit])
+        #expect(preview.rows[3].issues == [.invalidAmount("")])
+        #expect(preview.rows[4].issues == [.invalidAmount("abc")])
+        #expect(preview.importable.count == 2)
+    }
+
+    @Test func kindColumnOverridesInferredKind() {
+        let table = [["날짜", "구분", "출금", "입금", "계좌", "상대 계좌"],
+                     ["2026-11-03", "이체", "100,000", "", "국민은행", "적금"]]
+        let preview = ImportParser.preview(table: table, context: context)
+        #expect(preview.rows[0].kind == .transfer)
+        #expect(preview.rows[0].amount == 100_000)
+        #expect(preview.rows[0].counterAccount == "적금")
+    }
+
+    @Test func amountAndSplitAreExclusive() {
+        var mapping = ColumnMapping(columns: [.date: 0, .amount: 1, .account: 2])
+        mapping.assign(.withdrawal, to: 3)
+        #expect(mapping.columns[.amount] == nil)
+        #expect(mapping.usesSplitAmount)
+        mapping.assign(.deposit, to: 4)
+        mapping.assign(.amount, to: 1)
+        #expect(mapping.columns[.withdrawal] == nil && mapping.columns[.deposit] == nil)
+        #expect(!mapping.usesSplitAmount)
+    }
+
+    @Test func onlyWithdrawalColumnIsEnough() {
+        // 카드 명세서처럼 출금(결제) 열만 있는 경우.
+        let mapping = ColumnMapping(columns: [.date: 0, .withdrawal: 1, .account: 2])
+        #expect(mapping.missingRequired.isEmpty)
+        let preview = ImportParser.preview(table: [["a", "b", "c"], ["2026-11-02", "12,000", "국민은행"]],
+                                           mapping: mapping, context: context)
+        #expect(preview.rows[0].kind == .expense)
+        #expect(preview.rows[0].amount == 12_000)
     }
 }

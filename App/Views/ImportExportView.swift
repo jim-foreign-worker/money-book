@@ -31,7 +31,7 @@ struct ImportExportView: View {
             } header: {
                 Text("업로드")
             } footer: {
-                Text("열: \(ImportField.allCases.map(\.title).joined(separator: ", ")). 다른 머리글(거래일자, 적요 등)도 자동으로 알아봅니다.")
+                Text("열: \(ImportField.templateFields.map(\.title).joined(separator: ", ")). 다른 머리글(거래일자, 적요 등)과 은행 내역의 출금·입금 열도 자동으로 알아봅니다.")
             }
 
             Section("다운로드") {

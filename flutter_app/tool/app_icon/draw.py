@@ -1,4 +1,4 @@
-"""머니북 앱 아이콘: 책 표지 위의 돼지 저금통 픽토그램, 가운데 Money 의 M.
+"""머니북 앱 아이콘: 책 표지 위의 돼지 저금통(동전이 들어가는 중), 가운데 Money 의 M.
 
     python3 tool/app_icon/draw.py tool/app_icon   (Pillow 필요)
     dart run flutter_launcher_icons              (pubspec.yaml 설정으로 플랫폼별 아이콘 생성)
@@ -17,6 +17,8 @@ PIG = (0xCE, 0x11, 0x30)
 WHITE = (255, 255, 255)
 SPINE = (0xF6, 0xC9, 0xD0)      # 레드 워시(#FCECEE)보다 한 단계 진하게
 PAGES = (236, 239, 241)
+GOLD = (0xF5, 0xB7, 0x2A)
+GOLD_DARK = (0xD9, 0x96, 0x0F)
 PAGE_LINE = (207, 216, 220)
 
 def gradient(size, top, bot):
@@ -41,27 +43,32 @@ def symbol(dx=0, dy=0):
     d.rounded_rectangle(p(L, T, R, B), 40 * S, fill=WHITE)
     d.rounded_rectangle(p(L, T, L + 70, B), 40 * S, fill=SPINE)
     d.rectangle(p(L + 40, T, L + 70, B), fill=SPINE)
-    # 돼지 픽토그램(오른쪽을 보는 저금통)
-    cx, cy = 535 + dx, 520 + dy
-    d.ellipse(p(cx - 165, cy - 120, cx + 135, cy + 120), fill=PIG)                     # 몸통
-    import math                                                                          # 귀: 비스듬한 타원
-    ex, ey, erx, ery, ang = cx + 72, cy - 112, 26, 48, math.radians(28)
-    d.polygon([v * S for t in range(72)
-               for v in (ex + erx * math.cos(t / 36 * math.pi) * math.cos(ang) - ery * math.sin(t / 36 * math.pi) * math.sin(ang),
-                         ey + erx * math.cos(t / 36 * math.pi) * math.sin(ang) + ery * math.sin(t / 36 * math.pi) * math.cos(ang))],
-              fill=PIG)
-    d.rounded_rectangle(p(cx + 105, cy - 40, cx + 185, cy + 35), 26 * S, fill=PIG)    # 코
-    for ny in (-12, 12):
-        d.ellipse(p(cx + 155 - 9, cy + ny - 9 - 2, cx + 155 + 9, cy + ny + 9 - 2), fill=WHITE)  # 콧구멍
-    d.ellipse(p(cx + 70 - 11, cy - 55 - 11, cx + 70 + 11, cy - 55 + 11), fill=WHITE)  # 눈
-    for lx in (cx - 115, cx + 35):
-        d.rounded_rectangle(p(lx, cy + 85, lx + 55, cy + 175), 18 * S, fill=PIG)       # 다리
-    d.ellipse(p(cx - 212, cy - 42, cx - 152, cy + 18), outline=PIG, width=16 * S)       # 꼬리(말린 고리)
-    d.rounded_rectangle(p(cx - 70, cy - 112, cx + 10, cy - 98), 7 * S, fill=WHITE)    # 동전 넣는 곳
+    # 돼지 저금통(오른쪽을 본다): 통통한 몸통, 짧고 굵은 다리, 앞으로 나온 코, 작은 삼각 귀, 말린 꼬리, 등의 동전 구멍
+    cx, cy = 538 + dx, 505 + dy
+    d.ellipse(p(cx - 190, cy - 135, cx + 175, cy + 135), fill=PIG)                     # 몸통
+    d.ellipse(p(cx - 200, cy - 100, cx - 40, cy + 120), fill=PIG)                      # 엉덩이를 조금 더 둥글게
+    d.rounded_rectangle(p(cx + 140, cy - 40, cx + 205, cy + 36), 22 * S, fill=PIG)    # 코(원통)
+    d.ellipse(p(cx + 188, cy - 40, cx + 224, cy + 36), fill=PIG)                       # 코 끝면
+    for ny in (-14, 12):
+        d.ellipse(p(cx + 200, cy + ny - 9, cx + 214, cy + ny + 9), fill=WHITE)         # 콧구멍
+    # 귀: 둥근 모서리 삼각형(따로 그려 흐림→문턱으로 모서리를 굴린다)
+    ear = Image.new('L', (N, N), 0)
+    ImageDraw.Draw(ear).polygon(p(cx + 20, cy - 100, cx + 125, cy - 96, cx + 102, cy - 178), fill=255)
+    ear = ear.filter(ImageFilter.GaussianBlur(12 * S)).point(lambda v: 255 if v > 110 else 0)
+    img.paste(Image.new('RGBA', (N, N), PIG + (255,)), (0, 0), ear)
+    d.ellipse(p(cx + 92, cy - 62, cx + 116, cy - 38), fill=WHITE)                      # 눈
+    for lx in (cx - 140, cx + 55):
+        d.rounded_rectangle(p(lx, cy + 80, lx + 72, cy + 182), 22 * S, fill=PIG)       # 다리(짧고 굵게)
+    d.arc(p(cx - 246, cy - 66, cx - 194, cy - 14), 340, 250, fill=PIG, width=14 * S)   # 꼬리(돼지 꼬리처럼 말림)
+    d.line(p(cx - 199, cy - 34, cx - 178, cy - 30), fill=PIG, width=14 * S)
+    d.rounded_rectangle(p(cx - 60, cy - 128, cx + 30, cy - 110), 9 * S, fill=WHITE)   # 동전 넣는 곳
+    # 동전(구멍에 반쯤 들어가는 중)
+    d.ellipse(p(cx - 42, cy - 200, cx + 12, cy - 146), fill=GOLD)
+    d.ellipse(p(cx - 30, cy - 188, cx, cy - 158), outline=GOLD_DARK, width=5 * S)
     # 가운데 Money 의 M
     font = ImageFont.truetype(FONT, 170 * S)
-    mx = cx - 15
-    d.text((mx * S, (cy + 8) * S), 'M', font=font, fill=WHITE, anchor='mm')
+    mx = cx - 10
+    d.text((mx * S, (cy + 12) * S), 'M', font=font, fill=WHITE, anchor='mm')
     return img
 
 def shadow(sym, offset=14, blur=18, alpha=70):

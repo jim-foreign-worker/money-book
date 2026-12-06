@@ -3,7 +3,7 @@
     python3 tool/demo_data/make_demo.py tool/demo_data/out
 
 언어마다 demo_<lang>.csv 와 demo_<lang>.accounts.json 을 만든다. 앱은 디버그 빌드에서
---dart-define=MB_DEMO_CSV=<기기 안 경로> 를 주면 처음 켤 때 이 파일을 가져온다(lib/app/demo_seed.dart).
+--dart-define=MB_DEMO_DATA=<기기 안 경로> 를 주면 처음 켤 때 이 파일을 가져온다(lib/app/demo_seed.dart).
 분류 이름은 앱이 첫 실행 때 만드는 기본 분류의 번역과 같아야 한다(assets/i18n/strings.json).
 """
 import csv

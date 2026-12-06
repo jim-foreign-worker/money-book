@@ -214,6 +214,23 @@ void main() {
       expect(preview.importable.length, 1);
     });
 
+    test('transferWrittenAsTransferExpenseUsesCategoryAsCounter', () {
+      // 편한가계부 내보내기: 머리글이 다르고, 이체는 '이체지출'에 받는 계좌가 분류 칸에 있다.
+      final header = ['날짜', '자산', '분류', '소분류', '내용', '금액(원)', '수입/지출', '태그', '메모', '금액', '화폐'];
+      final preview = ImportParser.preview(table: [
+        header,
+        ['2024-01-02', '월급통장', '비상금 통장', '', '', '100000', '이체지출', '', '', '100000', 'KRW'],
+        ['2024-01-03', '월급통장', '식비', '', '김밥집', '7000', '지출', '', '', '7000', 'KRW'],
+      ], context: context());
+      final t = preview.rows[0];
+      expect(t.kind, TransactionKind.transfer);
+      expect(t.counterAccount, '비상금 통장');
+      expect(t.category, '');
+      expect(t.amount, d('100000'));
+      expect(preview.rows[1].category, '식비');
+      expect(preview.errorCount, 0);
+    });
+
     test('signDecidesKindWhenEmpty', () {
       final preview = ImportParser.preview(table: [
         header,

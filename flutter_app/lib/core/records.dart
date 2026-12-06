@@ -30,7 +30,7 @@ enum TransactionKind {
         return TransactionKind.income;
       case '지출' || '출금' || '소비' || 'expense' || 'out':
         return TransactionKind.expense;
-      case '이체' || '계좌이체' || 'transfer':
+      case '이체' || '계좌이체' || '이체지출' || '이체출금' || 'transfer':
         return TransactionKind.transfer;
     }
     return null;

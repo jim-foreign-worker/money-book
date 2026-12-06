@@ -535,8 +535,12 @@ abstract final class ImportParser {
 
     String? counterAccount;
     Decimal? incomingAmount;
+    // 편한가계부 등 일부 앱은 이체를 '이체지출'로 적고 받는 계좌를 분류 칸에 둔다.
+    final transferInCategory = kind == TransactionKind.transfer &&
+        cell(ImportField.counterAccount).isEmpty &&
+        const {'이체지출', '이체출금'}.contains(kindText.trim());
     if (kind == TransactionKind.transfer) {
-      final counter = cell(ImportField.counterAccount);
+      final counter = transferInCategory ? cell(ImportField.category) : cell(ImportField.counterAccount);
       if (counter.isEmpty) {
         issues.add(ImportIssue.missingCounterAccount);
       } else if (ImportContext.normalizeName(counter) == ImportContext.normalizeName(account)) {

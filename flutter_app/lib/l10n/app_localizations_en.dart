@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Money Book';
+  String get appTitle => 'MoneyBook';
 
   @override
   String get tabTransactions => 'Transactions';

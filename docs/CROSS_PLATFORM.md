@@ -2,6 +2,9 @@
 
 > 상태: 1단계 설계 초안 (2026-12-06). 결정이 바뀌면 이 문서를 먼저 고친다.
 
+**앱 이름**: MoneyBook (한국어 표시 '머니북'). 도메인 familymoneybook.com (구매 전), 앱 ID `com.familymoneybook.app` (Android·iOS·macOS 공통, 출시 후 변경 불가).
+스토어 이름은 'MoneyBook - 가족 가계부'처럼 부제를 붙인다(일반 단어 조합이라 같은 이름 앱이 많을 수 있음).
+
 ## 1. 목표
 
 - **한 계정으로 Android·iOS·Mac·Windows 어디서나 같은 가계부**를 쓴다.

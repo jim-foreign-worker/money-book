@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:image" content="https://moneybookplus.com/assets/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="{{root}}assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}assets/icon-180.png">
+{{hreflang}}
+<link rel="stylesheet" href="{{root}}assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="{{self}}"><img src="{{root}}assets/icon-128.png" alt="" width="36" height="36"><span>{{brand}}</span></a>
+    <nav class="nav-links">
+      <a href="#together">{{nav.together}}</a>
+      <a href="#features">{{nav.features}}</a>
+      <a href="#download">{{nav.download}}</a>
+      <a href="#faq">{{nav.faq}}</a>
+    </nav>
+    <div class="lang">{{langswitch}}</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">{{hero.eyebrow}}</p>
+        <h1>{{hero.title}}</h1>
+        <p class="lead">{{hero.lead}}</p>
+        <div class="cta">
+          <a class="btn primary" href="#download">{{hero.cta}}</a>
+          <a class="btn ghost" href="#together">{{hero.cta2}}</a>
+        </div>
+        <p class="platforms">{{hero.platforms}}</p>
+      </div>
+      <div class="hero-shots">
+        <figure class="phone back"><img src="{{root}}assets/screens/{{lang}}/calendar.png" alt="{{shot.calendar}}"></figure>
+        <figure class="phone front"><img src="{{root}}assets/screens/{{lang}}/daily.png" alt="{{shot.daily}}"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="together" class="together">
+    <div class="wrap">
+      <h2>{{together.title}}</h2>
+      <p class="section-lead">{{together.lead}}</p>
+      <div class="cards">
+        <article class="card">
+          <h3>{{together.solo.title}}</h3>
+          <p>{{together.solo.body}}</p>
+        </article>
+        <article class="card highlight">
+          <span class="tag">{{together.kids.tag}}</span>
+          <h3>{{together.kids.title}}</h3>
+          <p>{{together.kids.body}}</p>
+        </article>
+        <article class="card">
+          <h3>{{together.family.title}}</h3>
+          <p>{{together.family.body}}</p>
+        </article>
+        <article class="card">
+          <h3>{{together.trip.title}}</h3>
+          <p>{{together.trip.body}}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kids">
+    <div class="wrap kids-inner">
+      <div class="kids-text">
+        <p class="eyebrow">{{kids.eyebrow}}</p>
+        <h2>{{kids.title}}</h2>
+        <p class="section-lead">{{kids.lead}}</p>
+        <ul class="checks">
+          <li>{{kids.point1}}</li>
+          <li>{{kids.point2}}</li>
+          <li>{{kids.point3}}</li>
+          <li>{{kids.point4}}</li>
+        </ul>
+      </div>
+      <div class="kids-badge" aria-hidden="true">
+        <div class="notice-card">
+          <img src="{{root}}assets/icon-128.png" alt="" width="44" height="44">
+          <div>
+            <strong>{{kids.notice.title}}</strong>
+            <span>{{kids.notice.body}}</span>
+          </div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-row"><span>{{kids.budget.snack}}</span><span>32,000 / 40,000</span></div>
+          <div class="bar"><i style="width:80%"></i></div>
+          <div class="budget-row"><span>{{kids.budget.books}}</span><span>18,000 / 30,000</span></div>
+          <div class="bar"><i style="width:60%" class="ok"></i></div>
+          <div class="budget-row"><span>{{kids.budget.games}}</span><span>27,000 / 20,000</span></div>
+          <div class="bar"><i style="width:100%" class="over"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="wrap">
+      <h2>{{features.title}}</h2>
+      <p class="section-lead">{{features.lead}}</p>
+      <div class="feature-grid">
+        <article><div class="ico">⌨️</div><h3>{{f.quick.title}}</h3><p>{{f.quick.body}}</p></article>
+        <article><div class="ico">💬</div><h3>{{f.sms.title}}</h3><p>{{f.sms.body}}</p></article>
+        <article><div class="ico">🧾</div><h3>{{f.receipt.title}}</h3><p>{{f.receipt.body}}</p></article>
+        <article><div class="ico">💱</div><h3>{{f.currency.title}}</h3><p>{{f.currency.body}}</p></article>
+        <article><div class="ico">📊</div><h3>{{f.stats.title}}</h3><p>{{f.stats.body}}</p></article>
+        <article><div class="ico">🔁</div><h3>{{f.recurring.title}}</h3><p>{{f.recurring.body}}</p></article>
+        <article><div class="ico">📷</div><h3>{{f.photos.title}}</h3><p>{{f.photos.body}}</p></article>
+        <article><div class="ico">📑</div><h3>{{f.excel.title}}</h3><p>{{f.excel.body}}</p></article>
+      </div>
+      <div class="shot-row">
+        <figure class="phone"><img src="{{root}}assets/screens/{{lang}}/stats.png" alt="{{shot.stats}}"><figcaption>{{shot.stats}}</figcaption></figure>
+        <figure class="phone"><img src="{{root}}assets/screens/{{lang}}/receipt.png" alt="{{shot.receipt}}"><figcaption>{{shot.receipt}}</figcaption></figure>
+        <figure class="phone"><img src="{{root}}assets/screens/{{lang}}/assets.png" alt="{{shot.assets}}"><figcaption>{{shot.assets}}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <div class="wrap privacy-inner">
+      <h2>{{privacy.title}}</h2>
+      <div class="privacy-grid">
+        <div><h3>{{privacy.p1.title}}</h3><p>{{privacy.p1.body}}</p></div>
+        <div><h3>{{privacy.p2.title}}</h3><p>{{privacy.p2.body}}</p></div>
+        <div><h3>{{privacy.p3.title}}</h3><p>{{privacy.p3.body}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <div class="wrap">
+      <h2>{{download.title}}</h2>
+      <p class="section-lead">{{download.lead}}</p>
+      <div class="dl-grid">
+        {{downloads}}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap narrow">
+      <h2>{{faq.title}}</h2>
+      <details><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+      <details><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+      <details><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+      <details><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+      <details><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand"><img src="{{root}}assets/icon-128.png" alt="" width="28" height="28"><span>{{brand}}</span></div>
+    <p>{{footer.made}} · © 2026 Studio417</p>
+    <div class="lang">{{langswitch}}</div>
+  </div>
+</footer>
+
+</body>
+</html>

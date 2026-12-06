@@ -1,0 +1,427 @@
+{
+  "brand": {
+    "ko": "머니북",
+    "en": "MoneyBook",
+    "vi": "MoneyBook"
+  },
+  "meta.title": {
+    "ko": "머니북 — 혼자 써도, 함께 써도 좋은 가계부",
+    "en": "MoneyBook — a budget app for just you, or for all of you",
+    "vi": "MoneyBook — sổ chi tiêu dùng riêng cũng được, dùng chung cũng hay"
+  },
+  "meta.description": {
+    "ko": "내 가계부는 나만 보게, 우리 집·아이·여행 가계부는 함께. Android·iPhone·Mac·Windows에서 쓰는 가계부 머니북.",
+    "en": "Keep your own budget private, and share the home, kids and trip budgets. MoneyBook on Android, iPhone, Mac and Windows.",
+    "vi": "Sổ của mình chỉ mình xem, sổ gia đình, sổ của con, quỹ du lịch thì dùng chung. MoneyBook trên Android, iPhone, Mac và Windows."
+  },
+  "nav.together": {
+    "ko": "혼자·함께",
+    "en": "Solo & shared",
+    "vi": "Riêng & chung"
+  },
+  "nav.features": {
+    "ko": "기능",
+    "en": "Features",
+    "vi": "Tính năng"
+  },
+  "nav.download": {
+    "ko": "다운로드",
+    "en": "Download",
+    "vi": "Tải về"
+  },
+  "nav.faq": {
+    "ko": "자주 묻는 질문",
+    "en": "FAQ",
+    "vi": "Câu hỏi"
+  },
+  "hero.eyebrow": {
+    "ko": "혼자 써도, 함께 써도",
+    "en": "Just you, or all of you",
+    "vi": "Dùng riêng hay dùng chung"
+  },
+  "hero.title": {
+    "ko": "내 돈은 나답게,<br>우리 돈은 함께",
+    "en": "Your money, your way.<br>Shared money, together.",
+    "vi": "Tiền riêng theo ý mình,<br>tiền chung cùng nhau"
+  },
+  "hero.lead": {
+    "ko": "혼자 쓰는 내 가계부로 시작하세요. 필요할 때 가족·연인·자녀를 초대해 함께 쓰는 가계부를 따로 만들고, 내 개인 계좌는 나만 볼 수 있게 둡니다.",
+    "en": "Start with a budget that is just yours. When you need to, invite your family, partner or kids to a separate shared budget — your personal accounts stay visible only to you.",
+    "vi": "Bắt đầu với sổ của riêng bạn. Khi cần, mời gia đình, người thương hay con cái vào một sổ dùng chung riêng — tài khoản cá nhân vẫn chỉ mình bạn thấy."
+  },
+  "hero.cta": {
+    "ko": "다운로드",
+    "en": "Download",
+    "vi": "Tải về"
+  },
+  "hero.cta2": {
+    "ko": "쓰는 방법 보기",
+    "en": "See how it works",
+    "vi": "Xem cách dùng"
+  },
+  "hero.platforms": {
+    "ko": "Android · iPhone · Mac · Windows",
+    "en": "Android · iPhone · Mac · Windows",
+    "vi": "Android · iPhone · Mac · Windows"
+  },
+  "together.title": {
+    "ko": "혼자서도, 함께라도",
+    "en": "On your own, or together",
+    "vi": "Một mình hay cùng nhau"
+  },
+  "together.lead": {
+    "ko": "내 가계부는 나만 봅니다. 함께 쓸 가계부는 따로 만들어 초대한 사람과만 나누고, 어떤 계좌를 보여 줄지도 내가 정합니다. 한 사람이 여러 가계부를 오가며 씁니다.",
+    "en": "Your own budget is for your eyes only. Shared budgets are separate, open only to the people you invite, and you decide which accounts they see. Switch between as many budgets as you need.",
+    "vi": "Sổ của bạn chỉ bạn xem. Sổ dùng chung được tạo riêng, chỉ người được mời mới thấy, và bạn tự chọn tài khoản nào được chia sẻ. Chuyển qua lại giữa nhiều sổ dễ dàng."
+  },
+  "together.kids.tag": {
+    "ko": "가장 많이 쓰는 방법",
+    "en": "Most loved",
+    "vi": "Được dùng nhiều nhất"
+  },
+  "together.kids.title": {
+    "ko": "자녀와 함께",
+    "en": "With your kids",
+    "vi": "Cùng con cái"
+  },
+  "together.kids.body": {
+    "ko": "아이가 직접 용돈을 기록하고, 부모는 아이의 소비 습관을 함께 봅니다. 잔소리 대신 같은 화면을 보며 이야기합니다.",
+    "en": "Kids record their own allowance, and parents see their spending habits too. Talk it over looking at the same screen instead of nagging.",
+    "vi": "Con tự ghi tiền tiêu vặt, bố mẹ cùng theo dõi thói quen chi tiêu. Cùng nhìn một màn hình để trò chuyện thay vì cằn nhằn."
+  },
+  "together.family.title": {
+    "ko": "가족과 함께",
+    "en": "With your family",
+    "vi": "Cùng gia đình"
+  },
+  "together.family.body": {
+    "ko": "부부가 각자 쓴 카드와 현금이 한 가계부에 모입니다. 공동 재산과 예산을 함께 관리합니다.",
+    "en": "Both partners' cards and cash add up in one budget. Manage shared savings and budgets together.",
+    "vi": "Thẻ và tiền mặt của cả hai vợ chồng về chung một sổ. Cùng quản lý tài sản và ngân sách chung."
+  },
+  "together.trip.title": {
+    "ko": "연인·친구와 여행 통장",
+    "en": "Trip money with partners and friends",
+    "vi": "Quỹ du lịch với bạn bè, người thương"
+  },
+  "together.trip.body": {
+    "ko": "여행 경비를 같이 기록하고, 여러 나라 돈도 그날 환율로 바로 합칩니다.",
+    "en": "Log trip expenses together, and money in different currencies is added up at that day's rate.",
+    "vi": "Cùng ghi chi phí chuyến đi, tiền nhiều nước được cộng ngay theo tỷ giá của ngày hôm đó."
+  },
+  "kids.eyebrow": {
+    "ko": "자녀 가계부",
+    "en": "Kids' budget",
+    "vi": "Sổ của con"
+  },
+  "kids.title": {
+    "ko": "몰래 보는 게 아니라,<br>함께 보는 가계부",
+    "en": "Not watching in secret —<br>looking at it together",
+    "vi": "Không phải xem lén,<br>mà là cùng nhau xem"
+  },
+  "kids.lead": {
+    "ko": "부모는 아이의 계좌와 거래를 볼 수 있고, 아이 화면에는 그 사실이 항상 표시됩니다. 아이는 부모의 개인 계좌를 볼 수 없습니다.",
+    "en": "Parents can see their child's accounts and spending, and the child's screen always says so. Kids can't see their parents' personal accounts.",
+    "vi": "Bố mẹ xem được tài khoản và giao dịch của con, và màn hình của con luôn hiển thị điều đó. Con không xem được tài khoản riêng của bố mẹ."
+  },
+  "kids.point1": {
+    "ko": "매달 용돈을 자동으로 기록",
+    "en": "Monthly allowance recorded automatically",
+    "vi": "Tự động ghi tiền tiêu vặt hằng tháng"
+  },
+  "kids.point2": {
+    "ko": "아이별 예산과, 넘었을 때 부모에게 알림",
+    "en": "A budget for each child, with a heads-up to parents when it's exceeded",
+    "vi": "Ngân sách cho từng con, báo cho bố mẹ khi vượt mức"
+  },
+  "kids.point3": {
+    "ko": "간식·책·게임처럼 어디에 썼는지 분류별 리포트",
+    "en": "Reports by category — snacks, books, games",
+    "vi": "Báo cáo theo danh mục — đồ ăn vặt, sách, trò chơi"
+  },
+  "kids.point4": {
+    "ko": "광고 없음. 자녀 계정은 부모의 초대로만 만듭니다",
+    "en": "No ads. Kids' accounts are created only by a parent's invitation",
+    "vi": "Không quảng cáo. Tài khoản của con chỉ tạo được qua lời mời của bố mẹ"
+  },
+  "kids.notice.title": {
+    "ko": "부모님이 볼 수 있어요",
+    "en": "Your parents can see this",
+    "vi": "Bố mẹ có thể xem"
+  },
+  "kids.notice.body": {
+    "ko": "이 가계부는 엄마·아빠와 함께 봐요",
+    "en": "You share this budget with Mom and Dad",
+    "vi": "Sổ này con dùng chung với bố mẹ"
+  },
+  "kids.budget.snack": {
+    "ko": "간식",
+    "en": "Snacks",
+    "vi": "Đồ ăn vặt"
+  },
+  "kids.budget.books": {
+    "ko": "책·학용품",
+    "en": "Books & school",
+    "vi": "Sách & đồ dùng học tập"
+  },
+  "kids.budget.games": {
+    "ko": "게임",
+    "en": "Games",
+    "vi": "Trò chơi"
+  },
+  "features.title": {
+    "ko": "기록은 빠르게, 정리는 저절로",
+    "en": "Fast to record, organized for you",
+    "vi": "Ghi nhanh, tự sắp xếp"
+  },
+  "features.lead": {
+    "ko": "가계부가 귀찮아서 그만두지 않도록 만들었습니다.",
+    "en": "Built so you don't give up because budgeting feels like a chore.",
+    "vi": "Được làm ra để bạn không bỏ cuộc vì thấy ghi chép phiền phức."
+  },
+  "f.quick.title": {
+    "ko": "한 줄로 입력",
+    "en": "One-line entry",
+    "vi": "Nhập một dòng"
+  },
+  "f.quick.body": {
+    "ko": "\"커피 4,000원\"처럼 적기만 하면 금액과 내용이 채워집니다.",
+    "en": "Just type \"coffee 4,000\" and the amount and note are filled in.",
+    "vi": "Chỉ cần gõ \"cà phê 50.000đ\", số tiền và nội dung được điền sẵn."
+  },
+  "f.sms.title": {
+    "ko": "카드·은행 문자 붙여넣기",
+    "en": "Paste card and bank texts",
+    "vi": "Dán tin nhắn thẻ, ngân hàng"
+  },
+  "f.sms.body": {
+    "ko": "승인·취소·입출금 문자를 여러 건 한꺼번에 붙여 넣으면 계좌를 찾아 기록하고 중복은 뺍니다.",
+    "en": "Paste many approval, cancellation or transfer texts at once — accounts are matched and duplicates skipped.",
+    "vi": "Dán nhiều tin nhắn giao dịch cùng lúc — tự tìm tài khoản và bỏ qua giao dịch trùng."
+  },
+  "f.receipt.title": {
+    "ko": "영수증 사진으로 입력",
+    "en": "Scan receipts",
+    "vi": "Chụp hóa đơn"
+  },
+  "f.receipt.body": {
+    "ko": "사진을 찍으면 날짜·금액·가게를 읽어 채웁니다. 글자는 기기 안에서 읽습니다.",
+    "en": "Take a photo and the date, total and store are filled in. Text is read on your device.",
+    "vi": "Chụp ảnh là ngày, tổng tiền và cửa hàng được điền sẵn. Chữ được đọc ngay trên máy."
+  },
+  "f.currency.title": {
+    "ko": "여러 통화, 그날 환율",
+    "en": "Many currencies, that day's rate",
+    "vi": "Nhiều loại tiền, tỷ giá đúng ngày"
+  },
+  "f.currency.body": {
+    "ko": "원화·달러·동 등 계좌마다 통화를 두고, 통계는 거래한 날의 환율로 합칩니다.",
+    "en": "Give each account its own currency — won, dollars, dong — and totals use the rate of the day you spent.",
+    "vi": "Mỗi tài khoản một loại tiền — won, đô, đồng — và thống kê dùng tỷ giá của ngày giao dịch."
+  },
+  "f.stats.title": {
+    "ko": "예산과 통계",
+    "en": "Budgets and reports",
+    "vi": "Ngân sách và thống kê"
+  },
+  "f.stats.body": {
+    "ko": "분류별 예산을 넘으면 알려 주고, 월간·연간 리포트로 어디에 썼는지 보여 줍니다.",
+    "en": "Get a warning when a category goes over budget, and see where it went in monthly and yearly reports.",
+    "vi": "Cảnh báo khi vượt ngân sách theo danh mục, báo cáo tháng và năm cho biết tiền đi đâu."
+  },
+  "f.recurring.title": {
+    "ko": "고정 지출 자동 기록",
+    "en": "Recurring bills, recorded for you",
+    "vi": "Tự ghi chi phí cố định"
+  },
+  "f.recurring.body": {
+    "ko": "보험료·월세·용돈처럼 매달 나가는 돈은 한 번만 등록하세요.",
+    "en": "Insurance, rent, allowance — set up monthly money once.",
+    "vi": "Bảo hiểm, tiền nhà, tiền tiêu vặt — chỉ cần cài một lần."
+  },
+  "f.photos.title": {
+    "ko": "사진 첨부",
+    "en": "Photos on every entry",
+    "vi": "Đính kèm ảnh"
+  },
+  "f.photos.body": {
+    "ko": "영수증뿐 아니라 맛있게 먹은 음식 사진도 거래마다 10장까지 남깁니다.",
+    "en": "Keep up to 10 photos per entry — receipts, or that great dinner.",
+    "vi": "Lưu đến 10 ảnh mỗi giao dịch — hóa đơn, hay bữa ăn ngon."
+  },
+  "f.excel.title": {
+    "ko": "엑셀로 옮기기",
+    "en": "Excel in and out",
+    "vi": "Nhập, xuất Excel"
+  },
+  "f.excel.body": {
+    "ko": "쓰던 가계부를 엑셀·CSV로 가져오고, 언제든 내보낼 수 있습니다.",
+    "en": "Bring your old records in from Excel or CSV, and export any time.",
+    "vi": "Nhập sổ cũ từ Excel, CSV và xuất ra bất cứ lúc nào."
+  },
+  "shot.daily": {
+    "ko": "날짜별 거래",
+    "en": "Daily entries",
+    "vi": "Giao dịch theo ngày"
+  },
+  "shot.calendar": {
+    "ko": "달력",
+    "en": "Calendar",
+    "vi": "Lịch"
+  },
+  "shot.stats": {
+    "ko": "통계",
+    "en": "Reports",
+    "vi": "Thống kê"
+  },
+  "shot.receipt": {
+    "ko": "영수증 인식",
+    "en": "Receipt scan",
+    "vi": "Đọc hóa đơn"
+  },
+  "shot.assets": {
+    "ko": "자산",
+    "en": "Accounts",
+    "vi": "Tài sản"
+  },
+  "privacy.title": {
+    "ko": "우리 집 돈 이야기는 우리끼리",
+    "en": "Your money stays between you",
+    "vi": "Chuyện tiền nhà mình, chỉ nhà mình biết"
+  },
+  "privacy.p1.title": {
+    "ko": "사진은 기기 안에서",
+    "en": "Photos stay on your device",
+    "vi": "Ảnh xử lý trên máy"
+  },
+  "privacy.p1.body": {
+    "ko": "영수증 글자는 휴대폰과 컴퓨터 안에서 읽습니다. 글자를 읽으려고 사진을 서버로 보내지 않습니다.",
+    "en": "Receipt text is read on your phone or computer. Photos are never sent to a server to read them.",
+    "vi": "Chữ trên hóa đơn được đọc ngay trên điện thoại, máy tính. Ảnh không gửi lên máy chủ để đọc."
+  },
+  "privacy.p2.title": {
+    "ko": "광고 없음",
+    "en": "No ads",
+    "vi": "Không quảng cáo"
+  },
+  "privacy.p2.body": {
+    "ko": "가계부 내용을 광고에 쓰지 않고, 앱에 광고를 넣지 않습니다.",
+    "en": "We don't use your records for ads, and there are no ads in the app.",
+    "vi": "Không dùng dữ liệu của bạn cho quảng cáo, và không có quảng cáo trong ứng dụng."
+  },
+  "privacy.p3.title": {
+    "ko": "보여 줄 사람만",
+    "en": "Only the people you choose",
+    "vi": "Chỉ người bạn chọn"
+  },
+  "privacy.p3.body": {
+    "ko": "가계부는 초대한 사람만 볼 수 있습니다. 개인 계좌는 가족에게도 숨길 수 있습니다.",
+    "en": "Only people you invite can see a budget. Personal accounts can be hidden even from family.",
+    "vi": "Chỉ người được mời mới xem được sổ. Tài khoản riêng có thể ẩn kể cả với gia đình."
+  },
+  "download.title": {
+    "ko": "어디서나 같은 가계부",
+    "en": "The same budget everywhere",
+    "vi": "Cùng một sổ ở mọi nơi"
+  },
+  "download.lead": {
+    "ko": "휴대폰에서 적고, 컴퓨터에서 크게 정리하세요.",
+    "en": "Jot it down on your phone, sort it out on the big screen.",
+    "vi": "Ghi trên điện thoại, sắp xếp trên màn hình lớn."
+  },
+  "download.soon": {
+    "ko": "출시 예정",
+    "en": "Coming soon",
+    "vi": "Sắp ra mắt"
+  },
+  "download.android": {
+    "ko": "Google Play",
+    "en": "Google Play",
+    "vi": "Google Play"
+  },
+  "download.ios": {
+    "ko": "App Store",
+    "en": "App Store",
+    "vi": "App Store"
+  },
+  "download.mac": {
+    "ko": "Mac 다운로드",
+    "en": "Download for Mac",
+    "vi": "Tải cho Mac"
+  },
+  "download.windows": {
+    "ko": "Windows 다운로드",
+    "en": "Download for Windows",
+    "vi": "Tải cho Windows"
+  },
+  "faq.title": {
+    "ko": "자주 묻는 질문",
+    "en": "Frequently asked questions",
+    "vi": "Câu hỏi thường gặp"
+  },
+  "faq.q1": {
+    "ko": "어떤 기기에서 쓸 수 있나요?",
+    "en": "Which devices does it work on?",
+    "vi": "Dùng được trên thiết bị nào?"
+  },
+  "faq.a1": {
+    "ko": "Android 휴대폰, iPhone·iPad, Mac, Windows PC에서 씁니다. 한 계정으로 로그인하면 어느 기기에서나 같은 가계부가 보입니다.",
+    "en": "Android phones, iPhone and iPad, Mac and Windows PCs. Sign in with one account and see the same budget on every device.",
+    "vi": "Điện thoại Android, iPhone, iPad, Mac và máy tính Windows. Đăng nhập một tài khoản là thấy cùng một sổ trên mọi thiết bị."
+  },
+  "faq.q2": {
+    "ko": "무료인가요?",
+    "en": "Is it free?",
+    "vi": "Có miễn phí không?"
+  },
+  "faq.a2": {
+    "ko": "혼자 쓰는 기본 기능은 무료입니다. 여럿이 함께 쓰는 기능은 유료 구독(머니북 Plus)으로 제공할 예정이며, 가격은 출시할 때 안내합니다.",
+    "en": "The basics for one person are free. Sharing with others will be part of a paid subscription (MoneyBook Plus); pricing will be announced at launch.",
+    "vi": "Các tính năng cơ bản cho một người là miễn phí. Dùng chung sẽ thuộc gói trả phí (MoneyBook Plus); giá sẽ được công bố khi ra mắt."
+  },
+  "faq.q3": {
+    "ko": "영수증 사진이 서버로 가나요?",
+    "en": "Are my receipt photos sent to a server?",
+    "vi": "Ảnh hóa đơn có bị gửi lên máy chủ không?"
+  },
+  "faq.a3": {
+    "ko": "글자를 읽을 때는 보내지 않습니다. 기기 안에서 읽습니다. 사진을 여러 기기에서 보려고 동기화를 켜면 그때만 내 계정 저장공간에 올라갑니다.",
+    "en": "Not to read them — that happens on your device. Photos are uploaded to your account's storage only if you sync them to see them on other devices.",
+    "vi": "Không gửi để đọc chữ — việc đó làm ngay trên máy. Ảnh chỉ tải lên kho lưu trữ của tài khoản khi bạn bật đồng bộ để xem trên thiết bị khác."
+  },
+  "faq.q4": {
+    "ko": "어떤 언어를 지원하나요?",
+    "en": "Which languages are supported?",
+    "vi": "Hỗ trợ những ngôn ngữ nào?"
+  },
+  "faq.a4": {
+    "ko": "한국어, 영어, 베트남어를 지원합니다. 카드·은행 문자도 한국과 베트남 형식을 읽습니다.",
+    "en": "Korean, English and Vietnamese. Card and bank texts in Korean and Vietnamese formats are understood too.",
+    "vi": "Tiếng Hàn, tiếng Anh và tiếng Việt. Tin nhắn thẻ và ngân hàng định dạng Hàn Quốc, Việt Nam cũng đọc được."
+  },
+  "faq.q5": {
+    "ko": "쓰던 가계부를 옮길 수 있나요?",
+    "en": "Can I move my old records over?",
+    "vi": "Có chuyển được sổ cũ sang không?"
+  },
+  "faq.a5": {
+    "ko": "엑셀(.xlsx)이나 CSV로 내보낸 파일을 가져올 수 있습니다. 열 이름이 달라도 화면에서 맞춰 줄 수 있습니다.",
+    "en": "Yes — import an Excel (.xlsx) or CSV export. If the column names differ, you can match them on screen.",
+    "vi": "Được — nhập tệp Excel (.xlsx) hoặc CSV. Nếu tên cột khác, bạn có thể ghép lại trên màn hình."
+  },
+  "footer.made": {
+    "ko": "만든 곳 Studio417",
+    "en": "Made by Studio417",
+    "vi": "Thực hiện bởi Studio417"
+  },
+  "together.solo.title": {
+    "ko": "나만의 가계부",
+    "en": "Just for you",
+    "vi": "Sổ của riêng bạn"
+  },
+  "together.solo.body": {
+    "ko": "내 분류, 내 예산, 내 통화로 꾸밉니다. 혼자 쓰는 기본 기능은 무료이고, 아무와도 나누지 않습니다.",
+    "en": "Your categories, your budgets, your currency. The basics are free for one person, and nothing is shared unless you choose.",
+    "vi": "Danh mục, ngân sách, tiền tệ theo ý bạn. Dùng một mình miễn phí, không chia sẻ gì nếu bạn không muốn."
+  }
+}

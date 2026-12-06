@@ -1,4 +1,4 @@
-package com.familymoneybook.app
+package com.moneybookplus.app
 
 import io.flutter.embedding.android.FlutterActivity
 

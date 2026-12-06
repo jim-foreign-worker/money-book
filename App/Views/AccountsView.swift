@@ -30,27 +30,20 @@ struct AccountsView: View {
                     }
                 }
             }
-            Section("계좌") {
-                ForEach(accounts) { account in
-                    Button { editing = account } label: {
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text(account.name)
-                                Text(account.currency.rawValue).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            AmountText(money: Money(balances[account.id] ?? 0, account.currency))
-                        }
-                        .contentShape(Rectangle())
+            ForEach(groupedKinds, id: \.self) { kind in
+                let members = accounts.filter { $0.kind == kind }
+                let subtotal = BalanceCalculator.netWorth(balances: balances, accounts: members.map(\.record),
+                                                          baseCurrency: ledgers.baseCurrency, rates: rateRecords.table,
+                                                          on: LocalDay(Date()))
+                Section {
+                    ForEach(members) { account in
+                        accountRow(account, balance: balances[account.id] ?? 0)
                     }
-                    .buttonStyle(.plain)
-                    .opacity(account.isHidden ? 0.5 : 1)
-                    .contextMenu {
-                        Button { adjusting = account } label: { Label("잔액 수정", systemImage: "equal.circle") }
-                        Button { editing = account } label: { Label("계좌 수정", systemImage: "pencil") }
-                    }
-                    .swipeActions(edge: .leading) {
-                        Button { adjusting = account } label: { Label("잔액 수정", systemImage: "equal.circle") }.tint(.blue)
+                } header: {
+                    HStack {
+                        Label(kind.title, systemImage: kind.systemImage)
+                        Spacer()
+                        AmountText(money: Money(subtotal.total, subtotal.baseCurrency))
                     }
                 }
             }
@@ -67,6 +60,34 @@ struct AccountsView: View {
             BalanceAdjustView(account: account, currentBalance: balances[account.id] ?? 0)
         }
     }
+
+    /// 계좌가 있는 종류만, AccountKind 순서대로.
+    private var groupedKinds: [AccountKind] {
+        AccountKind.allCases.filter { kind in accounts.contains { $0.kind == kind } }
+    }
+
+    private func accountRow(_ account: Account, balance: Decimal) -> some View {
+        Button { editing = account } label: {
+            HStack {
+                VStack(alignment: .leading) {
+                    Text(account.name)
+                    Text(account.currency.rawValue).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                AmountText(money: Money(balance, account.currency), kind: balance < 0 ? .expense : nil)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .opacity(account.isHidden ? 0.5 : 1)
+        .contextMenu {
+            Button { adjusting = account } label: { Label("잔액 수정", systemImage: "equal.circle") }
+            Button { editing = account } label: { Label("계좌 수정", systemImage: "pencil") }
+        }
+        .swipeActions(edge: .leading) {
+            Button { adjusting = account } label: { Label("잔액 수정", systemImage: "equal.circle") }.tint(.blue)
+        }
+    }
 }
 
 struct AccountEditorView: View {
@@ -79,12 +100,19 @@ struct AccountEditorView: View {
     @State private var currency: CurrencyCode = .krw
     @State private var openingText = "0"
     @State private var isHidden = false
+    @State private var kind: AccountKind = .bank
     @State private var loaded = false
 
     var body: some View {
         NavigationStack {
             Form {
                 TextField("이름", text: $name)
+                Picker("종류", selection: $kind) {
+                    ForEach(AccountKind.allCases) { Label($0.title, systemImage: $0.systemImage).tag($0) }
+                }
+                if kind.isLiability {
+                    Text("부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.").font(.footnote).foregroundStyle(.secondary)
+                }
                 CurrencyPicker(title: "통화", selection: $currency)
                     .disabled(account?.hasTransactions == true)
                 if account?.hasTransactions == true {
@@ -116,6 +144,7 @@ struct AccountEditorView: View {
                 currency = account?.currency ?? defaultCurrency
                 openingText = account.map { DecimalText.encode($0.openingBalance) } ?? "0"
                 isHidden = account?.isHidden ?? false
+                kind = account?.kind ?? .bank
             }
         }
         #if os(macOS)
@@ -130,6 +159,7 @@ struct AccountEditorView: View {
         if !target.hasTransactions { target.currency = currency }
         target.openingBalance = opening
         target.isHidden = isHidden
+        target.kind = kind
         if account == nil { context.insert(target) }
         try? context.save()
         dismiss()

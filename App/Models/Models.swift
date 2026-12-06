@@ -51,6 +51,8 @@ final class Account {
     var openingBalanceText: String = "0"
     var sortOrder: Int = 0
     var isHidden: Bool = false
+    /// AccountKind 원시값. 자산 화면 묶음·요약의 '지출(카드)' 구분에 쓴다.
+    var kindRaw: String = AccountKind.bank.rawValue
     var createdAt: Date = Date()
     var group: AccountGroup?
     @Relationship(deleteRule: .nullify, inverse: \TransactionItem.account)
@@ -79,8 +81,61 @@ final class Account {
 
     var hasTransactions: Bool { !(transactions ?? []).isEmpty || !(incomingTransfers ?? []).isEmpty }
 
+    var kind: AccountKind {
+        get { AccountKind(rawValue: kindRaw) ?? .bank }
+        set { kindRaw = newValue.rawValue }
+    }
+
     var record: AccountRecord {
         AccountRecord(id: id, name: name, currency: currency, openingBalance: openingBalance)
+    }
+}
+
+/// 계좌 종류. 대출·신용카드는 부채라서 잔액이 보통 마이너스다.
+enum AccountKind: String, CaseIterable, Identifiable, Codable {
+    case cash, bank, checkCard, creditCard, savings, investment, insurance, loan, realEstate, other
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .cash: String(localized: "현금")
+        case .bank: String(localized: "은행")
+        case .checkCard: String(localized: "체크카드")
+        case .creditCard: String(localized: "신용카드")
+        case .savings: String(localized: "저축·적금")
+        case .investment: String(localized: "투자")
+        case .insurance: String(localized: "보험")
+        case .loan: String(localized: "대출")
+        case .realEstate: String(localized: "부동산")
+        case .other: String(localized: "기타")
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .cash: "banknote"
+        case .bank: "building.columns"
+        case .checkCard: "creditcard"
+        case .creditCard: "creditcard.fill"
+        case .savings: "dollarsign.bank.building"
+        case .investment: "chart.line.uptrend.xyaxis"
+        case .insurance: "shield.lefthalf.filled"
+        case .loan: "arrow.down.left.circle"
+        case .realEstate: "house"
+        case .other: "square.grid.2x2"
+        }
+    }
+
+    var isLiability: Bool { self == .loan || self == .creditCard }
+
+    /// 요약 화면의 지출 묶음: 현금·은행 / 카드 / 체크카드.
+    var spendingGroup: String {
+        switch self {
+        case .creditCard: String(localized: "지출 (카드)")
+        case .checkCard: String(localized: "지출 (체크카드)")
+        default: String(localized: "지출 (현금, 은행)")
+        }
     }
 }
 
@@ -134,6 +189,10 @@ final class TransactionItem {
     var importBatch: ImportBatch?
     /// 고정 지출이 만든 거래면 "규칙ID:일수". 기기 두 대가 같은 날 거래를 만들었을 때 중복을 찾는 키.
     var recurringKey: String = ""
+    /// 카드·은행 문자로 기록했으면 그 원문(나중에 iPhone·Mac에서 다시 확인).
+    var sourceMessage: String = ""
+    @Relationship(deleteRule: .cascade, inverse: \Attachment.transaction)
+    var attachments: [Attachment]? = []
 
     init(day: LocalDay, kind: TransactionKind, amount: Decimal, account: Account?) {
         self.dayNumber = day.dayNumber
@@ -185,6 +244,27 @@ final class TransactionItem {
     }
 }
 
+/// 거래에 붙인 사진(영수증, 음식 사진 등). iCloud에는 CKAsset으로 따로 올라간다(externalStorage).
+@Model
+final class Attachment {
+    var id: UUID = UUID()
+    /// 긴 변 2048px JPEG.
+    @Attribute(.externalStorage) var imageData: Data?
+    /// 목록용 긴 변 300px JPEG.
+    @Attribute(.externalStorage) var thumbnailData: Data?
+    var isReceipt: Bool = false
+    var sortOrder: Int = 0
+    var createdAt: Date = Date()
+    var transaction: TransactionItem?
+
+    init(imageData: Data?, thumbnailData: Data?, isReceipt: Bool = false, sortOrder: Int = 0) {
+        self.imageData = imageData
+        self.thumbnailData = thumbnailData
+        self.isReceipt = isReceipt
+        self.sortOrder = sortOrder
+    }
+}
+
 /// 날짜별 환율. API 값과 수동 입력 값을 모두 저장한다(수동 입력은 기기 간 동기화가 필요하다).
 @Model
 final class ExchangeRateRecord {
@@ -228,19 +308,48 @@ final class ImportBatch {
     }
 }
 
-/// 월 예산(기준 통화). 화면은 2단계에서 만든다.
+/// 월 예산(기준 통화). category가 없으면 전체 예산.
+/// yearMonthKey 0은 '매월' 기본값, yyyymm은 그달만 따로 정한 값(기본값보다 우선).
 @Model
 final class Budget {
     var id: UUID = UUID()
-    /// yyyymm
+    /// 0 = 매월, yyyymm = 그달만
     var yearMonthKey: Int = 0
     var amountText: String = "0"
     var category: CategoryItem?
 
-    init(month: YearMonth, amount: Decimal, category: CategoryItem?) {
-        self.yearMonthKey = month.year * 100 + month.month
+    init(month: YearMonth?, amount: Decimal, category: CategoryItem?) {
+        self.yearMonthKey = month.map { $0.year * 100 + $0.month } ?? Budget.everyMonthKey
         self.amountText = DecimalText.encode(amount)
         self.category = category
+    }
+
+    static let everyMonthKey = 0
+
+    var amount: Decimal {
+        get { DecimalText.decode(amountText) ?? 0 }
+        set { amountText = DecimalText.encode(newValue) }
+    }
+}
+
+extension Array where Element == Budget {
+    /// 그달 예산. 분류를 주면 그 분류 예산(그달 값 → 매월 값), nil이면 전체 = 분류별 예산의 합.
+    /// 없거나 0이면 nil(예산 기능 꺼짐).
+    func amount(for month: YearMonth, category: CategoryItem?) -> Decimal? {
+        guard let category else {
+            let ids = Set(compactMap { $0.category?.id })
+            let total = ids.reduce(Decimal(0)) { sum, id in sum + (categoryAmount(month, id) ?? 0) }
+            return total > 0 ? total : nil
+        }
+        return categoryAmount(month, category.id)
+    }
+
+    private func categoryAmount(_ month: YearMonth, _ id: UUID) -> Decimal? {
+        let key = month.year * 100 + month.month
+        let matching = filter { $0.category?.id == id }
+        let value = (matching.first { $0.yearMonthKey == key } ?? matching.first { $0.yearMonthKey == Budget.everyMonthKey })?.amount
+        guard let value, value > 0 else { return nil }
+        return value
     }
 }
 
@@ -294,6 +403,6 @@ final class RecurringRule {
 enum MoneyBookSchema {
     static let models: [any PersistentModel.Type] = [
         Ledger.self, AccountGroup.self, Account.self, CategoryItem.self, TransactionItem.self,
-        ExchangeRateRecord.self, ImportBatch.self, Budget.self, RecurringRule.self,
+        ExchangeRateRecord.self, ImportBatch.self, Budget.self, RecurringRule.self, Attachment.self,
     ]
 }

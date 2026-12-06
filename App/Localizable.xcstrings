@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "${message}를 거래로 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record ${message} as a transaction"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi ${message} thành giao dịch"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "localizations": {
         "en": {
@@ -13,6 +29,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "%@ %@ · %@에 기록했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded %@ %@ · in %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ghi %@ %@ · vào %@."
           }
         }
       }
@@ -48,6 +80,9 @@
           }
         }
       }
+    },
+    "%@ / %@": {
+      "shouldTranslate": false
     },
     "%@ · %@": {
       "localizations": {
@@ -97,6 +132,38 @@
         }
       }
     },
+    "%@ 계좌가 없어 기록하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not record: no %@ account."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không ghi được: chưa có tài khoản %@."
+          }
+        }
+      }
+    },
+    "%@ 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Còn %@"
+          }
+        }
+      }
+    },
     "%@ 분류 추가": {
       "localizations": {
         "en": {
@@ -125,6 +192,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sửa số dư %@"
+          }
+        }
+      }
+    },
+    "%@ 초과": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ over"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vượt %@"
+          }
+        }
+      }
+    },
+    "%@: 예산 %@ 중 %@ 사용 (%@ 초과)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %3$@ spent of %2$@ budget (%4$@ over)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: đã dùng %3$@ trên ngân sách %2$@ (vượt %4$@)"
           }
         }
       }
@@ -209,6 +308,25 @@
         }
       }
     },
+    "%@에 추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add on %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm vào %@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
     "%lld건": {
       "localizations": {
         "en": {
@@ -237,6 +355,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nhập %lld mục"
+          }
+        }
+      }
+    },
+    "%lld건 저장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu %lld"
+          }
+        }
+      }
+    },
+    "%lld건을 저장했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved %lld transactions."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu %lld giao dịch."
           }
         }
       }
@@ -317,6 +467,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thêm danh mục con cho '%@'"
+          }
+        }
+      }
+    },
+    "'메시지' 선택 → '메시지 내용 포함'에 \"승인\" (베트남 은행이면 \"VND\") 입력, 보낸 사람은 카드사 번호로 지정해도 됩니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose 'Message' → enter \"승인\" (or \"VND\" for Vietnamese banks) in 'Message Contains'; you can also set the sender to your card company's number"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn 'Tin nhắn' → nhập \"VND\" (ngân hàng Việt Nam) hoặc \"승인\" vào 'Tin nhắn chứa'; có thể đặt người gửi là số của ngân hàng"
+          }
+        }
+      }
+    },
+    "'문자 내용'에 단축어 입력의 '메시지'를 넣고 완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set 'Message text' to the Shortcut Input 'Message', then Done"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt 'Nội dung tin nhắn' là 'Tin nhắn' từ đầu vào phím tắt rồi nhấn Xong"
+          }
+        }
+      }
+    },
+    "'즉시 실행' 선택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose 'Run Immediately'"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn 'Chạy ngay lập tức'"
+          }
+        }
+      }
+    },
+    "(가맹점 없음)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(No merchant)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Không có nơi bán)"
           }
         }
       }
@@ -445,6 +659,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud"
+          }
+        }
+      }
+    },
+    "iPhone은 앱이 문자나 다른 앱 알림을 직접 읽지 못하게 막아 두었습니다. 대신 단축어 앱의 '자동화'로 카드 문자가 올 때 내용을 머니북에 넘기면 자동으로 기록됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone doesn't let apps read messages or other apps' notifications. Instead, a Shortcuts automation can pass card messages to MoneyBook as they arrive, and they are recorded automatically."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone không cho ứng dụng đọc tin nhắn hay thông báo của ứng dụng khác. Thay vào đó, dùng Tự động hóa của Phím tắt để chuyển tin nhắn thẻ cho MoneyBook khi đến, giao dịch sẽ được ghi tự động."
           }
         }
       }
@@ -609,6 +839,22 @@
         }
       }
     },
+    "같은 날·금액·계좌 거래가 이미 있어 뺐습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluded: same date, amount and account already exists"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bỏ: đã có giao dịch cùng ngày, số tiền và tài khoản"
+          }
+        }
+      }
+    },
     "같은 날짜에는 직접 입력한 환율이 자동 환율보다 우선합니다. 이후 날짜는 새 고시가 나올 때까지 이 값을 씁니다(최대 14일).": {
       "localizations": {
         "en": {
@@ -641,6 +887,22 @@
         }
       }
     },
+    "거래 금액을 찾지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not find an amount."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy số tiền giao dịch."
+          }
+        }
+      }
+    },
     "거래 수정": {
       "localizations": {
         "en": {
@@ -669,6 +931,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thêm giao dịch"
+          }
+        }
+      }
+    },
+    "거래 통화 그대로의 금액입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amounts in each transaction's own currency."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tiền theo đúng tiền tệ của giao dịch."
           }
         }
       }
@@ -797,6 +1075,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thêm tài khoản"
+          }
+        }
+      }
+    },
+    "계좌를 고르세요(%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an account (%@)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn tài khoản (%@)"
           }
         }
       }
@@ -941,6 +1235,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nếu tháng đó không có ngày %lld, sẽ ghi vào ngày cuối tháng."
+          }
+        }
+      }
+    },
+    "그래도 저장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save anyway"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vẫn lưu"
+          }
+        }
+      }
+    },
+    "그래도 저장할까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save anyway?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vẫn lưu chứ?"
           }
         }
       }
@@ -1105,6 +1431,22 @@
         }
       }
     },
+    "기타": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khác"
+          }
+        }
+      }
+    },
     "날짜": {
       "localizations": {
         "en": {
@@ -1117,6 +1459,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngày"
+          }
+        }
+      }
+    },
+    "날짜 없음 → 오늘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No date → today"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có ngày → hôm nay"
           }
         }
       }
@@ -1217,6 +1575,22 @@
         }
       }
     },
+    "다른 방법": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other ways"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách khác"
+          }
+        }
+      }
+    },
     "다운로드": {
       "localizations": {
         "en": {
@@ -1229,6 +1603,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tải xuống"
+          }
+        }
+      }
+    },
+    "단축어 앱 → 자동화 → 새로운 자동화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts → Automation → New Automation"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phím tắt → Tự động hóa → Tự động hóa mới"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đóng"
+          }
+        }
+      }
+    },
+    "달력": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lịch"
           }
         }
       }
@@ -1249,6 +1671,22 @@
         }
       }
     },
+    "대출": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khoản vay"
+          }
+        }
+      }
+    },
     "동기화": {
       "localizations": {
         "en": {
@@ -1261,6 +1699,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đồng bộ"
+          }
+        }
+      }
+    },
+    "동작 추가 → 머니북 → '카드 문자로 거래 기록'": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Action → MoneyBook → 'Record transaction from card message'"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm tác vụ → MoneyBook → 'Ghi giao dịch từ tin nhắn thẻ'"
           }
         }
       }
@@ -1409,6 +1863,22 @@
         }
       }
     },
+    "메일로 오는 은행 알림도 같은 방법으로 '메일' 자동화에 연결할 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank alerts sent by email can be connected the same way with a 'Mail' automation."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông báo ngân hàng qua email cũng có thể kết nối tương tự bằng tự động hóa 'Mail'."
+          }
+        }
+      }
+    },
     "명세서 기간 밖 (정상, %lld건)": {
       "localizations": {
         "en": {
@@ -1473,6 +1943,102 @@
         }
       }
     },
+    "모아서 붙여넣기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulk paste"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán nhiều tin"
+          }
+        }
+      }
+    },
+    "문자": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin nhắn"
+          }
+        }
+      }
+    },
+    "문자 내용": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message text"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nội dung tin nhắn"
+          }
+        }
+      }
+    },
+    "문자 붙여넣기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán tin nhắn"
+          }
+        }
+      }
+    },
+    "문자 붙여넣기나 단축어 자동화로 기록하면 여기에 원문이 남습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transactions recorded by pasting a message or by a Shortcuts automation keep the original text here."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giao dịch ghi bằng cách dán tin nhắn hoặc tự động hóa Phím tắt sẽ giữ nguyên văn tại đây."
+          }
+        }
+      }
+    },
+    "문자로 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded from message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi từ tin nhắn"
+          }
+        }
+      }
+    },
     "문제 있는 행만 보기": {
       "localizations": {
         "en": {
@@ -1505,6 +2071,86 @@
         }
       }
     },
+    "미분류 포함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include uncategorized"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gồm cả chưa phân loại"
+          }
+        }
+      }
+    },
+    "받은 문자": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received messages"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin nhắn đã nhận"
+          }
+        }
+      }
+    },
+    "받은 문자가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No received messages"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có tin nhắn nào"
+          }
+        }
+      }
+    },
+    "보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem"
+          }
+        }
+      }
+    },
+    "보험": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insurance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bảo hiểm"
+          }
+        }
+      }
+    },
     "보험료·월세·통신비처럼 매달 나가는 돈을 등록하세요.": {
       "localizations": {
         "en": {
@@ -1517,6 +2163,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy thêm các khoản chi hàng tháng như bảo hiểm, tiền thuê nhà, cước viễn thông."
+          }
+        }
+      }
+    },
+    "복사한 카드 문자 붙여넣기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a copied card message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán tin nhắn thẻ đã sao chép"
+          }
+        }
+      }
+    },
+    "부동산": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real estate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bất động sản"
+          }
+        }
+      }
+    },
+    "부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a liability account. Enter the amount owed as a negative (-) opening balance."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là tài khoản nợ. Nhập số tiền phải trả là số âm (-) ở số dư ban đầu."
           }
         }
       }
@@ -1601,6 +2295,54 @@
         }
       }
     },
+    "분류별 예산 (매월)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category budgets (monthly)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngân sách theo danh mục (hằng tháng)"
+          }
+        }
+      }
+    },
+    "분류별 예산의 합계입니다. 한 달 지출이 예산을 넘으면 저장할 때 알려 드리고, 저장은 막지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sum of category budgets. If a month's spending goes over, you are warned when saving, but saving is never blocked."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Là tổng ngân sách các danh mục. Nếu chi tiêu trong tháng vượt ngân sách, bạn sẽ được cảnh báo khi lưu nhưng vẫn lưu được."
+          }
+        }
+      }
+    },
+    "비워 둔 분류는 예산이 없습니다. 다른 통화 지출은 그날 환율로 기준 통화(%@)로 바꿔 더합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty categories have no budget. Spending in other currencies is converted to the base currency (%@) at that day's rate."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh mục để trống không có ngân sách. Chi tiêu bằng tiền tệ khác được quy đổi sang tiền tệ gốc (%@) theo tỷ giá ngày đó."
+          }
+        }
+      }
+    },
     "사용": {
       "localizations": {
         "en": {
@@ -1629,6 +2371,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tắt"
+          }
+        }
+      }
+    },
+    "사진": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh"
+          }
+        }
+      }
+    },
+    "사진 삭제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete photo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa ảnh"
+          }
+        }
+      }
+    },
+    "사진 있는 거래만": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only with photos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ giao dịch có ảnh"
+          }
+        }
+      }
+    },
+    "사진 추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm ảnh"
           }
         }
       }
@@ -1777,6 +2583,22 @@
         }
       }
     },
+    "설정 방법 (iPhone)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to set up (iPhone)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách cài đặt (iPhone)"
+          }
+        }
+      }
+    },
     "소분류 추가": {
       "localizations": {
         "en": {
@@ -1805,6 +2627,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thu nhập"
+          }
+        }
+      }
+    },
+    "수입 분류": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income categories"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh mục thu"
           }
         }
       }
@@ -1857,6 +2695,22 @@
         }
       }
     },
+    "승인 취소 → 수입으로 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled approval → recorded as income"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy giao dịch → ghi là khoản thu"
+          }
+        }
+      }
+    },
     "시스템 설정 따르기": {
       "localizations": {
         "en": {
@@ -1905,6 +2759,22 @@
         }
       }
     },
+    "신용카드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credit card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ tín dụng"
+          }
+        }
+      }
+    },
     "실제 잔액": {
       "localizations": {
         "en": {
@@ -1917,6 +2787,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Số dư thực tế"
+          }
+        }
+      }
+    },
+    "아래 입력줄에 \"커피 4,000원\"처럼 적거나 + 버튼을 누르세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type something like \"Coffee 4,000\" in the bar below, or tap +."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +."
           }
         }
       }
@@ -2017,6 +2903,22 @@
         }
       }
     },
+    "없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có"
+          }
+        }
+      }
+    },
     "엑셀": {
       "localizations": {
         "en": {
@@ -2061,6 +2963,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nhập tệp Excel/CSV"
+          }
+        }
+      }
+    },
+    "여러 문자를 한꺼번에 붙여넣기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste many messages at once"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán nhiều tin nhắn cùng lúc"
           }
         }
       }
@@ -2129,6 +3047,22 @@
         }
       }
     },
+    "영수증 촬영": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan receipt"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chụp hóa đơn"
+          }
+        }
+      }
+    },
     "영수증 통화(%@) 계좌가 없습니다. 계좌를 확인하세요.": {
       "localizations": {
         "en": {
@@ -2161,6 +3095,22 @@
         }
       }
     },
+    "영수증, 음식 사진 등 최대 %lld장. 사진은 줄여서 저장하고 iCloud로 동기화합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipts, food photos and more, up to %lld. Photos are resized and synced via iCloud."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hóa đơn, ảnh món ăn…, tối đa %lld ảnh. Ảnh được thu nhỏ và đồng bộ qua iCloud."
+          }
+        }
+      }
+    },
     "영수증에서 읽은 값을 채웠습니다. 저장 전에 확인하세요.": {
       "localizations": {
         "en": {
@@ -2189,6 +3139,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể đọc hóa đơn"
+          }
+        }
+      }
+    },
+    "예산": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngân sách"
+          }
+        }
+      }
+    },
+    "예산 설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget settings"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt ngân sách"
+          }
+        }
+      }
+    },
+    "예산을 넘습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over budget"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vượt ngân sách"
+          }
+        }
+      }
+    },
+    "예산이 없습니다. 분류별 예산을 정하면 넘을 때 알려 드립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No budget. Set category budgets to be warned when you go over."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có ngân sách. Đặt ngân sách theo danh mục để được cảnh báo khi vượt."
           }
         }
       }
@@ -2269,6 +3283,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lỗi (loại trừ)"
+          }
+        }
+      }
+    },
+    "완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xong"
           }
         }
       }
@@ -2401,6 +3431,22 @@
         }
       }
     },
+    "은행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngân hàng"
+          }
+        }
+      }
+    },
     "은행 기말잔액": {
       "localizations": {
         "en": {
@@ -2429,6 +3475,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đối soát sao kê ngân hàng"
+          }
+        }
+      }
+    },
+    "은행 앱 푸시 알림은 iPhone에서 읽을 방법이 없습니다. 은행 앱 설정에서 문자(SMS) 또는 메일 알림을 켜 두면 위 방법으로 자동 입력할 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank app push notifications can't be read on iPhone. Turn on SMS or email alerts in your bank app's settings to use the automation above."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc thông báo đẩy của ứng dụng ngân hàng trên iPhone. Hãy bật thông báo SMS hoặc email trong cài đặt ứng dụng ngân hàng để dùng cách trên."
           }
         }
       }
@@ -2577,6 +3639,22 @@
         }
       }
     },
+    "이미 기록된 거래입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This transaction is already recorded."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giao dịch này đã được ghi."
+          }
+        }
+      }
+    },
     "이번 달 것도 지금 기록": {
       "localizations": {
         "en": {
@@ -2589,6 +3667,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ghi luôn khoản của tháng này"
+          }
+        }
+      }
+    },
+    "이번 달 지출이 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No spending this month"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tháng này chưa có chi tiêu"
           }
         }
       }
@@ -2621,6 +3715,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Văn bản nhận dạng (%lld dòng)"
+          }
+        }
+      }
+    },
+    "일일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hằng ngày"
+          }
+        }
+      }
+    },
+    "읽은 거래 %lld건": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld transactions read"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đọc %lld giao dịch"
+          }
+        }
+      }
+    },
+    "읽은 거래가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transactions found"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không đọc được giao dịch nào"
           }
         }
       }
@@ -2685,6 +3827,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quay lại tự nhận diện"
+          }
+        }
+      }
+    },
+    "자동 입력이 어려우면 문자를 복사한 뒤 거래 화면 아래 붙여넣기 버튼을 누르세요. 여러 건은 '모아서 붙여넣기'로 한 번에 넣을 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If automation isn't an option, copy the message and tap the paste button at the bottom of the transactions screen. Use 'Bulk paste' for several at once."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu không dùng tự động hóa được, hãy sao chép tin nhắn rồi nhấn nút dán ở cuối màn hình giao dịch. Dùng 'Dán nhiều tin' để nhập nhiều tin cùng lúc."
           }
         }
       }
@@ -2817,6 +3975,38 @@
         }
       }
     },
+    "저장했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu"
+          }
+        }
+      }
+    },
+    "저축·적금": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiết kiệm"
+          }
+        }
+      }
+    },
     "저축률": {
       "localizations": {
         "en": {
@@ -2845,6 +4035,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xuất tất cả giao dịch"
+          }
+        }
+      }
+    },
+    "전체 예산": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total budget"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng ngân sách"
+          }
+        }
+      }
+    },
+    "전체 예산 (분류별 합계)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total budget (sum of categories)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng ngân sách (tổng các danh mục)"
           }
         }
       }
@@ -2945,6 +4167,22 @@
         }
       }
     },
+    "종류": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loại"
+          }
+        }
+      }
+    },
     "중복 의심": {
       "localizations": {
         "en": {
@@ -3037,6 +4275,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chi tiêu"
+          }
+        }
+      }
+    },
+    "지출 (체크카드)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending (debit card)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiêu (thẻ ghi nợ)"
+          }
+        }
+      }
+    },
+    "지출 (카드)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending (credit card)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiêu (thẻ tín dụng)"
+          }
+        }
+      }
+    },
+    "지출 (현금, 은행)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending (cash, bank)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiêu (tiền mặt, ngân hàng)"
+          }
+        }
+      }
+    },
+    "지출 분류": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expense categories"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh mục chi"
           }
         }
       }
@@ -3137,6 +4439,38 @@
         }
       }
     },
+    "체크카드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debit card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ ghi nợ"
+          }
+        }
+      }
+    },
+    "초기화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại"
+          }
+        }
+      }
+    },
     "총자산 (오늘 환율)": {
       "localizations": {
         "en": {
@@ -3153,6 +4487,22 @@
         }
       }
     },
+    "촬영": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chụp"
+          }
+        }
+      }
+    },
     "최근 6개월": {
       "localizations": {
         "en": {
@@ -3165,6 +4515,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "6 tháng gần nhất"
+          }
+        }
+      }
+    },
+    "최대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tối đa"
+          }
+        }
+      }
+    },
+    "최소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Min"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tối thiểu"
           }
         }
       }
@@ -3281,6 +4663,134 @@
         }
       }
     },
+    "취소 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled · %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hủy · %@"
+          }
+        }
+      }
+    },
+    "카드 문자 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record card message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi tin nhắn thẻ"
+          }
+        }
+      }
+    },
+    "카드 문자 자동 입력": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card message auto-entry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự nhập tin nhắn thẻ"
+          }
+        }
+      }
+    },
+    "카드 문자로 거래 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record transaction from card message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi giao dịch từ tin nhắn thẻ"
+          }
+        }
+      }
+    },
+    "카드 승인·취소, 은행 입출금 문자를 여러 건 붙여 넣으세요. [Web발신]이나 빈 줄로 나눕니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste several card approval/cancellation or bank alert messages. They are split on [Web발신] or blank lines."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán nhiều tin nhắn duyệt/hủy thẻ hoặc biến động số dư ngân hàng. Tách theo [Web발신] hoặc dòng trống."
+          }
+        }
+      }
+    },
+    "카드 승인·취소, 은행 입출금 문자를 읽어 머니북에 거래로 저장합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads card approval/cancellation and bank alert messages and saves them as transactions in MoneyBook."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc tin nhắn duyệt/hủy thẻ và biến động số dư rồi lưu thành giao dịch trong MoneyBook."
+          }
+        }
+      }
+    },
+    "커피 4,000원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffee 4,000"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cà phê 40.000đ"
+          }
+        }
+      }
+    },
+    "클립보드에서 붙여넣기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste from clipboard"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán từ bộ nhớ tạm"
+          }
+        }
+      }
+    },
     "태그(쉼표로 구분)": {
       "localizations": {
         "en": {
@@ -3345,6 +4855,38 @@
         }
       }
     },
+    "투자": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investment"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đầu tư"
+          }
+        }
+      }
+    },
+    "파일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp"
+          }
+        }
+      }
+    },
     "파일에서 선택": {
       "localizations": {
         "en": {
@@ -3389,6 +4931,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy chỉ định các mục bắt buộc: %@"
+          }
+        }
+      }
+    },
+    "필터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ lọc"
+          }
+        }
+      }
+    },
+    "필터 적용 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter on"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang lọc"
           }
         }
       }
@@ -3441,6 +5015,22 @@
         }
       }
     },
+    "해제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ lọc"
+          }
+        }
+      }
+    },
     "행": {
       "localizations": {
         "en": {
@@ -3453,6 +5043,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hàng"
+          }
+        }
+      }
+    },
+    "현금": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền mặt"
           }
         }
       }

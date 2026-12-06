@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct MoneyBookApp: App {
-    let container = AppStore.makeContainer()
+    let container = AppStore.shared
 
     var body: some Scene {
         WindowGroup {

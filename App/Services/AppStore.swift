@@ -9,6 +9,9 @@ enum AppStore {
     /// iCloud 컨테이너. Apple Developer 계정에서 만든 값으로 바꾸고 Config/*.entitlements와 맞춘다.
     static let cloudKitContainerID = "iCloud.com.example.moneybook"
 
+    /// 앱과 단축어(App Intent)가 같이 쓰는 저장소.
+    @MainActor static let shared: ModelContainer = makeContainer()
+
     @MainActor
     static func makeContainer() -> ModelContainer {
         let schema = Schema(MoneyBookSchema.models)
@@ -53,9 +56,12 @@ enum AppStore {
         if ledgers.isEmpty {
             let base = CurrencyCode(Locale.current.currency?.identifier ?? "KRW") ?? .krw
             context.insert(Ledger(baseCurrency: base))
-            context.insert(Account(name: "현금", currency: base))
+            let cash = Account(name: "현금", currency: base)
+            cash.kind = .cash
+            context.insert(cash)
         }
         deduplicateLedgers(context)
+        migrateAccountKinds(context)
 
         let categoryCount = (try? context.fetchCount(FetchDescriptor<CategoryItem>())) ?? 0
         if categoryCount == 0 {
@@ -71,6 +77,23 @@ enum AppStore {
         "부모님", "기타", "공과금", "회사환급", "세금", "기부금", "회사 관련", "친목", "선물",
     ]
     static let defaultIncomeCategories = ["월급", "부수입", "용돈", "상여", "금융소득", "기타", "환급금", "축의금"]
+
+    /// 계좌 종류가 생기기 전 계좌는 모두 '은행'으로 읽힌다 → 이름으로 한 번만 추정해 둔다(사용자가 나중에 고칠 수 있음).
+    @MainActor
+    static func migrateAccountKinds(_ context: ModelContext) {
+        let flag = "accountKindsMigrated"
+        guard !UserDefaults.standard.bool(forKey: flag) else { return }
+        UserDefaults.standard.set(true, forKey: flag)
+        for account in (try? context.fetch(FetchDescriptor<Account>())) ?? [] where account.kind == .bank {
+            let name = account.name.lowercased()
+            if name.contains("현금") || name.contains("cash") || name.contains("tiền mặt") { account.kind = .cash }
+            else if name.contains("체크") || name.contains("check") || name.contains("debit") { account.kind = .checkCard }
+            else if name.contains("카드") || name.contains("card") { account.kind = .creditCard }
+            else if name.contains("적금") || name.contains("예금") || name.contains("저축") || name.contains("저금") { account.kind = .savings }
+            else if name.contains("보험") { account.kind = .insurance }
+            else if name.contains("대출") || name.contains("loan") { account.kind = .loan }
+        }
+    }
 
     /// 가장 먼저 만든 Ledger 하나만 남긴다.
     @MainActor

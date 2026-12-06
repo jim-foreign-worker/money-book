@@ -9,6 +9,8 @@ struct ReceiptScan: Identifiable {
     let id = UUID()
     /// 입력 화면에 보여 줄 작은 미리보기(JPEG).
     let thumbnail: Data?
+    /// 거래에 첨부할 영수증 사진(줄인 JPEG).
+    let photo: PhotoTools.Prepared?
     let lines: [String]
     let draft: ReceiptDraft
 }
@@ -29,7 +31,7 @@ enum ReceiptScanner {
         guard let image = loadImage(imageData, maxPixel: 3000) else { throw ReceiptScanError.unreadableImage }
         let lines = try await recognizeLines(in: image)
         let draft = ReceiptParser.parse(lines: lines, today: today)
-        return ReceiptScan(thumbnail: thumbnail(imageData), lines: lines, draft: draft)
+        return ReceiptScan(thumbnail: thumbnail(imageData), photo: PhotoTools.prepare(imageData), lines: lines, draft: draft)
     }
 
     /// 사진 방향(EXIF)을 바로잡고 긴 변을 maxPixel 이하로 줄인다.

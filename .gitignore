@@ -10,3 +10,7 @@ build/
 xcuserdata/
 .swiftpm/
 Packages/MoneyBookCore/.build/
+
+# Flutter 앱의 Xcode 프로젝트는 xcodegen이 만들지 않으므로 저장소에 둔다.
+!flutter_app/ios/Runner.xcodeproj/
+!flutter_app/macos/Runner.xcodeproj/

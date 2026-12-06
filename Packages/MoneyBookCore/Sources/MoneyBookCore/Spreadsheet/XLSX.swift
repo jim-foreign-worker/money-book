@@ -145,8 +145,9 @@ public enum XLSXWriter {
     }
 }
 
-enum XLSXColumn {
-    static func letters(_ index: Int) -> String {
+public enum XLSXColumn {
+    /// 0 → "A", 26 → "AA".
+    public static func letters(_ index: Int) -> String {
         var n = index + 1
         var result = ""
         while n > 0 {

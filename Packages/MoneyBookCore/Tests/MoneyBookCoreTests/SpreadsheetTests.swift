@@ -290,3 +290,42 @@ private func day(_ iso: String) -> LocalDay { LocalDay(iso: iso)! }
         #expect(text.contains("2024-01-03,지출,12.5,USD,달러 통장"))
     }
 }
+
+@Suite struct ColumnMappingTests {
+    @Test func detectsHeaderBelowTitleRows() {
+        let table = [
+            ["입출금 거래내역"],
+            ["조회기간", "2024-01-01 ~ 2024-01-31"],
+            [],
+            ["거래일자", "적요", "출금", "입금", "잔액"],
+            ["2024-01-02", "커피", "4500", "", "100000"],
+        ]
+        #expect(ImportParser.detectHeaderRow(table) == 3)
+        #expect(ImportParser.detectHeaderRow([["a", "b"], ["1", "2"]]) == 0)
+    }
+
+    @Test func assignMovesColumnBetweenFields() {
+        var mapping = ColumnMapping(columns: [.date: 0, .content: 1])
+        mapping.assign(.memo, to: 1)
+        #expect(mapping.columns == [.date: 0, .memo: 1])
+        #expect(mapping.field(forColumn: 1) == .memo)
+        mapping.assign(.date, to: nil)
+        #expect(mapping.columns == [.memo: 1])
+        #expect(mapping.missingRequired == [.date, .amount, .account])
+    }
+
+    @Test func manualMappingWithNonTemplateHeader() {
+        let table = [["일", "얼마", "어디서", "지갑"], ["2024-01-02", "4,500", "커피", "현금"]]
+        var mapping = ColumnMapping.detect(header: table[0])
+        #expect(mapping.columns.isEmpty)
+        mapping.assign(.date, to: 0)
+        mapping.assign(.amount, to: 1)
+        mapping.assign(.content, to: 2)
+        mapping.assign(.account, to: 3)
+        let preview = ImportParser.preview(table: table, mapping: mapping,
+                                           context: ImportContext(baseCurrency: .krw, accounts: ["현금": .krw]))
+        #expect(preview.errorCount == 0)
+        #expect(preview.rows.first?.kind == .income)  // 구분 열이 없으면 부호로 판단
+        #expect(preview.rows.first?.content == "커피")
+    }
+}

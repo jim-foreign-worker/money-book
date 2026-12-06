@@ -63,8 +63,26 @@ public struct ColumnMapping: Codable, Equatable, Sendable {
         return mapping
     }
 
+    public static let requiredFields: [ImportField] = [.date, .amount, .account]
+
     public var missingRequired: [ImportField] {
-        [.date, .amount, .account].filter { columns[$0] == nil }
+        Self.requiredFields.filter { columns[$0] == nil }
+    }
+
+    /// 항목에 열을 지정한다. 한 열은 한 항목에만 쓰므로, 그 열을 쓰던 다른 항목은 해제한다.
+    public mutating func assign(_ field: ImportField, to column: Int?) {
+        guard let column else {
+            columns[field] = nil
+            return
+        }
+        for (other, index) in columns where index == column && other != field {
+            columns[other] = nil
+        }
+        columns[field] = column
+    }
+
+    public func field(forColumn column: Int) -> ImportField? {
+        columns.first { $0.value == column }?.key
     }
 
     static func normalize(_ text: String) -> String {
@@ -190,6 +208,18 @@ public struct ImportPreview: Sendable {
 /// 표(CSV·XLSX에서 읽은 문자열 2차원 배열)를 거래 후보로 바꾸고 검증한다.
 /// 저장은 하지 않는다. 미리보기에서 사용자가 확인한 뒤 앱이 저장한다.
 public enum ImportParser {
+    /// 머리글 행 찾기. 은행·카드사 내역은 위에 제목·조회 기간 같은 줄이 있는 경우가 많다.
+    /// 앞쪽 maxScan행 중 알아본 항목이 가장 많은 행(필수 항목은 가중치 2배). 하나도 없으면 0.
+    public static func detectHeaderRow(_ table: [[String]], maxScan: Int = 20) -> Int {
+        var best = (row: 0, score: 0)
+        for index in table.indices.prefix(maxScan) {
+            let mapping = ColumnMapping.detect(header: table[index])
+            let score = mapping.columns.keys.reduce(0) { $0 + (ColumnMapping.requiredFields.contains($1) ? 2 : 1) }
+            if score > best.score { best = (index, score) }
+        }
+        return best.row
+    }
+
     public static func preview(table: [[String]], headerRow: Int = 0, mapping: ColumnMapping? = nil,
                                context: ImportContext) -> ImportPreview {
         guard table.indices.contains(headerRow) else {

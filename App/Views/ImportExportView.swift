@@ -86,8 +86,8 @@ struct ImportExportView: View {
         do {
             let url = try result.get()
             let table = try SpreadsheetService.readTable(from: url)
-            let preview = try SpreadsheetService.preview(table: table, context: context)
-            pending = PendingImport(fileName: url.lastPathComponent, preview: preview)
+            pending = PendingImport(fileName: url.lastPathComponent, table: table,
+                                    context: try SpreadsheetService.importContext(context))
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -114,88 +114,6 @@ struct ImportExportView: View {
 struct PendingImport: Identifiable {
     let id = UUID()
     let fileName: String
-    let preview: ImportPreview
-}
-
-/// 업로드 미리보기: 오류·중복·새 계좌를 확인한 뒤 저장한다.
-struct ImportPreviewView: View {
-    let pending: PendingImport
-
-    @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
-    @State private var includeDuplicates = false
-    @State private var showOnlyProblems = false
-    @State private var errorMessage: String?
-
-    var body: some View {
-        let preview = pending.preview
-        let importCount = preview.importable.filter { includeDuplicates || !$0.isDuplicate }.count
-        let rows = showOnlyProblems ? preview.rows.filter { !$0.issues.isEmpty } : preview.rows
-
-        NavigationStack {
-            List {
-                Section {
-                    LabeledContent("전체 행", value: "\(preview.rows.count)")
-                    LabeledContent("가져올 행", value: "\(importCount)")
-                    LabeledContent("오류(제외)", value: "\(preview.errorCount)")
-                    LabeledContent("중복 의심", value: "\(preview.duplicateCount)")
-                    Toggle("중복 의심 행도 가져오기", isOn: $includeDuplicates)
-                    Toggle("문제 있는 행만 보기", isOn: $showOnlyProblems)
-                }
-                if !preview.newAccounts.isEmpty {
-                    Section("새로 만들 계좌") {
-                        ForEach(preview.newAccounts, id: \.self) { account in
-                            LabeledContent(account.name, value: account.currency.rawValue)
-                        }
-                    }
-                }
-                Section("행") {
-                    ForEach(rows.prefix(500)) { row in
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack {
-                                Text("\(row.id)행").font(.caption).foregroundStyle(.secondary)
-                                Text(row.day?.iso ?? "-")
-                                Text(row.kind?.title ?? "-")
-                                Spacer()
-                                if let amount = row.amount, let currency = row.currency {
-                                    AmountText(money: Money(amount, currency), kind: row.kind)
-                                }
-                            }
-                            Text([row.account, row.counterAccount.map { "→ \($0)" }, row.category, row.content]
-                                .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
-                                .font(.caption).foregroundStyle(.secondary)
-                            ForEach(row.issues, id: \.self) { issue in
-                                Text(issue.message).font(.caption).foregroundStyle(issue.isBlocking ? .red : .orange)
-                            }
-                        }
-                    }
-                    if rows.count > 500 { Text("… 외 \(rows.count - 500)행").foregroundStyle(.secondary) }
-                }
-            }
-            .navigationTitle(pending.fileName)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("취소") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("\(importCount)건 가져오기") {
-                        do {
-                            try SpreadsheetService.commit(preview, includeDuplicates: includeDuplicates,
-                                                          fileName: pending.fileName, context: context)
-                            dismiss()
-                        } catch {
-                            errorMessage = error.localizedDescription
-                        }
-                    }
-                    .disabled(importCount == 0)
-                }
-            }
-            .alert("저장하지 못했습니다", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
-                Button("확인") { errorMessage = nil }
-            } message: {
-                Text(errorMessage ?? "")
-            }
-        }
-        #if os(macOS)
-        .frame(minWidth: 560, minHeight: 560)
-        #endif
-    }
+    let table: [[String]]
+    let context: ImportContext
 }

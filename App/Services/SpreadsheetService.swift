@@ -10,13 +10,11 @@ extension UTType {
 enum SpreadsheetError: LocalizedError {
     case unreadableFile
     case emptyFile
-    case missingColumns([ImportField])
 
     var errorDescription: String? {
         switch self {
         case .unreadableFile: "파일을 읽을 수 없습니다. .xlsx 또는 .csv 파일인지 확인해 주세요."
         case .emptyFile: "파일에 내용이 없습니다."
-        case .missingColumns(let fields): "필수 열이 없습니다: \(fields.map(\.title).joined(separator: ", "))"
         }
     }
 }
@@ -42,18 +40,16 @@ enum SpreadsheetService {
         return table
     }
 
-    static func preview(table: [[String]], context: ModelContext) throws -> ImportPreview {
+    /// 업로드 검증에 쓰는 현재 데이터(기존 계좌 통화, 중복 판별 키).
+    static func importContext(_ context: ModelContext) throws -> ImportContext {
         let accounts = try context.fetch(FetchDescriptor<Account>())
         let transactions = try context.fetch(FetchDescriptor<TransactionItem>())
         let ledgers = try context.fetch(FetchDescriptor<Ledger>())
-        let importContext = ImportContext(
+        return ImportContext(
             baseCurrency: ledgers.baseCurrency,
             accounts: Dictionary(accounts.map { ($0.name, $0.currency) }, uniquingKeysWith: { a, _ in a }),
             existingFingerprints: Set(transactions.map(\.fingerprint))
         )
-        let preview = ImportParser.preview(table: table, context: importContext)
-        if !preview.mapping.missingRequired.isEmpty { throw SpreadsheetError.missingColumns(preview.mapping.missingRequired) }
-        return preview
     }
 
     /// 미리보기에서 확인한 행을 저장한다. 새 계좌·분류를 만들고, 한 번의 업로드를 ImportBatch로 묶는다.

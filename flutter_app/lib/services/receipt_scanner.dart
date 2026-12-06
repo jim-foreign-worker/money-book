@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -29,9 +30,11 @@ class ReceiptScanException implements Exception {
   final String code;
 }
 
-/// 기기 안에서만 글자를 읽는다(ML Kit, Android·iOS). 사진은 밖으로 보내지 않는다.
+/// 기기 안에서만 글자를 읽는다(Android·iOS 는 ML Kit, Mac 은 Vision). 사진은 밖으로 보내지 않는다.
 abstract final class ReceiptScanner {
-  static bool get canRecognize => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+  static bool get canRecognize => !kIsWeb && (Platform.isAndroid || Platform.isIOS || Platform.isMacOS);
+
+  static const _macChannel = MethodChannel('moneybook/ocr');
 
   static Future<ReceiptScan> scan(Uint8List data, {LocalDay? today}) async {
     final photo = await PhotoTools.prepare(data);
@@ -42,6 +45,26 @@ abstract final class ReceiptScanner {
       final dir = await getTemporaryDirectory();
       final file = File(p.join(dir.path, 'receipt_scan.jpg'));
       await file.writeAsBytes(photo.full, flush: true);
+      if (Platform.isMacOS) {
+        try {
+          final pieces = await _macChannel.invokeListMethod<Map<Object?, Object?>>('recognize', {'path': file.path}) ?? [];
+          lines = groupIntoLines([
+            for (final p in pieces)
+              (
+                text: p['text'] as String,
+                top: (p['top'] as num).toDouble(),
+                bottom: (p['bottom'] as num).toDouble(),
+                left: (p['left'] as num).toDouble(),
+              ),
+          ]);
+        } finally {
+          try {
+            await file.delete();
+          } catch (_) {}
+        }
+        final draft = ReceiptParser.parse(lines, today: today ?? LocalDay.today());
+        return ReceiptScan(photo: photo, lines: lines, draft: draft, ocrAvailable: true);
+      }
       final recognizer = TextRecognizer(script: TextRecognitionScript.korean);
       try {
         final result = await recognizer.processImage(InputImage.fromFilePath(file.path));

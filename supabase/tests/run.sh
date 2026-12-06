@@ -18,3 +18,4 @@ for f in migrations/*.sql; do
 done
 run tests/rls_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
 run tests/family_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
+run tests/sync_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'

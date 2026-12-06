@@ -11,5 +11,10 @@ until docker exec $NAME pg_isready -U postgres -q 2>/dev/null; do sleep 1; done
 sleep 1
 run() { docker exec -i $NAME psql -U postgres -q -v ON_ERROR_STOP=1 < "$1"; }
 run tests/stub_auth.sql
-run migrations/20261206000000_init.sql
+# 저장소(storage) 마이그레이션은 Supabase 의 storage 스키마가 있어야 해서 여기서는 건너뛴다.
+for f in migrations/*.sql; do
+  case "$f" in *_storage.sql) continue ;; esac
+  run "$f"
+done
 run tests/rls_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
+run tests/family_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'

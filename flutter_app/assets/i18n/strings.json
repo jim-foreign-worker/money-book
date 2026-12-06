@@ -395,6 +395,10 @@
   "en": "Select an account.",
   "vi": "Hãy chọn tài khoản."
  },
+ "계좌를 수정할 때 그룹을 고르면 자산 화면에서 그 그룹 아래에 모입니다.": {
+  "en": "Pick a group when editing an account to list it under that group on the Assets screen.",
+  "vi": "Chọn nhóm khi sửa tài khoản để tài khoản hiện dưới nhóm đó trên màn hình Tài sản."
+ },
  "고시일": {
   "en": "Rate Date",
   "vi": "Ngày niêm yết"
@@ -487,6 +491,10 @@
   "en": "View by Group",
   "vi": "Xem theo nhóm"
  },
+ "그룹을 지워도 계좌는 지워지지 않고, 원래 종류의 기본 그룹으로 돌아갑니다.": {
+  "en": "Deleting a group keeps its accounts. They move back to the default group for their type.",
+  "vi": "Xóa nhóm không xóa tài khoản. Tài khoản sẽ trở về nhóm mặc định theo loại của nó."
+ },
  "그룹을 지워도 계좌는 지워지지 않습니다.": {
   "en": "Deleting a group doesn't delete its accounts.",
   "vi": "Xóa nhóm sẽ không xóa các tài khoản trong nhóm."
@@ -534,6 +542,10 @@
  "기록 없이 잔액만 맞추기": {
   "en": "Adjust balance only, without recording",
   "vi": "Chỉ điều chỉnh số dư, không ghi giao dịch"
+ },
+ "기본 그룹": {
+  "en": "Default groups",
+  "vi": "Nhóm mặc định"
  },
  "기본값으로 되돌리기": {
   "en": "Restore Defaults",
@@ -598,6 +610,10 @@
  "내 가계부": {
   "en": "My Ledger",
   "vi": "Sổ của tôi"
+ },
+ "내 그룹": {
+  "en": "My groups",
+  "vi": "Nhóm của tôi"
  },
  "내가 쓴 카드의 실제 취소 문자인지 확인하세요. 모르는 번호에서 온 문자라면 '무시'를 누르세요.": {
   "en": "Check that this is a real cancellation message for your card. If it came from a number you don't know, tap 'Ignore'.",
@@ -674,6 +690,10 @@
  "되돌리기": {
   "en": "Undo",
   "vi": "Hoàn tác"
+ },
+ "마이너스 통장": {
+  "en": "Overdraft",
+  "vi": "Thấu chi"
  },
  "마지막 자동 갱신": {
   "en": "Last Auto Update",
@@ -935,6 +955,10 @@
   "en": "Bonus",
   "vi": "Thưởng"
  },
+ "새 그룹 만들기": {
+  "en": "New group",
+  "vi": "Tạo nhóm mới"
+ },
  "새 환율 %lld건을 받았습니다.": {
   "en": "Received %lld new exchange rates.",
   "vi": "Đã nhận %lld tỷ giá mới."
@@ -954,6 +978,10 @@
  "선물": {
   "en": "Gifts",
   "vi": "Quà tặng"
+ },
+ "선불카드": {
+  "en": "Prepaid card",
+  "vi": "Thẻ trả trước"
  },
  "선택": {
   "en": "Select",
@@ -1459,6 +1487,10 @@
   "en": "Saved",
   "vi": "Đã lưu"
  },
+ "저축": {
+  "en": "Savings",
+  "vi": "Tiết kiệm"
+ },
  "저축·적금": {
   "en": "Savings",
   "vi": "Tiết kiệm"
@@ -1578,6 +1610,10 @@
  "지출로 기록하면 통계에 지출로 잡힙니다. 잔액만 맞추면 통계에는 잡히지 않고 시작 잔액이 바뀝니다.": {
   "en": "Recording as an expense counts it as an expense in statistics. Adjusting only the balance isn't counted in statistics and changes the starting balance.",
   "vi": "Nếu ghi là chi tiêu, khoản này sẽ được tính là chi tiêu trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi."
+ },
+ "직접 만든 그룹의 계좌도 종류에 따라 아이콘과 자산·부채 계산이 정해집니다.": {
+  "en": "Accounts in your own groups still use their type for the icon and for counting as an asset or a debt.",
+  "vi": "Tài khoản trong nhóm bạn tạo vẫn dùng loại của nó để chọn biểu tượng và tính là tài sản hay khoản nợ."
  },
  "직접 입력": {
   "en": "Manual",

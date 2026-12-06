@@ -19,31 +19,68 @@ import 'balance_adjust.dart';
 String accountKindTitle(BuildContext context, AccountKind kind) => tr(context, switch (kind) {
       AccountKind.cash => '현금',
       AccountKind.bank => '은행',
-      AccountKind.checkCard => '체크카드',
       AccountKind.creditCard => '신용카드',
-      AccountKind.savings => '저축·적금',
+      AccountKind.checkCard => '체크카드',
+      AccountKind.prepaidCard => '선불카드',
+      AccountKind.savings => '저축',
       AccountKind.investment => '투자',
-      AccountKind.insurance => '보험',
+      AccountKind.overdraft => '마이너스 통장',
       AccountKind.loan => '대출',
-      AccountKind.realEstate => '부동산',
+      AccountKind.insurance => '보험',
       AccountKind.other => '기타',
     });
 
 IconData accountKindIcon(AccountKind kind) => switch (kind) {
       AccountKind.cash => Icons.payments_outlined,
       AccountKind.bank => Icons.account_balance_outlined,
-      AccountKind.checkCard => Icons.credit_card_outlined,
       AccountKind.creditCard => Icons.credit_card,
+      AccountKind.checkCard => Icons.credit_card_outlined,
+      AccountKind.prepaidCard => Icons.contactless_outlined,
       AccountKind.savings => Icons.savings_outlined,
       AccountKind.investment => Icons.trending_up,
-      AccountKind.insurance => Icons.shield_outlined,
+      AccountKind.overdraft => Icons.money_off_outlined,
       AccountKind.loan => Icons.south_west,
-      AccountKind.realEstate => Icons.house_outlined,
+      AccountKind.insurance => Icons.shield_outlined,
       AccountKind.other => Icons.grid_view,
     };
 
-/// 묶어 보는 방식: 종류별(Swift 와 같음) / 사용자가 만든 그룹별.
-enum _Grouping { kind, group }
+/// 자산 화면의 묶음(그룹). 기본 그룹은 계좌 종류이고, 사용자가 만든 그룹(account_groups)에 넣은 계좌는 그쪽에 들어간다.
+/// 순서: 기본 그룹(종류 순서, 기타 제외) → 사용자 그룹 → 기타.
+sealed class AccountSection {
+  const AccountSection();
+}
+
+class KindSection extends AccountSection {
+  const KindSection(this.kind);
+  final AccountKind kind;
+  @override
+  bool operator ==(Object other) => other is KindSection && other.kind == kind;
+  @override
+  int get hashCode => kind.hashCode;
+}
+
+class CustomSection extends AccountSection {
+  const CustomSection(this.group);
+  final AccountGroup group;
+  @override
+  bool operator ==(Object other) => other is CustomSection && other.group.id == group.id;
+  @override
+  int get hashCode => group.id.hashCode;
+}
+
+/// 계좌가 속하는 묶음. 그룹이 지워졌으면 종류의 기본 그룹으로 돌아간다.
+AccountSection sectionOf(Account account, List<AccountGroup> groups) {
+  final group = groups.where((g) => g.id == account.groupId).firstOrNull;
+  return group == null ? KindSection(account.kind) : CustomSection(group);
+}
+
+/// 화면 순서대로 모든 묶음(비어 있는 것 포함).
+List<AccountSection> allSections(List<AccountGroup> groups) => [
+      for (final k in AccountKind.values)
+        if (k != AccountKind.other) KindSection(k),
+      for (final g in groups) CustomSection(g),
+      const KindSection(AccountKind.other),
+    ];
 
 /// 자산 화면. 잔액은 계좌 통화로, 총자산은 오늘 환율로 환산한다. Swift AccountsView 대응.
 class AccountsPage extends ConsumerStatefulWidget {
@@ -53,8 +90,9 @@ class AccountsPage extends ConsumerStatefulWidget {
   ConsumerState<AccountsPage> createState() => _AccountsPageState();
 }
 
+const double _editButtonWidth = 48;
+
 class _AccountsPageState extends ConsumerState<AccountsPage> {
-  _Grouping _grouping = _Grouping.kind;
   bool _showHidden = true;
   bool _reordering = false;
 
@@ -79,9 +117,6 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                 PopupMenuButton<String>(
                   onSelected: _onMenu,
                   itemBuilder: (c) => [
-                    CheckedPopupMenuItem(value: 'byKind', checked: _grouping == _Grouping.kind, child: Text(tr(c, '종류별로 보기'))),
-                    CheckedPopupMenuItem(value: 'byGroup', checked: _grouping == _Grouping.group, child: Text(tr(c, '그룹별로 보기'))),
-                    const PopupMenuDivider(),
                     CheckedPopupMenuItem(value: 'hidden', checked: _showHidden, child: Text(tr(c, '숨긴 계좌 보기'))),
                     PopupMenuItem(value: 'reorder', child: Text(tr(c, '순서 편집'))),
                     PopupMenuItem(value: 'groups', child: Text(tr(c, '그룹 관리'))),
@@ -107,10 +142,6 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
 
   void _onMenu(String value) {
     switch (value) {
-      case 'byKind':
-        setState(() => _grouping = _Grouping.kind);
-      case 'byGroup':
-        setState(() => _grouping = _Grouping.group);
       case 'hidden':
         setState(() => _showHidden = !_showHidden);
       case 'reorder':
@@ -142,30 +173,16 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     final theme = Theme.of(context);
 
     final sections = <(Widget header, List<Account> members)>[];
-    if (_grouping == _Grouping.kind) {
-      for (final kind in AccountKind.values) {
-        final members = visible.where((a) => a.kind == kind).toList();
-        if (members.isEmpty) continue;
-        sections.add((
-          _sectionHeader(context, Icon(accountKindIcon(kind), size: 18), accountKindTitle(context, kind),
-              worthOf(members), liability: kind.isLiability),
-          members,
-        ));
-      }
-    } else {
-      for (final g in groups) {
-        final members = visible.where((a) => a.groupId == g.id).toList();
-        if (members.isEmpty) continue;
-        sections.add((_sectionHeader(context, const Icon(Icons.folder_outlined, size: 18), g.name, worthOf(members)), members));
-      }
-      final known = groups.map((g) => g.id).toSet();
-      final rest = visible.where((a) => a.groupId == null || !known.contains(a.groupId)).toList();
-      if (rest.isNotEmpty) {
-        sections.add((
-          _sectionHeader(context, const Icon(Icons.folder_off_outlined, size: 18), tr(context, '그룹 없음'), worthOf(rest)),
-          rest,
-        ));
-      }
+    for (final section in allSections(groups)) {
+      final members = visible.where((a) => sectionOf(a, groups) == section).toList();
+      if (members.isEmpty) continue;
+      final header = switch (section) {
+        KindSection(:final kind) => _sectionHeader(context, Icon(accountKindIcon(kind), size: 18),
+            accountKindTitle(context, kind), worthOf(members), liability: kind.isLiability),
+        CustomSection(:final group) =>
+          _sectionHeader(context, const Icon(Icons.folder_outlined, size: 18), group.name, worthOf(members)),
+      };
+      sections.add((header, members));
     }
 
     return ListView(
@@ -200,7 +217,9 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
         ),
         for (final (header, members) in sections) ...[
           header,
-          for (final account in members) _row(context, snap, account, balances[account.id] ?? account.openingBalance, used),
+          for (final account in members)
+            _row(context, snap, account, balances[account.id] ?? account.openingBalance, used,
+                inCustomGroup: sectionOf(account, groups) is CustomSection),
         ],
       ],
     );
@@ -218,27 +237,38 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     final theme = Theme.of(context);
     final color = theme.colorScheme.primary;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
+      padding: const EdgeInsets.fromLTRB(16, 20, 24, 6), // 오른쪽 24 = ListTile 끝 여백(M3),
       child: Row(children: [
         IconTheme(data: IconThemeData(color: color), child: icon),
         const SizedBox(width: 8),
-        Flexible(child: Text(title, style: theme.textTheme.titleSmall?.copyWith(color: color))),
-        if (liability) ...[
-          const SizedBox(width: 6),
-          Text(tr(context, '부채'), style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
-        ],
-        const Spacer(),
-        AmountText(Money(subtotal.total, subtotal.baseCurrency), style: theme.textTheme.titleSmall),
+        Expanded(
+          child: Row(children: [
+            Flexible(child: Text(title, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall?.copyWith(color: color))),
+            if (liability) ...[
+              const SizedBox(width: 6),
+              Text(tr(context, '부채'), style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
+            ],
+          ]),
+        ),
+        const SizedBox(width: 12),
+        // 계좌 줄의 금액과 오른쪽 끝을 맞춘다(계좌 줄은 금액 뒤에 수정 버튼 48).
+        Padding(
+          padding: const EdgeInsets.only(right: _editButtonWidth),
+          child: AmountText(Money(subtotal.total, subtotal.baseCurrency),
+              kind: subtotal.total < Decimal.zero ? TransactionKind.expense : null,
+              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        ),
       ]),
     );
   }
 
-  Widget _row(BuildContext context, LedgerSnapshot snap, Account account, Decimal balance, Set<String> used) {
+  Widget _row(BuildContext context, LedgerSnapshot snap, Account account, Decimal balance, Set<String> used,
+      {required bool inCustomGroup}) {
     final theme = Theme.of(context);
     final hasTransactions = used.contains(account.id);
     final subtitle = <String>[
       account.currency.code,
-      if (account.kind.isCard) accountKindTitle(context, account.kind),
+      if (inCustomGroup) accountKindTitle(context, account.kind),
       if (account.isHidden) tr(context, '숨김'),
     ].join(' · ');
     void menu(Offset position) => _showRowMenu(position, account, balance, hasTransactions);
@@ -261,9 +291,13 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           ]),
           subtitle: Text(subtitle),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-            AmountText(Money(balance, account.currency), kind: balance < Decimal.zero ? TransactionKind.expense : null),
+            AmountText(Money(balance, account.currency),
+                kind: balance < Decimal.zero ? TransactionKind.expense : null,
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0)),
             IconButton(
-              icon: const Icon(Icons.edit_square),
+              constraints: const BoxConstraints.tightFor(width: _editButtonWidth, height: _editButtonWidth),
+              color: theme.colorScheme.outline,
+              icon: const Icon(Icons.edit_square, size: 20),
               tooltip: tr(context, '잔액 수정'),
               onPressed: () => BalanceAdjustPage.show(context, account, balance),
             ),
@@ -401,18 +435,36 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             onChanged: (_) => setState(() {}),
           ),
           gap,
-          DropdownButtonFormField<AccountKind>(
-            initialValue: _kind,
-            decoration: InputDecoration(labelText: tr(context, '종류')),
+          DropdownButtonFormField<String>(
+            key: ValueKey('accountEditor.group.${_groupValue(groups)}.$_pickerResets'),
+            initialValue: _groupValue(groups),
+            isExpanded: true,
+            decoration: InputDecoration(labelText: tr(context, '그룹')),
             items: [
               for (final k in AccountKind.values)
-                DropdownMenuItem(
-                  value: k,
-                  child: Row(children: [Icon(accountKindIcon(k), size: 18), const SizedBox(width: 8), Text(accountKindTitle(context, k))]),
-                ),
+                DropdownMenuItem(value: 'kind:${k.name}', child: _choice(Icon(accountKindIcon(k), size: 18), accountKindTitle(context, k))),
+              for (final g in groups)
+                DropdownMenuItem(value: 'group:${g.id}', child: _choice(const Icon(Icons.folder_outlined, size: 18), g.name)),
+              DropdownMenuItem(value: _newGroup, child: _choice(const Icon(Icons.add, size: 18), tr(context, '새 그룹 만들기'))),
             ],
-            onChanged: (k) => setState(() => _kind = k ?? _kind),
+            onChanged: (v) => _pickGroup(v, groups),
           ),
+          if (_inCustomGroup(groups)) ...[
+            gap,
+            DropdownButtonFormField<AccountKind>(
+              key: const Key('accountEditor.kind'),
+              initialValue: _kind,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: tr(context, '종류')),
+              items: [
+                for (final k in AccountKind.values)
+                  DropdownMenuItem(value: k, child: _choice(Icon(accountKindIcon(k), size: 18), accountKindTitle(context, k))),
+              ],
+              onChanged: (k) => setState(() => _kind = k ?? _kind),
+            ),
+            const SizedBox(height: 6),
+            Text(tr(context, '직접 만든 그룹의 계좌도 종류에 따라 아이콘과 자산·부채 계산이 정해집니다.'), style: note),
+          ],
           if (_kind.isLiability) ...[
             const SizedBox(height: 6),
             Text(tr(context, '부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.'), style: note),
@@ -435,16 +487,6 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
             decoration: InputDecoration(labelText: tr(context, '시작 잔액'), suffixText: _currency.code),
             onChanged: (_) => setState(() {}),
-          ),
-          gap,
-          DropdownButtonFormField<String?>(
-            initialValue: groups.any((g) => g.id == _groupId) ? _groupId : null,
-            decoration: InputDecoration(labelText: tr(context, '그룹')),
-            items: [
-              DropdownMenuItem<String?>(value: null, child: Text(tr(context, '그룹 없음'))),
-              for (final g in groups) DropdownMenuItem<String?>(value: g.id, child: Text(g.name)),
-            ],
-            onChanged: (v) => setState(() => _groupId = v),
           ),
           gap,
           SwitchListTile(
@@ -481,6 +523,38 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     );
   }
 
+  static const _newGroup = 'new';
+  int _pickerResets = 0;
+
+  bool _inCustomGroup(List<AccountGroup> groups) => groups.any((g) => g.id == _groupId);
+
+  String _groupValue(List<AccountGroup> groups) => _inCustomGroup(groups) ? 'group:$_groupId' : 'kind:${_kind.name}';
+
+  Widget _choice(Widget icon, String label) =>
+      Row(mainAxisSize: MainAxisSize.min, children: [icon, const SizedBox(width: 8), Flexible(child: Text(label, overflow: TextOverflow.ellipsis))]);
+
+  Future<void> _pickGroup(String? value, List<AccountGroup> groups) async {
+    if (value == null) return;
+    if (value == _newGroup) {
+      final name = await askGroupName(context, tr(context, '새 그룹 만들기'), '');
+      if (name == null || !mounted) {
+        setState(() => _pickerResets++); // 드롭다운을 원래 값으로 되돌린다
+        return;
+      }
+      final id = await ref.read(repositoryProvider).saveGroup(name: name);
+      if (mounted) setState(() => _groupId = id);
+      return;
+    }
+    setState(() {
+      if (value.startsWith('group:')) {
+        _groupId = value.substring(6);
+      } else {
+        _groupId = null;
+        _kind = AccountKind.fromName(value.substring(5));
+      }
+    });
+  }
+
   Future<void> _save() async {
     final opening = DecimalText.parseAmount(_opening.text);
     if (opening == null) return;
@@ -492,7 +566,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             kind: _kind,
             currency: widget.hasTransactions ? account!.currency : _currency,
             openingBalance: opening,
-            groupId: _groupId,
+            groupId: _inCustomGroup(ref.read(groupsProvider).value ?? const []) ? _groupId : null,
             isPrivate: _isPrivate,
             isHidden: _isHidden,
           );
@@ -530,7 +604,8 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
   }
 }
 
-/// 계좌 그룹 관리: 추가·이름 변경·삭제(계좌는 지우지 않고 '그룹 없음'이 된다).
+/// 그룹 관리: 기본 그룹(계좌 종류)은 보여 주기만 하고, 직접 만든 그룹은 추가·이름 변경·삭제한다.
+/// 직접 만든 그룹을 지우면 그 계좌들은 지워지지 않고 원래 종류의 기본 그룹으로 돌아간다.
 class AccountGroupsPage extends ConsumerWidget {
   const AccountGroupsPage({super.key});
 
@@ -538,29 +613,25 @@ class AccountGroupsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final groups = ref.watch(groupsProvider);
     final repo = ref.read(repositoryProvider);
+    Future<void> add() async {
+      final name = await askGroupName(context, tr(context, '그룹 추가'), '');
+      if (name != null) await repo.saveGroup(name: name);
+    }
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.close), tooltip: tr(context, '완료'), onPressed: () => Navigator.pop(context)),
         title: Text(tr(context, '그룹 관리')),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: tr(context, '그룹 추가'),
-            onPressed: () async {
-              final name = await _askName(context, tr(context, '그룹 추가'), '');
-              if (name != null) await repo.saveGroup(name: name);
-            },
-          ),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.add), tooltip: tr(context, '그룹 추가'), onPressed: add)],
       ),
       body: asyncView(groups, (list) => ListView(children: [
-            if (list.isEmpty) ListTile(title: Text(tr(context, '그룹이 없습니다'))),
+            SectionHeader(tr(context, '내 그룹')),
             for (final g in list)
               ListTile(
                 leading: const Icon(Icons.folder_outlined),
                 title: Text(g.name),
                 onTap: () async {
-                  final name = await _askName(context, tr(context, '이름 변경'), g.name);
+                  final name = await askGroupName(context, tr(context, '이름 변경'), g.name);
                   if (name != null) await repo.saveGroup(id: g.id, name: name);
                 },
                 trailing: IconButton(
@@ -570,7 +641,7 @@ class AccountGroupsPage extends ConsumerWidget {
                     final ok = await confirmDialog(
                       context,
                       title: tr(context, "'%@' 삭제", [g.name]),
-                      message: tr(context, '그룹을 지워도 계좌는 지워지지 않습니다.'),
+                      message: tr(context, '그룹을 지워도 계좌는 지워지지 않고, 원래 종류의 기본 그룹으로 돌아갑니다.'),
                       confirm: tr(context, '삭제'),
                       destructive: true,
                     );
@@ -578,30 +649,46 @@ class AccountGroupsPage extends ConsumerWidget {
                   },
                 ),
               ),
-            SectionFooter(tr(context, '그룹을 지워도 계좌는 지워지지 않습니다.')),
+            ListTile(
+              leading: const Icon(Icons.add),
+              title: Text(tr(context, '그룹 추가')),
+              onTap: add,
+            ),
+            SectionFooter(tr(context, '계좌를 수정할 때 그룹을 고르면 자산 화면에서 그 그룹 아래에 모입니다.')),
+            SectionHeader(tr(context, '기본 그룹')),
+            for (final k in AccountKind.values)
+              ListTile(
+                dense: true,
+                leading: Icon(accountKindIcon(k)),
+                title: Text(accountKindTitle(context, k)),
+                trailing: k.isLiability
+                    ? Text(tr(context, '부채'), style: Theme.of(context).textTheme.labelSmall)
+                    : null,
+              ),
           ])),
     );
   }
+}
 
-  static Future<String?> _askName(BuildContext context, String title, String initial) async {
-    final controller = TextEditingController(text: initial);
-    final result = await showDialog<String>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: InputDecoration(labelText: tr(c, '그룹 이름')),
-          onSubmitted: (v) => Navigator.pop(c, v),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '취소'))),
-          TextButton(onPressed: () => Navigator.pop(c, controller.text), child: Text(tr(c, '저장'))),
-        ],
+/// 그룹 이름을 묻는다. 비우거나 취소하면 null.
+Future<String?> askGroupName(BuildContext context, String title, String initial) async {
+  final controller = TextEditingController(text: initial);
+  final result = await showDialog<String>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(title),
+      content: TextField(
+        controller: controller,
+        autofocus: true,
+        decoration: InputDecoration(labelText: tr(c, '그룹 이름')),
+        onSubmitted: (v) => Navigator.pop(c, v),
       ),
-    );
-    final name = result?.trim();
-    return name == null || name.isEmpty ? null : name;
-  }
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '취소'))),
+        TextButton(onPressed: () => Navigator.pop(c, controller.text), child: Text(tr(c, '저장'))),
+      ],
+    ),
+  );
+  final name = result?.trim();
+  return name == null || name.isEmpty ? null : name;
 }

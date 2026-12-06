@@ -127,4 +127,90 @@ void main() {
     expect(t.categoryId, etc.id);
     expect(t.content, '잔액 수정');
   });
+
+  group('그룹', () {
+    test('기본 그룹 11개, 부채·카드 구분, 예전 부동산은 기타로', () {
+      expect(AccountKind.values.length, 11);
+      expect(AccountKind.fromName('realEstate'), AccountKind.other);
+      expect(AccountKind.fromName('nonsense'), AccountKind.bank);
+      expect([for (final k in AccountKind.values) if (k.isLiability) k],
+          [AccountKind.creditCard, AccountKind.overdraft, AccountKind.loan]);
+      expect(AccountKind.prepaidCard.isCard, isTrue);
+    });
+
+    test('묶음 순서: 기본 그룹 → 내 그룹 → 기타, 지운 그룹의 계좌는 종류로', () async {
+      final repo = FakeRepo();
+      await repo.saveGroup(name: '여행');
+      final trip = repo.groups.single;
+      final sections = allSections([trip]);
+      expect(sections.first, const KindSection(AccountKind.cash));
+      expect(sections[sections.length - 2], CustomSection(trip));
+      expect(sections.last, const KindSection(AccountKind.other));
+      final id = await repo.saveAccount(name: '여행 통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'), groupId: trip.id);
+      final account = repo.accounts.firstWhere((a) => a.id == id);
+      expect(sectionOf(account, [trip]), CustomSection(trip));
+      expect(sectionOf(account, const []), const KindSection(AccountKind.bank));
+    });
+
+    testWidgets('내 그룹에 넣은 계좌는 그 그룹 아래, 종류는 부제로', (tester) async {
+      final repo = FakeRepo();
+      final g = await repo.saveGroup(name: '제주 여행');
+      await repo.saveAccount(name: '여행 통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'), groupId: g);
+      await repo.saveAccount(name: '마통', kind: AccountKind.overdraft, currency: CurrencyCode.krw, openingBalance: d('-1000'));
+      await pumpPage(tester, repo, const AccountsPage());
+
+      expect(find.text('제주 여행'), findsOneWidget);
+      expect(find.text('KRW · 은행'), findsOneWidget);
+      expect(find.text('마이너스 통장'), findsOneWidget);
+      expect(find.text('부채'), findsWidgets);
+      expect(find.text('종류별로 보기'), findsNothing);
+    });
+
+    testWidgets('계좌 편집기: 그룹 하나로 고르고, 내 그룹이면 종류를 따로 고른다', (tester) async {
+      final repo = FakeRepo();
+      final g = await repo.saveGroup(name: '제주 여행');
+      await pumpPage(tester, repo, const AccountsPage());
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('accountEditor.name')), '여행 카드');
+      expect(find.byKey(const Key('accountEditor.kind')), findsNothing);
+
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('제주 여행').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('accountEditor.kind')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('accountEditor.kind')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('선불카드').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('저장'));
+      await tester.pumpAndSettle();
+
+      final saved = repo.accounts.firstWhere((a) => a.name == '여행 카드');
+      expect(saved.groupId, g);
+      expect(saved.kind, AccountKind.prepaidCard);
+    });
+
+    testWidgets('계좌 편집기: 기본 그룹을 고르면 종류가 되고 내 그룹에서 빠진다', (tester) async {
+      final repo = FakeRepo();
+      final g = await repo.saveGroup(name: '제주 여행');
+      await repo.saveAccount(name: '여행 통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'), groupId: g);
+      await pumpPage(tester, repo, const AccountsPage());
+      await tester.tap(find.text('여행 통장'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('저축').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('저장'));
+      await tester.pumpAndSettle();
+
+      final saved = repo.accounts.firstWhere((a) => a.name == '여행 통장');
+      expect(saved.groupId, isNull);
+      expect(saved.kind, AccountKind.savings);
+    });
+  });
 }

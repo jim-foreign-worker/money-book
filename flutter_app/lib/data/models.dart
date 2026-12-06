@@ -15,14 +15,19 @@ bool _bool(Object? v) => (v as int? ?? 0) != 0;
 CurrencyCode _cur(Object? v) => CurrencyCode.tryParse(_str(v)) ?? CurrencyCode.krw;
 
 /// 계좌 종류. 대출·신용카드는 부채라서 잔액이 보통 마이너스다.
+/// 계좌 종류 = 자산 화면의 기본 그룹. 순서가 화면 순서다. DB 에는 name 을 저장한다.
+/// 사용자가 만든 그룹(account_groups)에 넣은 계좌도 종류는 그대로 가진다(아이콘·자산/부채 계산).
 enum AccountKind {
-  cash, bank, checkCard, creditCard, savings, investment, insurance, loan, realEstate, other;
+  cash, bank, creditCard, checkCard, prepaidCard, savings, investment, overdraft, loan, insurance, other;
 
-  static AccountKind fromName(String? name) =>
-      values.firstWhere((k) => k.name == name, orElse: () => AccountKind.bank);
+  /// 모르는 값은 은행으로. 예전 'realEstate'(부동산)는 기본 그룹에서 빠져 기타로 읽는다.
+  static AccountKind fromName(String? name) {
+    if (name == 'realEstate') return AccountKind.other;
+    return values.firstWhere((k) => k.name == name, orElse: () => AccountKind.bank);
+  }
 
-  bool get isLiability => this == loan || this == creditCard;
-  bool get isCard => this == creditCard || this == checkCard;
+  bool get isLiability => this == creditCard || this == overdraft || this == loan;
+  bool get isCard => this == creditCard || this == checkCard || this == prepaidCard;
 }
 
 class Household {

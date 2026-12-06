@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'app_settings.dart';
+import '../features/account/account_page.dart';
+import '../features/account/login_page.dart';
 import 'home_shell.dart';
+import 'session.dart';
 
 class MoneyBookApp extends ConsumerWidget {
   const MoneyBookApp({super.key});
@@ -21,7 +24,20 @@ class MoneyBookApp extends ConsumerWidget {
       // 것은 형식이 달라 한국어·베트남어에서 날짜 선택기 등이 번역을 못 찾으므로 직접 넣는다.
       localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const HomeShell(),
+      home: const SessionGate(),
     );
   }
+}
+
+/// 로그인 단계에 맞는 첫 화면.
+class SessionGate extends ConsumerWidget {
+  const SessionGate({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(sessionProvider.select((s) => s.phase))) {
+        SessionPhase.login => const LoginPage(firstRun: true),
+        SessionPhase.syncing => const SyncingPage(),
+        SessionPhase.chooseMerge => const MergeChoicePage(),
+        SessionPhase.ready => const HomeShell(),
+      };
 }

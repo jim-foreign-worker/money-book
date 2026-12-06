@@ -34,10 +34,12 @@ class Household {
   Household(Row r)
       : id = r['id'] as String,
         name = _str(r['name']),
-        baseCurrency = _cur(r['base_currency']);
+        baseCurrency = _cur(r['base_currency']),
+        ownerId = _str(r['owner_id']);
   final String id;
   final String name;
   final CurrencyCode baseCurrency;
+  final String ownerId;
 }
 
 class AccountGroup {
@@ -59,6 +61,7 @@ class Account {
         currency = _cur(r['currency']),
         openingBalance = _dec(r['opening_balance']),
         isPrivate = r['visibility'] == 'private',
+        ownerId = _str(r['owner_id']),
         isHidden = _bool(r['is_hidden']),
         sortOrder = r['sort_order'] as int? ?? 0;
   final String id;
@@ -68,6 +71,7 @@ class Account {
   final CurrencyCode currency;
   final Decimal openingBalance;
   final bool isPrivate;
+  final String ownerId;
   final bool isHidden;
   final int sortOrder;
 

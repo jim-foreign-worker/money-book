@@ -15,6 +15,12 @@ const schema = Schema([
     Column.text('created_at'),
     Column.text('updated_at'),
   ]),
+  // 가계부 구성원(서버가 관리, 기기는 받기만). id = '<household_id>:<user_id>'
+  Table('household_members', [
+    Column.text('household_id'),
+    Column.text('user_id'),
+    Column.text('role'),
+  ]),
   Table('account_groups', [
     Column.text('household_id'),
     Column.text('name'),

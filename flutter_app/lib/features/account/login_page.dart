@@ -1,0 +1,237 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../app/session.dart';
+import '../../l10n/tr.dart';
+import '../../services/cloud.dart';
+
+/// 로그인·가입(처음이면 가입). 이메일 코드(또는 메일의 링크), Google, Apple.
+/// 만 14세 미만은 부모에게 받은 자녀 초대 코드가 있어야 가입할 수 있다(법정대리인 동의).
+class LoginPage extends ConsumerStatefulWidget {
+  const LoginPage({super.key, this.firstRun = false});
+
+  /// 첫 실행: '로그인 없이 쓰기'를 보여 준다. 아니면(설정에서 열었으면) 로그인되면 닫는다.
+  final bool firstRun;
+
+  @override
+  ConsumerState<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends ConsumerState<LoginPage> {
+  final _email = TextEditingController();
+  final _code = TextEditingController();
+  final _invite = TextEditingController();
+  bool _agreed = false;
+  bool _childMode = false;
+  bool _childInviteOk = false;
+  bool _codeSent = false;
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _code.dispose();
+    _invite.dispose();
+    super.dispose();
+  }
+
+  bool get _canSignIn => _agreed && (!_childMode || _childInviteOk);
+
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await action();
+    } on CloudException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  CloudService get _cloud => ref.read(cloudProvider)!;
+
+  Future<void> _sendCode() => _run(() async {
+        final email = _email.text.trim();
+        if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) throw const CloudException('이메일 주소를 확인해 주세요');
+        await _cloud.sendEmailCode(email);
+        if (mounted) setState(() => _codeSent = true);
+      });
+
+  Future<void> _verify() => _run(() => _cloud.verifyEmailCode(_email.text, _code.text));
+
+  Future<void> _provider(SignInProvider provider) => _run(() => _cloud.signInWith(provider));
+
+  Future<void> _checkInvite() => _run(() async {
+        if (_invite.text.trim().isEmpty) return;
+        final info = await _cloud.inviteInfo(_invite.text);
+        if (!info.valid) throw const CloudException('초대 코드가 맞지 않거나 기간이 지났습니다');
+        if (!info.child) throw const CloudException('자녀 초대 코드가 아닙니다. 부모님께 자녀 초대 코드를 받아 주세요');
+        await ref.read(sessionProvider.notifier).setPendingInvite(_invite.text.trim());
+        if (mounted) setState(() => _childInviteOk = true);
+      });
+
+  void _setChildMode(bool child) => setState(() {
+        _childMode = child;
+        _childInviteOk = false;
+        _agreed = false;
+        _error = null;
+        ref.read(sessionProvider.notifier).setPendingInvite(null);
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final session = ref.watch(sessionProvider);
+    if (!widget.firstRun) {
+      ref.listen(sessionProvider, (_, next) {
+        if (next.user != null && Navigator.of(context).canPop()) Navigator.of(context).pop();
+      });
+    }
+    final cloud = ref.watch(cloudProvider)!;
+    final theme = Theme.of(context);
+    final error = _error ?? session.message;
+    final enabled = _canSignIn && !_busy;
+
+    return Scaffold(
+      appBar: widget.firstRun ? null : AppBar(title: Text(tr(context, '로그인'))),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: ListView(padding: const EdgeInsets.all(24), shrinkWrap: true, children: [
+              if (widget.firstRun) ...[
+                Text(tr(context, '머니북'), style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+              ],
+              Text(tr(context, '로그인하면 여러 기기에서 같은 가계부를 쓰고, 가족과 함께 쓸 수 있습니다. 처음이면 자동으로 가입됩니다.'),
+                  style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 20),
+
+              if (_childMode) ...[
+                Text(tr(context, '만 14세 미만은 부모님이 보낸 자녀 초대 코드로 가입합니다.'), style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 12),
+                Row(children: [
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('login.invite'),
+                      controller: _invite,
+                      enabled: !_childInviteOk,
+                      decoration: InputDecoration(labelText: tr(context, '자녀 초대 코드'), border: const OutlineInputBorder()),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  _childInviteOk
+                      ? const Icon(Icons.check_circle, color: Colors.green)
+                      : FilledButton.tonal(onPressed: _busy ? null : _checkInvite, child: Text(tr(context, '확인'))),
+                ]),
+                const SizedBox(height: 8),
+              ],
+
+              CheckboxListTile(
+                key: const ValueKey('login.agree'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _agreed,
+                onChanged: (v) => setState(() => _agreed = v ?? false),
+                title: Text(tr(context,
+                    _childMode ? '부모님과 함께 이용약관과 개인정보처리방침을 읽고 동의합니다' : '만 14세 이상이며, 이용약관과 개인정보처리방침에 동의합니다')),
+              ),
+              Wrap(spacing: 4, children: [
+                TextButton(onPressed: () => _open('terms'), child: Text(tr(context, '이용약관'))),
+                TextButton(onPressed: () => _open('privacy'), child: Text(tr(context, '개인정보처리방침'))),
+              ]),
+              const SizedBox(height: 8),
+
+              if (cloud.supportsProviderSignIn) ...[
+                if (cloud.supportsApple)
+                  _providerButton(context, Icons.apple, 'Apple로 계속하기', enabled ? () => _provider(SignInProvider.apple) : null),
+                _providerButton(context, Icons.g_mobiledata, 'Google로 계속하기', enabled ? () => _provider(SignInProvider.google) : null),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Row(children: [
+                    const Expanded(child: Divider()),
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(tr(context, '또는'))),
+                    const Expanded(child: Divider()),
+                  ]),
+                ),
+              ],
+
+              TextField(
+                key: const ValueKey('login.email'),
+                controller: _email,
+                enabled: !_codeSent,
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                decoration: InputDecoration(labelText: tr(context, '이메일'), border: const OutlineInputBorder()),
+              ),
+              const SizedBox(height: 8),
+              if (!_codeSent)
+                FilledButton(
+                  key: const ValueKey('login.sendCode'),
+                  onPressed: enabled ? _sendCode : null,
+                  child: Text(tr(context, '이메일로 로그인 코드 받기')),
+                )
+              else ...[
+                Text(tr(context, '메일로 보낸 6자리 코드를 넣어 주세요. 메일의 링크를 눌러도 로그인됩니다.'), style: theme.textTheme.bodySmall),
+                const SizedBox(height: 8),
+                TextField(
+                  key: const ValueKey('login.code'),
+                  controller: _code,
+                  keyboardType: TextInputType.number,
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  decoration: InputDecoration(labelText: tr(context, '로그인 코드'), border: const OutlineInputBorder()),
+                ),
+                const SizedBox(height: 8),
+                FilledButton(key: const ValueKey('login.verify'), onPressed: _busy ? null : _verify, child: Text(tr(context, '로그인'))),
+                TextButton(
+                  onPressed: _busy ? null : () => setState(() => _codeSent = false),
+                  child: Text(tr(context, '다른 이메일 쓰기 · 다시 보내기')),
+                ),
+              ],
+
+              if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(tr(context, error), style: TextStyle(color: theme.colorScheme.error)),
+                ),
+
+              const SizedBox(height: 16),
+              TextButton(
+                key: const ValueKey('login.childMode'),
+                onPressed: _busy ? null : () => _setChildMode(!_childMode),
+                child: Text(tr(context, _childMode ? '만 14세 이상이에요' : '만 14세 미만인가요?')),
+              ),
+              if (widget.firstRun)
+                TextButton(
+                  key: const ValueKey('login.skip'),
+                  onPressed: _busy ? null : () => ref.read(sessionProvider.notifier).skipLogin(),
+                  child: Text(tr(context, '로그인 없이 이 기기에서만 쓰기')),
+                ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _providerButton(BuildContext context, IconData icon, String key, VoidCallback? onPressed) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: OutlinedButton.icon(
+          onPressed: onPressed,
+          icon: Icon(icon),
+          label: Text(tr(context, key)),
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        ),
+      );
+
+  void _open(String page) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final prefix = switch (lang) { 'en' => '/en', 'vi' => '/vi', _ => '' };
+    launchUrl(Uri.parse('https://moneybookplus.com$prefix/$page/'), mode: LaunchMode.externalApplication);
+  }
+}

@@ -138,7 +138,7 @@ money-book/
 
 ## 9. 보안 원칙
 
-- 키·URL 하드코딩 금지: Supabase URL/anon 키는 빌드 시 `--dart-define`으로 주입(anon 키는 공개돼도 되는 값이지만 저장소에 넣지 않는다). service_role 키는 앱에 절대 넣지 않는다.
+- 키·URL 하드코딩 금지: Supabase URL/publishable 키·PowerSync URL은 빌드 시 `--dart-define-from-file=cloud.json`으로 주입(공개돼도 되는 값이지만 저장소에 넣지 않는다). service_role 키는 앱에 절대 넣지 않는다.
 - 모든 테이블 RLS 켬. RLS 없는 테이블이 생기면 마이그레이션 테스트가 실패하게 한다.
 - `entitlements`는 클라이언트 쓰기 불가(읽기만, 본인 것).
 - 카드 문자는 스푸핑 가능 → 문자만으로 기존 기록을 지우지 않는다(현 iOS 정책 유지).
@@ -153,6 +153,12 @@ money-book/
 | 4 | 가족 초대·공동/개인 계좌 | 개인 계좌가 가족에게 안 보이는 것 확인 |
 | 5 | 문자 자동 입력(Android 알림, iOS 단축어), 사진, 예산, 엑셀 | 기존 iOS 기능 동등 |
 | 6 | RevenueCat 구독, 스토어 등록, 기존 데이터 이관 | 출시 |
+
+진행 (2026-12-08): 3·4단계의 코드는 준비됨.
+- 서버: 자녀 역할, 탈퇴, 동기화 규칙. 로컬 Postgres 테스트를 통과했습니다.
+- 앱: 로그인, 계정, 동기화 연결, 로그인 전 기록 올리기, 가족 초대·자녀 화면.
+
+실제 프로젝트 연결과 두 기기 동기화 확인은 계정을 만든 뒤에 합니다. 방법은 [SERVER_SETUP.md](SERVER_SETUP.md)에 있습니다.
 
 ### 사용자가 해야 하는 것 (Claude가 대신 할 수 없음)
 - Supabase·PowerSync·RevenueCat 계정 생성과 프로젝트 만들기 (3단계 전)

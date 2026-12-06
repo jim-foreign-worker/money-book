@@ -1,24 +1,38 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app_settings.dart';
 import 'app/demo_seed.dart';
 import 'app/money_book_app.dart';
+import 'app/session.dart';
 import 'data/providers.dart';
 import 'l10n/tr.dart';
+import 'services/cloud.dart';
+import 'services/cloud_config.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // 첫 실행 기본 이름을 기기 언어로 만들려면 번역을 먼저 읽어야 한다.
   await Tr.load();
-  final (repository, language, weekStart) = await (openRepository(), loadLanguage(), loadWeekStart()).wait;
-  await seedDemoIfRequested(repository); // 디버그 빌드에서 예시 데이터를 요청했을 때만
-  runApp(ProviderScope(
-    overrides: [
-      repositoryProvider.overrideWithValue(repository),
-      initialLanguageProvider.overrideWithValue(language),
-      initialWeekStartProvider.overrideWithValue(weekStart),
-    ],
-    child: const MoneyBookApp(),
-  ));
+  final (db, language, weekStart, prefs) =
+      await (openDatabase(), loadLanguage(), loadWeekStart(), SharedPreferences.getInstance()).wait;
+  // 서버 주소가 빌드에 들어 있을 때만 로그인·동기화를 켠다(cloud_config.dart).
+  final cloud = CloudConfig.enabled ? await SupabaseCloud.init() : null;
+  final deps = SessionDeps(db: db, cloud: cloud, prefs: prefs);
+  final initial = await SessionController.start(deps);
+  if (initial.repo case final repo?) await seedDemoIfRequested(repo); // 디버그 빌드에서 예시 데이터를 요청했을 때만
+
+  final container = ProviderContainer(overrides: [
+    sessionDepsProvider.overrideWithValue(deps),
+    initialSessionProvider.overrideWithValue(initial),
+    repositoryProvider.overrideWith((ref) => ref.watch(sessionProvider).repo ?? (throw StateError('가계부가 아직 없다'))),
+    initialLanguageProvider.overrideWithValue(language),
+    initialWeekStartProvider.overrideWithValue(weekStart),
+  ]);
+  // 로그인(메일 링크·Google·Apple 포함)·로그아웃을 세션에 알린다.
+  cloud?.userChanges.listen((user) => unawaited(container.read(sessionProvider.notifier).authChanged(user)));
+  runApp(UncontrolledProviderScope(container: container, child: const MoneyBookApp()));
 }

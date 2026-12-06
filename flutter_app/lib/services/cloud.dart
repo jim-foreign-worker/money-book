@@ -1,0 +1,281 @@
+import 'dart:async';
+import 'dart:io' show Platform, SocketException;
+
+import 'package:flutter/foundation.dart' show ValueNotifier, debugPrint, kIsWeb;
+import 'package:powersync/powersync.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../data/repository.dart' show localUserId;
+import 'cloud_config.dart';
+import 'sync_upload.dart';
+
+/// 로그인한 사용자.
+class CloudUser {
+  const CloudUser({required this.id, this.email = ''});
+  final String id;
+  final String email;
+}
+
+enum SignInProvider { google, apple }
+
+/// 가계부 구성원. role: owner · admin · member · child
+class FamilyMember {
+  const FamilyMember({required this.userId, required this.role, required this.name});
+  final String userId;
+  final String role;
+  final String name;
+}
+
+/// 초대 코드 미리 보기(로그인 전에도). 가계부 이름 등은 알려 주지 않는다.
+class InviteInfo {
+  const InviteInfo({required this.valid, required this.child});
+  final bool valid;
+  final bool child;
+}
+
+/// 화면에 보여 줄 오류. message 는 번역 키(한국어 원문).
+class CloudException implements Exception {
+  const CloudException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+/// 서버(로그인·가족·동기화) 기능. 테스트는 가짜로 바꾼다.
+abstract class CloudService {
+  CloudUser? get currentUser;
+  Stream<CloudUser?> get userChanges;
+
+  /// Google·Apple 로그인은 앱으로 돌아오는 주소(딥 링크)가 있는 기기에서만.
+  bool get supportsProviderSignIn;
+  bool get supportsApple;
+
+  Future<void> sendEmailCode(String email);
+  Future<void> verifyEmailCode(String email, String code);
+  Future<void> signInWith(SignInProvider provider);
+  Future<void> signOut();
+  Future<void> deleteAccount();
+
+  Future<List<String>> myHouseholdIds();
+  Future<InviteInfo> inviteInfo(String code);
+  Future<String> createInvite(String householdId, {required bool child});
+  Future<String> acceptInvite(String code);
+  Future<List<FamilyMember>> members(String householdId);
+  Future<void> removeMember(String householdId, String userId);
+  Future<String> displayName();
+  Future<void> setDisplayName(String name);
+
+  PowerSyncBackendConnector connector();
+}
+
+bool get _hasDeepLinks => !kIsWeb && (Platform.isIOS || Platform.isAndroid || Platform.isMacOS);
+
+class SupabaseCloud implements CloudService {
+  SupabaseCloud._(this._c);
+
+  static Future<SupabaseCloud> init() async {
+    await Supabase.initialize(
+      url: CloudConfig.supabaseUrl,
+      publishableKey: CloudConfig.supabaseKey,
+      authOptions: const FlutterAuthClientOptions(authFlowType: AuthFlowType.pkce),
+    );
+    return SupabaseCloud._(Supabase.instance.client);
+  }
+
+  final SupabaseClient _c;
+
+  static CloudUser? _user(User? u) => u == null ? null : CloudUser(id: u.id, email: u.email ?? '');
+
+  String get _uid => _c.auth.currentUser?.id ?? (throw const CloudException('로그인이 필요합니다'));
+
+  @override
+  CloudUser? get currentUser => _user(_c.auth.currentUser);
+
+  @override
+  Stream<CloudUser?> get userChanges => _c.auth.onAuthStateChange.map((s) => _user(s.session?.user));
+
+  @override
+  bool get supportsProviderSignIn => _hasDeepLinks;
+
+  @override
+  bool get supportsApple => !kIsWeb && (Platform.isIOS || Platform.isMacOS);
+
+  /// 서버 오류를 화면에 보여 줄 문장으로.
+  static Future<T> _guard<T>(Future<T> Function() run) async {
+    try {
+      return await run();
+    } on SocketException {
+      throw const CloudException('인터넷 연결을 확인해 주세요');
+    } on AuthException catch (e) {
+      debugPrint('auth error ${e.statusCode} ${e.code}');
+      if (e.code == 'otp_expired' || e.statusCode == '403') throw const CloudException('코드가 맞지 않거나 시간이 지났습니다');
+      if (e.statusCode == '429') throw const CloudException('잠시 뒤에 다시 시도해 주세요');
+      throw const CloudException('로그인하지 못했습니다');
+    } on PostgrestException catch (e) {
+      debugPrint('server error ${e.code}');
+      final message = e.message;
+      if (message.contains('requires premium')) throw const CloudException('가족 초대는 가계부 주인이 머니북 Plus를 쓸 때 열립니다');
+      if (message.contains('invalid or expired')) throw const CloudException('초대 코드가 맞지 않거나 기간이 지났습니다');
+      throw const CloudException('서버에서 처리하지 못했습니다');
+    } on CloudException {
+      rethrow;
+    } catch (e) {
+      debugPrint('cloud error ${e.runtimeType}');
+      throw const CloudException('인터넷 연결을 확인해 주세요');
+    }
+  }
+
+  @override
+  Future<void> sendEmailCode(String email) => _guard(() => _c.auth.signInWithOtp(
+        email: email.trim(),
+        emailRedirectTo: _hasDeepLinks ? CloudConfig.redirectUrl : null,
+      ));
+
+  @override
+  Future<void> verifyEmailCode(String email, String code) =>
+      _guard(() => _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.email));
+
+  @override
+  Future<void> signInWith(SignInProvider provider) => _guard(() => _c.auth.signInWithOAuth(
+        provider == SignInProvider.google ? OAuthProvider.google : OAuthProvider.apple,
+        redirectTo: CloudConfig.redirectUrl,
+        authScreenLaunchMode: Platform.isMacOS ? LaunchMode.externalApplication : LaunchMode.platformDefault,
+      ));
+
+  @override
+  Future<void> signOut() => _guard(() => _c.auth.signOut(scope: SignOutScope.local));
+
+  @override
+  Future<void> deleteAccount() => _guard(() async {
+        await _c.rpc<void>('delete_my_account');
+        // 서버의 사용자가 이미 지워졌으므로 이 기기의 로그인만 지운다.
+        await _c.auth.signOut(scope: SignOutScope.local);
+      });
+
+  @override
+  Future<List<String>> myHouseholdIds() => _guard(() async {
+        final rows = await _c.from('household_members').select('household_id').eq('user_id', _uid);
+        return [for (final r in rows) r['household_id'] as String];
+      });
+
+  @override
+  Future<InviteInfo> inviteInfo(String code) => _guard(() async {
+        final result = await _c.rpc<dynamic>('invite_info', params: {'invite_code': code.trim()});
+        final row = result is List ? (result.isEmpty ? null : result.first) : result;
+        return InviteInfo(valid: row?['valid'] == true, child: row?['role'] == 'child');
+      });
+
+  @override
+  Future<String> createInvite(String householdId, {required bool child}) => _guard(() async {
+        final row = await _c
+            .from('household_invites')
+            .insert({
+              'household_id': householdId,
+              'created_by': _uid,
+              'role': child ? 'child' : 'member',
+              'guardian_consent': child, // 자녀 초대는 화면에서 법정대리인 동의를 받은 뒤에만 만든다
+            })
+            .select('code')
+            .single();
+        return row['code'] as String;
+      });
+
+  @override
+  Future<String> acceptInvite(String code) =>
+      _guard(() async => await _c.rpc<dynamic>('accept_invite', params: {'invite_code': code.trim()}) as String);
+
+  @override
+  Future<List<FamilyMember>> members(String householdId) => _guard(() async {
+        final rows = await _c
+            .from('household_members')
+            .select('user_id, role, joined_at')
+            .eq('household_id', householdId)
+            .order('joined_at');
+        final ids = [for (final r in rows) r['user_id'] as String];
+        final names = {
+          for (final p in await _c.from('profiles').select('user_id, display_name').inFilter('user_id', ids))
+            p['user_id'] as String: p['display_name'] as String? ?? '',
+        };
+        return [
+          for (final r in rows)
+            FamilyMember(userId: r['user_id'] as String, role: r['role'] as String, name: names[r['user_id']] ?? ''),
+        ];
+      });
+
+  @override
+  Future<void> removeMember(String householdId, String userId) => _guard(
+      () => _c.from('household_members').delete().eq('household_id', householdId).eq('user_id', userId));
+
+  @override
+  Future<String> displayName() => _guard(() async {
+        final row = await _c.from('profiles').select('display_name').eq('user_id', _uid).maybeSingle();
+        return row?['display_name'] as String? ?? '';
+      });
+
+  @override
+  Future<void> setDisplayName(String name) =>
+      _guard(() => _c.from('profiles').update({'display_name': name.trim()}).eq('user_id', _uid));
+
+  @override
+  PowerSyncBackendConnector connector() => _SupabaseConnector(_c);
+}
+
+/// PowerSync ↔ Supabase. 받기는 PowerSync 서비스가, 올리기는 이 클래스가 Supabase 에 직접 한다(RLS 를 거친다).
+class _SupabaseConnector extends PowerSyncBackendConnector {
+  _SupabaseConnector(this._c);
+
+  final SupabaseClient _c;
+
+  @override
+  Future<PowerSyncCredentials?> fetchCredentials() async {
+    final session = _c.auth.currentSession;
+    if (session == null) return null;
+    return PowerSyncCredentials(
+      endpoint: CloudConfig.powerSyncUrl,
+      token: session.accessToken,
+      userId: session.user.id,
+      expiresAt: session.expiresAt == null ? null : DateTime.fromMillisecondsSinceEpoch(session.expiresAt! * 1000),
+    );
+  }
+
+  @override
+  void invalidateCredentials() {
+    unawaited(_c.auth.refreshSession().then((_) {}, onError: (_) {}));
+  }
+
+  @override
+  Future<void> uploadData(PowerSyncDatabase database) async {
+    final tx = await database.getNextCrudTransaction();
+    if (tx == null) return;
+    final userId = _c.auth.currentUser?.id;
+    if (userId == null) return;
+    try {
+      for (final op in tx.crud) {
+        if (downloadOnlyTables.contains(op.table)) continue;
+        final table = _c.from(op.table);
+        final data = serverRow(op.opData ?? const {}, userId: userId, localUserId: localUserId);
+        switch (op.op) {
+          case UpdateType.put:
+            await table.upsert({...data, 'id': op.id});
+          case UpdateType.patch:
+            await table.update(data).eq('id', op.id);
+          case UpdateType.delete:
+            await table.delete().eq('id', op.id);
+        }
+      }
+      await tx.complete();
+    } on PostgrestException catch (e) {
+      if (isRejectedByServer(e.code)) {
+        // 다시 보내도 같은 결과: 버리고 다음으로. 서버 값이 다시 내려와 기기의 값이 되돌아간다.
+        debugPrint('upload rejected ${e.code}');
+        rejectedUploads.value++;
+        await tx.complete();
+      } else {
+        rethrow; // 네트워크 등: PowerSync 가 잠시 뒤 다시 시도한다
+      }
+    }
+  }
+}
+
+/// 서버가 거부해 되돌린 변경 수(설정 → 계정에 표시).
+final rejectedUploads = ValueNotifier<int>(0);

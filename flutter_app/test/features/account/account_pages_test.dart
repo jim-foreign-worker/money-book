@@ -1,0 +1,112 @@
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:money_book/app/session.dart';
+import 'package:money_book/data/providers.dart';
+import 'package:money_book/features/account/family_page.dart';
+import 'package:money_book/features/account/login_page.dart';
+import 'package:money_book/services/cloud.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../feature_test_helpers.dart';
+import 'fake_cloud.dart';
+
+
+Future<void> _pump(WidgetTester tester, FakeCloud cloud, Widget page, {CloudUser? user, String? role}) async {
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
+  // 화면은 DB 를 쓰지 않지만 세션에는 DB 가 있어야 한다: 임시 DB.
+  final db = (await tester.runAsync(() async {
+    final dir = await Directory.systemTemp.createTemp('mb_account');
+    addTearDown(() => dir.delete(recursive: true).catchError((_) => dir));
+    return openDatabase(directory: dir.path);
+  }))!;
+  addTearDown(() => tester.runAsync(() => db.close().timeout(const Duration(seconds: 2), onTimeout: () {})));
+  tester.view.physicalSize = const Size(400, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      sessionDepsProvider.overrideWithValue(SessionDeps(db: db, cloud: cloud, prefs: prefs)),
+      initialSessionProvider.overrideWithValue(SessionState(user == null ? SessionPhase.login : SessionPhase.ready, user: user)),
+      repositoryProvider.overrideWithValue(FakeRepo()),
+      householdsProvider.overrideWithValue(const AsyncValue.data([])),
+      myRoleProvider.overrideWithValue(AsyncValue.data(role)),
+    ],
+    child: MaterialApp(locale: const Locale('ko'), home: page),
+  ));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('동의해야 로그인할 수 있고, 이메일 코드로 로그인한다', (tester) async {
+    final cloud = FakeCloud();
+    await _pump(tester, cloud, const LoginPage(firstRun: true));
+    FilledButton send() => tester.widget(find.byKey(const ValueKey('login.sendCode')));
+    expect(send().onPressed, isNull);
+    expect(find.text('Apple로 계속하기'), findsOneWidget);
+    expect(find.text('로그인 없이 이 기기에서만 쓰기'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('login.agree')));
+    await tester.pump();
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'not-an-email');
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(find.text('이메일 주소를 확인해 주세요'), findsOneWidget);
+    expect(cloud.calls, isEmpty);
+
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'me@example.com');
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('login.code')), '123456');
+    await tester.tap(find.byKey(const ValueKey('login.verify')));
+    await tester.pumpAndSettle();
+    expect(cloud.calls, ['sendEmailCode:me@example.com', 'verify:me@example.com:123456']);
+  });
+
+  testWidgets('만 14세 미만은 자녀 초대 코드를 확인해야 로그인할 수 있다', (tester) async {
+    final cloud = FakeCloud(invite: const InviteInfo(valid: true, child: false));
+    await _pump(tester, cloud, const LoginPage(firstRun: true));
+    await tester.tap(find.byKey(const ValueKey('login.childMode')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('login.agree')));
+    await tester.pump();
+    FilledButton send() => tester.widget(find.byKey(const ValueKey('login.sendCode')));
+    expect(send().onPressed, isNull);
+
+    await tester.enterText(find.byKey(const ValueKey('login.invite')), 'ADULT');
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+    expect(find.text('자녀 초대 코드가 아닙니다. 부모님께 자녀 초대 코드를 받아 주세요'), findsOneWidget);
+    expect(send().onPressed, isNull);
+
+    cloud.invite = const InviteInfo(valid: true, child: true);
+    await tester.enterText(find.byKey(const ValueKey('login.invite')), 'KID1');
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+    expect(send().onPressed, isNotNull);
+  });
+
+  testWidgets('자녀 초대는 법정대리인 동의를 받아야 코드를 만든다', (tester) async {
+    final cloud = FakeCloud();
+    await _pump(tester, cloud, const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'owner');
+    await tester.tap(find.byKey(const ValueKey('family.inviteChild')));
+    await tester.pumpAndSettle();
+    TextButton make() => tester.widget(find.widgetWithText(TextButton, '초대 코드 만들기'));
+    expect(make().onPressed, isNull);
+    await tester.tap(find.byKey(const ValueKey('family.consent')));
+    await tester.pump();
+    await tester.tap(find.text('초대 코드 만들기'));
+    await tester.pumpAndSettle();
+    expect(cloud.calls, ['createInvite:child']);
+    expect(find.text('CODE123'), findsOneWidget);
+  });
+
+  testWidgets('구성원(member)에게는 초대 메뉴가 없다', (tester) async {
+    await _pump(tester, FakeCloud(), const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'member');
+    expect(find.byKey(const ValueKey('family.inviteChild')), findsNothing);
+    expect(find.byKey(const ValueKey('family.joinCode')), findsOneWidget);
+  });
+}

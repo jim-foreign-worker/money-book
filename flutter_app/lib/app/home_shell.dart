@@ -17,6 +17,7 @@ import '../features/statistics/statistics_page.dart';
 import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
+import 'session.dart';
 
 /// 데스크톱(Mac·Windows)에는 엑셀 탭을 따로 둔다. 휴대폰은 설정 안에서 연다(Swift 와 같음).
 bool get isDesktop => !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
@@ -83,7 +84,11 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     ];
     final index = _index.clamp(0, pages.length - 1);
     final wide = MediaQuery.sizeOf(context).width >= 720;
-    final body = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
+    final stack = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
+    // 자녀 화면에는 부모님이 볼 수 있다는 것을 항상 보여 준다(몰래 보는 기능이 아니라 함께 보는 기능).
+    final body = ref.watch(myRoleProvider).value == 'child'
+        ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)])
+        : stack;
 
     if (wide) {
       return Scaffold(
@@ -111,6 +116,32 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
           for (final (icon, selected, label, _) in pages)
             NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
         ],
+      ),
+    );
+  }
+}
+
+class _ParentsCanSeeBanner extends StatelessWidget {
+  const _ParentsCanSeeBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.secondaryContainer,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: Row(children: [
+            Icon(Icons.visibility_outlined, size: 16, color: scheme.onSecondaryContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(tr(context, '부모님이 이 가계부를 볼 수 있어요'),
+                  style: TextStyle(color: scheme.onSecondaryContainer, fontSize: 13)),
+            ),
+          ]),
+        ),
       ),
     );
   }

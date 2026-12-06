@@ -16,7 +16,7 @@ String newId() => _uuid.v4();
 String _now() => DateTime.now().toUtc().toIso8601String();
 int _b(bool v) => v ? 1 : 0;
 
-/// 로그인 전(서버 연결 전) 기기 안에서 쓰는 사용자 id. 로그인하면 실제 user id 로 바꾼다(3단계).
+/// 로그인 전 기기 안에서 쓰는 사용자 id. 로그인하면 [LedgerRepository.claimLocalRows] 가 실제 user id 로 바꾼다.
 const localUserId = 'local';
 
 /// 거래 저장 값(새로 만들기·고치기 공통).
@@ -54,17 +54,20 @@ class TxnDraft {
 
 /// 가계부 데이터 읽기·쓰기. 화면은 watch* 스트림을 구독한다.
 class LedgerRepository {
-  LedgerRepository(this.db, this.householdId);
+  LedgerRepository(this.db, this.householdId, {this.userId = localUserId});
 
   final PowerSyncDatabase db;
   final String householdId;
+
+  /// 새로 만드는 계좌·거래의 주인·작성자. 로그인 전에는 [localUserId].
+  final String userId;
 
   // ───────── 첫 실행 ─────────
 
   /// 가계부가 없으면 만든다(기본 통화, 현금 계좌, 기본 분류). 가계부 id 를 돌려준다.
   /// 이름은 [name] 으로 첫 실행 때의 기기 언어로 만든다(이후로는 사용자가 고치는 자료).
   static Future<String> ensureDefaults(PowerSyncDatabase db,
-      {required CurrencyCode baseCurrency, String Function(String ko) name = _same}) async {
+      {required CurrencyCode baseCurrency, String Function(String ko) name = _same, String owner = localUserId}) async {
     final existing = await db.getOptional('SELECT id FROM households ORDER BY created_at LIMIT 1');
     if (existing != null) return existing['id'] as String;
     final id = newId();
@@ -72,12 +75,12 @@ class LedgerRepository {
     await db.writeTransaction((tx) async {
       await tx.execute(
         'INSERT INTO households (id, name, base_currency, owner_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
-        [id, name('내 가계부'), baseCurrency.code, localUserId, now, now],
+        [id, name('내 가계부'), baseCurrency.code, owner, now, now],
       );
       await tx.execute(
         'INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
         "VALUES (?, ?, ?, 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
-        [newId(), id, name('현금'), baseCurrency.code, localUserId, now, now],
+        [newId(), id, name('현금'), baseCurrency.code, owner, now, now],
       );
       for (final (kind, names) in [(TransactionKind.expense, defaultExpenseCategories), (TransactionKind.income, defaultIncomeCategories)]) {
         for (var i = 0; i < names.length; i++) {
@@ -92,6 +95,30 @@ class LedgerRepository {
   }
 
   static String _same(String ko) => ko;
+
+  /// 로그인 전에 만든 행의 주인·작성자를 로그인한 사용자로 바꾼다(계정에 올리기 전).
+  static Future<void> claimLocalRows(PowerSyncDatabase db, String userId) => db.writeTransaction((tx) async {
+        await tx.execute('UPDATE households SET owner_id = ? WHERE owner_id = ?', [userId, localUserId]);
+        await tx.execute('UPDATE accounts SET owner_id = ? WHERE owner_id = ?', [userId, localUserId]);
+        await tx.execute('UPDATE transactions SET created_by = ? WHERE created_by = ?', [userId, localUserId]);
+        await tx.execute('UPDATE import_batches SET created_by = ? WHERE created_by = ?', [userId, localUserId]);
+      });
+
+  /// 로그인 전에 쓴 기록이 있는가(기본 계좌·분류만 있으면 없음).
+  static Future<bool> hasUserData(PowerSyncDatabase db) async {
+    final r = await db.get('SELECT (SELECT COUNT(*) FROM transactions) AS t, (SELECT COUNT(*) FROM accounts) AS a, '
+        '(SELECT COUNT(*) FROM recurring_rules) AS r, (SELECT COUNT(*) FROM budgets) AS b');
+    return (r['t'] as int) > 0 || (r['a'] as int) > 1 || (r['r'] as int) > 0 || (r['b'] as int) > 0;
+  }
+
+  /// 이 기기에 있는 가계부 목록(로그인하면 내가 속한 가계부가 모두 내려온다).
+  Stream<List<Household>> watchHouseholds() =>
+      db.watch('SELECT * FROM households ORDER BY created_at').map((rs) => rs.map(Household.new).toList());
+
+  /// 이 가계부에서 내 역할(owner · admin · member · child). 로그인 전에는 null.
+  Stream<String?> watchMyRole() => db
+      .watch('SELECT role FROM household_members WHERE household_id = ? AND user_id = ?', parameters: [householdId, userId])
+      .map((rs) => rs.isEmpty ? null : rs.first['role'] as String?);
 
   /// 첫 실행 때 만드는 분류. 이후에는 사용자가 분류 관리에서 자유롭게 고친다.
   static const defaultExpenseCategories = [
@@ -138,7 +165,7 @@ class LedgerRepository {
         'INSERT INTO accounts (id, household_id, group_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
         'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         [newAccount, householdId, groupId, name, kind.name, currency.code, DecimalText.encode(openingBalance),
-          isPrivate ? 'private' : 'shared', localUserId, _b(isHidden), order, now, now],
+          isPrivate ? 'private' : 'shared', userId, _b(isHidden), order, now, now],
       );
       return newAccount;
     }
@@ -274,7 +301,7 @@ class LedgerRepository {
         "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, created_by, created_at, updated_at) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?)",
         [t, householdId, d.accountId, counter, category, d.importBatchId, d.day.dayNumber, kind.name, DecimalText.encode(d.amount),
-          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, localUserId, now, now],
+          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, userId, now, now],
       );
       return t;
     }
@@ -449,7 +476,7 @@ class LedgerRepository {
   Future<String> createImportBatch(String fileName, int rowCount, SqliteWriteContext tx) async {
     final id = newId();
     await tx.execute('INSERT INTO import_batches (id, household_id, file_name, row_count, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-        [id, householdId, fileName, rowCount, localUserId, _now()]);
+        [id, householdId, fileName, rowCount, userId, _now()]);
     return id;
   }
 

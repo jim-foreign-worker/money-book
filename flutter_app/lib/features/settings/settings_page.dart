@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_settings.dart';
+import '../../app/session.dart';
+import '../account/account_page.dart';
+import '../account/family_page.dart';
+import '../account/login_page.dart';
 import '../../core/week_start.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
@@ -52,14 +56,39 @@ class SettingsPage extends ConsumerWidget {
 
           const _LanguageSection(),
 
-          SectionHeader(tr(context, '동기화')),
-          ListTile(
-            leading: const Icon(Icons.family_restroom),
-            title: Text(tr(context, '가족과 함께 쓰기')),
-            subtitle: Text(tr(context, '가족을 초대하고 공동·개인 계좌를 나눕니다')),
-            trailing: Text(tr(context, '준비 중'), style: Theme.of(context).textTheme.bodySmall),
-          ),
-          SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 가족과 함께 쓰기가 준비되면 로그인한 기기끼리 자동으로 동기화됩니다.')),
+          if (ref.watch(cloudProvider) == null) ...[
+            SectionHeader(tr(context, '동기화')),
+            ListTile(
+              leading: const Icon(Icons.family_restroom),
+              title: Text(tr(context, '가족과 함께 쓰기')),
+              subtitle: Text(tr(context, '가족을 초대하고 공동·개인 계좌를 나눕니다')),
+              trailing: Text(tr(context, '준비 중'), style: Theme.of(context).textTheme.bodySmall),
+            ),
+            SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 가족과 함께 쓰기가 준비되면 로그인한 기기끼리 자동으로 동기화됩니다.')),
+          ] else ...[
+            SectionHeader(tr(context, '계정')),
+            if (ref.watch(sessionProvider).user case final user?)
+              ListTile(
+                key: const ValueKey('settings.account'),
+                leading: const Icon(Icons.account_circle_outlined),
+                title: Text(user.email.isEmpty ? tr(context, '계정') : user.email),
+                subtitle: Text(tr(context, '로그아웃 · 계정 삭제 · 동기화 상태')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => push(const AccountPage()),
+              )
+            else
+              ListTile(
+                key: const ValueKey('settings.login'),
+                leading: const Icon(Icons.login),
+                title: Text(tr(context, '로그인')),
+                subtitle: Text(tr(context, '여러 기기에서 같은 가계부를 쓰고 가족과 함께 씁니다')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => push(const LoginPage()),
+              ),
+            _link(context, Icons.family_restroom, '가족과 함께 쓰기', () => push(const FamilyPage())),
+            if (ref.watch(sessionProvider).user == null)
+              SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 로그인하면 지금까지의 기록을 계정에 올립니다.')),
+          ],
 
           AboutListTile(
             icon: const Icon(Icons.info_outline),

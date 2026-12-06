@@ -19,6 +19,10 @@
   "en": "%@ (%@)",
   "vi": "%@ (%@)"
  },
+ "%@ (나)": {
+  "en": "%@ (me)",
+  "vi": "%@ (tôi)"
+ },
  "%@ · %@": {
   "en": "%@ · %@",
   "vi": "%@ · %@"
@@ -46,6 +50,10 @@
  "%@ 남음": {
   "en": "%@ left",
   "vi": "Còn %@"
+ },
+ "%@ 님을 내보낼까요?": {
+  "en": "Remove %@?",
+  "vi": "Mời %@ ra khỏi sổ?"
  },
  "%@ 분류 추가": {
   "en": "Add %@ Category",
@@ -199,6 +207,10 @@
   "en": "1:1 Matching",
   "vi": "Khớp 1:1"
  },
+ "Apple로 계속하기": {
+  "en": "Continue with Apple",
+  "vi": "Tiếp tục với Apple"
+ },
  "CSV": {
   "en": "CSV",
   "vi": "CSV"
@@ -206,6 +218,10 @@
  "Excel (.xlsx)": {
   "en": "Excel (.xlsx)",
   "vi": "Excel (.xlsx)"
+ },
+ "Google로 계속하기": {
+  "en": "Continue with Google",
+  "vi": "Tiếp tục với Google"
  },
  "iCloud": {
   "en": "iCloud",
@@ -239,6 +255,10 @@
   "en": "Ledger Comparison",
   "vi": "Đối chiếu sổ thu chi"
  },
+ "가계부에 들어왔습니다": {
+  "en": "You joined the book",
+  "vi": "Đã tham gia sổ"
+ },
  "가맹점 규칙": {
   "en": "Merchant Rules",
   "vi": "Quy tắc cửa hàng"
@@ -255,9 +275,21 @@
   "en": "Rows to Import",
   "vi": "Hàng sẽ nhập"
  },
+ "가족 초대는 가계부 주인이 머니북 Plus를 쓸 때 열립니다": {
+  "en": "Family sharing opens when the book's owner uses MoneyBook Plus",
+  "vi": "Chia sẻ gia đình mở khi chủ sổ dùng MoneyBook Plus"
+ },
+ "가족·연인·친구 초대": {
+  "en": "Invite family, partner or friends",
+  "vi": "Mời gia đình, người yêu, bạn bè"
+ },
  "가족과 함께 쓰기": {
   "en": "Share with family",
   "vi": "Dùng chung với gia đình"
+ },
+ "가족에게 보이는 이름": {
+  "en": "Name shown to family",
+  "vi": "Tên hiển thị với gia đình"
  },
  "가족을 초대하고 공동·개인 계좌를 나눕니다": {
   "en": "Invite family members and separate shared and personal accounts",
@@ -298,6 +330,10 @@
  "개인 계좌": {
   "en": "Private account",
   "vi": "Tài khoản cá nhân"
+ },
+ "개인정보처리방침": {
+  "en": "Privacy Policy",
+  "vi": "Chính sách quyền riêng tư"
  },
  "갱신하지 못했습니다: %@": {
   "en": "Couldn't update: %@",
@@ -363,6 +399,34 @@
   "en": "Events/Dues",
   "vi": "Hiếu hỷ/Hội phí"
  },
+ "계정": {
+  "en": "Account",
+  "vi": "Tài khoản"
+ },
+ "계정 삭제": {
+  "en": "Delete account",
+  "vi": "Xóa tài khoản"
+ },
+ "계정과 혼자 쓰는 가계부, 개인 계좌의 기록이 서버에서 지워지고 되살릴 수 없습니다. 함께 쓰는 가계부의 공동 기록은 다른 구성원을 위해 남고, 내가 주인이면 다른 어른 구성원에게 넘어갑니다. 어른 구성원이 없으면 그 가계부도 지워집니다.": {
+  "en": "Your account, the books only you use, and your private accounts' records are deleted from the server and can't be restored. Shared records in shared books stay for the other members, and books you own pass to another adult member. If there is no other adult, that book is deleted too.",
+  "vi": "Tài khoản, các sổ chỉ bạn dùng và dữ liệu tài khoản riêng sẽ bị xóa khỏi máy chủ và không khôi phục được. Dữ liệu chung trong sổ dùng chung được giữ lại cho các thành viên khác, và sổ bạn sở hữu sẽ chuyển cho một thành viên người lớn khác. Nếu không còn người lớn nào, sổ đó cũng bị xóa."
+ },
+ "계정에 올리기": {
+  "en": "Upload to my account",
+  "vi": "Tải lên tài khoản"
+ },
+ "계정을 삭제할까요?": {
+  "en": "Delete your account?",
+  "vi": "Xóa tài khoản?"
+ },
+ "계정을 확인하지 못했습니다. 다시 로그인해 주세요": {
+  "en": "Couldn't check your account. Please sign in again.",
+  "vi": "Không kiểm tra được tài khoản. Vui lòng đăng nhập lại."
+ },
+ "계정의 가계부를 받아오는 중입니다": {
+  "en": "Downloading your account's books",
+  "vi": "Đang tải sổ của tài khoản"
+ },
  "계좌": {
   "en": "Accounts",
   "vi": "Tài khoản"
@@ -427,6 +491,18 @@
   "en": "Utilities",
   "vi": "Hóa đơn tiện ích"
  },
+ "공동 계좌는 모두가 보고, 개인 계좌는 만든 사람만 봅니다. 자녀의 개인 계좌는 주인·관리자도 볼 수 있습니다.": {
+  "en": "Everyone sees shared accounts; private accounts are visible only to whoever created them. The owner and admins can also see children's private accounts.",
+  "vi": "Mọi người đều thấy tài khoản chung; tài khoản riêng chỉ người tạo thấy. Chủ sổ và quản trị cũng xem được tài khoản riêng của con."
+ },
+ "공유": {
+  "en": "Share",
+  "vi": "Chia sẻ"
+ },
+ "관리자": {
+  "en": "Admin",
+  "vi": "Quản trị"
+ },
  "교육": {
   "en": "Education",
   "vi": "Giáo dục"
@@ -447,6 +523,14 @@
   "en": "Type must be income, expense or transfer: %@",
   "vi": "Loại phải là thu, chi hoặc chuyển khoản: %@"
  },
+ "구성원": {
+  "en": "Members",
+  "vi": "Thành viên"
+ },
+ "권한이 없어 서버가 받지 않은 변경 %@건을 되돌렸습니다.": {
+  "en": "Reverted %@ changes the server didn't accept (no permission).",
+  "vi": "Đã hoàn lại %@ thay đổi mà máy chủ không nhận (không có quyền)."
+ },
  "규칙 삭제": {
   "en": "Delete Rule",
   "vi": "Xóa quy tắc"
@@ -454,6 +538,10 @@
  "그 달에 %lld일이 없으면 마지막 날에 기록합니다.": {
   "en": "If the month has no day %lld, it is recorded on the last day.",
   "vi": "Nếu tháng đó không có ngày %lld, sẽ ghi vào ngày cuối tháng."
+ },
+ "그 사람의 개인 계좌와 기록은 이 가계부에서 사라집니다.": {
+  "en": "Their private accounts and records disappear from this book.",
+  "vi": "Tài khoản riêng và dữ liệu của người đó sẽ biến mất khỏi sổ này."
  },
  "그래도 저장": {
   "en": "Save anyway",
@@ -579,6 +667,10 @@
   "en": "Drag to reorder.",
   "vi": "Kéo để sắp xếp lại."
  },
+ "나가기": {
+  "en": "Leave",
+  "vi": "Rời khỏi"
+ },
  "나만 보는 계좌입니다. 가족에게는 이 계좌와 잔액이 보이지 않습니다.": {
   "en": "Only you can see this account. Your family won't see the account or its balance.",
   "vi": "Chỉ bạn thấy tài khoản này. Gia đình sẽ không thấy tài khoản và số dư."
@@ -615,9 +707,17 @@
   "en": "My groups",
   "vi": "Nhóm của tôi"
  },
+ "내가 만든 가계부": {
+  "en": "Created by me",
+  "vi": "Sổ tôi tạo"
+ },
  "내가 쓴 카드의 실제 취소 문자인지 확인하세요. 모르는 번호에서 온 문자라면 '무시'를 누르세요.": {
   "en": "Check that this is a real cancellation message for your card. If it came from a number you don't know, tap 'Ignore'.",
   "vi": "Hãy kiểm tra đây có đúng là tin hủy thật của thẻ bạn không. Nếu đến từ số lạ, hãy nhấn 'Bỏ qua'."
+ },
+ "내보내기": {
+  "en": "Remove",
+  "vi": "Mời ra"
  },
  "내용 (예: 실손보험료)": {
   "en": "Description (e.g. health insurance)",
@@ -646,6 +746,10 @@
  "다른 방법": {
   "en": "Other ways",
   "vi": "Cách khác"
+ },
+ "다른 이메일 쓰기 · 다시 보내기": {
+  "en": "Use another email · Resend",
+  "vi": "Dùng email khác · Gửi lại"
  },
  "다운로드": {
   "en": "Download",
@@ -687,6 +791,10 @@
   "en": "Sync",
   "vi": "Đồng bộ"
  },
+ "동기화 중": {
+  "en": "Syncing",
+  "vi": "Đang đồng bộ"
+ },
  "동작 추가 → 머니북 → '카드 문자로 거래 기록'": {
   "en": "Add Action → MoneyBook → 'Record transaction from card message'",
   "vi": "Thêm tác vụ → MoneyBook → 'Ghi giao dịch từ tin nhắn thẻ'"
@@ -695,13 +803,97 @@
   "en": "Undo",
   "vi": "Hoàn tác"
  },
+ "들어왔습니다. 가계부를 받아오면 여기서 고를 수 있습니다": {
+  "en": "Joined. Once the book downloads, you can pick it here",
+  "vi": "Đã tham gia. Khi sổ tải xong, bạn có thể chọn ở đây"
+ },
+ "또는": {
+  "en": "or",
+  "vi": "hoặc"
+ },
+ "로그아웃": {
+  "en": "Sign out",
+  "vi": "Đăng xuất"
+ },
+ "로그아웃 · 계정 삭제 · 동기화 상태": {
+  "en": "Sign out · Delete account · Sync status",
+  "vi": "Đăng xuất · Xóa tài khoản · Trạng thái đồng bộ"
+ },
+ "로그아웃할까요?": {
+  "en": "Sign out?",
+  "vi": "Đăng xuất?"
+ },
+ "로그인": {
+  "en": "Sign in",
+  "vi": "Đăng nhập"
+ },
+ "로그인 없이 이 기기에서만 쓰기": {
+  "en": "Use on this device only, without signing in",
+  "vi": "Chỉ dùng trên thiết bị này, không đăng nhập"
+ },
+ "로그인 전에 이 기기에 쓴 기록이 있고, 계정에도 가계부가 있습니다. 이 기기의 기록을 어떻게 할까요?": {
+  "en": "This device has records from before you signed in, and your account already has a book. What should we do with this device's records?",
+  "vi": "Thiết bị này có dữ liệu từ trước khi đăng nhập, và tài khoản cũng đã có sổ. Bạn muốn làm gì với dữ liệu trên thiết bị này?"
+ },
+ "로그인 전에 이 기기에 쓴 기록이 지워지고 되살릴 수 없습니다. 계정의 가계부는 그대로입니다.": {
+  "en": "Records written on this device before signing in will be deleted and can't be restored. Your account's books stay as they are.",
+  "vi": "Dữ liệu ghi trên thiết bị này trước khi đăng nhập sẽ bị xóa và không khôi phục được. Sổ trong tài khoản vẫn giữ nguyên."
+ },
+ "로그인 코드": {
+  "en": "Sign-in code",
+  "vi": "Mã đăng nhập"
+ },
+ "로그인됨": {
+  "en": "Signed in",
+  "vi": "Đã đăng nhập"
+ },
+ "로그인이 필요합니다": {
+  "en": "Please sign in",
+  "vi": "Vui lòng đăng nhập"
+ },
+ "로그인하면 여러 기기에서 같은 가계부를 쓰고, 가족과 함께 쓸 수 있습니다. 처음이면 자동으로 가입됩니다.": {
+  "en": "Sign in to use the same book on all your devices and share it with family. First time? Your account is created automatically.",
+  "vi": "Đăng nhập để dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình. Lần đầu? Tài khoản sẽ được tạo tự động."
+ },
+ "로그인하지 못했습니다": {
+  "en": "Couldn't sign in",
+  "vi": "Không đăng nhập được"
+ },
+ "로그인한 계정": {
+  "en": "Signed-in account",
+  "vi": "Tài khoản đăng nhập"
+ },
  "마이너스 통장": {
   "en": "Overdraft",
   "vi": "Thấu chi"
  },
+ "마지막 동기화 %@": {
+  "en": "Last synced %@",
+  "vi": "Đồng bộ lần cuối %@"
+ },
  "마지막 자동 갱신": {
   "en": "Last Auto Update",
   "vi": "Lần tự động cập nhật gần nhất"
+ },
+ "만 14세 미만은 부모님이 보낸 자녀 초대 코드로 가입합니다.": {
+  "en": "If you're under 14, sign up with the child invite code your parents sent you.",
+  "vi": "Nếu dưới 14 tuổi, hãy đăng ký bằng mã mời cho con mà bố mẹ gửi."
+ },
+ "만 14세 미만은 부모의 동의로만 가입할 수 있습니다": {
+  "en": "Children under 14 can sign up only with a parent's consent",
+  "vi": "Trẻ dưới 14 tuổi chỉ đăng ký được khi có sự đồng ý của bố mẹ"
+ },
+ "만 14세 미만인가요?": {
+  "en": "Under 14?",
+  "vi": "Dưới 14 tuổi?"
+ },
+ "만 14세 이상이며, 이용약관과 개인정보처리방침에 동의합니다": {
+  "en": "I am 14 or older and agree to the Terms and Privacy Policy",
+  "vi": "Tôi từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư"
+ },
+ "만 14세 이상이에요": {
+  "en": "I'm 14 or older",
+  "vi": "Tôi từ 14 tuổi trở lên"
  },
  "매월": {
   "en": "Monthly",
@@ -731,6 +923,10 @@
   "en": "MoneyBook",
   "vi": "MoneyBook"
  },
+ "머니북 초대 코드: %@": {
+  "en": "MoneyBook invite code: %@",
+  "vi": "Mã mời MoneyBook: %@"
+ },
  "머리글 행": {
   "en": "Header Row",
   "vi": "Hàng tiêu đề"
@@ -738,6 +934,10 @@
  "메모": {
   "en": "Note",
   "vi": "Ghi chú"
+ },
+ "메일로 보낸 6자리 코드를 넣어 주세요. 메일의 링크를 눌러도 로그인됩니다.": {
+  "en": "Enter the 6-digit code we emailed you. Tapping the link in the email also signs you in.",
+  "vi": "Nhập mã 6 chữ số đã gửi qua email. Bấm vào liên kết trong email cũng đăng nhập được."
  },
  "메일로 오는 은행 알림도 같은 방법으로 '메일' 자동화에 연결할 수 있습니다. 메일은 보낸 사람을 속이기 쉬우니 문자 자동화를 먼저 쓰세요.": {
   "en": "Bank alerts sent by email can be connected the same way with a 'Mail' automation. Email senders are easy to fake, so prefer the message automation.",
@@ -839,9 +1039,17 @@
   "en": "Add money that goes out every month, like insurance, rent, or phone bills.",
   "vi": "Hãy thêm các khoản chi hàng tháng như bảo hiểm, tiền thuê nhà, cước viễn thông."
  },
+ "복사": {
+  "en": "Copy",
+  "vi": "Sao chép"
+ },
  "복사한 카드 문자 붙여넣기": {
   "en": "Paste a copied card message",
   "vi": "Dán tin nhắn thẻ đã sao chép"
+ },
+ "복사했습니다": {
+  "en": "Copied",
+  "vi": "Đã sao chép"
  },
  "부동산": {
   "en": "Real estate",
@@ -850,6 +1058,18 @@
  "부모님": {
   "en": "Parents",
   "vi": "Bố mẹ"
+ },
+ "부모님(주인·관리자)이 내 개인 계좌와 기록을 볼 수 있어요. 고칠 수는 없어요.": {
+  "en": "Your parents (owner and admins) can see your private accounts and records. They can't edit them.",
+  "vi": "Bố mẹ (chủ sổ và quản trị) có thể xem tài khoản riêng và dữ liệu của bạn. Họ không sửa được."
+ },
+ "부모님과 함께 이용약관과 개인정보처리방침을 읽고 동의합니다": {
+  "en": "I have read and agree to the Terms and Privacy Policy together with my parents",
+  "vi": "Tôi đã cùng bố mẹ đọc và đồng ý với Điều khoản và Chính sách quyền riêng tư"
+ },
+ "부모님이 이 가계부를 볼 수 있어요": {
+  "en": "Your parents can see this book",
+  "vi": "Bố mẹ có thể xem sổ này"
  },
  "부수입": {
   "en": "Side Income",
@@ -983,6 +1203,10 @@
   "en": "Household",
   "vi": "Đồ gia dụng"
  },
+ "서버에서 처리하지 못했습니다": {
+  "en": "The server couldn't complete this",
+  "vi": "Máy chủ không xử lý được"
+ },
  "선물": {
   "en": "Gifts",
   "vi": "Quà tặng"
@@ -1099,6 +1323,10 @@
   "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
   "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +."
  },
+ "아직 서버에 올라가지 않은 변경이 %@건 있습니다. 지금 로그아웃하면 이 변경은 사라집니다.": {
+  "en": "%@ changes haven't been uploaded yet. If you sign out now, they will be lost.",
+  "vi": "Có %@ thay đổi chưa được tải lên. Nếu đăng xuất bây giờ, các thay đổi này sẽ mất."
+ },
  "아직 없습니다.": {
   "en": "None yet.",
   "vi": "Chưa có."
@@ -1147,6 +1375,10 @@
   "en": "Import Excel/CSV File",
   "vi": "Nhập tệp Excel/CSV"
  },
+ "여러 기기에서 같은 가계부를 쓰고 가족과 함께 씁니다": {
+  "en": "Use the same book on all devices and share it with family",
+  "vi": "Dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình"
+ },
  "여러 문자를 한꺼번에 붙여넣기": {
   "en": "Paste many messages at once",
   "vi": "Dán nhiều tin nhắn cùng lúc"
@@ -1154,6 +1386,10 @@
  "연간": {
   "en": "Yearly",
   "vi": "Hàng năm"
+ },
+ "연결됨": {
+  "en": "Connected",
+  "vi": "Đã kết nối"
  },
  "열 매핑": {
   "en": "Column Mapping",
@@ -1234,6 +1470,10 @@
  "오류(제외)": {
   "en": "Error (excluded)",
   "vi": "Lỗi (loại trừ)"
+ },
+ "오프라인 · 연결되면 자동으로 동기화합니다": {
+  "en": "Offline · syncs automatically when connected",
+  "vi": "Ngoại tuyến · tự đồng bộ khi có kết nối"
  },
  "완료": {
   "en": "Done",
@@ -1327,6 +1567,14 @@
   "en": "Bank: %@ %@ %@",
   "vi": "Ngân hàng: %@ %@ %@"
  },
+ "이 가계부에서 나갈까요?": {
+  "en": "Leave this book?",
+  "vi": "Rời khỏi sổ này?"
+ },
+ "이 가계부의 기록이 이 기기에서 사라집니다. 다시 들어오려면 초대 코드가 필요합니다.": {
+  "en": "This book's records disappear from this device. You'll need an invite code to rejoin.",
+  "vi": "Dữ liệu của sổ này sẽ biến mất khỏi thiết bị. Cần mã mời để tham gia lại."
+ },
  "이 계좌를 쓰는 고정 지출도 함께 삭제됩니다.": {
   "en": "Recurring items using this account will also be deleted.",
   "vi": "Các khoản định kỳ dùng tài khoản này cũng sẽ bị xóa."
@@ -1335,6 +1583,14 @@
   "en": "No %@ in this period.",
   "vi": "Không có %@ trong khoảng thời gian này."
  },
+ "이 기기 기록을 지울까요?": {
+  "en": "Delete this device's records?",
+  "vi": "Xóa dữ liệu trên thiết bị này?"
+ },
+ "이 기기에서 계정의 가계부를 지웁니다. 계정에는 그대로 남아 있어 다시 로그인하면 받아옵니다.": {
+  "en": "Your account's books are removed from this device. They stay in your account and come back when you sign in again.",
+  "vi": "Sổ của tài khoản sẽ bị xóa khỏi thiết bị này. Chúng vẫn còn trong tài khoản và sẽ tải lại khi bạn đăng nhập."
+ },
  "이 기기에서 카드 문자를 자동으로 받아 기록하는 기능은 나중에 지원할 예정입니다.": {
   "en": "Automatically recording card text messages on this device will be supported later.",
   "vi": "Tính năng tự động nhận và ghi tin nhắn thẻ trên thiết bị này sẽ được hỗ trợ sau."
@@ -1342,6 +1598,14 @@
  "이 기기에서는 영수증 글자 인식을 아직 지원하지 않습니다. 사진만 첨부했으니 값을 직접 입력하세요.": {
   "en": "Receipt text recognition isn't supported on this device yet. The photo is attached; enter the values yourself.",
   "vi": "Thiết bị này chưa hỗ trợ nhận dạng chữ trên hóa đơn. Ảnh đã được đính kèm, hãy tự nhập các giá trị."
+ },
+ "이 기기의 가계부가 계정에 따로 하나 더 생깁니다. 설정 → 가족과 함께 쓰기에서 가계부를 골라 씁니다.": {
+  "en": "This device's book is added to your account as a separate book. Pick which book to use in Settings → Share with family.",
+  "vi": "Sổ trên thiết bị này được thêm vào tài khoản thành một sổ riêng. Chọn sổ để dùng trong Cài đặt → Dùng chung với gia đình."
+ },
+ "이 기기의 기록": {
+  "en": "Records on this device",
+  "vi": "Dữ liệu trên thiết bị này"
  },
  "이 분류를 삭제합니다.": {
   "en": "This category will be deleted.",
@@ -1355,6 +1619,10 @@
   "en": "Delete the %lld transactions imported by this upload?",
   "vi": "Xóa %lld giao dịch được nhập từ lần tải lên này?"
  },
+ "이 작업은 되돌릴 수 없습니다.": {
+  "en": "This can't be undone.",
+  "vi": "Không thể hoàn tác."
+ },
  "이름": {
   "en": "Name",
   "vi": "Tên"
@@ -1362,6 +1630,18 @@
  "이름 변경": {
   "en": "Rename",
   "vi": "Đổi tên"
+ },
+ "이메일": {
+  "en": "Email",
+  "vi": "Email"
+ },
+ "이메일 주소를 확인해 주세요": {
+  "en": "Check your email address",
+  "vi": "Kiểm tra địa chỉ email"
+ },
+ "이메일로 로그인 코드 받기": {
+  "en": "Email me a sign-in code",
+  "vi": "Gửi mã đăng nhập qua email"
  },
  "이미 같은 거래가 있습니다": {
   "en": "The same transaction already exists",
@@ -1395,6 +1675,10 @@
   "en": "No spending this month",
   "vi": "Tháng này chưa có chi tiêu"
  },
+ "이용약관": {
+  "en": "Terms",
+  "vi": "Điều khoản"
+ },
  "이체": {
   "en": "Transfer",
   "vi": "Chuyển khoản"
@@ -1406,6 +1690,14 @@
  "인식된 글자 (%lld줄)": {
   "en": "Recognized Text (%lld lines)",
   "vi": "Văn bản nhận dạng (%lld dòng)"
+ },
+ "인터넷 연결을 확인해 주세요": {
+  "en": "Check your internet connection",
+  "vi": "Kiểm tra kết nối internet"
+ },
+ "인터넷에 연결되어 있어야 합니다": {
+  "en": "You need to be online",
+  "vi": "Cần kết nối internet"
  },
  "일/월/연도 (03/04 = 4월 3일)": {
   "en": "Day/Month/Year (03/04 = April 3)",
@@ -1447,6 +1739,30 @@
   "en": "Amount received",
   "vi": "Số tiền nhận"
  },
+ "자녀": {
+  "en": "Child",
+  "vi": "Con"
+ },
+ "자녀 초대": {
+  "en": "Invite a child",
+  "vi": "Mời con"
+ },
+ "자녀 초대 코드": {
+  "en": "Child invite code",
+  "vi": "Mã mời cho con"
+ },
+ "자녀 초대 코드가 아닙니다. 부모님께 자녀 초대 코드를 받아 주세요": {
+  "en": "This isn't a child invite code. Ask your parents for a child invite code.",
+  "vi": "Đây không phải mã mời cho con. Hãy xin bố mẹ mã mời cho con."
+ },
+ "자녀가 머니북 로그인 화면에서 '만 14세 미만인가요?'를 누르고 이 코드를 넣습니다. 7일 동안, 한 번 쓸 수 있습니다.": {
+  "en": "On the MoneyBook sign-in screen, your child taps 'Under 14?' and enters this code. It works once, for 7 days.",
+  "vi": "Trên màn hình đăng nhập MoneyBook, con bấm 'Dưới 14 tuổi?' và nhập mã này. Dùng được một lần, trong 7 ngày."
+ },
+ "자녀는 이 코드로 가입해 이 가계부에 들어옵니다. 부모(주인·관리자)는 자녀의 개인 계좌와 기록을 볼 수 있지만 고칠 수는 없고, 자녀 화면에는 부모님이 볼 수 있다고 항상 표시됩니다.": {
+  "en": "Your child signs up with this code and joins this book. Parents (owner and admins) can see the child's private accounts and records but can't edit them, and the child's screen always says that parents can see it.",
+  "vi": "Con đăng ký bằng mã này và tham gia sổ. Bố mẹ (chủ sổ và quản trị) xem được tài khoản riêng và dữ liệu của con nhưng không sửa được, và màn hình của con luôn ghi rõ bố mẹ có thể xem."
+ },
  "자동 (%@)": {
   "en": "Automatic (%@)",
   "vi": "Tự động (%@)"
@@ -1482,6 +1798,18 @@
  "잔액이 %@ 줄어듭니다": {
   "en": "Balance will decrease by %@",
   "vi": "Số dư sẽ giảm %@"
+ },
+ "잠시 뒤에 다시 시도해 주세요": {
+  "en": "Please try again in a moment",
+  "vi": "Vui lòng thử lại sau giây lát"
+ },
+ "잠시만 기다려 주세요": {
+  "en": "One moment, please",
+  "vi": "Vui lòng đợi một chút"
+ },
+ "저는 이 자녀의 법정대리인(부모 등)이며, 자녀의 가입과 개인정보 처리에 동의합니다.": {
+  "en": "I am this child's legal guardian (parent, etc.) and consent to the child's sign-up and the processing of their personal information.",
+  "vi": "Tôi là người giám hộ hợp pháp (bố mẹ, v.v.) của con và đồng ý cho con đăng ký và xử lý thông tin cá nhân của con."
  },
  "저장": {
   "en": "Save",
@@ -1539,6 +1867,10 @@
   "en": "Cleaned Transactions · Cleaned Balance",
   "vi": "Giao dịch đã đối soát · Số dư sau đối soát"
  },
+ "정말 삭제할까요?": {
+  "en": "Really delete?",
+  "vi": "Thật sự xóa?"
+ },
  "종료": {
   "en": "End",
   "vi": "Kết thúc"
@@ -1558,6 +1890,10 @@
  "주거/통신": {
   "en": "Housing/Phone",
   "vi": "Nhà ở/Viễn thông"
+ },
+ "주인": {
+  "en": "Owner",
+  "vi": "Chủ sổ"
  },
  "준비 중": {
   "en": "Coming soon",
@@ -1587,9 +1923,21 @@
   "en": "Data is stored only on this device for now. When family sharing is ready, signed-in devices will sync automatically.",
   "vi": "Hiện dữ liệu chỉ được lưu trên thiết bị này. Khi tính năng dùng chung với gia đình sẵn sàng, các thiết bị đã đăng nhập sẽ tự động đồng bộ."
  },
+ "지금은 이 기기에만 저장됩니다. 로그인하면 지금까지의 기록을 계정에 올립니다.": {
+  "en": "For now everything is saved only on this device. When you sign in, your records so far are uploaded to your account.",
+  "vi": "Hiện dữ liệu chỉ lưu trên thiết bị này. Khi đăng nhập, dữ liệu đến nay sẽ được tải lên tài khoản."
+ },
  "지난 확인: %@까지 %@": {
   "en": "Last reviewed: through %@, %@",
   "vi": "Lần xác nhận trước: đến %@, %@"
+ },
+ "지우고 계정의 가계부 쓰기": {
+  "en": "Delete and use my account's book",
+  "vi": "Xóa và dùng sổ của tài khoản"
+ },
+ "지우기": {
+  "en": "Delete",
+  "vi": "Xóa"
  },
  "지출": {
   "en": "Expense",
@@ -1643,6 +1991,10 @@
   "en": "Difference",
   "vi": "Chênh lệch"
  },
+ "참여": {
+  "en": "Join",
+  "vi": "Tham gia"
+ },
  "체크카드": {
   "en": "Debit card",
   "vi": "Thẻ ghi nợ"
@@ -1650,6 +2002,34 @@
  "초기화": {
   "en": "Reset",
   "vi": "Đặt lại"
+ },
+ "초대": {
+  "en": "Invite",
+  "vi": "Mời"
+ },
+ "초대 코드": {
+  "en": "Invite code",
+  "vi": "Mã mời"
+ },
+ "초대 코드 만들기": {
+  "en": "Create invite code",
+  "vi": "Tạo mã mời"
+ },
+ "초대 코드가 맞지 않거나 기간이 지났습니다": {
+  "en": "The invite code is wrong or has expired",
+  "vi": "Mã mời không đúng hoặc đã hết hạn"
+ },
+ "초대 코드로 참여": {
+  "en": "Join with an invite code",
+  "vi": "Tham gia bằng mã mời"
+ },
+ "초대받은 사람이 들어오려면 가계부 주인이 머니북 Plus를 써야 합니다.": {
+  "en": "To let invited people join, the book's owner needs MoneyBook Plus.",
+  "vi": "Để người được mời tham gia, chủ sổ cần dùng MoneyBook Plus."
+ },
+ "초대받은 사람이 로그인한 뒤 설정 → 가족과 함께 쓰기에서 이 코드를 넣습니다. 7일 동안, 한 번 쓸 수 있습니다.": {
+  "en": "After signing in, the invited person enters this code in Settings → Share with family. It works once, for 7 days.",
+  "vi": "Sau khi đăng nhập, người được mời nhập mã này trong Cài đặt → Dùng chung với gia đình. Dùng được một lần, trong 7 ngày."
  },
  "총자산 (오늘 환율)": {
   "en": "Total Assets (today's rate)",
@@ -1743,6 +2123,10 @@
   "en": "Coffee 4,000",
   "vi": "Cà phê 40.000đ"
  },
+ "코드가 맞지 않거나 시간이 지났습니다": {
+  "en": "The code is wrong or has expired",
+  "vi": "Mã không đúng hoặc đã hết hạn"
+ },
  "클립보드에서 붙여넣기": {
   "en": "Paste from clipboard",
   "vi": "Dán từ bộ nhớ tạm"
@@ -1826,6 +2210,10 @@
  "필수 항목을 지정하세요: %@": {
   "en": "Assign required fields: %@",
   "vi": "Hãy chỉ định các mục bắt buộc: %@"
+ },
+ "필요하면 먼저 엑셀로 내보낸 뒤 지우세요.": {
+  "en": "If you need them, export to Excel first.",
+  "vi": "Nếu cần, hãy xuất ra Excel trước."
  },
  "필터": {
   "en": "Filter",

@@ -158,7 +158,7 @@ class SpreadsheetService {
         await tx.execute(
           'INSERT INTO accounts (id, household_id, group_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
           "VALUES (?, ?, NULL, ?, ?, ?, '0', 'shared', ?, 0, ?, ?, ?)",
-          [id, repo.householdId, account.name, AccountKind.bank.name, account.currency.code, localUserId, nextOrder++, now, now],
+          [id, repo.householdId, account.name, AccountKind.bank.name, account.currency.code, repo.userId, nextOrder++, now, now],
         );
         accounts[key] = id;
       }

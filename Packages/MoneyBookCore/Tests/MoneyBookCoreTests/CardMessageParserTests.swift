@@ -115,6 +115,8 @@ private let today = LocalDay(iso: "2026-12-06")!
         ("4,500 김밥", "김밥", "4500", ""),
         ("주유 5만원", "주유", "50000", "KRW"),
         ("lunch $12.50", "lunch", "12.5", "USD"),
+        ("9,000원 커피 2잔", "커피 2잔", "9000", "KRW"),
+        ("2인 점심 30,000원", "2인 점심", "30000", "KRW"),
     ])
     func parses(input: String, content: String, amount: String, currency: String) throws {
         let result = try #require(QuickEntryParser.parse(input))
@@ -139,5 +141,34 @@ private let today = LocalDay(iso: "2026-12-06")!
         #expect(MessageAccountMatcher.match(MessageDraft(kind: .expense, amount: 1, currency: .krw, issuer: "KB국민카드", cardDigits: "1234"), in: accounts) == kb.id)
         #expect(MessageAccountMatcher.match(MessageDraft(kind: .expense, amount: 1, currency: .vnd), in: accounts) == tcb.id)
         #expect(MessageAccountMatcher.match(MessageDraft(kind: .expense, amount: 1, currency: .krw, issuer: "현대카드"), in: accounts) == nil)
+    }
+
+    @Test func shortIssuerDoesNotMatchUnrelatedAccount() {
+        let cash = MessageAccountMatcher.Candidate(id: UUID(), name: "Cash", currency: .krw)
+        let samsung = MessageAccountMatcher.Candidate(id: UUID(), name: "삼성", currency: .krw, isCard: true)
+        // 'S카드' → 's' 한 글자는 이름 비교에 쓰지 않는다.
+        #expect(MessageAccountMatcher.match(MessageDraft(kind: .expense, amount: 1, currency: .krw, issuer: "S카드"), in: [cash, samsung]) == nil)
+    }
+
+    @Test func cardMessageGoesToCardAccountNotBank() {
+        let bank = MessageAccountMatcher.Candidate(id: UUID(), name: "신한은행", currency: .krw)
+        let card = MessageAccountMatcher.Candidate(id: UUID(), name: "신한 체크", currency: .krw, isCard: true)
+        #expect(MessageAccountMatcher.match(MessageDraft(kind: .expense, amount: 1, currency: .krw, issuer: "신한카드"), in: [bank, card]) == card.id)
+        // 카드 계좌가 없으면 은행 계좌로 보내지 않는다.
+        #expect(MessageAccountMatcher.match(MessageDraft(kind: .expense, amount: 1, currency: .krw, issuer: "신한카드"),
+                                            in: [bank, MessageAccountMatcher.Candidate(id: UUID(), name: "현금", currency: .krw)]) == nil)
+        // 은행 문자는 은행 계좌로.
+        #expect(MessageAccountMatcher.match(MessageDraft(kind: .income, amount: 1, currency: .krw, issuer: "신한은행"), in: [bank, card]) == bank.id)
+    }
+}
+
+@Suite struct VNDIssuerTests {
+    let today = LocalDay(year: 2026, month: 12, day: 6)!
+
+    @Test func shortBankNameNeedsWordBoundary() throws {
+        let draft = try #require(CardMessageParser.parse("Shinhan: TK 1234 -50,000 VND 05/12/26, December statement. ND: grab", today: today))
+        #expect(draft.issuer == "Shinhan")
+        let mb = try #require(CardMessageParser.parse("MB: TK 9876 +1,000,000 VND 05/12/26 ND: luong", today: today))
+        #expect(mb.issuer == "MB")
     }
 }

@@ -36,6 +36,7 @@ struct TransactionsView: View {
     @State private var selectedDay: LocalDay?
     @State private var quickText = ""
     @State private var paste: PasteRequest?
+    @State private var notice: MessageNotice?
 
     var body: some View {
         let calculator = StatisticsCalculator(baseCurrency: ledgers.baseCurrency, rates: rateRecords.table)
@@ -93,7 +94,8 @@ struct TransactionsView: View {
                     tab = .daily
                 }
             case .summary:
-                SummarySections(month: month, items: periodItems, calculator: calculator)
+                SummarySections(month: month, items: periodItems,
+                                budgetItems: items.filter { month.days.contains($0.day) }, calculator: calculator)
             }
         }
         .overlay {
@@ -133,6 +135,39 @@ struct TransactionsView: View {
         .sheet(item: $paste) { request in MessagePasteView(initialText: request.text) }
         .sheet(isPresented: $showFilter) { TransactionFilterView(filter: $filter) }
         .onChange(of: month) { _, _ in selectedDay = nil }
+        .alert(notice?.title ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } }),
+               presenting: notice) { notice in
+            switch notice {
+            case .cancel(let draft, let approval):
+                Button("원래 거래 지우기", role: .destructive) { deleteApproval(approval, for: draft) }
+                Button("수입으로 기록") { prefill = TransactionPrefill(message: draft, accounts: accounts) }
+                Button("취소", role: .cancel) {}
+            case .duplicate(let draft):
+                Button("그래도 추가") { prefill = TransactionPrefill(message: draft, accounts: accounts) }
+                Button("취소", role: .cancel) {}
+            }
+        } message: { notice in
+            Text(notice.message)
+        }
+    }
+
+    /// 카드 문자 한 건: 승인 취소면 원래 승인을 지울지 묻고, 이미 기록한 문자면 알린다. 아니면 입력 화면.
+    private func openMessage(_ draft: MessageDraft) {
+        let day = draft.day ?? LocalDay(Date())
+        let accountID = MessageAccountMatcher.match(draft, in: MessageMatching.candidates(accounts))
+        if MessageMatching.isDuplicate(draft, day: day, accountID: accountID, in: items) {
+            notice = .duplicate(draft)
+        } else if let approval = MessageMatching.approval(for: draft, day: day, accountID: accountID, in: items) {
+            notice = .cancel(draft, approval)
+        } else {
+            prefill = TransactionPrefill(message: draft, accounts: accounts)
+        }
+    }
+
+    private func deleteApproval(_ approval: TransactionItem, for draft: MessageDraft) {
+        context.delete(approval)
+        try? context.save()
+        MessageMatching.rememberCancellation(draft)
     }
 
     /// 달력에서 고른 날, 아니면 보고 있는 달이 이번 달이면 오늘, 아니면 그달 1일.
@@ -155,7 +190,7 @@ struct TransactionsView: View {
         guard !text.isEmpty else { return }
         quickText = ""
         if let message = CardMessageParser.parse(text, today: LocalDay(Date())), CardMessageParser.looksLikeAlert(text) {
-            prefill = TransactionPrefill(message: message, accounts: accounts)
+            openMessage(message)
             return
         }
         var fill = TransactionPrefill(day: defaultDay)
@@ -174,7 +209,7 @@ struct TransactionsView: View {
         let text = Clipboard.string ?? ""
         let drafts = CardMessageParser.parseMany(text, today: LocalDay(Date()))
         if drafts.count == 1, let draft = drafts.first {
-            prefill = TransactionPrefill(message: draft, accounts: accounts)
+            openMessage(draft)
         } else {
             paste = PasteRequest(text: text)
         }
@@ -194,20 +229,44 @@ struct PasteRequest: Identifiable {
     let text: String
 }
 
+/// 카드 문자 한 건을 넣기 전에 묻는 것.
+@MainActor
+enum MessageNotice {
+    /// 승인 취소: 원래 승인 거래를 찾았다.
+    case cancel(MessageDraft, TransactionItem)
+    /// 이미 기록한 문자.
+    case duplicate(MessageDraft)
+
+    var title: String {
+        switch self {
+        case .cancel: String(localized: "승인 취소")
+        case .duplicate: String(localized: "이미 기록된 거래입니다")
+        }
+    }
+
+    var message: String {
+        switch self {
+        case .cancel(_, let approval):
+            String(localized: "원래 승인 거래(\(MessageMatching.describe(approval)))를 지울까요? 지우면 지출과 예산 사용액에서 빠집니다.")
+        case .duplicate(let draft):
+            String(localized: "같은 문자이거나 같은 날·금액·계좌의 거래가 이미 있습니다. \(Money(draft.amount, draft.currency).formatted())")
+        }
+    }
+}
+
 extension TransactionPrefill {
-    /// 카드·은행 문자에서. 승인 취소는 수입으로 넣는다.
+    /// 카드·은행 문자에서. 원래 승인을 못 찾은 승인 취소는 수입으로 넣는다.
+    @MainActor
     init(message: MessageDraft, accounts: [Account]) {
         self.init()
-        kind = message.kind == .expense ? .expense : .income
+        kind = MessageMatching.kind(of: message)
         day = message.day
         amount = message.amount
         currency = message.currency
         let merchant = message.merchant ?? ""
         content = message.kind == .cancel ? String(localized: "취소 · \(merchant)") : merchant
         sourceMessage = message.original
-        accountID = MessageAccountMatcher.match(message, in: accounts.filter { !$0.isHidden }.map {
-            MessageAccountMatcher.Candidate(id: $0.id, name: $0.name, currency: $0.currency)
-        })
+        accountID = MessageAccountMatcher.match(message, in: MessageMatching.candidates(accounts))
     }
 }
 
@@ -298,7 +357,7 @@ struct TransactionRow: View {
     private var subtitle: String {
         let account = item.account?.name ?? String(localized: "계좌 없음")
         if item.kind == .transfer { return "\(account) → \(item.counterAccount?.name ?? "?")" }
-        let category = item.category.map { $0.parent.map { "\($0.name) · " } ?? "" + $0.name } ?? String(localized: "미분류")
+        let category = item.category.map { ($0.parent.map { "\($0.name) · " } ?? "") + $0.name } ?? String(localized: "미분류")
         return "\(category) · \(account)"
     }
 }

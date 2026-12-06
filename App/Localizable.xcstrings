@@ -839,22 +839,6 @@
         }
       }
     },
-    "같은 날·금액·계좌 거래가 이미 있어 뺐습니다": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excluded: same date, amount and account already exists"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã bỏ: đã có giao dịch cùng ngày, số tiền và tài khoản"
-          }
-        }
-      }
-    },
     "같은 날짜에는 직접 입력한 환율이 자동 환율보다 우선합니다. 이후 날짜는 새 고시가 나올 때까지 이 값을 씁니다(최대 14일).": {
       "localizations": {
         "en": {
@@ -867,6 +851,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trong cùng một ngày, tỷ giá nhập thủ công được ưu tiên hơn tỷ giá tự động. Các ngày sau dùng giá trị này cho đến khi có tỷ giá mới (tối đa 14 ngày)."
+          }
+        }
+      }
+    },
+    "같은 문자이거나 같은 날·금액·계좌의 거래가 이미 있습니다. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same message, or a transaction with the same date, amount and account, already exists. %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có tin nhắn giống hệt hoặc giao dịch cùng ngày, số tiền và tài khoản. %@"
+          }
+        }
+      }
+    },
+    "같이 붙여 넣은 승인 취소와 상쇄되어 둘 다 뺐습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offset by a cancellation pasted with it; both excluded"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bù trừ với tin hủy dán cùng lúc; đã bỏ cả hai"
+          }
+        }
+      }
+    },
+    "같이 붙여 넣은 승인과 상쇄되어 둘 다 뺐습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offset by an approval pasted with it; both excluded"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bù trừ với giao dịch duyệt dán cùng lúc; đã bỏ cả hai"
           }
         }
       }
@@ -1267,6 +1299,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vẫn lưu chứ?"
+          }
+        }
+      }
+    },
+    "그래도 추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add anyway"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vẫn thêm"
           }
         }
       }
@@ -2071,22 +2119,6 @@
         }
       }
     },
-    "미분류 포함": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Include uncategorized"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gồm cả chưa phân loại"
-          }
-        }
-      }
-    },
     "받은 문자": {
       "localizations": {
         "en": {
@@ -2275,6 +2307,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chữ do bạn tự nhập, như tên danh mục, sẽ không bị thay đổi."
+          }
+        }
+      }
+    },
+    "분류를 하나도 고르지 않으면 모든 거래를 보여 줍니다. 고른 분류(미분류 포함)의 수입·지출만 남기고, 이체는 뺍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With no category selected, all transactions are shown. Otherwise only income and expenses in the selected categories (including Uncategorized) remain, and transfers are hidden."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không chọn danh mục nào thì hiện mọi giao dịch. Nếu chọn, chỉ giữ thu chi thuộc các danh mục đã chọn (kể cả Chưa phân loại) và ẩn chuyển khoản."
           }
         }
       }
@@ -2695,18 +2743,50 @@
         }
       }
     },
-    "승인 취소 → 수입으로 기록": {
+    "승인 취소": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancelled approval → recorded as income"
+            "value": "Cancelled approval"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hủy giao dịch → ghi là khoản thu"
+            "value": "Hủy giao dịch"
+          }
+        }
+      }
+    },
+    "승인 취소 → 원래 거래(%@)를 지웁니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation → deletes the original transaction (%@)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy giao dịch → xóa giao dịch gốc (%@)"
+          }
+        }
+      }
+    },
+    "승인 취소: 원래 거래(%@)를 지웠습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation: deleted the original transaction (%@)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy giao dịch: đã xóa giao dịch gốc (%@)."
           }
         }
       }
@@ -3175,6 +3255,22 @@
         }
       }
     },
+    "예산은 필터·검색과 상관없이 그달 전체 지출로 계산합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budgets use all of the month's spending, regardless of filters or search."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngân sách tính theo toàn bộ chi tiêu trong tháng, không phụ thuộc bộ lọc hay tìm kiếm."
+          }
+        }
+      }
+    },
     "예산을 넘습니다": {
       "localizations": {
         "en": {
@@ -3331,6 +3427,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tóm tắt · %@"
+          }
+        }
+      }
+    },
+    "원래 거래 지우기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete original"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa giao dịch gốc"
+          }
+        }
+      }
+    },
+    "원래 승인 거래(%@)를 지울까요? 지우면 지출과 예산 사용액에서 빠집니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the original transaction (%@)? It will be removed from spending and budget usage."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa giao dịch gốc (%@)? Giao dịch sẽ bị trừ khỏi chi tiêu và ngân sách đã dùng."
+          }
+        }
+      }
+    },
+    "원래 승인을 찾지 못해 수입으로 기록합니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original approval not found; recorded as income"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy giao dịch gốc; ghi là khoản thu"
           }
         }
       }
@@ -3639,6 +3783,22 @@
         }
       }
     },
+    "이미 기록된 거래입니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already recorded"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giao dịch đã được ghi"
+          }
+        }
+      }
+    },
     "이미 기록된 거래입니다.": {
       "localizations": {
         "en": {
@@ -3651,6 +3811,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giao dịch này đã được ghi."
+          }
+        }
+      }
+    },
+    "이미 기록했거나 같이 붙여 넣은 문자와 같아 뺐습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluded: already recorded or same as another pasted message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bỏ: đã ghi trước đó hoặc trùng với tin nhắn dán cùng lúc"
           }
         }
       }

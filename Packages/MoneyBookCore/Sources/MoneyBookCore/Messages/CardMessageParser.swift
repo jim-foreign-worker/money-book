@@ -227,7 +227,7 @@ public enum CardMessageParser {
         }
         var issuer: String?
         for bank in ["Techcombank", "Vietcombank", "VCB", "TCB", "BIDV", "VPBank", "MB", "ACB", "TPBank", "Sacombank", "Shinhan", "Woori"]
-        where flat.localizedCaseInsensitiveContains(bank) {
+        where flat.range(of: "\\b\(bank)\\b", options: [.regularExpression, .caseInsensitive]) != nil {
             issuer = bank; break
         }
         let account = flat.firstMatch(of: /(?:TK|Tai khoan|Tài khoản)\s*(?<acc>[\dxX*]{4,})/)
@@ -248,7 +248,10 @@ public enum QuickEntryParser {
     public static func parse(_ text: String) -> Result? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let pattern = /(?<pre>[₩$€]|US\$)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*(?<unit>원|만원|천원|đ|VND|vnd|달러|원정)?/
-        guard let match = trimmed.matches(of: pattern).last(where: { !$0.output.num.isEmpty }) else { return nil }
+        // 원·đ·$ 같은 단위가 붙은 숫자를 먼저("9,000원 커피 2잔" → 9,000), 없으면 마지막 숫자.
+        let matches = trimmed.matches(of: pattern).filter { !$0.output.num.isEmpty }
+        guard let match = matches.last(where: { $0.output.unit != nil || $0.output.pre != nil }) ?? matches.last
+        else { return nil }
         var number = String(match.output.num)
         let unit = match.output.unit.map(String.init)
         let prefix = match.output.pre.map(String.init)
@@ -277,17 +280,27 @@ public enum QuickEntryParser {
 }
 
 /// 문자의 보낸 곳·끝자리로 계좌를 고른다. 계좌 이름에 카드사 이름이나 끝자리 숫자가 들어 있으면 맞는 것으로 본다.
+/// 카드 문자는 카드 계좌(종류가 카드이거나 이름에 '카드')에서만, 은행 문자는 카드가 아닌 계좌에서만 이름으로 찾는다
+/// ('신한카드' 문자가 '신한은행' 계좌로 가지 않게).
 public enum MessageAccountMatcher {
     public struct Candidate: Sendable {
         public var id: UUID
         public var name: String
         public var currency: CurrencyCode
-        public init(id: UUID, name: String, currency: CurrencyCode) {
+        /// 계좌 종류가 신용·체크카드인지.
+        public var isCard: Bool
+        public init(id: UUID, name: String, currency: CurrencyCode, isCard: Bool = false) {
             self.id = id
             self.name = name
             self.currency = currency
+            self.isCard = isCard
         }
+
+        var looksLikeCard: Bool { isCard || name.contains("카드") || name.localizedCaseInsensitiveContains("card") }
     }
+
+    /// 이름 비교에 쓰는 보낸 곳 핵심어의 최소 길이. 'S카드' → 's' 같은 한 글자는 아무 계좌에나 걸린다.
+    static let minimumIssuerLength = 2
 
     public static func match(_ draft: MessageDraft, in accounts: [Candidate]) -> UUID? {
         let sameCurrency = accounts.filter { $0.currency == draft.currency }
@@ -295,8 +308,12 @@ public enum MessageAccountMatcher {
         if let digits = draft.cardDigits, digits.count >= 3,
            let hit = sameCurrency.first(where: { $0.name.contains(digits) }) { return hit.id }
         if let issuer = draft.issuer {
+            let isCardIssuer = issuer.contains("카드") || issuer.localizedCaseInsensitiveContains("card")
+            let isBankIssuer = issuer.contains("은행") || issuer.contains("뱅크")
+            let pool = sameCurrency.filter { isCardIssuer ? $0.looksLikeCard : isBankIssuer ? !$0.looksLikeCard : true }
             let core = key(issuer).replacingOccurrences(of: "카드", with: "").replacingOccurrences(of: "은행", with: "")
-            if !core.isEmpty, let hit = sameCurrency.first(where: { key($0.name).contains(core) }) { return hit.id }
+                .replacingOccurrences(of: "뱅크", with: "")
+            if core.count >= minimumIssuerLength, let hit = pool.first(where: { key($0.name).contains(core) }) { return hit.id }
         }
         return sameCurrency.count == 1 ? sameCurrency.first?.id : nil
     }

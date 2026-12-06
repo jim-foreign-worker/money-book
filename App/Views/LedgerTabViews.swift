@@ -149,14 +149,17 @@ struct MonthlySection: View {
 /// 이번 달 지출을 계좌 종류별로(현금·은행 / 카드 / 체크카드), 그리고 예산 진행 상황.
 struct SummarySections: View {
     let month: YearMonth
+    /// 필터·검색을 거친 그달 거래(계좌 종류별 지출).
     let items: [TransactionItem]
+    /// 필터·검색과 무관한 그달 전체 거래(예산). 저장할 때의 예산 경고와 같은 기준이다.
+    let budgetItems: [TransactionItem]
     let calculator: StatisticsCalculator
     @Query private var budgets: [Budget]
     @Query(sort: \CategoryItem.sortOrder) private var categories: [CategoryItem]
 
     var body: some View {
         let base = calculator.baseCurrency
-        let summary = calculator.summarize(items.compactMap(\.record), in: month.days)
+        let summary = calculator.summarize(budgetItems.compactMap(\.record), in: month.days)
         Section {
             ForEach(spendingByGroup, id: \.name) { row in
                 LabeledContent(row.name) { AmountText(money: Money(row.amount, base)) }
@@ -182,6 +185,10 @@ struct SummarySections: View {
             NavigationLink { BudgetView() } label: { Label("예산 설정", systemImage: "slider.horizontal.3") }
         } header: {
             Label("예산", systemImage: "chart.bar.doc.horizontal")
+        } footer: {
+            if budgets.amount(for: month, category: nil) != nil {
+                Text("예산은 필터·검색과 상관없이 그달 전체 지출로 계산합니다.")
+            }
         }
     }
 

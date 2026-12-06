@@ -42,18 +42,32 @@ enum MessageRecorder {
         }
         let accounts = ((try? context.fetch(FetchDescriptor<Account>(sortBy: [SortDescriptor(\.sortOrder)]))) ?? [])
             .filter { !$0.isHidden }
-        let candidates = accounts.map { MessageAccountMatcher.Candidate(id: $0.id, name: $0.name, currency: $0.currency) }
-        let matchedID = MessageAccountMatcher.match(draft, in: candidates)
+        let matchedID = MessageAccountMatcher.match(draft, in: MessageMatching.candidates(accounts))
+        let day = draft.day ?? today
+        // Predicate 안에서는 바깥 값의 계산 속성(day.dayNumber)을 쓰지 않고 상수로 빼 둔다.
+        let low = day.dayNumber - MessageMatching.cancellationLookbackDays
+        let high = day.dayNumber
+        let nearby = (try? context.fetch(FetchDescriptor<TransactionItem>(
+            predicate: #Predicate { $0.dayNumber >= low && $0.dayNumber <= high }))) ?? []
+
+        // 승인 취소: 원래 승인 거래를 찾으면 그 거래를 지운다(수입으로 따로 넣지 않는다).
+        if draft.kind == .cancel, !MessageMatching.isDuplicate(draft, day: day, accountID: matchedID, in: nearby),
+           let approval = MessageMatching.approval(for: draft, day: day, accountID: matchedID, in: nearby) {
+            let description = MessageMatching.describe(approval)
+            context.delete(approval)
+            try? context.save()
+            MessageMatching.rememberCancellation(draft)
+            return String(localized: "승인 취소: 원래 거래(\(description))를 지웠습니다.")
+        }
+
         // 못 고르면 같은 통화의 첫 계좌.
         guard let account = accounts.first(where: { $0.id == matchedID }) ?? accounts.first(where: { $0.currency == draft.currency })
         else {
             return String(localized: "\(draft.currency.rawValue) 계좌가 없어 기록하지 못했습니다.")
         }
-        let day = draft.day ?? today
-        let duplicate = ((try? context.fetch(FetchDescriptor<TransactionItem>(
-            predicate: #Predicate { $0.dayNumber == day.dayNumber }))) ?? [])
-            .contains { $0.amount == draft.amount && $0.account?.id == account.id }
-        if duplicate { return String(localized: "이미 기록된 거래입니다.") }
+        if MessageMatching.isDuplicate(draft, day: day, accountID: account.id, in: nearby) {
+            return String(localized: "이미 기록된 거래입니다.")
+        }
 
         let prefill = TransactionPrefill(message: draft, accounts: accounts)
         let item = TransactionItem(day: day, kind: prefill.kind, amount: draft.amount, account: account)

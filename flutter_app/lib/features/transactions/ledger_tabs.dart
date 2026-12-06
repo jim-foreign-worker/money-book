@@ -258,7 +258,8 @@ class CalendarSection extends StatelessWidget {
                 if (day == null) return const SizedBox(height: 64);
                 final t = totals[day.dayNumber];
                 final isSelected = day == selectedDay;
-                const style = TextStyle(fontSize: 10, fontFeatures: [FontFeature.tabularFigures()]);
+                // 수입·지출·합계 세 줄이 64px 칸에 들어가도록 줄 높이를 고정한다(기본 줄 높이면 2px 넘친다).
+                const style = TextStyle(fontSize: 10, height: 1.2, fontFeatures: [FontFeature.tabularFigures()]);
                 Widget amount(Decimal value, Color? color) => FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerRight,
@@ -277,6 +278,7 @@ class CalendarSection extends StatelessWidget {
                       Text('${day.day}',
                           style: TextStyle(
                             fontSize: 12,
+                            height: 1.2,
                             fontWeight: day == today ? FontWeight.bold : FontWeight.normal,
                             color: weekdayColor(col),
                           )),

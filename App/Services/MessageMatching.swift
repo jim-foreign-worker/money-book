@@ -29,6 +29,7 @@ enum MessageMatching {
         let kind = kind(of: draft)
         return items.contains { item in
             if !original.isEmpty && normalize(item.sourceMessage) == original { return true }
+            if !original.isEmpty && normalize(item.pendingCancelMessage) == original { return true }
             guard let accountID else { return false }
             return item.dayNumber == day.dayNumber && item.amount == draft.amount && item.kind == kind
                 && item.account?.id == accountID
@@ -47,6 +48,7 @@ enum MessageMatching {
         let matches = items.filter { item in
             item.kind == .expense && item.amount == draft.amount && item.currency == draft.currency
                 && item.dayNumber <= day.dayNumber && item.dayNumber >= low && !excluding.contains(item.id)
+                && item.pendingCancelMessage.isEmpty
                 && (accountID.map { item.account?.id == $0 } ?? sameMerchant(item))
         }
         return matches.max { a, b in
@@ -67,13 +69,29 @@ enum MessageMatching {
 
     /// 승인 취소로 원래 거래를 지웠다는 기록. 같은 취소 문자가 다시 와도 수입으로 넣지 않게 한다.
     /// (이 기기의 단축어·붙여넣기만 대상이라 iCloud로 동기화하지 않는다. 최근 200건만 남긴다.)
-    static func rememberCancellation(_ draft: MessageDraft) {
-        let original = normalize(draft.original)
+    static func rememberCancellation(_ draft: MessageDraft) { rememberCancellation(text: draft.original) }
+
+    static func rememberCancellation(text: String) {
+        let original = normalize(text)
         guard !original.isEmpty else { return }
         var list = UserDefaults.standard.stringArray(forKey: cancellationsKey) ?? []
         list.removeAll { $0 == original }
         list.append(original)
         UserDefaults.standard.set(Array(list.suffix(200)), forKey: cancellationsKey)
+    }
+
+    /// 확인 대기 중인 승인 취소를 받아들여 원래 거래를 지운다.
+    static func confirmPendingCancellation(_ item: TransactionItem, context: ModelContext) {
+        rememberCancellation(text: item.pendingCancelMessage)
+        context.delete(item)
+        try? context.save()
+    }
+
+    /// 확인 대기 중인 승인 취소를 무시한다(거래는 그대로, 같은 문자가 다시 와도 다시 묻지 않는다).
+    static func dismissPendingCancellation(_ item: TransactionItem, context: ModelContext) {
+        rememberCancellation(text: item.pendingCancelMessage)
+        item.pendingCancelMessage = ""
+        try? context.save()
     }
 
     /// "12월 5일 · 김밥천국 ₩8,500"

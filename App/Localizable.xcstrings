@@ -471,18 +471,18 @@
         }
       }
     },
-    "'메시지' 선택 → '메시지 내용 포함'에 \"승인\" (베트남 은행이면 \"VND\") 입력, 보낸 사람은 카드사 번호로 지정해도 됩니다": {
+    "'메시지' 선택 → '보낸 사람'에 카드사·은행 번호를 꼭 지정하고, '메시지 내용 포함'에 \"승인\" (베트남 은행이면 \"VND\") 입력": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose 'Message' → enter \"승인\" (or \"VND\" for Vietnamese banks) in 'Message Contains'; you can also set the sender to your card company's number"
+            "value": "Choose 'Message' → be sure to set 'Sender' to your card company's or bank's number, and enter \"승인\" (or \"VND\" for Vietnamese banks) in 'Message Contains'"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chọn 'Tin nhắn' → nhập \"VND\" (ngân hàng Việt Nam) hoặc \"승인\" vào 'Tin nhắn chứa'; có thể đặt người gửi là số của ngân hàng"
+            "value": "Chọn 'Tin nhắn' → nhất định đặt 'Người gửi' là số của ngân hàng/công ty thẻ, và nhập \"VND\" (ngân hàng Việt Nam) hoặc \"승인\" vào 'Tin nhắn chứa'"
           }
         }
       }
@@ -1559,6 +1559,22 @@
         }
       }
     },
+    "내가 쓴 카드의 실제 취소 문자인지 확인하세요. 모르는 번호에서 온 문자라면 '무시'를 누르세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that this is a real cancellation message for your card. If it came from a number you don't know, tap 'Ignore'."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy kiểm tra đây có đúng là tin hủy thật của thẻ bạn không. Nếu đến từ số lạ, hãy nhấn 'Bỏ qua'."
+          }
+        }
+      }
+    },
     "내용 (예: 실손보험료)": {
       "localizations": {
         "en": {
@@ -1667,6 +1683,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phím tắt → Tự động hóa → Tự động hóa mới"
+          }
+        }
+      }
+    },
+    "단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation messages received by Shortcuts. The original transaction is deleted only after you confirm."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin hủy giao dịch nhận qua Phím tắt. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận."
           }
         }
       }
@@ -1911,18 +1943,18 @@
         }
       }
     },
-    "메일로 오는 은행 알림도 같은 방법으로 '메일' 자동화에 연결할 수 있습니다.": {
+    "메일로 오는 은행 알림도 같은 방법으로 '메일' 자동화에 연결할 수 있습니다. 메일은 보낸 사람을 속이기 쉬우니 문자 자동화를 먼저 쓰세요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bank alerts sent by email can be connected the same way with a 'Mail' automation."
+            "value": "Bank alerts sent by email can be connected the same way with a 'Mail' automation. Email senders are easy to fake, so prefer the message automation."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thông báo ngân hàng qua email cũng có thể kết nối tương tự bằng tự động hóa 'Mail'."
+            "value": "Thông báo ngân hàng qua email cũng có thể kết nối tương tự bằng tự động hóa 'Mail'. Người gửi email dễ bị giả mạo, nên ưu tiên tự động hóa tin nhắn."
           }
         }
       }
@@ -2007,6 +2039,22 @@
         }
       }
     },
+    "무시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignore"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ qua"
+          }
+        }
+      }
+    },
     "문자": {
       "localizations": {
         "en": {
@@ -2067,6 +2115,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giao dịch ghi bằng cách dán tin nhắn hoặc tự động hóa Phím tắt sẽ giữ nguyên văn tại đây."
+          }
+        }
+      }
+    },
+    "문자는 누구나 보낼 수 있습니다. 보낸 사람을 지정하지 않으면 다른 사람이 보낸 가짜 문자도 기록됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone can send a text message. If you don't set the sender, fake messages from others will be recorded too."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai cũng có thể gửi tin nhắn. Nếu không đặt người gửi, tin nhắn giả từ người khác cũng sẽ được ghi."
           }
         }
       }
@@ -2147,6 +2211,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có tin nhắn nào"
+          }
+        }
+      }
+    },
+    "받은 승인 취소 문자": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation message received"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin hủy giao dịch đã nhận"
           }
         }
       }
@@ -2775,6 +2855,38 @@
         }
       }
     },
+    "승인 취소 문자는 바로 지우지 않고 '확인할 승인 취소'로 모아 둡니다. 거래 화면에서 확인해야 원래 거래를 지웁니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation messages don't delete anything right away; they wait in 'Cancellations to review'. The original transaction is deleted only after you confirm on the transactions screen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin hủy không xóa ngay mà được gom vào 'Hủy giao dịch cần xác nhận'. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận ở màn hình giao dịch."
+          }
+        }
+      }
+    },
+    "승인 취소 문자를 받았습니다. 원래 거래(%@)는 머니북에서 확인하면 지웁니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation received. The original transaction (%@) will be deleted after you confirm in MoneyBook."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã nhận tin hủy. Giao dịch gốc (%@) sẽ bị xóa sau khi bạn xác nhận trong MoneyBook."
+          }
+        }
+      }
+    },
     "승인 취소: 원래 거래(%@)를 지웠습니다.": {
       "localizations": {
         "en": {
@@ -2899,6 +3011,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có."
+          }
+        }
+      }
+    },
+    "안전하게 쓰기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using it safely"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng an toàn"
           }
         }
       }
@@ -3431,6 +3559,22 @@
         }
       }
     },
+    "원래 거래": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original transaction"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giao dịch gốc"
+          }
+        }
+      }
+    },
     "원래 거래 지우기": {
       "localizations": {
         "en": {
@@ -3827,6 +3971,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã bỏ: đã ghi trước đó hoặc trùng với tin nhắn dán cùng lúc"
+          }
+        }
+      }
+    },
+    "이미 받은 승인 취소 문자입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This cancellation message was already received."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin hủy này đã được nhận trước đó."
           }
         }
       }
@@ -5299,6 +5459,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cần xem lại"
+          }
+        }
+      }
+    },
+    "확인할 승인 취소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellations to review"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy giao dịch cần xác nhận"
+          }
+        }
+      }
+    },
+    "확인할 승인 취소 %lld건": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cancellations to review"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hủy giao dịch cần xác nhận"
+          }
+        }
+      }
+    },
+    "확인할 승인 취소가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cancellations to review"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có hủy giao dịch cần xác nhận"
           }
         }
       }

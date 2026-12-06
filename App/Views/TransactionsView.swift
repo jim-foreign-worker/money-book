@@ -24,6 +24,8 @@ struct TransactionsView: View {
     @Query private var ledgers: [Ledger]
     @Query private var rateRecords: [ExchangeRateRecord]
     @Query(sort: \Account.sortOrder) private var accounts: [Account]
+    @Query(filter: #Predicate<TransactionItem> { $0.pendingCancelMessage != "" })
+    private var pendingCancels: [TransactionItem]
 
     @AppStorage("ledgerTab") private var tab: LedgerTab = .daily
     @State private var month = LocalDay(Date()).yearMonth
@@ -37,6 +39,7 @@ struct TransactionsView: View {
     @State private var quickText = ""
     @State private var paste: PasteRequest?
     @State private var notice: MessageNotice?
+    @State private var showPendingCancels = false
 
     var body: some View {
         let calculator = StatisticsCalculator(baseCurrency: ledgers.baseCurrency, rates: rateRecords.table)
@@ -48,6 +51,16 @@ struct TransactionsView: View {
         let summary = calculator.summarize(periodItems.compactMap(\.record), in: range)
 
         List {
+            if !pendingCancels.isEmpty {
+                Section {
+                    Button { showPendingCancels = true } label: {
+                        Label("확인할 승인 취소 \(pendingCancels.count)건", systemImage: "exclamationmark.bubble")
+                            .foregroundStyle(.orange)
+                    }
+                } footer: {
+                    Text("단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.")
+                }
+            }
             Section {
                 Picker("보기", selection: $tab) {
                     ForEach(LedgerTab.allCases) { Text($0.title).tag($0) }
@@ -134,6 +147,7 @@ struct TransactionsView: View {
         .sheet(item: $receiptScan) { scan in TransactionEditorView(item: nil, scan: scan) }
         .sheet(item: $paste) { request in MessagePasteView(initialText: request.text) }
         .sheet(isPresented: $showFilter) { TransactionFilterView(filter: $filter) }
+        .sheet(isPresented: $showPendingCancels) { PendingCancellationsView() }
         .onChange(of: month) { _, _ in selectedDay = nil }
         .alert(notice?.title ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } }),
                presenting: notice) { notice in
@@ -323,6 +337,10 @@ struct TransactionRow: View {
                     if !item.sourceMessage.isEmpty {
                         Image(systemName: "message").font(.caption2).foregroundStyle(.secondary)
                             .accessibilityLabel("문자로 기록")
+                    }
+                    if !item.pendingCancelMessage.isEmpty {
+                        Image(systemName: "exclamationmark.bubble").font(.caption2).foregroundStyle(.orange)
+                            .accessibilityLabel("확인할 승인 취소")
                     }
                     if photoCount > 1 {
                         Label("\(photoCount)", systemImage: "photo").labelStyle(.titleAndIcon)

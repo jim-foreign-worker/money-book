@@ -50,14 +50,16 @@ enum MessageRecorder {
         let nearby = (try? context.fetch(FetchDescriptor<TransactionItem>(
             predicate: #Predicate { $0.dayNumber >= low && $0.dayNumber <= high }))) ?? []
 
-        // 승인 취소: 원래 승인 거래를 찾으면 그 거래를 지운다(수입으로 따로 넣지 않는다).
+        // 승인 취소: 원래 승인 거래를 찾으면 '확인 대기'로 표시만 한다. 문자는 누구나 보낼 수 있으므로
+        // 받은 문자만으로 실제 기록을 지우지 않고, 사용자가 앱에서 확인해야 지운다.
         if draft.kind == .cancel, !MessageMatching.isDuplicate(draft, day: day, accountID: matchedID, in: nearby),
            let approval = MessageMatching.approval(for: draft, day: day, accountID: matchedID, in: nearby) {
-            let description = MessageMatching.describe(approval)
-            context.delete(approval)
+            approval.pendingCancelMessage = draft.original
             try? context.save()
-            MessageMatching.rememberCancellation(draft)
-            return String(localized: "승인 취소: 원래 거래(\(description))를 지웠습니다.")
+            return String(localized: "승인 취소 문자를 받았습니다. 원래 거래(\(MessageMatching.describe(approval)))는 머니북에서 확인하면 지웁니다.")
+        }
+        if draft.kind == .cancel, MessageMatching.isDuplicate(draft, day: day, accountID: matchedID, in: nearby) {
+            return String(localized: "이미 받은 승인 취소 문자입니다.")
         }
 
         // 못 고르면 같은 통화의 첫 계좌.

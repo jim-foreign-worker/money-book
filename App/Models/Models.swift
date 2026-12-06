@@ -191,6 +191,9 @@ final class TransactionItem {
     var recurringKey: String = ""
     /// 카드·은행 문자로 기록했으면 그 원문(나중에 iPhone·Mac에서 다시 확인).
     var sourceMessage: String = ""
+    /// 단축어 자동화로 받은 승인 취소 문자. 비어 있지 않으면 '확인 대기' 상태이고,
+    /// 사용자가 앱에서 확인해야 이 거래를 지운다(받은 문자만으로 실제 기록을 지우지 않는다).
+    var pendingCancelMessage: String = ""
     @Relationship(deleteRule: .cascade, inverse: \Attachment.transaction)
     var attachments: [Attachment]? = []
 

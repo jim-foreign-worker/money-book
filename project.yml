@@ -1,0 +1,50 @@
+name: MoneyBook
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+packages:
+  MoneyBookCore:
+    path: Packages/MoneyBookCore
+targets:
+  MoneyBook:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - App
+    dependencies:
+      - package: MoneyBookCore
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: 머니북
+        CFBundleDevelopmentRegion: ko
+        LSApplicationCategoryType: public.app-category.finance
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIBackgroundModes: [remote-notification]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.openxmlformats.spreadsheetml.sheet
+            UTTypeDescription: Excel Workbook
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [xlsx]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.moneybook
+        CODE_SIGN_STYLE: Automatic
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/MoneyBook-macOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Config/MoneyBook-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Config/MoneyBook-iOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        SUPPORTS_MACCATALYST: NO
+        TARGETED_DEVICE_FAMILY: "1,2"

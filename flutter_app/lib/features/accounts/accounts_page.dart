@@ -263,7 +263,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             AmountText(Money(balance, account.currency), kind: balance < Decimal.zero ? TransactionKind.expense : null),
             IconButton(
-              icon: const Icon(Icons.exposure_outlined),
+              icon: const Icon(Icons.edit_square),
               tooltip: tr(context, '잔액 수정'),
               onPressed: () => BalanceAdjustPage.show(context, account, balance),
             ),
@@ -280,7 +280,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
       context: context,
       position: RelativeRect.fromRect(position & const Size(1, 1), Offset.zero & overlay.size),
       items: [
-        PopupMenuItem(value: 'adjust', child: ListTile(leading: const Icon(Icons.exposure_outlined), title: Text(tr(context, '잔액 수정')))),
+        PopupMenuItem(value: 'adjust', child: ListTile(leading: const Icon(Icons.edit_square), title: Text(tr(context, '잔액 수정')))),
         PopupMenuItem(value: 'edit', child: ListTile(leading: const Icon(Icons.edit_outlined), title: Text(tr(context, '계좌 수정')))),
       ],
     );

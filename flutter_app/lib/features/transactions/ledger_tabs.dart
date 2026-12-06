@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/app_settings.dart';
 import '../../core/currency_code.dart';
 import '../../core/ledger/budget_check.dart';
 import '../../core/ledger/statistics.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
 import '../../core/records.dart';
+import '../../core/week_start.dart';
 import '../../data/ledger_snapshot.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
@@ -230,8 +232,8 @@ class TransactionRow extends ConsumerWidget {
 
 // ───────── 달력 ─────────
 
-/// 한 달 달력. 칸마다 수입(파랑)·지출(빨강)·합계(둘 다 있을 때). 일요일 시작.
-class CalendarSection extends StatelessWidget {
+/// 한 달 달력. 칸마다 수입(파랑)·지출(빨강)·합계(둘 다 있을 때). 주 시작 요일은 설정(기본: 기기 지역)을 따른다.
+class CalendarSection extends ConsumerWidget {
   const CalendarSection({super.key, required this.month, required this.items, required this.snap, required this.selectedDay, required this.onSelect});
 
   final YearMonth month;
@@ -241,23 +243,30 @@ class CalendarSection extends StatelessWidget {
   final ValueChanged<LocalDay?> onSelect;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final totals = DayTotals.make(items, snap);
     final base = snap.baseCurrency;
-    // 일요일 시작: weekday 7(일) → 0칸.
-    final leading = month.firstDay.weekday % 7;
+    final firstWeekday = ref.watch(firstWeekdayProvider);
+    final leading = leadingBlankDays(firstDayWeekday: month.firstDay.weekday, firstWeekday: firstWeekday);
     final days = month.days;
     final cells = <LocalDay?>[...List.filled(leading, null), ...days];
     while (cells.length % 7 != 0) {
       cells.add(null);
     }
     final symbols = DateFormat.EEEEE(localeOf(context));
-    // 2023-01-01 은 일요일.
-    final weekdayNames = [for (var i = 0; i < 7; i++) symbols.format(DateTime(2023, 1, 1 + i))];
+    // 2023-01-02 는 월요일(weekday 1). 칸마다 그 칸의 요일 이름.
+    final weekdayNames = [
+      for (var i = 0; i < 7; i++) symbols.format(DateTime(2023, 1, 1 + weekdayOfColumn(i, firstWeekday))),
+    ];
     final today = LocalDay.today();
     final border = Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5);
 
-    Color? weekdayColor(int index) => index == 0 ? Colors.red : (index == 6 ? Colors.blue : null);
+    // 일요일 빨강, 토요일 파랑 — 어느 칸에 오든 요일을 따른다.
+    Color? weekdayColor(int column) => switch (weekdayOfColumn(column, firstWeekday)) {
+          DateTime.sunday => Colors.red,
+          DateTime.saturday => Colors.blue,
+          _ => null,
+        };
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),

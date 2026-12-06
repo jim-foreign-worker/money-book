@@ -647,6 +647,10 @@
   "en": "Calendar",
   "vi": "Lịch"
  },
+ "달력 시작 요일": {
+  "en": "First day of the week",
+  "vi": "Ngày bắt đầu tuần"
+ },
  "대분류": {
   "en": "Category",
   "vi": "Danh mục"
@@ -1243,6 +1247,10 @@
   "en": "By Month",
   "vi": "Theo tháng"
  },
+ "월요일": {
+  "en": "Monday",
+  "vi": "Thứ Hai"
+ },
  "월평균 수입": {
   "en": "Avg. Monthly Income",
   "vi": "Thu nhập TB hàng tháng"
@@ -1363,6 +1371,10 @@
   "en": "Day/Month/Year (03/04 = April 3)",
   "vi": "Ngày/Tháng/Năm (03/04 = 3 tháng 4)"
  },
+ "일요일": {
+  "en": "Sunday",
+  "vi": "Chủ nhật"
+ },
  "일일": {
   "en": "Daily",
   "vi": "Hằng ngày"
@@ -1395,6 +1407,10 @@
   "en": "Amount received",
   "vi": "Số tiền nhận"
  },
+ "자동 (%@)": {
+  "en": "Automatic (%@)",
+  "vi": "Tự động (%@)"
+ },
  "자동 인식으로 되돌리기": {
   "en": "Revert to Auto-Detect",
   "vi": "Quay lại tự nhận diện"
@@ -1402,6 +1418,10 @@
  "자동 입력이 어려우면 문자를 복사한 뒤 거래 화면 아래 붙여넣기 버튼을 누르세요. 여러 건은 '모아서 붙여넣기'로 한 번에 넣을 수 있습니다.": {
   "en": "If automation isn't an option, copy the message and tap the paste button at the bottom of the transactions screen. Use 'Bulk paste' for several at once.",
   "vi": "Nếu không dùng tự động hóa được, hãy sao chép tin nhắn rồi nhấn nút dán ở cuối màn hình giao dịch. Dùng 'Dán nhiều tin' để nhập nhiều tin cùng lúc."
+ },
+ "자동은 기기의 지역 설정을 따릅니다. 한국·미국은 일요일, 베트남·영국은 월요일부터 시작합니다.": {
+  "en": "Automatic follows your device's region: Sunday in Korea and the US, Monday in Vietnam and the UK.",
+  "vi": "Tự động theo khu vực của thiết bị: Hàn Quốc, Mỹ bắt đầu từ Chủ nhật; Việt Nam, Anh bắt đầu từ thứ Hai."
  },
  "자산": {
   "en": "Assets",
@@ -1686,6 +1706,10 @@
  "태그(쉼표로 구분)": {
   "en": "Tags (comma-separated)",
   "vi": "Thẻ (phân cách bằng dấu phẩy)"
+ },
+ "토요일": {
+  "en": "Saturday",
+  "vi": "Thứ Bảy"
  },
  "통계": {
   "en": "Statistics",

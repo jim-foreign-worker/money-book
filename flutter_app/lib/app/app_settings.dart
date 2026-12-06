@@ -1,6 +1,10 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/week_start.dart';
 
 /// 앱 안 언어 설정. Swift AppLanguage 대응. Flutter 는 다시 시작하지 않고 바로 바뀐다.
 enum AppLanguage {
@@ -45,3 +49,51 @@ Future<AppLanguage> loadLanguage() async {
   final prefs = await SharedPreferences.getInstance();
   return AppLanguage.fromName(prefs.getString(AppLanguage.storageKey));
 }
+
+/// 달력의 주 시작 요일 설정. auto 는 기기의 지역을 따른다(한국·미국 일요일, 베트남·영국 월요일 …).
+enum WeekStart {
+  auto,
+  sunday,
+  monday;
+
+  static const storageKey = 'weekStart';
+
+  static WeekStart fromName(String? name) =>
+      WeekStart.values.firstWhere((w) => w.name == name, orElse: () => WeekStart.auto);
+}
+
+final initialWeekStartProvider = Provider<WeekStart>((ref) => WeekStart.auto);
+
+class WeekStartNotifier extends Notifier<WeekStart> {
+  @override
+  WeekStart build() => ref.watch(initialWeekStartProvider);
+
+  Future<void> set(WeekStart value) async {
+    state = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(WeekStart.storageKey, value.name);
+  }
+}
+
+final weekStartProvider = NotifierProvider<WeekStartNotifier, WeekStart>(WeekStartNotifier.new);
+
+Future<WeekStart> loadWeekStart() async {
+  final prefs = await SharedPreferences.getInstance();
+  return WeekStart.fromName(prefs.getString(WeekStart.storageKey));
+}
+
+/// 기기의 지역. 앱 언어를 바꿔도 지역은 기기 설정을 따른다. 테스트에서 바꿀 수 있게 provider 로 둔다.
+final deviceLocaleProvider = Provider<Locale>((ref) => PlatformDispatcher.instance.locale);
+
+/// 달력이 실제로 쓰는 주 시작 요일 (DateTime.weekday: 7 = 일요일, 1 = 월요일, 6 = 토요일).
+final firstWeekdayProvider = Provider<int>((ref) {
+  switch (ref.watch(weekStartProvider)) {
+    case WeekStart.sunday:
+      return DateTime.sunday;
+    case WeekStart.monday:
+      return DateTime.monday;
+    case WeekStart.auto:
+      final device = ref.watch(deviceLocaleProvider);
+      return firstWeekdayFor(countryCode: device.countryCode, languageCode: device.languageCode);
+  }
+});

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_settings.dart';
+import '../../core/week_start.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
@@ -86,6 +87,17 @@ class _LanguageSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(languageProvider);
     String title(AppLanguage l) => l == AppLanguage.system ? tr(context, l.nativeTitle) : l.nativeTitle;
+    final weekStart = ref.watch(weekStartProvider);
+    final device = ref.watch(deviceLocaleProvider);
+    String dayName(int weekday) => tr(context, weekday == DateTime.sunday ? '일요일' : (weekday == DateTime.saturday ? '토요일' : '월요일'));
+    String weekStartTitle(WeekStart w) => switch (w) {
+          // 자동이면 지금 무슨 요일이 되는지 함께 보여 준다.
+          WeekStart.auto => tr(context, '자동 (%@)', [
+              dayName(firstWeekdayFor(countryCode: device.countryCode, languageCode: device.languageCode)),
+            ]),
+          WeekStart.sunday => dayName(DateTime.sunday),
+          WeekStart.monday => dayName(DateTime.monday),
+        };
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 12),
       Padding(
@@ -104,6 +116,22 @@ class _LanguageSection extends ConsumerWidget {
         ),
       ),
       SectionFooter(tr(context, '분류 이름처럼 직접 입력한 글자는 바뀌지 않습니다.')),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: DropdownButtonFormField<WeekStart>(
+          key: ValueKey(weekStart),
+          initialValue: weekStart,
+          decoration: InputDecoration(
+            labelText: tr(context, '달력 시작 요일'),
+            prefixIcon: const Icon(Icons.calendar_view_week_outlined),
+          ),
+          items: [for (final w in WeekStart.values) DropdownMenuItem(value: w, child: Text(weekStartTitle(w)))],
+          onChanged: (w) {
+            if (w != null) ref.read(weekStartProvider.notifier).set(w);
+          },
+        ),
+      ),
+      SectionFooter(tr(context, '자동은 기기의 지역 설정을 따릅니다. 한국·미국은 일요일, 베트남·영국은 월요일부터 시작합니다.')),
     ]);
   }
 }

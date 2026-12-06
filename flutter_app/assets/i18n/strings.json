@@ -911,6 +911,10 @@
   "en": "Delete",
   "vi": "Xóa"
  },
+ "삭제하지 못했습니다: %@": {
+  "en": "Couldn't delete: %@",
+  "vi": "Không thể xóa: %@"
+ },
  "상계 내역 (%lld쌍)": {
   "en": "Offsets (%lld pairs)",
   "vi": "Chi tiết bù trừ (%lld cặp)"

@@ -23,8 +23,10 @@ Future<LedgerRepository> openRepository({String? directory}) async {
   await db.initialize();
   final localeCurrency = _currencyForLocale(ui.PlatformDispatcher.instance.locale);
   final language = ui.PlatformDispatcher.instance.locale.languageCode;
+  // 기본 계좌·분류 이름은 기기 언어로. 한국어·베트남어가 아니면 화면(시스템 언어)과 같이 영어로 만든다.
+  final nameLanguage = const {'ko', 'vi'}.contains(language) ? language : 'en';
   final household = await LedgerRepository.ensureDefaults(db,
-      baseCurrency: localeCurrency, name: (ko) => Tr.translate(const {'en', 'vi'}.contains(language) ? language : 'ko', ko));
+      baseCurrency: localeCurrency, name: (ko) => Tr.translate(nameLanguage, ko));
   return LedgerRepository(db, household);
 }
 

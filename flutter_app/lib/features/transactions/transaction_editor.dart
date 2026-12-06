@@ -277,12 +277,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     if (item == null) return;
     final go = await confirmDialog(context, title: tr(context, '거래 삭제'), confirm: tr(context, '삭제'), destructive: true);
     if (!go || !mounted) return;
-    final repo = ref.read(repositoryProvider);
-    final attachments = await repo.watchAttachments(item.id).first;
-    await repo.deleteTransactions([item.id]);
-    for (final a in attachments) {
-      await PhotoTools.deleteFiles(a.imagePath, a.thumbPath);
-    }
+    // 첨부 사진 기록·파일도 저장소가 함께 지운다.
+    await ref.read(repositoryProvider).deleteTransactions([item.id]);
     if (mounted) Navigator.pop(context, true);
   }
 

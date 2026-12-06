@@ -42,7 +42,7 @@ enum ReceiptOCR {
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
     request.usesLanguageCorrection = true
-    let wanted = ["ko-KR", "vi-VT", "en-US"]
+    let wanted = ["ko-KR", "vi-VN", "en-US"]
     if let supported = try? request.supportedRecognitionLanguages() {
       let languages = wanted.filter { code in supported.contains { $0.hasPrefix(String(code.prefix(2))) } }
         .compactMap { code in supported.first { $0.hasPrefix(String(code.prefix(2))) } }

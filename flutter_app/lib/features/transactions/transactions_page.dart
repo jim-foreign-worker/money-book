@@ -12,7 +12,6 @@ import '../../data/message_matching.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
-import '../../services/photo_tools.dart';
 import '../../services/receipt_scanner.dart';
 import '../../ui/components.dart';
 import '../settings/pending_cancellations_page.dart';
@@ -38,6 +37,9 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   String search = '';
   bool searching = false;
   bool scanning = false;
+
+  /// 밀어서 지운 거래: DB에서 지워져 목록이 다시 올 때까지 바로 숨긴다(Dismissible은 즉시 빠져야 한다).
+  final dismissed = <String>{};
   final quickController = TextEditingController();
   final searchController = TextEditingController();
   final quickFocus = FocusNode();
@@ -88,13 +90,19 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         MaterialPageRoute<bool>(builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan), fullscreenDialog: true),
       );
 
+  void _dismiss(Txn item) {
+    setState(() => dismissed.add(item.id));
+    // 성공하면 그대로 둔다(지운 id라 다시 나올 일이 없고, 목록이 늦게 와도 깜빡이지 않는다). 실패하면 되살린다.
+    _delete(item).catchError((Object e) {
+      if (!mounted) return;
+      setState(() => dismissed.remove(item.id));
+      showMessage(context, tr(context, '삭제하지 못했습니다: %@', ['$e']));
+    });
+  }
+
   Future<void> _delete(Txn item) async {
-    final repo = ref.read(repositoryProvider);
-    final attachments = await repo.watchAttachments(item.id).first;
-    await repo.deleteTransactions([item.id]);
-    for (final a in attachments) {
-      await PhotoTools.deleteFiles(a.imagePath, a.thumbPath);
-    }
+    // 첨부 사진 기록·파일도 저장소가 함께 지운다.
+    await ref.read(repositoryProvider).deleteTransactions([item.id]);
   }
 
   /// 카드 문자 한 건: 승인 취소면 원래 승인을 지울지 묻고, 이미 기록한 문자면 알린다. 아니면 입력 화면.
@@ -302,7 +310,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
 
   Widget _body(BuildContext context, LedgerSnapshot snap, List<Txn> items, List<Txn> pending, List<Budget> budgets) {
     final range = tab == LedgerTab.monthly ? DayRange(YearMonth(month.year, 1).firstDay, YearMonth(month.year, 12).lastDay) : DayRange.month(month);
-    final matching = items.where((t) => filter.matches(t, snap) && _matchesSearch(t, snap)).toList();
+    final matching =
+        items.where((t) => !dismissed.contains(t.id) && filter.matches(t, snap) && _matchesSearch(t, snap)).toList();
     final periodItems = matching.where((t) => range.contains(t.day)).toList();
     final summary = snap.calculator.summarize(snap.records(periodItems), range);
     final small = Theme.of(context).textTheme.bodySmall;
@@ -352,12 +361,12 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ),
       const Divider(height: 16),
       ...switch (tab) {
-        LedgerTab.daily => dailySections(context, snap, periodItems, onEdit: edit, onDelete: _delete),
+        LedgerTab.daily => dailySections(context, snap, periodItems, onEdit: edit, onDelete: _dismiss),
         LedgerTab.calendar => [
             CalendarSection(month: month, items: periodItems, snap: snap, selectedDay: selectedDay, onSelect: (d) => setState(() => selectedDay = d)),
             if (selectedDay != null && month.contains(selectedDay!)) ...[
               const SizedBox(height: 8),
-              ...dailySections(context, snap, periodItems.where((t) => t.day == selectedDay).toList(), onEdit: edit, onDelete: _delete),
+              ...dailySections(context, snap, periodItems.where((t) => t.day == selectedDay).toList(), onEdit: edit, onDelete: _dismiss),
               ListTile(
                 leading: const Icon(Icons.add),
                 title: Text(tr(context, '%@에 추가', [dayTitle(context, selectedDay!)])),

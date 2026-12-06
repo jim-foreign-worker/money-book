@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:decimal/decimal.dart';
 import 'package:powersync/powersync.dart';
 import 'package:powersync/sqlite_async.dart' show SqliteWriteContext;
@@ -285,12 +287,39 @@ class LedgerRepository {
     return id;
   }
 
-  Future<void> deleteTransactions(Iterable<String> ids) => db.writeTransaction((tx) async {
-        for (final id in ids) {
-          await tx.execute('DELETE FROM attachments WHERE transaction_id = ?', [id]);
-          await tx.execute('DELETE FROM transactions WHERE id = ?', [id]);
-        }
-      });
+  /// 거래와 첨부 사진(기록과 이 기기의 사진 파일)을 함께 지운다.
+  Future<void> deleteTransactions(Iterable<String> ids) async {
+    final files = <String>[];
+    await db.writeTransaction((tx) async {
+      for (final id in ids) {
+        files.addAll(await _deleteAttachmentsOf(tx, id));
+        await tx.execute('DELETE FROM transactions WHERE id = ?', [id]);
+      }
+    });
+    await _deleteLocalFiles(files);
+  }
+
+  /// 거래 하나의 첨부 기록을 지우고, 지울 이 기기의 사진 파일 경로를 돌려준다(파일은 커밋 뒤에 지운다).
+  Future<List<String>> _deleteAttachmentsOf(SqliteWriteContext tx, String transactionId) async {
+    final rows = await tx.getAll(
+        'SELECT f.id, f.image_path, f.thumb_path FROM attachment_files f JOIN attachments a ON a.id = f.id WHERE a.transaction_id = ?',
+        [transactionId]);
+    for (final r in rows) {
+      await tx.execute('DELETE FROM attachment_files WHERE id = ?', [r['id']]);
+    }
+    await tx.execute('DELETE FROM attachments WHERE transaction_id = ?', [transactionId]);
+    return [
+      for (final r in rows) ...[r['image_path'] as String?, r['thumb_path'] as String?].nonNulls,
+    ];
+  }
+
+  static Future<void> _deleteLocalFiles(List<String> paths) async {
+    for (final path in paths) {
+      try {
+        await File(path).delete();
+      } catch (_) {}
+    }
+  }
 
   Future<void> setPendingCancel(String id, String message) => db.execute(
       'UPDATE transactions SET pending_cancel_message = ?, updated_at = ? WHERE id = ?', [message, _now(), id]);
@@ -432,12 +461,16 @@ class LedgerRepository {
       .map((rs) => rs.map(ImportBatch.new).toList());
 
   /// 업로드 되돌리기: 그 업로드로 들어온 거래를 모두 지운다.
-  Future<void> undoImportBatch(String id) => db.writeTransaction((tx) async {
-        final ids = (await tx.getAll('SELECT id FROM transactions WHERE import_batch_id = ?', [id])).map((r) => r['id']);
-        for (final t in ids) {
-          await tx.execute('DELETE FROM attachments WHERE transaction_id = ?', [t]);
-        }
-        await tx.execute('DELETE FROM transactions WHERE import_batch_id = ?', [id]);
-        await tx.execute('DELETE FROM import_batches WHERE id = ?', [id]);
-      });
+  Future<void> undoImportBatch(String id) async {
+    final files = <String>[];
+    await db.writeTransaction((tx) async {
+      final ids = (await tx.getAll('SELECT id FROM transactions WHERE import_batch_id = ?', [id])).map((r) => r['id'] as String);
+      for (final t in ids) {
+        files.addAll(await _deleteAttachmentsOf(tx, t));
+      }
+      await tx.execute('DELETE FROM transactions WHERE import_batch_id = ?', [id]);
+      await tx.execute('DELETE FROM import_batches WHERE id = ?', [id]);
+    });
+    await _deleteLocalFiles(files);
+  }
 }

@@ -31,6 +31,9 @@ class _Row {
   /// 승인 취소: 같이 붙여 넣은 승인과 서로 상쇄돼 둘 다 뺐다.
   bool offsetInBatch = false;
 
+  /// 사용자가 체크나 계좌를 직접 바꿨다(다시 읽어도 유지).
+  bool touched = false;
+
   /// 저장하면 무엇을 하는지 정해졌는지(계좌를 골랐거나, 지울 원래 거래가 있음).
   bool get isReady => accountId != null || cancels != null;
 }
@@ -50,6 +53,9 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
   List<_Row> rows = [];
   MessageMatching? matching;
   bool saving = false;
+
+  /// 저장된 거래·계좌를 불러온 뒤 한 번이라도 읽었는지. 그 뒤로는 글이 바뀔 때만 다시 읽는다.
+  bool parsedOnce = false;
 
   @override
   void initState() {
@@ -119,7 +125,21 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
     final snap = ref.read(snapshotProvider).value;
     final existing = ref.read(allTransactionsProvider).value;
     if (snap == null || existing == null || matching == null) return;
-    setState(() => rows = _reparse(snap, existing, matching!));
+    parsedOnce = true;
+    // 사용자가 직접 고른 계좌·체크는 같은 문자면 그대로 둔다.
+    final kept = {
+      for (final r in rows.where((r) => r.touched)) MessageMatching.normalize(r.draft.original): r,
+    };
+    final next = _reparse(snap, existing, matching!);
+    for (final row in next) {
+      final old = kept[MessageMatching.normalize(row.draft.original)];
+      if (old == null) continue;
+      row
+        ..accountId = old.accountId
+        ..include = old.include
+        ..touched = true;
+    }
+    setState(() => rows = next);
   }
 
   Future<void> _save(LedgerSnapshot snap) async {
@@ -130,6 +150,11 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
     setState(() => saving = true);
     try {
       final toDelete = <String>[];
+      // 화면 문구로 내용을 만드는 부분은 저장(비동기) 전에 미리 한다.
+      final prefills = {
+        for (final row in rows.where((r) => r.include && r.cancels == null))
+          row: TransactionPrefill.fromMessage(context, row.draft, snap.accounts),
+      };
       await repo.db.writeTransaction((tx) async {
         for (final row in rows.where((r) => r.include)) {
           if (row.cancels != null) {
@@ -139,7 +164,7 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
           }
           final account = snap.accountById[row.accountId];
           if (account == null) continue;
-          final prefill = TransactionPrefill.fromMessage(context, row.draft, snap.accounts);
+          final prefill = prefills[row]!;
           final day = row.draft.day ?? today;
           await repo.saveTransaction(
             TxnDraft(day: day, kind: prefill.kind, amount: row.draft.amount, accountId: account.id, content: prefill.content,
@@ -189,12 +214,16 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
 
   @override
   Widget build(BuildContext context) {
-    // 저장된 거래·계좌가 바뀌면(첫 로딩 포함) 다시 읽는다.
-    ref.listen(allTransactionsProvider, (_, _) => _refresh());
-    ref.listen(snapshotProvider, (_, _) => _refresh());
-    if (rows.isEmpty && textController.text.isNotEmpty && matching != null) {
+    // 처음 불러올 때만 저장된 거래·계좌에 맞춰 읽는다. 그 뒤 DB가 바뀌어도(저장 중 포함) 고른 내용을 지우지 않는다.
+    ref.listen(allTransactionsProvider, (_, _) {
+      if (!parsedOnce) _refresh();
+    });
+    ref.listen(snapshotProvider, (_, _) {
+      if (!parsedOnce) _refresh();
+    });
+    if (!parsedOnce && textController.text.isNotEmpty && matching != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && rows.isEmpty) _refresh();
+        if (mounted && !parsedOnce) _refresh();
       });
     }
     return SnapshotBuilder(builder: (context, snap) {
@@ -248,7 +277,9 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
               padding: const EdgeInsets.fromLTRB(4, 4, 16, 8),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Checkbox(value: row.include, onChanged: (v) => setState(() => row.include = v ?? false)),
+                  Checkbox(value: row.include, onChanged: (v) => setState(() => row
+                            ..include = v ?? false
+                            ..touched = true)),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(row.draft.merchant ?? tr(context, '(가맹점 없음)'), maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -277,7 +308,9 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
                           for (final a in snap.accounts.where((a) => !a.isHidden && a.currency == row.draft.currency))
                             DropdownMenuItem(value: a.id, child: Text(a.name, style: small)),
                         ],
-                        onChanged: (v) => setState(() => row.accountId = v),
+                        onChanged: (v) => setState(() => row
+                          ..accountId = v
+                          ..touched = true),
                       ),
                       if (row.offsetInBatch)
                         Text(

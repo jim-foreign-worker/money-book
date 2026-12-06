@@ -101,6 +101,16 @@ void main() {
     });
   });
 
+  test('거래로 만든 반복: 기록일이 거래일보다 뒤면 그달 회차를 기준으로 한다', () {
+    final start = LocalDay.of(2026, 12, 5)!;
+    final later = templateOccurrence(dayOfMonth: 25, start: start, templateDay: start);
+    expect(later.occurrence, LocalDay.of(2026, 12, 25));
+    expect(later.last, LocalDay.of(2026, 12, 25));
+    final earlier = templateOccurrence(dayOfMonth: 1, start: start, templateDay: start);
+    expect(earlier.occurrence, LocalDay.of(2026, 12, 1));
+    expect(earlier.last, start);
+  });
+
   group('저장소', () {
     late Directory dir;
     late PowerSyncDatabase db;
@@ -131,6 +141,22 @@ void main() {
       final all = await repo.watchAllTransactions().first;
       expect(all.length, 1);
       expect(all.single.recurringKey, '$ruleId:${day.dayNumber}');
+    });
+
+    test('5일 거래로 매월 25일 반복을 만들어도 그달에 한 번 더 만들지 않는다', () async {
+      final account = (await repo.watchAccounts().first).first;
+      final day = LocalDay.of(2026, 12, 5)!;
+      final txnId = await repo.saveTransaction(
+          TxnDraft(day: day, kind: TransactionKind.expense, amount: Decimal.fromInt(9900), accountId: account.id, content: '통신비'));
+      final ruleId = await repo.saveRecurringRule(
+          content: '통신비', kind: TransactionKind.expense, amount: Decimal.fromInt(9900), dayOfMonth: 25, start: day, accountId: account.id);
+      final (:occurrence, :last) = templateOccurrence(dayOfMonth: 25, start: day, templateDay: day);
+      await repo.setRecurringLastGenerated(ruleId, last.dayNumber);
+      await repo.setTransactionRecurringKey(txnId, '$ruleId:${occurrence.dayNumber}');
+      expect(await generateDueRecurring(repo, today: LocalDay.of(2026, 12, 28)), 0);
+      expect(await generateDueRecurring(repo, today: LocalDay.of(2027, 1, 26)), 1);
+      final all = await repo.watchAllTransactions().first;
+      expect(all.map((t) => t.day).toSet(), {day, LocalDay.of(2027, 1, 25)});
     });
 
     test('예산 사용액: 대분류별 합계, 소분류는 부모로', () async {

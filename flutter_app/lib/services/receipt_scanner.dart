@@ -30,11 +30,11 @@ class ReceiptScanException implements Exception {
   final String code;
 }
 
-/// 기기 안에서만 글자를 읽는다(Android·iOS 는 ML Kit, Mac 은 Vision). 사진은 밖으로 보내지 않는다.
+/// 기기 안에서만 글자를 읽는다(Android 는 ML Kit, iOS·Mac 은 Vision — iOS 용 ML Kit 은 한국어를 못 읽는다). 사진은 밖으로 보내지 않는다.
 abstract final class ReceiptScanner {
   static bool get canRecognize => !kIsWeb && (Platform.isAndroid || Platform.isIOS || Platform.isMacOS);
 
-  static const _macChannel = MethodChannel('moneybook/ocr');
+  static const _appleChannel = MethodChannel('moneybook/ocr');
 
   static Future<ReceiptScan> scan(Uint8List data, {LocalDay? today}) async {
     final photo = await PhotoTools.prepare(data);
@@ -45,9 +45,9 @@ abstract final class ReceiptScanner {
       final dir = await getTemporaryDirectory();
       final file = File(p.join(dir.path, 'receipt_scan.jpg'));
       await file.writeAsBytes(photo.full, flush: true);
-      if (Platform.isMacOS) {
+      if (Platform.isMacOS || Platform.isIOS) {
         try {
-          final pieces = await _macChannel.invokeListMethod<Map<Object?, Object?>>('recognize', {'path': file.path}) ?? [];
+          final pieces = await _appleChannel.invokeListMethod<Map<Object?, Object?>>('recognize', {'path': file.path}) ?? [];
           lines = groupIntoLines([
             for (final p in pieces)
               (

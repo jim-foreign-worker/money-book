@@ -54,6 +54,20 @@ void main() {
     expect(await repo.watchTransactions(day, day).first, isEmpty);
   });
 
+  test('거래를 지우면 첨부 기록과 이 기기의 사진 파일도 지운다', () async {
+    final cash = (await repo.watchAccounts().first).single;
+    final day = LocalDay.of(2026, 12, 5)!;
+    final id = await repo.saveTransaction(TxnDraft(day: day, kind: TransactionKind.expense, amount: Decimal.one, accountId: cash.id));
+    final image = File('${dir.path}/a.jpg')..writeAsBytesSync([1]);
+    final thumb = File('${dir.path}/a_thumb.jpg')..writeAsBytesSync([1]);
+    await repo.addAttachment(transactionId: id, imagePath: image.path, thumbPath: thumb.path);
+    await repo.deleteTransactions([id]);
+    expect((await db.get('SELECT COUNT(*) AS n FROM attachment_files'))['n'], 0);
+    expect((await db.get('SELECT COUNT(*) AS n FROM attachments'))['n'], 0);
+    expect(image.existsSync(), isFalse);
+    expect(thumb.existsSync(), isFalse);
+  });
+
   test('거래가 있는 계좌는 지울 수 없다', () async {
     final card = await repo.saveAccount(name: '카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: Decimal.zero);
     await repo.saveTransaction(TxnDraft(day: LocalDay.today(), kind: TransactionKind.expense, amount: Decimal.one, accountId: card));

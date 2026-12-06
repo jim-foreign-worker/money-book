@@ -47,3 +47,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // 영수증 한국어 글자 인식. 플러그인은 이 모델을 compileOnly로만 걸어 두므로 앱이 직접 넣어야 한다.
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+}

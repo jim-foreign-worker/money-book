@@ -97,6 +97,14 @@ class RecurringRulesPage extends ConsumerWidget {
 }
 
 /// 고정 지출 추가·수정. Swift RecurringRuleEditorView 대응.
+/// 거래로 반복을 만들 때: 그 거래가 차지하는 그달 회차와, 다음 생성의 기준(이미 만든 것으로 칠 마지막 날).
+/// 기록일이 거래일보다 뒤여도(5일 거래 → 매월 25일) 그달 회차를 다시 만들지 않도록 둘 중 늦은 날을 기준으로 한다.
+({LocalDay occurrence, LocalDay last}) templateOccurrence(
+    {required int dayOfMonth, required LocalDay start, required LocalDay templateDay}) {
+  final occurrence = MonthlySchedule(dayOfMonth: dayOfMonth, start: start).dayIn(templateDay.yearMonth);
+  return (occurrence: occurrence, last: occurrence > templateDay ? occurrence : templateDay);
+}
+
 /// [template] 은 거래 입력 화면에서 '매월 반복'으로 만들 때 미리 채울 거래(방금 저장한 것)다.
 class RecurringRuleEditorPage extends ConsumerStatefulWidget {
   const RecurringRuleEditorPage({super.key, this.rule, this.template});
@@ -325,9 +333,11 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
       );
       if (rule == null) {
         if (template != null) {
-          // 방금 입력한 거래가 이번 회차다. 다음 달부터 만든다.
-          await repo.setRecurringLastGenerated(id, template.day.dayNumber);
-          await repo.setTransactionRecurringKey(template.id, '$id:${template.day.dayNumber}');
+          // 방금 입력한 거래가 그달 회차다. 기록일을 거래일보다 뒤로 골라도(5일 거래 → 매월 25일) 그달 것은 다시 만들지 않고
+          // 다음 달부터 만든다.
+          final (:occurrence, :last) = templateOccurrence(dayOfMonth: _dayOfMonth, start: start, templateDay: template.day);
+          await repo.setRecurringLastGenerated(id, last.dayNumber);
+          await repo.setTransactionRecurringKey(template.id, '$id:${occurrence.dayNumber}');
         } else if (passed && !_recordThisMonth) {
           await repo.setRecurringLastGenerated(id, today.dayNumber);
         }

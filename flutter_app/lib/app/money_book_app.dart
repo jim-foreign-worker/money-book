@@ -1,21 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import 'app_settings.dart';
 import 'home_shell.dart';
 
-class MoneyBookApp extends StatelessWidget {
+class MoneyBookApp extends ConsumerWidget {
   const MoneyBookApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final seed = Colors.teal;
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
       darkTheme: ThemeData(colorSchemeSeed: seed, brightness: Brightness.dark, useMaterial3: true),
-      // 생성된 목록에 Material·Cupertino·Widgets 기본 번역이 함께 들어 있다.
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      locale: ref.watch(languageProvider).locale,
+      // material_ui 위젯은 material_ui 의 번역 형식을 찾는다. 생성된 목록(flutter_localizations)의
+      // 것은 형식이 달라 한국어·베트남어에서 날짜 선택기 등이 번역을 못 찾으므로 직접 넣는다.
+      localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: AppLocalizations.supportedLocales,
       home: const HomeShell(),
     );

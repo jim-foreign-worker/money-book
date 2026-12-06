@@ -60,7 +60,9 @@ class LedgerRepository {
   // ───────── 첫 실행 ─────────
 
   /// 가계부가 없으면 만든다(기본 통화, 현금 계좌, 기본 분류). 가계부 id 를 돌려준다.
-  static Future<String> ensureDefaults(PowerSyncDatabase db, {required CurrencyCode baseCurrency}) async {
+  /// 이름은 [name] 으로 첫 실행 때의 기기 언어로 만든다(이후로는 사용자가 고치는 자료).
+  static Future<String> ensureDefaults(PowerSyncDatabase db,
+      {required CurrencyCode baseCurrency, String Function(String ko) name = _same}) async {
     final existing = await db.getOptional('SELECT id FROM households ORDER BY created_at LIMIT 1');
     if (existing != null) return existing['id'] as String;
     final id = newId();
@@ -68,24 +70,26 @@ class LedgerRepository {
     await db.writeTransaction((tx) async {
       await tx.execute(
         'INSERT INTO households (id, name, base_currency, owner_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
-        [id, '내 가계부', baseCurrency.code, localUserId, now, now],
+        [id, name('내 가계부'), baseCurrency.code, localUserId, now, now],
       );
       await tx.execute(
         'INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
-        "VALUES (?, ?, '현금', 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
-        [newId(), id, baseCurrency.code, localUserId, now, now],
+        "VALUES (?, ?, ?, 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
+        [newId(), id, name('현금'), baseCurrency.code, localUserId, now, now],
       );
       for (final (kind, names) in [(TransactionKind.expense, defaultExpenseCategories), (TransactionKind.income, defaultIncomeCategories)]) {
         for (var i = 0; i < names.length; i++) {
           await tx.execute(
             'INSERT INTO categories (id, household_id, parent_id, name, kind, sort_order, updated_at) VALUES (?, ?, NULL, ?, ?, ?, ?)',
-            [newId(), id, names[i], kind.name, i, now],
+            [newId(), id, name(names[i]), kind.name, i, now],
           );
         }
       }
     });
     return id;
   }
+
+  static String _same(String ko) => ko;
 
   /// 첫 실행 때 만드는 분류. 이후에는 사용자가 분류 관리에서 자유롭게 고친다.
   static const defaultExpenseCategories = [

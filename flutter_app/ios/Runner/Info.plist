@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos of receipts and purchases to attach to transactions.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose receipt and purchase photos to attach to transactions.</string>
 </dict>
 </plist>

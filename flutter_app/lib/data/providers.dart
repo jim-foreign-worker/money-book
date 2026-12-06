@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:powersync/powersync.dart';
 
 import '../core/currency_code.dart';
+import '../l10n/tr.dart';
 import 'models.dart';
 import 'repository.dart';
 import 'schema.dart';
@@ -21,7 +22,9 @@ Future<LedgerRepository> openRepository({String? directory}) async {
   final db = PowerSyncDatabase(schema: schema, path: p.join(dir, 'moneybook.db'));
   await db.initialize();
   final localeCurrency = _currencyForLocale(ui.PlatformDispatcher.instance.locale);
-  final household = await LedgerRepository.ensureDefaults(db, baseCurrency: localeCurrency);
+  final language = ui.PlatformDispatcher.instance.locale.languageCode;
+  final household = await LedgerRepository.ensureDefaults(db,
+      baseCurrency: localeCurrency, name: (ko) => Tr.translate(const {'en', 'vi'}.contains(language) ? language : 'ko', ko));
   return LedgerRepository(db, household);
 }
 

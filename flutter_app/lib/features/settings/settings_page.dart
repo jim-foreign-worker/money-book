@@ -1,25 +1,109 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../l10n/app_localizations.dart';
+import '../../app/app_settings.dart';
+import '../../data/providers.dart';
+import '../../l10n/tr.dart';
+import '../../ui/components.dart';
+import '../spreadsheet/import_export_page.dart';
+import 'budget_page.dart';
+import 'categories_page.dart';
+import 'message_automation_help_page.dart';
+import 'received_messages_page.dart';
+import 'recurring_page.dart';
+import 'settings_common.dart';
 
-class SettingsPage extends StatelessWidget {
+/// 설정. Swift SettingsView 대응.
+class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final household = ref.watch(householdProvider);
+    void push(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabSettings)),
-      body: ListView(children: [
-        ListTile(
-          leading: const Icon(Icons.family_restroom),
-          title: Text(l.settingsFamily),
-          subtitle: Text(l.settingsFamilyHint),
-          trailing: Text(l.comingSoon, style: Theme.of(context).textTheme.bodySmall),
-        ),
-        ListTile(leading: const Icon(Icons.language), title: Text(l.settingsLanguage)),
-        AboutListTile(icon: const Icon(Icons.info_outline), applicationName: l.appTitle, child: Text(l.settingsAbout)),
-      ]),
+      appBar: AppBar(title: Text(tr(context, '설정'))),
+      body: SettingsBody(
+        child: ListView(children: [
+          SectionHeader(tr(context, '가계부')),
+          _link(context, Icons.folder_outlined, '분류 관리', () => push(const CategoriesPage())),
+          _link(context, Icons.repeat, '고정 지출·수입', () => push(const RecurringRulesPage())),
+          _link(context, Icons.bar_chart_outlined, '예산', () => push(const BudgetPage())),
+          _link(context, Icons.mark_chat_unread_outlined, '카드 문자 자동 입력', () => push(const MessageAutomationHelpPage())),
+          _link(context, Icons.message_outlined, '받은 문자', () => push(const ReceivedMessagesPage())),
+          // Swift 는 iPhone 에서만 여기 두었지만, Flutter 는 휴대폰·데스크톱 모두 설정에서도 연다.
+          _link(context, Icons.table_chart_outlined, '엑셀 · 은행 명세서 대사', () => push(const ImportExportPage())),
+
+          if (household.value case final h?) ...[
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: CurrencyField(
+                key: ValueKey(h.baseCurrency),
+                label: tr(context, '기준 통화'),
+                value: h.baseCurrency,
+                onChanged: (c) => ref.read(repositoryProvider).setBaseCurrency(c),
+              ),
+            ),
+            SectionFooter(tr(context, '통계와 총자산을 이 통화로 보여 줍니다. 바꿔도 거래 데이터는 그대로이고 환산만 다시 합니다.')),
+          ],
+
+          const _LanguageSection(),
+
+          SectionHeader(tr(context, '동기화')),
+          ListTile(
+            leading: const Icon(Icons.family_restroom),
+            title: Text(tr(context, '가족과 함께 쓰기')),
+            subtitle: Text(tr(context, '가족을 초대하고 공동·개인 계좌를 나눕니다')),
+            trailing: Text(tr(context, '준비 중'), style: Theme.of(context).textTheme.bodySmall),
+          ),
+          SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 가족과 함께 쓰기가 준비되면 로그인한 기기끼리 자동으로 동기화됩니다.')),
+
+          AboutListTile(
+            icon: const Icon(Icons.info_outline),
+            applicationName: tr(context, '머니북'),
+            child: Text(tr(context, '앱 정보')),
+          ),
+        ]),
+      ),
     );
+  }
+
+  Widget _link(BuildContext context, IconData icon, String key, VoidCallback onTap) => ListTile(
+        leading: Icon(icon),
+        title: Text(tr(context, key)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      );
+}
+
+/// 언어 선택. Swift LanguageSection 대응. Flutter 는 바로 바뀌므로 '다시 시작' 안내는 없다.
+class _LanguageSection extends ConsumerWidget {
+  const _LanguageSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final language = ref.watch(languageProvider);
+    String title(AppLanguage l) => l == AppLanguage.system ? tr(context, l.nativeTitle) : l.nativeTitle;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 12),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: DropdownButtonFormField<AppLanguage>(
+          key: ValueKey(language),
+          initialValue: language,
+          decoration: InputDecoration(
+            labelText: tr(context, '언어 / Language'),
+            prefixIcon: const Icon(Icons.language),
+          ),
+          items: [for (final l in AppLanguage.values) DropdownMenuItem(value: l, child: Text(title(l)))],
+          onChanged: (l) {
+            if (l != null) ref.read(languageProvider.notifier).set(l);
+          },
+        ),
+      ),
+      SectionFooter(tr(context, '분류 이름처럼 직접 입력한 글자는 바뀌지 않습니다.')),
+    ]);
   }
 }

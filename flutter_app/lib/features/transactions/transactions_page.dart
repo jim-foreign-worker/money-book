@@ -1,23 +1,451 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' hide YearPicker;
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../app/home_shell.dart' show isDesktop;
 import '../../core/local_day.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/messages/card_message_parser.dart';
+import '../../core/money.dart';
+import '../../data/ledger_snapshot.dart';
+import '../../data/message_matching.dart';
+import '../../data/models.dart';
+import '../../data/providers.dart';
+import '../../l10n/tr.dart';
+import '../../services/photo_tools.dart';
+import '../../services/receipt_scanner.dart';
+import '../../ui/components.dart';
+import '../settings/pending_cancellations_page.dart';
+import 'attachments.dart';
+import 'ledger_tabs.dart';
+import 'message_paste_page.dart';
+import 'transaction_editor.dart';
+import 'transaction_filter.dart';
 
-/// 일일 거래 목록. 2단계에서 로컬 DB(PowerSync) 연결.
-class TransactionsPage extends StatelessWidget {
+/// 거래 탭. Swift TransactionsView 대응: 일일·달력·월별·요약, 검색·필터, 빠른 입력줄, 문자 붙여넣기, 영수증.
+class TransactionsPage extends ConsumerStatefulWidget {
   const TransactionsPage({super.key});
 
   @override
+  ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
+}
+
+class _TransactionsPageState extends ConsumerState<TransactionsPage> {
+  LedgerTab tab = LedgerTab.daily;
+  YearMonth month = LocalDay.today().yearMonth;
+  TransactionFilter filter = const TransactionFilter();
+  LocalDay? selectedDay;
+  String search = '';
+  bool searching = false;
+  bool scanning = false;
+  final quickController = TextEditingController();
+  final searchController = TextEditingController();
+  final quickFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((prefs) {
+      if (mounted) setState(() => tab = LedgerTab.fromName(prefs.getString('ledgerTab')));
+    });
+  }
+
+  @override
+  void dispose() {
+    quickController.dispose();
+    searchController.dispose();
+    quickFocus.dispose();
+    super.dispose();
+  }
+
+  void _setTab(LedgerTab value) {
+    setState(() => tab = value);
+    SharedPreferences.getInstance().then((p) => p.setString('ledgerTab', value.name));
+  }
+
+  void _setMonth(YearMonth value) => setState(() {
+        month = value;
+        selectedDay = null;
+      });
+
+  /// 달력에서 고른 날, 아니면 보고 있는 달이 이번 달이면 오늘, 아니면 그달 1일.
+  LocalDay get defaultDay {
+    if (tab == LedgerTab.calendar && selectedDay != null) return selectedDay!;
+    final today = LocalDay.today();
+    return month.contains(today) ? today : month.firstDay;
+  }
+
+  bool _matchesSearch(Txn item, LedgerSnapshot snap) {
+    final query = search.trim().toLowerCase();
+    if (query.isEmpty) return true;
+    return item.content.toLowerCase().contains(query) ||
+        item.memo.toLowerCase().contains(query) ||
+        (snap.categoryById[item.categoryId]?.name.toLowerCase().contains(query) ?? false);
+  }
+
+  Future<void> _openEditor({Txn? item, TransactionPrefill? prefill, ReceiptScan? scan}) => Navigator.push(
+        context,
+        MaterialPageRoute<bool>(builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan), fullscreenDialog: true),
+      );
+
+  Future<void> _delete(Txn item) async {
+    final repo = ref.read(repositoryProvider);
+    final attachments = await repo.watchAttachments(item.id).first;
+    await repo.deleteTransactions([item.id]);
+    for (final a in attachments) {
+      await PhotoTools.deleteFiles(a.imagePath, a.thumbPath);
+    }
+  }
+
+  /// 카드 문자 한 건: 승인 취소면 원래 승인을 지울지 묻고, 이미 기록한 문자면 알린다. 아니면 입력 화면.
+  Future<void> _openMessage(MessageDraft draft) async {
+    final snap = ref.read(snapshotProvider).value;
+    final items = ref.read(allTransactionsProvider).value;
+    if (snap == null || items == null) return;
+    final matching = await MessageMatching.load();
+    if (!mounted) return;
+    final day = draft.day ?? LocalDay.today();
+    final accountId = MessageAccountMatcher.match(draft, MessageMatching.candidates(snap.accounts));
+    if (matching.isDuplicate(draft, day, accountId, items)) {
+      final add = await confirmDialog(
+        context,
+        title: tr(context, '이미 기록된 거래입니다'),
+        message: tr(context, '같은 문자이거나 같은 날·금액·계좌의 거래가 이미 있습니다. %@',
+            [formatMoney(context, Money(draft.amount, draft.currency))]),
+        confirm: tr(context, '그래도 추가'),
+      );
+      if (add && mounted) await _openEditor(prefill: TransactionPrefill.fromMessage(context, draft, snap.accounts));
+      return;
+    }
+    final approval = MessageMatching.approval(draft, day, accountId, items, accounts: snap.accountById);
+    if (approval != null) {
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(tr(c, '승인 취소')),
+          content: Text(tr(c, '원래 승인 거래(%@)를 지울까요? 지우면 지출과 예산 사용액에서 빠집니다.', [describeTxn(c, snap, approval)])),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '취소'))),
+            TextButton(onPressed: () => Navigator.pop(c, 'income'), child: Text(tr(c, '수입으로 기록'))),
+            TextButton(
+              onPressed: () => Navigator.pop(c, 'delete'),
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              child: Text(tr(c, '원래 거래 지우기')),
+            ),
+          ],
+        ),
+      );
+      if (!mounted) return;
+      if (choice == 'delete') {
+        await _delete(approval);
+        await matching.rememberCancellation(draft.original);
+      } else if (choice == 'income') {
+        await _openEditor(prefill: TransactionPrefill.fromMessage(context, draft, snap.accounts));
+      }
+      return;
+    }
+    await _openEditor(prefill: TransactionPrefill.fromMessage(context, draft, snap.accounts));
+  }
+
+  /// "커피 4,000원" → 금액·내용을 채운 입력 화면.
+  Future<void> _submitQuick() async {
+    final text = quickController.text.trim();
+    if (text.isEmpty) return;
+    quickController.clear();
+    final message = CardMessageParser.parse(text, today: LocalDay.today());
+    if (message != null && CardMessageParser.looksLikeAlert(text)) {
+      await _openMessage(message);
+      return;
+    }
+    final fill = TransactionPrefill(day: defaultDay);
+    final parsed = QuickEntryParser.parse(text);
+    if (parsed != null) {
+      fill
+        ..amount = parsed.amount
+        ..currency = parsed.currency
+        ..content = parsed.content;
+    } else {
+      fill.content = text;
+    }
+    await _openEditor(prefill: fill);
+  }
+
+  /// 복사해 둔 카드 문자: 한 건이면 바로 입력 화면, 여러 건이면 모아서 붙여넣기 화면.
+  Future<void> _pasteFromClipboard() async {
+    final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text ?? '';
+    final drafts = CardMessageParser.parseMany(text, today: LocalDay.today());
+    if (!mounted) return;
+    if (drafts.length == 1) {
+      await _openMessage(drafts.first);
+    } else {
+      await _openPaste(text);
+    }
+  }
+
+  Future<void> _openPaste(String text) => Navigator.push(
+      context, MaterialPageRoute<bool>(builder: (_) => MessagePastePage(initialText: text), fullscreenDialog: true));
+
+  Future<void> _scanReceipt(String source) async {
+    try {
+      final data = await pickImages(context, source: source, multiple: false);
+      if (data.isEmpty) return;
+      setState(() => scanning = true);
+      final scan = await ReceiptScanner.scan(data.first);
+      if (!mounted) return;
+      setState(() => scanning = false);
+      await _openEditor(scan: scan);
+    } on ReceiptScanException {
+      if (mounted) _scanError(tr(context, '사진을 열 수 없습니다.'));
+    } catch (e) {
+      if (mounted) _scanError('$e');
+    } finally {
+      if (mounted) setState(() => scanning = false);
+    }
+  }
+
+  void _scanError(String message) => showDialog<void>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(tr(c, '영수증을 읽지 못했습니다')),
+          content: Text(message),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '확인')))],
+        ),
+      );
+
+  @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final month = LocalDay.today().yearMonth;
-    return Scaffold(
-      appBar: AppBar(title: Text(MaterialLocalizations.of(context).formatMonthYear(month.firstDay.startDate))),
-      body: Center(child: Text(l.emptyTransactions)),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l.addTransaction,
-        onPressed: () {},
-        child: const Icon(Icons.add),
+    final allItems = ref.watch(allTransactionsProvider);
+    final pending = ref.watch(pendingCancellationsProvider).value ?? const [];
+    final budgets = ref.watch(budgetsProvider).value ?? const [];
+    final snapValue = ref.watch(snapshotProvider);
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyN, meta: true): () => _openEditor(prefill: TransactionPrefill(day: defaultDay)),
+        const SingleActivator(LogicalKeyboardKey.keyN, control: true): () => _openEditor(prefill: TransactionPrefill(day: defaultDay)),
+      },
+      child: Focus(
+        autofocus: isDesktop,
+        child: Scaffold(
+          appBar: AppBar(
+            titleSpacing: 0,
+            title: searching
+                ? TextField(
+                    controller: searchController,
+                    autofocus: true,
+                    decoration: InputDecoration(hintText: tr(context, '내용·메모 검색'), border: InputBorder.none),
+                    onChanged: (v) => setState(() => search = v),
+                  )
+                : Center(
+                    child: tab == LedgerTab.monthly
+                        ? YearPicker(year: month.year, onChanged: (y) => _setMonth(YearMonth(y, month.month)))
+                        : MonthPicker(month: month, onChanged: _setMonth),
+                  ),
+            actions: [
+              IconButton(
+                tooltip: tr(context, '검색'),
+                icon: Icon(searching ? Icons.close : Icons.search),
+                onPressed: () => setState(() {
+                  searching = !searching;
+                  if (!searching) {
+                    search = '';
+                    searchController.clear();
+                  }
+                }),
+              ),
+              IconButton(
+                tooltip: tr(context, '필터'),
+                icon: Icon(filter.isActive ? Icons.filter_alt : Icons.filter_alt_outlined),
+                onPressed: () async {
+                  final result = await Navigator.push(context,
+                      MaterialPageRoute<TransactionFilter>(builder: (_) => TransactionFilterPage(initial: filter), fullscreenDialog: true));
+                  if (result != null) setState(() => filter = result);
+                },
+              ),
+              if (scanning)
+                const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)))
+              else
+                PopupMenuButton<String>(
+                  tooltip: tr(context, '영수증'),
+                  icon: const Icon(Icons.document_scanner_outlined),
+                  onSelected: _scanReceipt,
+                  itemBuilder: (c) => [
+                    if (cameraAvailable)
+                      PopupMenuItem(value: 'camera', child: ListTile(leading: const Icon(Icons.photo_camera_outlined), title: Text(tr(c, '영수증 촬영')))),
+                    PopupMenuItem(value: 'photos', child: ListTile(leading: const Icon(Icons.photo_outlined), title: Text(tr(c, '사진에서 선택')))),
+                    PopupMenuItem(value: 'files', child: ListTile(leading: const Icon(Icons.folder_outlined), title: Text(tr(c, '파일에서 선택')))),
+                  ],
+                ),
+            ],
+          ),
+          body: Column(children: [
+            Expanded(
+              child: switch ((snapValue, allItems)) {
+                (AsyncData(value: final snap), AsyncData(value: final items)) => _body(context, snap, items, pending, budgets),
+                (AsyncError(:final error), _) || (_, AsyncError(:final error)) => Center(child: Text('$error')),
+                _ => const Center(child: CircularProgressIndicator()),
+              },
+            ),
+            _QuickEntryBar(
+              controller: quickController,
+              focusNode: quickFocus,
+              onSubmit: _submitQuick,
+              onPaste: _pasteFromClipboard,
+              onBulk: () => _openPaste(''),
+              onAdd: () => _openEditor(prefill: TransactionPrefill(day: defaultDay)),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, LedgerSnapshot snap, List<Txn> items, List<Txn> pending, List<Budget> budgets) {
+    final range = tab == LedgerTab.monthly ? DayRange(YearMonth(month.year, 1).firstDay, YearMonth(month.year, 12).lastDay) : DayRange.month(month);
+    final matching = items.where((t) => filter.matches(t, snap) && _matchesSearch(t, snap)).toList();
+    final periodItems = matching.where((t) => range.contains(t.day)).toList();
+    final summary = snap.calculator.summarize(snap.records(periodItems), range);
+    final small = Theme.of(context).textTheme.bodySmall;
+
+    void edit(Txn t) => _openEditor(item: t);
+
+    final children = <Widget>[
+      if (pending.isNotEmpty) ...[
+        ListTile(
+          leading: const Icon(Icons.feedback_outlined, color: Colors.orange),
+          title: Text(tr(context, '확인할 승인 취소 %lld건', [pending.length]), style: const TextStyle(color: Colors.orange)),
+          onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PendingCancellationsPage())),
+        ),
+        SectionFooter(tr(context, '단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.')),
+      ],
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+        child: SegmentedButton<LedgerTab>(
+          showSelectedIcon: false,
+          segments: [for (final t in LedgerTab.values) ButtonSegment(value: t, label: Text(tr(context, t.titleKey)))],
+          selected: {tab},
+          onSelectionChanged: (s) => _setTab(s.first),
+        ),
+      ),
+      Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 4), child: SummaryCells(summary: summary)),
+      if (filter.isActive)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(children: [
+            Icon(Icons.filter_alt, size: 16, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 4),
+            Expanded(child: Text(tr(context, '필터 적용 중'), style: small?.copyWith(color: Theme.of(context).colorScheme.primary))),
+            TextButton(onPressed: () => setState(() => filter = const TransactionFilter()), child: Text(tr(context, '해제'))),
+          ]),
+        ),
+      if (summary.missingRates.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: Row(children: [
+            const Icon(Icons.warning_amber, size: 16, color: Colors.orange),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(tr(context, '환율이 없는 거래 %lld건은 합계에서 빠졌습니다', [summary.missingRates.length]),
+                  style: small?.copyWith(color: Colors.orange)),
+            ),
+          ]),
+        ),
+      const Divider(height: 16),
+      ...switch (tab) {
+        LedgerTab.daily => dailySections(context, snap, periodItems, onEdit: edit, onDelete: _delete),
+        LedgerTab.calendar => [
+            CalendarSection(month: month, items: periodItems, snap: snap, selectedDay: selectedDay, onSelect: (d) => setState(() => selectedDay = d)),
+            if (selectedDay != null && month.contains(selectedDay!)) ...[
+              const SizedBox(height: 8),
+              ...dailySections(context, snap, periodItems.where((t) => t.day == selectedDay).toList(), onEdit: edit, onDelete: _delete),
+              ListTile(
+                leading: const Icon(Icons.add),
+                title: Text(tr(context, '%@에 추가', [dayTitle(context, selectedDay!)])),
+                onTap: () => _openEditor(prefill: TransactionPrefill(day: selectedDay)),
+              ),
+            ],
+          ],
+        LedgerTab.monthly => monthlySection(context, snap, month.year, matching, (picked) {
+            _setMonth(picked);
+            _setTab(LedgerTab.daily);
+          }),
+        LedgerTab.summary => summarySections(context, snap,
+            month: month, items: periodItems, budgetItems: items.where((t) => month.contains(t.day)).toList(), budgets: budgets),
+      },
+    ];
+
+    if (tab == LedgerTab.daily && periodItems.isEmpty) {
+      children.add(Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 48),
+        child: Column(children: [
+          Icon(Icons.inbox_outlined, size: 48, color: Theme.of(context).colorScheme.outline),
+          const SizedBox(height: 8),
+          Text(tr(context, '거래가 없습니다'), style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(tr(context, '아래 입력줄에 "커피 4,000원"처럼 적거나 + 버튼을 누르세요.'), textAlign: TextAlign.center, style: small),
+        ]),
+      ));
+    }
+    return ListView(padding: const EdgeInsets.only(bottom: 16), children: children);
+  }
+}
+
+/// 화면 아래 입력줄: "커피 4,000원" 입력 · 문자 붙여넣기 · 모아서 붙여넣기 · 추가.
+class _QuickEntryBar extends StatelessWidget {
+  const _QuickEntryBar({
+    required this.controller,
+    required this.focusNode,
+    required this.onSubmit,
+    required this.onPaste,
+    required this.onBulk,
+    required this.onAdd,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final VoidCallback onSubmit;
+  final VoidCallback onPaste;
+  final VoidCallback onBulk;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surfaceContainer,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Row(children: [
+            Expanded(
+              child: TextField(
+                controller: controller,
+                focusNode: focusNode,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) {
+                  onSubmit();
+                  focusNode.unfocus();
+                },
+                decoration: InputDecoration(
+                  hintText: tr(context, '커피 4,000원'),
+                  isDense: true,
+                  filled: true,
+                  fillColor: scheme.surfaceContainerHighest,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+                ),
+              ),
+            ),
+            IconButton(tooltip: tr(context, '복사한 카드 문자 붙여넣기'), icon: const Icon(Icons.content_paste), onPressed: onPaste),
+            IconButton(tooltip: tr(context, '여러 문자를 한꺼번에 붙여넣기'), icon: const Icon(Icons.playlist_add), onPressed: onBulk),
+            IconButton.filled(
+              tooltip: tr(context, '거래 추가'),
+              style: IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+              icon: const Icon(Icons.add),
+              onPressed: onAdd,
+            ),
+          ]),
+        ),
       ),
     );
   }

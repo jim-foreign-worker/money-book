@@ -1,53 +1,99 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
+import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/local_day.dart';
+import '../data/ledger_snapshot.dart';
+import '../data/providers.dart';
 import '../features/accounts/accounts_page.dart';
-import '../features/calendar/calendar_page.dart';
+import '../features/rates/exchange_rates_page.dart';
 import '../features/settings/settings_page.dart';
+import '../features/spreadsheet/import_export_page.dart';
 import '../features/statistics/statistics_page.dart';
 import '../features/transactions/transactions_page.dart';
-import '../l10n/app_localizations.dart';
+import '../l10n/tr.dart';
+import '../services/rate_sync.dart';
+
+/// 데스크톱(Mac·Windows)에는 엑셀 탭을 따로 둔다. 휴대폰은 설정 안에서 연다(Swift 와 같음).
+bool get isDesktop => !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
 
 /// 하단 탭(휴대폰) / 왼쪽 레일(태블릿·Mac·Windows). 폭 기준으로 자동 전환.
-class HomeShell extends StatefulWidget {
+/// Swift RootView 대응: 시작·복귀 때 고정 거래를 채우고 하루 한 번 환율을 받는다.
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
   @override
-  State<HomeShell> createState() => _HomeShellState();
+  ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends State<HomeShell> {
+class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
   int _index = 0;
+  bool _running = false;
 
-  static const _pages = <Widget>[
-    TransactionsPage(),
-    CalendarPage(),
-    AccountsPage(),
-    StatisticsPage(),
-    SettingsPage(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_startupTasks());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_startupTasks());
+  }
+
+  Future<void> _startupTasks() async {
+    if (_running) return;
+    _running = true;
+    try {
+      final repo = ref.read(repositoryProvider);
+      await generateDueRecurring(repo);
+      final prefs = await SharedPreferences.getInstance();
+      final today = LocalDay.today().dayNumber;
+      if (prefs.getInt('lastRateSyncDay') != today) {
+        await syncRatesIfDue(repo);
+        await prefs.setInt('lastRateSyncDay', today);
+      }
+    } catch (_) {
+      // 네트워크 실패 등은 다음 실행 때 다시 한다.
+    } finally {
+      _running = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final destinations = [
-      (Icons.list_alt_outlined, Icons.list_alt, l.tabTransactions),
-      (Icons.calendar_month_outlined, Icons.calendar_month, l.tabCalendar),
-      (Icons.account_balance_wallet_outlined, Icons.account_balance_wallet, l.tabAccounts),
-      (Icons.pie_chart_outline, Icons.pie_chart, l.tabStatistics),
-      (Icons.settings_outlined, Icons.settings, l.tabSettings),
+    final pages = <(IconData, IconData, String, Widget)>[
+      (Icons.list_alt_outlined, Icons.list_alt, tr(context, '거래'), const TransactionsPage()),
+      (Icons.account_balance_wallet_outlined, Icons.account_balance_wallet, tr(context, '자산'), const AccountsPage()),
+      (Icons.pie_chart_outline, Icons.pie_chart, tr(context, '통계'), const StatisticsPage()),
+      (Icons.currency_exchange_outlined, Icons.currency_exchange, tr(context, '환율'), const ExchangeRatesPage()),
+      if (isDesktop) (Icons.table_chart_outlined, Icons.table_chart, tr(context, '엑셀'), const ImportExportPage()),
+      (Icons.settings_outlined, Icons.settings, tr(context, '설정'), const SettingsPage()),
     ];
+    final index = _index.clamp(0, pages.length - 1);
     final wide = MediaQuery.sizeOf(context).width >= 720;
-    final body = IndexedStack(index: _index, children: _pages);
+    final body = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
 
     if (wide) {
       return Scaffold(
         body: Row(children: [
           NavigationRail(
-            selectedIndex: _index,
+            selectedIndex: index,
             onDestinationSelected: (i) => setState(() => _index = i),
             labelType: NavigationRailLabelType.all,
             destinations: [
-              for (final (icon, selected, label) in destinations)
+              for (final (icon, selected, label, _) in pages)
                 NavigationRailDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: Text(label)),
             ],
           ),
@@ -59,10 +105,10 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: body,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
+        selectedIndex: index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
-          for (final (icon, selected, label) in destinations)
+          for (final (icon, selected, label, _) in pages)
             NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
         ],
       ),

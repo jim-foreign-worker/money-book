@@ -27,8 +27,10 @@ targets:
       properties:
         CFBundleDisplayName: 머니북
         CFBundleDevelopmentRegion: ko
+        CFBundleLocalizations: [ko, en, vi]
         LSApplicationCategoryType: public.app-category.finance
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: 영수증을 찍어 거래를 입력합니다.
         UILaunchScreen: {}
         UIBackgroundModes: [remote-notification]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
@@ -42,6 +44,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.moneybook
         CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/MoneyBook-macOS.entitlements
         "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Config/MoneyBook-iOS.entitlements
         "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Config/MoneyBook-iOS.entitlements

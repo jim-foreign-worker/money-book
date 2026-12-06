@@ -4,6 +4,8 @@ import SwiftUI
 
 struct TransactionEditorView: View {
     let item: TransactionItem?
+    /// 영수증에서 읽은 값으로 새 거래를 채울 때.
+    var scan: ReceiptScan? = nil
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -21,12 +23,17 @@ struct TransactionEditorView: View {
     @State private var memo = ""
     @State private var tagsText = ""
     @State private var loaded = false
+    @State private var repeatMonthly = false
+    @State private var savedForRule: TransactionItem?
 
     var body: some View {
         NavigationStack {
             Form {
+                if let scan {
+                    ReceiptSection(scan: scan, accountWarning: receiptAccountWarning)
+                }
                 Picker("구분", selection: $kind) {
-                    ForEach(TransactionKind.allCases) { Text($0.title).tag($0) }
+                    ForEach(TransactionKind.allCases) { Text($0.localizedTitle).tag($0) }
                 }
                 .pickerStyle(.segmented)
 
@@ -58,6 +65,14 @@ struct TransactionEditorView: View {
                     }
                 }
 
+                if item == nil && kind != .transfer {
+                    Section {
+                        Toggle("매월 반복 (고정 지출·수입으로 등록)", isOn: $repeatMonthly)
+                    } footer: {
+                        if repeatMonthly { Text("저장하면 매월 같은 날 자동으로 기록할 규칙을 확인합니다.") }
+                    }
+                }
+
                 Section {
                     TextField("내용(가맹점)", text: $content)
                     TextField("메모", text: $memo, axis: .vertical)
@@ -80,13 +95,16 @@ struct TransactionEditorView: View {
             .onChange(of: kind) { _, _ in
                 if category?.kind != kind { category = nil }
             }
+            .sheet(item: $savedForRule, onDismiss: { dismiss() }) { saved in
+                RecurringRuleEditorView(rule: nil, template: saved)
+            }
         }
         #if os(macOS)
         .frame(minWidth: 420, minHeight: 520)
         #endif
     }
 
-    private func accountPicker(_ title: String, selection: Binding<Account?>) -> some View {
+    private func accountPicker(_ title: LocalizedStringKey, selection: Binding<Account?>) -> some View {
         Picker(title, selection: selection) {
             Text("선택").tag(nil as Account?)
             ForEach(accounts.filter { !$0.isHidden }) { account in
@@ -123,11 +141,28 @@ struct TransactionEditorView: View {
         return nil
     }
 
+    /// 영수증 통화와 같은 통화의 계좌가 없을 때.
+    private var receiptAccountWarning: String? {
+        guard let currency = scan?.draft.currency else { return nil }
+        if accounts.contains(where: { !$0.isHidden && $0.currency == currency }) { return nil }
+        return String(localized: "영수증 통화(\(currency.rawValue)) 계좌가 없습니다. 계좌를 확인하세요.")
+    }
+
     private func load() {
         guard !loaded else { return }
         loaded = true
         guard let item else {
             account = accounts.first { !$0.isHidden }
+            if let draft = scan?.draft {
+                kind = .expense
+                if let day = draft.day { date = day.startDate() }
+                if let amount = draft.amount { amountText = DecimalText.encode(amount) }
+                if let currency = draft.currency,
+                   let match = accounts.first(where: { !$0.isHidden && $0.currency == currency }) {
+                    account = match
+                }
+                content = draft.merchant ?? ""
+            }
             return
         }
         kind = item.kind
@@ -158,6 +193,10 @@ struct TransactionEditorView: View {
         target.updatedAt = Date()
         if item == nil { context.insert(target) }
         try? context.save()
-        dismiss()
+        if item == nil && repeatMonthly && kind != .transfer {
+            savedForRule = target
+        } else {
+            dismiss()
+        }
     }
 }

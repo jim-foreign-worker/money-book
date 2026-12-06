@@ -59,13 +59,18 @@ enum AppStore {
 
         let categoryCount = (try? context.fetchCount(FetchDescriptor<CategoryItem>())) ?? 0
         if categoryCount == 0 {
-            let expense = ["식비", "카페·간식", "교통", "주거·통신", "생활", "쇼핑", "의료·건강", "문화·여가", "교육", "경조사", "기타"]
-            let income = ["급여", "부수입", "용돈", "금융수입", "기타"]
-            for (i, name) in expense.enumerated() { context.insert(CategoryItem(name: name, kind: .expense, sortOrder: i)) }
-            for (i, name) in income.enumerated() { context.insert(CategoryItem(name: name, kind: .income, sortOrder: i)) }
+            for (i, name) in defaultExpenseCategories.enumerated() { context.insert(CategoryItem(name: name, kind: .expense, sortOrder: i)) }
+            for (i, name) in defaultIncomeCategories.enumerated() { context.insert(CategoryItem(name: name, kind: .income, sortOrder: i)) }
         }
         try? context.save()
     }
+
+    /// 첫 실행 때 만드는 분류. 이후에는 사용자가 분류 관리에서 자유롭게 고친다.
+    static let defaultExpenseCategories = [
+        "식비", "교통/차량", "문화생활", "간식비", "패션/미용", "생활용품", "주거/통신", "건강", "교육", "경조사/회비",
+        "부모님", "기타", "공과금", "회사환급", "세금", "기부금", "회사 관련", "친목", "선물",
+    ]
+    static let defaultIncomeCategories = ["월급", "부수입", "용돈", "상여", "금융소득", "기타", "환급금", "축의금"]
 
     /// 가장 먼저 만든 Ledger 하나만 남긴다.
     @MainActor

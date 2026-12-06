@@ -17,7 +17,7 @@ struct MoneyBookApp: App {
         #if os(macOS)
         Settings {
             NavigationStack { SettingsView() }
-                .frame(width: 460, height: 360)
+                .frame(width: 520, height: 560)
                 .modelContainer(container)
         }
         #endif

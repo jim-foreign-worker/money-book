@@ -22,22 +22,27 @@ struct RootView: View {
             Tab("환율", systemImage: "dollarsign.arrow.circlepath") {
                 NavigationStack { ExchangeRatesView() }
             }
+            #if os(macOS)
+            // iPhone은 탭이 5개를 넘으면 '더 보기'로 접히며 뒤로 버튼이 겹친다 → 엑셀은 설정 안에 둔다.
             Tab("엑셀", systemImage: "tablecells") {
                 NavigationStack { ImportExportView() }
             }
-            #if os(iOS)
+            #endif
             Tab("설정", systemImage: "gearshape") {
                 NavigationStack { SettingsView() }
             }
-            #endif
         }
         .tabViewStyle(.sidebarAdaptable)
         .task {
             AppStore.ensureDefaults(context)
+            RecurringService.generateDue(context: context)
             await syncRatesIfNeeded()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await syncRatesIfNeeded() } }
+            if phase == .active {
+                RecurringService.generateDue(context: context)
+                Task { await syncRatesIfNeeded() }
+            }
         }
     }
 

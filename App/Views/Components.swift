@@ -23,13 +23,28 @@ struct AmountText: View {
 }
 
 /// 월 이동 막대.
+/// 연도 선택(< 2026 >).
+struct YearPicker: View {
+    @Binding var year: Int
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button { year -= 1 } label: { Image(systemName: "chevron.left") }
+            Text(LocalDay(year: year, month: 1, day: 1)!.startDate().formatted(.dateTime.year()))
+                .font(.headline).monospacedDigit().frame(minWidth: 80)
+            Button { year += 1 } label: { Image(systemName: "chevron.right") }
+        }
+        .buttonStyle(.borderless)
+    }
+}
+
 struct MonthPicker: View {
     @Binding var month: YearMonth
 
     var body: some View {
         HStack(spacing: 12) {
             Button { month = month.previous } label: { Image(systemName: "chevron.left") }
-            Text("\(String(month.year))년 \(month.month)월")
+            Text(month.firstDay.startDate().formatted(.dateTime.year().month(.wide)))
                 .font(.headline)
                 .monospacedDigit()
                 .frame(minWidth: 110)
@@ -41,7 +56,7 @@ struct MonthPicker: View {
 
 /// 통화 선택.
 struct CurrencyPicker: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var selection: CurrencyCode
 
     var body: some View {

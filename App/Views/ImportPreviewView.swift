@@ -167,7 +167,7 @@ struct ImportPreviewView: View {
                     HStack {
                         Text("\(row.id)행").font(.caption).foregroundStyle(.secondary)
                         Text(row.day?.iso ?? "-")
-                        Text(row.kind?.title ?? "-")
+                        Text(row.kind?.localizedTitle ?? "-")
                         Spacer()
                         if let amount = row.amount, let currency = row.currency {
                             AmountText(money: Money(amount, currency), kind: row.kind)

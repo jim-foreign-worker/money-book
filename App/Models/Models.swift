@@ -57,6 +57,8 @@ final class Account {
     var transactions: [TransactionItem]? = []
     @Relationship(deleteRule: .nullify, inverse: \TransactionItem.counterAccount)
     var incomingTransfers: [TransactionItem]? = []
+    @Relationship(deleteRule: .nullify, inverse: \RecurringRule.account)
+    var recurringRules: [RecurringRule]? = []
 
     init(name: String, currency: CurrencyCode, openingBalance: Decimal = 0, sortOrder: Int = 0) {
         self.name = name
@@ -96,6 +98,8 @@ final class CategoryItem {
     var transactions: [TransactionItem]? = []
     @Relationship(deleteRule: .cascade, inverse: \Budget.category)
     var budgets: [Budget]? = []
+    @Relationship(deleteRule: .nullify, inverse: \RecurringRule.category)
+    var recurringRules: [RecurringRule]? = []
 
     init(name: String, kind: TransactionKind, parent: CategoryItem? = nil, sortOrder: Int = 0) {
         self.name = name
@@ -128,6 +132,8 @@ final class TransactionItem {
     var counterAccount: Account?
     var category: CategoryItem?
     var importBatch: ImportBatch?
+    /// 고정 지출이 만든 거래면 "규칙ID:일수". 기기 두 대가 같은 날 거래를 만들었을 때 중복을 찾는 키.
+    var recurringKey: String = ""
 
     init(day: LocalDay, kind: TransactionKind, amount: Decimal, account: Account?) {
         self.dayNumber = day.dayNumber
@@ -238,9 +244,56 @@ final class Budget {
     }
 }
 
+/// 고정 지출·수입(매월 n일). 그날이 되면 거래를 자동으로 만든다.
+@Model
+final class RecurringRule {
+    var id: UUID = UUID()
+    var content: String = ""
+    var kindRaw: String = TransactionKind.expense.rawValue
+    var amountText: String = "0"
+    var dayOfMonth: Int = 1
+    var startDayNumber: Int = 0
+    var endDayNumber: Int?
+    /// 마지막으로 거래를 만든 날. 0이면 아직 없음.
+    var lastGeneratedDayNumber: Int = 0
+    var isActive: Bool = true
+    var memo: String = ""
+    var createdAt: Date = Date()
+    var account: Account?
+    var category: CategoryItem?
+
+    init(content: String, kind: TransactionKind, amount: Decimal, dayOfMonth: Int, start: LocalDay, account: Account?) {
+        self.content = content
+        self.kindRaw = kind.rawValue
+        self.amountText = DecimalText.encode(amount)
+        self.dayOfMonth = dayOfMonth
+        self.startDayNumber = start.dayNumber
+        self.account = account
+    }
+
+    var kind: TransactionKind {
+        get { TransactionKind(rawValue: kindRaw) ?? .expense }
+        set { kindRaw = newValue.rawValue }
+    }
+
+    var amount: Decimal {
+        get { DecimalText.decode(amountText) ?? 0 }
+        set { amountText = DecimalText.encode(newValue) }
+    }
+
+    var schedule: MonthlySchedule {
+        MonthlySchedule(dayOfMonth: dayOfMonth, start: LocalDay(dayNumber: startDayNumber),
+                        end: endDayNumber.map(LocalDay.init(dayNumber:)))
+    }
+
+    var lastGenerated: LocalDay? { lastGeneratedDayNumber == 0 ? nil : LocalDay(dayNumber: lastGeneratedDayNumber) }
+
+    func key(for day: LocalDay) -> String { "\(id.uuidString):\(day.dayNumber)" }
+}
+
 enum MoneyBookSchema {
     static let models: [any PersistentModel.Type] = [
         Ledger.self, AccountGroup.self, Account.self, CategoryItem.self, TransactionItem.self,
-        ExchangeRateRecord.self, ImportBatch.self, Budget.self,
+        ExchangeRateRecord.self, ImportBatch.self, Budget.self, RecurringRule.self,
     ]
 }

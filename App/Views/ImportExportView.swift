@@ -34,6 +34,14 @@ struct ImportExportView: View {
                 Text("열: \(ImportField.templateFields.map(\.title).joined(separator: ", ")). 다른 머리글(거래일자, 적요 등)과 은행 내역의 출금·입금 열도 자동으로 알아봅니다.")
             }
 
+            Section {
+                NavigationLink { ReconcileView() } label: { Label("은행 명세서 대사", systemImage: "checkmark.rectangle.stack") }
+            } header: {
+                Text("대사")
+            } footer: {
+                Text("명세서 잔액을 검증하고, 결제·환불을 상계한 뒤 가계부와 맞춰 봅니다.")
+            }
+
             Section("다운로드") {
                 Picker("형식", selection: $exportFormat) {
                     Text("Excel (.xlsx)").tag(SpreadsheetService.ExportFormat.xlsx)

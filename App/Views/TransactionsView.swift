@@ -14,6 +14,7 @@ struct TransactionsView: View {
     @State private var editing: TransactionItem?
     @State private var isCreating = false
     @State private var searchText = ""
+    @State private var receiptScan: ReceiptScan?
 
     var body: some View {
         let monthItems = filtered
@@ -56,6 +57,7 @@ struct TransactionsView: View {
         .navigationTitle("거래")
         .toolbar {
             ToolbarItem(placement: .principal) { MonthPicker(month: $month) }
+            ToolbarItem(placement: .primaryAction) { ReceiptMenu(scan: $receiptScan) }
             ToolbarItem(placement: .primaryAction) {
                 Button { isCreating = true } label: { Label("추가", systemImage: "plus") }
                     .keyboardShortcut("n", modifiers: .command)
@@ -63,6 +65,7 @@ struct TransactionsView: View {
         }
         .sheet(isPresented: $isCreating) { TransactionEditorView(item: nil) }
         .sheet(item: $editing) { item in TransactionEditorView(item: item) }
+        .sheet(item: $receiptScan) { scan in TransactionEditorView(item: nil, scan: scan) }
     }
 
     private var filtered: [TransactionItem] {
@@ -81,7 +84,7 @@ struct TransactionsView: View {
             .sorted { $0.0 > $1.0 }
     }
 
-    private func summaryCell(_ title: String, _ money: Money, _ kind: TransactionKind?) -> some View {
+    private func summaryCell(_ title: LocalizedStringKey, _ money: Money, _ kind: TransactionKind?) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             AmountText(money: money, kind: kind).font(.subheadline.bold())
@@ -114,14 +117,14 @@ struct TransactionRow: View {
 
     private var title: String {
         if !item.content.isEmpty { return item.content }
-        if item.kind == .transfer { return "이체" }
-        return item.category?.name ?? "미분류"
+        if item.kind == .transfer { return String(localized: "이체") }
+        return item.category?.name ?? String(localized: "미분류")
     }
 
     private var subtitle: String {
-        let account = item.account?.name ?? "계좌 없음"
+        let account = item.account?.name ?? String(localized: "계좌 없음")
         if item.kind == .transfer { return "\(account) → \(item.counterAccount?.name ?? "?")" }
-        let category = item.category.map { $0.parent.map { "\($0.name) · " } ?? "" + $0.name } ?? "미분류"
+        let category = item.category.map { $0.parent.map { "\($0.name) · " } ?? "" + $0.name } ?? String(localized: "미분류")
         return "\(category) · \(account)"
     }
 }

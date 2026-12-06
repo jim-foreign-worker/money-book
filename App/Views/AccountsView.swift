@@ -12,6 +12,7 @@ struct AccountsView: View {
 
     @State private var editing: Account?
     @State private var isCreating = false
+    @State private var adjusting: Account?
 
     var body: some View {
         let records = accounts.map(\.record)
@@ -44,6 +45,13 @@ struct AccountsView: View {
                     }
                     .buttonStyle(.plain)
                     .opacity(account.isHidden ? 0.5 : 1)
+                    .contextMenu {
+                        Button { adjusting = account } label: { Label("잔액 수정", systemImage: "equal.circle") }
+                        Button { editing = account } label: { Label("계좌 수정", systemImage: "pencil") }
+                    }
+                    .swipeActions(edge: .leading) {
+                        Button { adjusting = account } label: { Label("잔액 수정", systemImage: "equal.circle") }.tint(.blue)
+                    }
                 }
             }
         }
@@ -55,6 +63,9 @@ struct AccountsView: View {
         }
         .sheet(isPresented: $isCreating) { AccountEditorView(account: nil, defaultCurrency: ledgers.baseCurrency) }
         .sheet(item: $editing) { AccountEditorView(account: $0, defaultCurrency: ledgers.baseCurrency) }
+        .sheet(item: $adjusting) { account in
+            BalanceAdjustView(account: account, currentBalance: balances[account.id] ?? 0)
+        }
     }
 }
 

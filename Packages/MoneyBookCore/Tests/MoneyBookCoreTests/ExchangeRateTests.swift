@@ -144,3 +144,37 @@ private func ecbTable() -> ExchangeRateTable {
         #expect(range == day("2024-02-23")...day("2024-03-10"))
     }
 }
+
+@Suite struct CurrencyAPIProviderTests {
+    @Test func parsesWantedQuotesOnly() throws {
+        let json = #"{"date":"2026-12-01","eur":{"vnd":28250.72843971,"krw":1442.49576157,"btc":0.0000101,"usd":1.05}}"#
+        let rates = try CurrencyAPIProvider.parse(Data(json.utf8), base: .eur, wanted: [.vnd, .krw])
+        #expect(rates.count == 2)
+        #expect(rates.allSatisfy { $0.day.iso == "2026-12-01" && $0.base == .eur })
+        #expect(rates.first { $0.quote == .vnd }?.rate == Decimal(string: "28250.72843971"))
+    }
+
+    @Test func rejectsGarbage() {
+        #expect(throws: (any Error).self) { try CurrencyAPIProvider.parse(Data("nope".utf8), base: .eur, wanted: [.vnd]) }
+    }
+
+    @Test func urlsAndEarliestDay() {
+        let provider = CurrencyAPIProvider()
+        let urls = provider.requestURLs(for: LocalDay(iso: "2026-12-01")!)
+        #expect(urls[0].absoluteString == "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-01/v1/currencies/eur.min.json")
+        #expect(urls[1].host == "2026-12-01.currency-api.pages.dev")
+        #expect(provider.earliestDay?.iso == "2024-03-02")
+    }
+
+    @Test func vndCrossesThroughEURToKRW() {
+        // ECB의 EUR→KRW + Currency API의 EUR→VND → VND→KRW 교차 환율.
+        let day = LocalDay(iso: "2026-12-01")!
+        let table = ExchangeRateTable(rates: [
+            ExchangeRate(day: day, base: .eur, quote: .krw, rate: 1442),
+            ExchangeRate(day: day, base: .eur, quote: .vnd, rate: 28250),
+        ])
+        let applied = table.rate(from: .vnd, to: .krw, on: day)
+        #expect(applied?.path == [.vnd, .eur, .krw])
+        #expect(applied.map { abs(($0.rate - Decimal(1442) / Decimal(28250)) as Decimal) < Decimal(string: "0.0000001")! } == true)
+    }
+}

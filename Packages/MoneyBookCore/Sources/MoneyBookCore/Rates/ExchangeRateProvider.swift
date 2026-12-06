@@ -9,6 +9,12 @@ public protocol ExchangeRateProvider: Sendable {
     var supportedCurrencies: Set<CurrencyCode>? { get }
     /// [start, end] 기간의 고시 환율. 주말·공휴일은 응답에 없어도 된다(환율표가 직전 고시일로 채운다).
     func fetchRates(from start: LocalDay, to end: LocalDay, symbols: [CurrencyCode]) async throws -> [ExchangeRate]
+    /// 이 날보다 이른 환율은 출처에 없다. 그 앞 구간은 요청하지 않는다(매번 빈 요청을 되풀이하지 않도록).
+    var earliestDay: LocalDay? { get }
+}
+
+public extension ExchangeRateProvider {
+    var earliestDay: LocalDay? { nil }
 }
 
 public enum ExchangeRateProviderError: Error, Equatable {
@@ -75,6 +81,104 @@ public struct FrankfurterProvider: ExchangeRateProvider {
             }
         }
         return result.sorted { ($0.day, $0.quote) < ($1.day, $1.quote) }
+    }
+}
+
+/// fawazahmed0 Currency API: 키 없이 쓰는 공개 환율(jsDelivr CDN, 하루 한 파일). ECB가 고시하지 않는 VND 등을 채운다.
+/// 기준 통화를 EUR로 받아서, ECB 환율과 같은 EUR 축으로 교차 환산된다(VND→EUR→KRW).
+/// 2024-03-02 이전 자료는 없다 → 그 전 거래는 수동 입력.
+public struct CurrencyAPIProvider: ExchangeRateProvider {
+    public let name = "Currency API (fawazahmed0)"
+    public let baseCurrency: CurrencyCode = .eur
+    public var supportedCurrencies: Set<CurrencyCode>? { nil }
+    public var earliestDay: LocalDay? { LocalDay(iso: "2024-03-02") }
+    /// 동시에 보내는 요청 수.
+    public var concurrency = 6
+
+    public init() {}
+
+    /// 주 주소(jsDelivr)가 실패하면 예비 주소(Cloudflare Pages)를 쓴다.
+    public func requestURLs(for day: LocalDay) -> [URL] {
+        let file = "v1/currencies/\(baseCurrency.rawValue.lowercased()).min.json"
+        return [
+            URL(string: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@\(day.iso)/\(file)")!,
+            URL(string: "https://\(day.iso).currency-api.pages.dev/\(file)")!,
+        ]
+    }
+
+    public func fetchRates(from start: LocalDay, to end: LocalDay, symbols: [CurrencyCode]) async throws -> [ExchangeRate] {
+        let wanted = Set(symbols.filter { $0 != baseCurrency })
+        let first = max(start, earliestDay ?? start)
+        guard !wanted.isEmpty, first <= end else { return [] }
+        var days: [LocalDay] = []
+        var day = first
+        while day <= end { days.append(day); day = day.adding(days: 1) }
+
+        var result: [ExchangeRate] = []
+        var failures = 0
+        try await withThrowingTaskGroup(of: [ExchangeRate]?.self) { group in
+            var next = 0
+            func addTask() {
+                guard next < days.count else { return }
+                let day = days[next]
+                next += 1
+                group.addTask { try await fetchDay(day, wanted: wanted) }
+            }
+            for _ in 0..<concurrency { addTask() }
+            while let rates = try await group.next() {
+                if let rates { result += rates } else { failures += 1 }
+                addTask()
+            }
+        }
+        // 전부 실패면 네트워크 문제로 본다(빈 결과로 성공 처리하지 않는다).
+        if result.isEmpty && failures > 0 { throw ExchangeRateProviderError.unreadable }
+        return result.sorted { ($0.day, $0.quote) < ($1.day, $1.quote) }
+    }
+
+    /// 하루치. 그날 파일이 없으면(아직 안 올라온 오늘 등) nil.
+    private func fetchDay(_ day: LocalDay, wanted: Set<CurrencyCode>) async throws -> [ExchangeRate]? {
+        for url in requestURLs(for: day) {
+            guard let (data, response) = try? await URLSession.shared.data(from: url) else { continue }
+            if let http = response as? HTTPURLResponse, http.statusCode != 200 { continue }
+            if let rates = try? Self.parse(data, base: baseCurrency, wanted: wanted) { return rates }
+        }
+        return nil
+    }
+
+    /// 응답 예: {"date":"2026-12-01","eur":{"vnd":28250.72843971,"krw":1442.49576157, ...}}
+    public static func parse(_ data: Data, base: CurrencyCode, wanted: Set<CurrencyCode>) throws -> [ExchangeRate] {
+        struct DayResponse: Decodable {
+            let date: String
+            let quotes: [String: Decimal]
+
+            struct Key: CodingKey {
+                var stringValue: String
+                var intValue: Int? { nil }
+                init(stringValue: String) { self.stringValue = stringValue }
+                init?(intValue: Int) { nil }
+            }
+
+            init(from decoder: Decoder) throws {
+                let container = try decoder.container(keyedBy: Key.self)
+                date = try container.decode(String.self, forKey: Key(stringValue: "date"))
+                let baseKey = container.allKeys.first { $0.stringValue != "date" }
+                guard let baseKey else { throw ExchangeRateProviderError.unreadable }
+                // 암호화폐 등 숫자가 아닌 값이 섞여도 통째로 실패하지 않게 하나씩 읽는다.
+                let inner = try container.nestedContainer(keyedBy: Key.self, forKey: baseKey)
+                var quotes: [String: Decimal] = [:]
+                for key in inner.allKeys {
+                    if let value = try? inner.decode(Decimal.self, forKey: key) { quotes[key.stringValue] = value }
+                }
+                self.quotes = quotes
+            }
+        }
+        guard let response = try? JSONDecoder().decode(DayResponse.self, from: data),
+              let day = LocalDay(iso: response.date)
+        else { throw ExchangeRateProviderError.unreadable }
+        return wanted.sorted().compactMap { quote in
+            guard let rate = response.quotes[quote.rawValue.lowercased()], rate > 0 else { return nil }
+            return ExchangeRate(day: day, base: base, quote: quote, rate: rate.rounded(scale: 10))
+        }
     }
 }
 

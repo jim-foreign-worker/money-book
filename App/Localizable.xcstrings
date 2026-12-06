@@ -369,6 +369,22 @@
         }
       }
     },
+    "1 단위 통화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base unit currency"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền tệ gốc (1 đơn vị)"
+          }
+        }
+      }
+    },
     "1:1 매칭": {
       "localizations": {
         "en": {
@@ -1021,6 +1037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Khôi phục mặc định"
+          }
+        }
+      }
+    },
+    "기준 통화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base currency"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền tệ cơ sở"
           }
         }
       }
@@ -2001,6 +2033,22 @@
         }
       }
     },
+    "엑셀 · 은행 명세서 대사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excel · Bank reconciliation"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excel · Đối soát sao kê"
+          }
+        }
+      }
+    },
     "엑셀·CSV 파일 가져오기": {
       "localizations": {
         "en": {
@@ -2577,6 +2625,22 @@
         }
       }
     },
+    "입금 계좌": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To account"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản nhận"
+          }
+        }
+      }
+    },
     "입금(상계 후)": {
       "localizations": {
         "en": {
@@ -3137,6 +3201,22 @@
         }
       }
     },
+    "출금 계좌": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From account"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản chuyển"
+          }
+        }
+      }
+    },
     "출금 열에 값이 있으면 지출, 입금 열에 값이 있으면 수입으로 읽습니다(구분 열이 있으면 구분이 우선). 한 열은 한 항목에만 지정되고, 가져오면 이 매핑을 기억합니다.": {
       "localizations": {
         "en": {
@@ -3169,18 +3249,18 @@
         }
       }
     },
-    "출처: %@. 주말·공휴일은 직전 고시일 환율을 씁니다.": {
+    "출처: %1$@, ECB가 고시하지 않는 통화(VND 등)는 %2$@. 주말·공휴일은 직전 고시일 환율을 씁니다.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Source: %@. Weekends and holidays use the rate from the previous publication date."
+            "value": "Source: %1$@; currencies the ECB doesn't publish (such as VND) come from %2$@. Weekends and holidays use the rate from the previous publication date."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nguồn: %@. Cuối tuần và ngày lễ dùng tỷ giá của ngày niêm yết trước đó."
+            "value": "Nguồn: %1$@; các loại tiền ECB không niêm yết (như VND) lấy từ %2$@. Cuối tuần và ngày lễ dùng tỷ giá của ngày niêm yết trước đó."
           }
         }
       }
@@ -3245,6 +3325,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thống kê và tổng tài sản được hiển thị bằng tiền tệ này. Khi đổi, dữ liệu giao dịch được giữ nguyên và chỉ quy đổi lại."
+          }
+        }
+      }
+    },
+    "통화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền tệ"
           }
         }
       }
@@ -3441,6 +3537,22 @@
         }
       }
     },
+    "환산 통화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quote currency"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền tệ quy đổi"
+          }
+        }
+      }
+    },
     "환율": {
       "localizations": {
         "en": {
@@ -3597,118 +3709,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Có thể là chi phí công ty — chưa thanh toán/yêu cầu hoàn"
-          }
-        }
-      }
-    },
-    "엑셀 · 은행 명세서 대사": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excel · Bank reconciliation"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Excel · Đối soát sao kê"
-          }
-        }
-      }
-    },
-    "출금 계좌": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From account"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tài khoản chuyển"
-          }
-        }
-      }
-    },
-    "입금 계좌": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To account"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tài khoản nhận"
-          }
-        }
-      }
-    },
-    "기준 통화": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Base currency"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiền tệ cơ sở"
-          }
-        }
-      }
-    },
-    "환산 통화": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quote currency"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiền tệ quy đổi"
-          }
-        }
-      }
-    },
-    "통화": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Currency"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiền tệ"
-          }
-        }
-      }
-    },
-    "1 단위 통화": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Base unit currency"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiền tệ gốc (1 đơn vị)"
           }
         }
       }

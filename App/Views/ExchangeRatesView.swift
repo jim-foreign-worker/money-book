@@ -24,12 +24,13 @@ struct ExchangeRatesView: View {
             Section {
                 ForEach(currencies, id: \.self) { currency in
                     let applied = table.rate(from: currency, to: base, on: today)
+                    let unit = applied.map { Self.displayUnit(rate: $0.rate) } ?? 1
                     HStack {
-                        Text("1 \(currency.rawValue)")
+                        Text(verbatim: "\(unit.formatted()) \(currency.rawValue)")
                         Spacer()
                         if let applied {
                             VStack(alignment: .trailing) {
-                                Text(Money(applied.rate, base).formatted()).monospacedDigit()
+                                Text(Money(applied.rate * Decimal(unit), base).formatted()).monospacedDigit()
                                 Text(detail(applied)).font(.caption).foregroundStyle(.secondary)
                             }
                         } else {
@@ -43,7 +44,7 @@ struct ExchangeRatesView: View {
             } header: {
                 Text("오늘 적용 환율 → \(base.rawValue)")
             } footer: {
-                Text("출처: \(FrankfurterProvider().name). 주말·공휴일은 직전 고시일 환율을 씁니다.")
+                Text("출처: \(FrankfurterProvider().name), ECB가 고시하지 않는 통화(VND 등)는 \(CurrencyAPIProvider().name). 주말·공휴일은 직전 고시일 환율을 씁니다.")
             }
 
             Section {
@@ -79,6 +80,13 @@ struct ExchangeRatesView: View {
         }
         .navigationTitle("환율")
         .sheet(isPresented: $isAddingManual) { ManualRateEditor(defaultQuote: base) }
+    }
+
+    /// 1 VND = 0.05 KRW처럼 반올림하면 0이 되는 환율은 10배씩 키운 단위(1,000 VND = ₩51)로 보여 준다.
+    static func displayUnit(rate: Decimal) -> Int {
+        var unit = 1
+        while rate * Decimal(unit) < 10 && unit < 1_000_000 { unit *= 10 }
+        return unit
     }
 
     private func detail(_ applied: AppliedRate) -> String {

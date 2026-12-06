@@ -1,0 +1,1426 @@
+{
+ "${message}를 거래로 기록": {
+  "en": "Record ${message} as a transaction",
+  "vi": "Ghi ${message} thành giao dịch"
+ },
+ "%@ %@": {
+  "en": "%@ %@",
+  "vi": "%@ %@"
+ },
+ "%@ %@ · %@에 기록했습니다.": {
+  "en": "Recorded %@ %@ · in %@.",
+  "vi": "Đã ghi %@ %@ · vào %@."
+ },
+ "%@ %@: 명세서에 거래가 빠졌습니다(잔액 %@ 차이). 은행 문의가 필요합니다.": {
+  "en": "%@ %@: Transactions are missing from the statement (balance differs by %@). Contact the bank.",
+  "vi": "%@ %@: Sao kê thiếu giao dịch (số dư chênh lệch %@). Cần liên hệ ngân hàng."
+ },
+ "%@ (%@)": {
+  "en": "%@ (%@)",
+  "vi": "%@ (%@)"
+ },
+ "%@ · %@": {
+  "en": "%@ · %@",
+  "vi": "%@ · %@"
+ },
+ "%@ · %lld건": {
+  "en": "%@ · %lld transactions",
+  "vi": "%@ · %lld giao dịch"
+ },
+ "%@ · 1 %@": {
+  "en": "%@ · 1 %@",
+  "vi": "%@ · 1 %@"
+ },
+ "%@ 계좌가 없어 기록하지 못했습니다.": {
+  "en": "Could not record: no %@ account.",
+  "vi": "Không ghi được: chưa có tài khoản %@."
+ },
+ "%@ 남음": {
+  "en": "%@ left",
+  "vi": "Còn %@"
+ },
+ "%@ 분류 추가": {
+  "en": "Add %@ Category",
+  "vi": "Thêm danh mục %@"
+ },
+ "%@ 잔액 수정": {
+  "en": "Edit %@ Balance",
+  "vi": "Sửa số dư %@"
+ },
+ "%@ 초과": {
+  "en": "%@ over",
+  "vi": "Vượt %@"
+ },
+ "%@: 예산 %@ 중 %@ 사용 (%@ 초과)": {
+  "en": "%@: %3$@ spent of %2$@ budget (%4$@ over)",
+  "vi": "%@: đã dùng %3$@ trên ngân sách %2$@ (vượt %4$@)"
+ },
+ "%@: 이미 확인한 거래뿐입니다(새 거래 0건).": {
+  "en": "%@: Only transactions already reviewed (0 new transactions).",
+  "vi": "%@: Chỉ có các giao dịch đã xác nhận (0 giao dịch mới)."
+ },
+ "%@: 지원하는 명세서 형식이 아닙니다(Techcombank SaoKeTK_*.xlsx).": {
+  "en": "%@: Not a supported statement format (Techcombank SaoKeTK_*.xlsx).",
+  "vi": "%@: Không phải định dạng sao kê được hỗ trợ (Techcombank SaoKeTK_*.xlsx)."
+ },
+ "%@~%@ 명세서가 없습니다(잔액 %@ 점프). 그 기간 명세서를 받으면 해결됩니다.": {
+  "en": "No statement for %@~%@ (balance jumps by %@). Getting the statement for that period will resolve this.",
+  "vi": "Không có sao kê cho %@~%@ (số dư nhảy %@). Có sao kê giai đoạn đó sẽ giải quyết được."
+ },
+ "%@~%@: 명세서 기간 안인데 거래 행이 없습니다(잔액 %@ 점프). 은행 문의가 필요합니다.": {
+  "en": "%@~%@: Within the statement period but no transaction rows (balance jumps by %@). Contact the bank.",
+  "vi": "%@~%@: Nằm trong kỳ sao kê nhưng không có dòng giao dịch (số dư nhảy %@). Cần liên hệ ngân hàng."
+ },
+ "%@까지 확인됨으로 기록": {
+  "en": "Mark as reviewed through %@",
+  "vi": "Ghi là đã xác nhận đến %@"
+ },
+ "%@에 추가": {
+  "en": "Add on %@",
+  "vi": "Thêm vào %@"
+ },
+ "%lld건": {
+  "en": "%lld items",
+  "vi": "%lld mục"
+ },
+ "%lld건 가져오기": {
+  "en": "Import %lld items",
+  "vi": "Nhập %lld mục"
+ },
+ "%lld건 저장": {
+  "en": "Save %lld",
+  "vi": "Lưu %lld"
+ },
+ "%lld건을 저장했습니다.": {
+  "en": "Saved %lld transactions.",
+  "vi": "Đã lưu %lld giao dịch."
+ },
+ "%lld일": {
+  "en": "Day %lld",
+  "vi": "Ngày %lld"
+ },
+ "%lld행": {
+  "en": "%lld rows",
+  "vi": "%lld hàng"
+ },
+ "%lld행: %@": {
+  "en": "Row %lld: %@",
+  "vi": "Hàng %lld: %@"
+ },
+ "'%@' 삭제": {
+  "en": "Delete '%@'",
+  "vi": "Xóa '%@'"
+ },
+ "'%@' 소분류 추가": {
+  "en": "Add Subcategory to '%@'",
+  "vi": "Thêm danh mục con cho '%@'"
+ },
+ "'메시지' 선택 → '보낸 사람'에 카드사·은행 번호를 꼭 지정하고, '메시지 내용 포함'에 \"승인\" (베트남 은행이면 \"VND\") 입력": {
+  "en": "Choose 'Message' → be sure to set 'Sender' to your card company's or bank's number, and enter \"승인\" (or \"VND\" for Vietnamese banks) in 'Message Contains'",
+  "vi": "Chọn 'Tin nhắn' → nhất định đặt 'Người gửi' là số của ngân hàng/công ty thẻ, và nhập \"VND\" (ngân hàng Việt Nam) hoặc \"승인\" vào 'Tin nhắn chứa'"
+ },
+ "'문자 내용'에 단축어 입력의 '메시지'를 넣고 완료": {
+  "en": "Set 'Message text' to the Shortcut Input 'Message', then Done",
+  "vi": "Đặt 'Nội dung tin nhắn' là 'Tin nhắn' từ đầu vào phím tắt rồi nhấn Xong"
+ },
+ "'즉시 실행' 선택": {
+  "en": "Choose 'Run Immediately'",
+  "vi": "Chọn 'Chạy ngay lập tức'"
+ },
+ "(가맹점 없음)": {
+  "en": "(No merchant)",
+  "vi": "(Không có nơi bán)"
+ },
+ "+ 버튼으로 거래를 추가하세요.": {
+  "en": "Tap + to add a transaction.",
+  "vi": "Nhấn + để thêm giao dịch."
+ },
+ "0": {
+  "en": "0",
+  "vi": "0"
+ },
+ "1 %@": {
+  "en": "1 %@",
+  "vi": "1 %@"
+ },
+ "1 단위 통화": {
+  "en": "Base unit currency",
+  "vi": "Tiền tệ gốc (1 đơn vị)"
+ },
+ "1:1 매칭": {
+  "en": "1:1 Matching",
+  "vi": "Khớp 1:1"
+ },
+ "CSV": {
+  "en": "CSV",
+  "vi": "CSV"
+ },
+ "Excel (.xlsx)": {
+  "en": "Excel (.xlsx)",
+  "vi": "Excel (.xlsx)"
+ },
+ "iCloud": {
+  "en": "iCloud",
+  "vi": "iCloud"
+ },
+ "iPhone은 앱이 문자나 다른 앱 알림을 직접 읽지 못하게 막아 두었습니다. 대신 단축어 앱의 '자동화'로 카드 문자가 올 때 내용을 머니북에 넘기면 자동으로 기록됩니다.": {
+  "en": "iPhone doesn't let apps read messages or other apps' notifications. Instead, a Shortcuts automation can pass card messages to MoneyBook as they arrive, and they are recorded automatically.",
+  "vi": "iPhone không cho ứng dụng đọc tin nhắn hay thông báo của ứng dụng khác. Thay vào đó, dùng Tự động hóa của Phím tắt để chuyển tin nhắn thẻ cho MoneyBook khi đến, giao dịch sẽ được ghi tự động."
+ },
+ "… 외 %lld행": {
+  "en": "… and %lld more rows",
+  "vi": "… và %lld hàng khác"
+ },
+ "가계부": {
+  "en": "Ledger",
+  "vi": "Sổ thu chi"
+ },
+ "가계부 누락": {
+  "en": "Missing from Ledger",
+  "vi": "Thiếu trong sổ thu chi"
+ },
+ "가계부 누락 — 개인 지출인데 안 적음": {
+  "en": "Missing from Ledger — personal expense not recorded",
+  "vi": "Thiếu trong sổ thu chi — chi tiêu cá nhân chưa ghi"
+ },
+ "가계부 대조": {
+  "en": "Ledger Comparison",
+  "vi": "Đối chiếu sổ thu chi"
+ },
+ "가맹점 규칙": {
+  "en": "Merchant Rules",
+  "vi": "Quy tắc cửa hàng"
+ },
+ "가맹점 분류 사전": {
+  "en": "Merchant Category Dictionary",
+  "vi": "Từ điển phân loại cửa hàng"
+ },
+ "가맹점이 교통·식대 사전에 있습니다. 회사에 청구할 건이면 가계부에 적지 않는 게 맞습니다.": {
+  "en": "The merchant is in the transport/meals dictionary. If it's to be billed to the company, it shouldn't be recorded in the ledger.",
+  "vi": "Cửa hàng này có trong từ điển đi lại/ăn uống. Nếu là khoản thanh toán cho công ty thì không nên ghi vào sổ thu chi."
+ },
+ "가져올 행": {
+  "en": "Rows to Import",
+  "vi": "Hàng sẽ nhập"
+ },
+ "같은 Apple 계정으로 로그인한 iPhone·iPad·Mac에 자동으로 동기화됩니다.": {
+  "en": "Syncs automatically across iPhone, iPad, and Mac signed in with the same Apple Account.",
+  "vi": "Tự động đồng bộ trên iPhone, iPad và Mac đăng nhập cùng tài khoản Apple."
+ },
+ "같은 날짜에는 직접 입력한 환율이 자동 환율보다 우선합니다. 이후 날짜는 새 고시가 나올 때까지 이 값을 씁니다(최대 14일).": {
+  "en": "On the same date, a manually entered rate overrides the automatic rate. Later dates use this value until a new rate is published (up to 14 days).",
+  "vi": "Trong cùng một ngày, tỷ giá nhập thủ công được ưu tiên hơn tỷ giá tự động. Các ngày sau dùng giá trị này cho đến khi có tỷ giá mới (tối đa 14 ngày)."
+ },
+ "같은 문자이거나 같은 날·금액·계좌의 거래가 이미 있습니다. %@": {
+  "en": "The same message, or a transaction with the same date, amount and account, already exists. %@",
+  "vi": "Đã có tin nhắn giống hệt hoặc giao dịch cùng ngày, số tiền và tài khoản. %@"
+ },
+ "같이 붙여 넣은 승인 취소와 상쇄되어 둘 다 뺐습니다": {
+  "en": "Offset by a cancellation pasted with it; both excluded",
+  "vi": "Bù trừ với tin hủy dán cùng lúc; đã bỏ cả hai"
+ },
+ "같이 붙여 넣은 승인과 상쇄되어 둘 다 뺐습니다": {
+  "en": "Offset by an approval pasted with it; both excluded",
+  "vi": "Bù trừ với giao dịch duyệt dán cùng lúc; đã bỏ cả hai"
+ },
+ "거래": {
+  "en": "Transactions",
+  "vi": "Giao dịch"
+ },
+ "거래 금액을 찾지 못했습니다.": {
+  "en": "Could not find an amount.",
+  "vi": "Không tìm thấy số tiền giao dịch."
+ },
+ "거래 수정": {
+  "en": "Edit Transaction",
+  "vi": "Sửa giao dịch"
+ },
+ "거래 추가": {
+  "en": "Add Transaction",
+  "vi": "Thêm giao dịch"
+ },
+ "거래 통화 그대로의 금액입니다.": {
+  "en": "Amounts in each transaction's own currency.",
+  "vi": "Số tiền theo đúng tiền tệ của giao dịch."
+ },
+ "거래가 없습니다": {
+  "en": "No Transactions",
+  "vi": "Chưa có giao dịch"
+ },
+ "거래가 있는 계좌는 통화를 바꿀 수 없습니다.": {
+  "en": "You can't change the currency of an account that has transactions.",
+  "vi": "Không thể đổi tiền tệ của tài khoản đã có giao dịch."
+ },
+ "경비 후보": {
+  "en": "Expense Candidate",
+  "vi": "Có thể là chi phí công ty"
+ },
+ "계좌": {
+  "en": "Accounts",
+  "vi": "Tài khoản"
+ },
+ "계좌 삭제": {
+  "en": "Delete Account",
+  "vi": "Xóa tài khoản"
+ },
+ "계좌 수정": {
+  "en": "Edit Account",
+  "vi": "Sửa tài khoản"
+ },
+ "계좌 없음": {
+  "en": "No account",
+  "vi": "Không có tài khoản"
+ },
+ "계좌 추가": {
+  "en": "Add Account",
+  "vi": "Thêm tài khoản"
+ },
+ "계좌를 고르세요(%@)": {
+  "en": "Choose an account (%@)",
+  "vi": "Chọn tài khoản (%@)"
+ },
+ "고시일": {
+  "en": "Rate Date",
+  "vi": "Ngày niêm yết"
+ },
+ "고정 지출": {
+  "en": "Recurring",
+  "vi": "Chi tiêu cố định"
+ },
+ "고정 지출 수정": {
+  "en": "Edit Recurring",
+  "vi": "Sửa chi tiêu cố định"
+ },
+ "고정 지출 추가": {
+  "en": "Add Recurring",
+  "vi": "Thêm chi tiêu cố định"
+ },
+ "고정 지출·수입": {
+  "en": "Recurring Expenses & Income",
+  "vi": "Chi tiêu & thu nhập cố định"
+ },
+ "고정 지출이 없습니다": {
+  "en": "No Recurring Items",
+  "vi": "Chưa có chi tiêu cố định"
+ },
+ "구분": {
+  "en": "Type",
+  "vi": "Loại"
+ },
+ "규칙 삭제": {
+  "en": "Delete Rule",
+  "vi": "Xóa quy tắc"
+ },
+ "그 달에 %lld일이 없으면 마지막 날에 기록합니다.": {
+  "en": "If the month has no day %lld, it is recorded on the last day.",
+  "vi": "Nếu tháng đó không có ngày %lld, sẽ ghi vào ngày cuối tháng."
+ },
+ "그래도 저장": {
+  "en": "Save anyway",
+  "vi": "Vẫn lưu"
+ },
+ "그래도 저장할까요?": {
+  "en": "Save anyway?",
+  "vi": "Vẫn lưu chứ?"
+ },
+ "그래도 추가": {
+  "en": "Add anyway",
+  "vi": "Vẫn thêm"
+ },
+ "금액": {
+  "en": "Amount",
+  "vi": "Số tiền"
+ },
+ "금액을 찾지 못했습니다": {
+  "en": "Couldn't find the amount",
+  "vi": "Không tìm thấy số tiền"
+ },
+ "금액이 같고 날짜가 ±1일이면 1:1로, 영수증 한 장을 품목별로 나눠 적었으면 합이 같은 항목들로 묶습니다. 날짜는 상세내용의 실거래일(NGAY)을 씁니다.": {
+  "en": "If the amount is the same and the date is within ±1 day, they are matched 1:1. If one receipt was split into line items, items whose sum matches are grouped. The date uses the transaction date (NGAY) in the details.",
+  "vi": "Nếu số tiền bằng nhau và ngày lệch trong ±1 ngày thì khớp 1:1; nếu một hóa đơn được chia thành nhiều mục thì gộp các mục có tổng bằng nhau. Ngày dùng ngày giao dịch (NGAY) trong phần chi tiết."
+ },
+ "기간": {
+  "en": "Period",
+  "vi": "Khoảng thời gian"
+ },
+ "기록 없이 잔액만 맞추기": {
+  "en": "Adjust balance only, without recording",
+  "vi": "Chỉ điều chỉnh số dư, không ghi giao dịch"
+ },
+ "기본값으로 되돌리기": {
+  "en": "Restore Defaults",
+  "vi": "Khôi phục mặc định"
+ },
+ "기준 통화": {
+  "en": "Base currency",
+  "vi": "Tiền tệ cơ sở"
+ },
+ "기준 통화 %@ · 거래마다 그날의 환율로 환산 · 이체 제외": {
+  "en": "Base currency %@ · Each transaction converted at that day's rate · Transfers excluded",
+  "vi": "Tiền tệ cơ sở %@ · Mỗi giao dịch quy đổi theo tỷ giá ngày đó · Không gồm chuyển khoản"
+ },
+ "기준 통화(%@)와 다른 통화의 계좌가 없습니다.": {
+  "en": "No accounts in a currency other than the base currency (%@).",
+  "vi": "Không có tài khoản nào khác tiền tệ cơ sở (%@)."
+ },
+ "기초잔액": {
+  "en": "Opening Balance",
+  "vi": "Số dư đầu kỳ"
+ },
+ "기타": {
+  "en": "Other",
+  "vi": "Khác"
+ },
+ "날짜": {
+  "en": "Date",
+  "vi": "Ngày"
+ },
+ "날짜 없음 → 오늘": {
+  "en": "No date → today",
+  "vi": "Không có ngày → hôm nay"
+ },
+ "날짜를 찾지 못해 오늘로 넣었습니다": {
+  "en": "Couldn't find the date, so today was used",
+  "vi": "Không tìm thấy ngày nên đã dùng hôm nay"
+ },
+ "남은 입금 (%lld건)": {
+  "en": "Remaining Deposits (%lld)",
+  "vi": "Khoản gửi vào còn lại (%lld)"
+ },
+ "내가 쓴 카드의 실제 취소 문자인지 확인하세요. 모르는 번호에서 온 문자라면 '무시'를 누르세요.": {
+  "en": "Check that this is a real cancellation message for your card. If it came from a number you don't know, tap 'Ignore'.",
+  "vi": "Hãy kiểm tra đây có đúng là tin hủy thật của thẻ bạn không. Nếu đến từ số lạ, hãy nhấn 'Bỏ qua'."
+ },
+ "내용 (예: 실손보험료)": {
+  "en": "Description (e.g. health insurance)",
+  "vi": "Nội dung (VD: phí bảo hiểm y tế)"
+ },
+ "내용(가맹점)": {
+  "en": "Description (merchant)",
+  "vi": "Nội dung (cửa hàng)"
+ },
+ "내용·메모 검색": {
+  "en": "Search description & notes",
+  "vi": "Tìm nội dung & ghi chú"
+ },
+ "눌러서 이름을 바꾸고, 길게 누르면(Mac은 오른쪽 클릭) 소분류 추가·삭제를 할 수 있습니다. 분류를 지워도 거래는 지워지지 않고 '미분류'가 됩니다.": {
+  "en": "Tap to rename. Touch and hold (right-click on Mac) to add or delete subcategories. Deleting a category doesn't delete its transactions; they become 'Uncategorized'.",
+  "vi": "Nhấn để đổi tên; nhấn giữ (nhấp chuột phải trên Mac) để thêm hoặc xóa danh mục con. Xóa danh mục không xóa giao dịch, các giao dịch sẽ thành 'Chưa phân loại'."
+ },
+ "다른 방법": {
+  "en": "Other ways",
+  "vi": "Cách khác"
+ },
+ "다운로드": {
+  "en": "Download",
+  "vi": "Tải xuống"
+ },
+ "단축어 앱 → 자동화 → 새로운 자동화": {
+  "en": "Shortcuts → Automation → New Automation",
+  "vi": "Phím tắt → Tự động hóa → Tự động hóa mới"
+ },
+ "단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.": {
+  "en": "Cancellation messages received by Shortcuts. The original transaction is deleted only after you confirm.",
+  "vi": "Tin hủy giao dịch nhận qua Phím tắt. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận."
+ },
+ "닫기": {
+  "en": "Close",
+  "vi": "Đóng"
+ },
+ "달력": {
+  "en": "Calendar",
+  "vi": "Lịch"
+ },
+ "대사": {
+  "en": "Reconciliation",
+  "vi": "Đối soát"
+ },
+ "대출": {
+  "en": "Loan",
+  "vi": "Khoản vay"
+ },
+ "동기화": {
+  "en": "Sync",
+  "vi": "Đồng bộ"
+ },
+ "동작 추가 → 머니북 → '카드 문자로 거래 기록'": {
+  "en": "Add Action → MoneyBook → 'Record transaction from card message'",
+  "vi": "Thêm tác vụ → MoneyBook → 'Ghi giao dịch từ tin nhắn thẻ'"
+ },
+ "되돌리기": {
+  "en": "Undo",
+  "vi": "Hoàn tác"
+ },
+ "마지막 자동 갱신": {
+  "en": "Last Auto Update",
+  "vi": "Lần tự động cập nhật gần nhất"
+ },
+ "매월": {
+  "en": "Monthly",
+  "vi": "Hàng tháng"
+ },
+ "매월 %lld일 · %@ · 다음 %@": {
+  "en": "Monthly on day %lld · %@ · Next %@",
+  "vi": "Hàng tháng ngày %lld · %@ · Tiếp theo %@"
+ },
+ "매월 %lld일 · %@ · 중지됨": {
+  "en": "Monthly on day %lld · %@ · Paused",
+  "vi": "Hàng tháng ngày %lld · %@ · Đã dừng"
+ },
+ "매월 반복 (고정 지출·수입으로 등록)": {
+  "en": "Repeat monthly (save as recurring expense/income)",
+  "vi": "Lặp lại hàng tháng (đăng ký là chi tiêu/thu nhập cố định)"
+ },
+ "매월 정한 날이 되면 거래가 자동으로 기록됩니다. 앱을 며칠 안 열었다면 다음에 열 때 밀린 달까지 채웁니다. 규칙을 지워도 이미 기록된 거래는 남습니다.": {
+  "en": "Transactions are recorded automatically on the chosen day each month. If you haven't opened the app for a few days, missed months are filled in the next time you open it. Deleting a rule keeps transactions already recorded.",
+  "vi": "Giao dịch được tự động ghi vào ngày đã chọn mỗi tháng. Nếu vài ngày bạn không mở ứng dụng, các tháng bị bỏ lỡ sẽ được bổ sung ở lần mở tiếp theo. Xóa quy tắc không xóa các giao dịch đã ghi."
+ },
+ "머리글 행": {
+  "en": "Header Row",
+  "vi": "Hàng tiêu đề"
+ },
+ "메모": {
+  "en": "Note",
+  "vi": "Ghi chú"
+ },
+ "메일로 오는 은행 알림도 같은 방법으로 '메일' 자동화에 연결할 수 있습니다. 메일은 보낸 사람을 속이기 쉬우니 문자 자동화를 먼저 쓰세요.": {
+  "en": "Bank alerts sent by email can be connected the same way with a 'Mail' automation. Email senders are easy to fake, so prefer the message automation.",
+  "vi": "Thông báo ngân hàng qua email cũng có thể kết nối tương tự bằng tự động hóa 'Mail'. Người gửi email dễ bị giả mạo, nên ưu tiên tự động hóa tin nhắn."
+ },
+ "명세서 기간 밖 (정상, %lld건)": {
+  "en": "Outside Statement Period (normal, %lld)",
+  "vi": "Ngoài kỳ sao kê (bình thường, %lld)"
+ },
+ "명세서 잔액을 검증하고, 결제·환불을 상계한 뒤 가계부와 맞춰 봅니다.": {
+  "en": "Verifies statement balances, offsets payments and refunds, then compares with the ledger.",
+  "vi": "Xác minh số dư sao kê, bù trừ thanh toán và hoàn tiền, rồi đối chiếu với sổ thu chi."
+ },
+ "명세서 파일 선택 (여러 개 가능)": {
+  "en": "Choose Statement Files (multiple allowed)",
+  "vi": "Chọn tệp sao kê (có thể chọn nhiều)"
+ },
+ "명세서를 읽지 못했습니다": {
+  "en": "Couldn't read the statement",
+  "vi": "Không thể đọc sao kê"
+ },
+ "모아서 붙여넣기": {
+  "en": "Bulk paste",
+  "vi": "Dán nhiều tin"
+ },
+ "무시": {
+  "en": "Ignore",
+  "vi": "Bỏ qua"
+ },
+ "문자": {
+  "en": "Messages",
+  "vi": "Tin nhắn"
+ },
+ "문자 내용": {
+  "en": "Message text",
+  "vi": "Nội dung tin nhắn"
+ },
+ "문자 붙여넣기": {
+  "en": "Paste message",
+  "vi": "Dán tin nhắn"
+ },
+ "문자 붙여넣기나 단축어 자동화로 기록하면 여기에 원문이 남습니다.": {
+  "en": "Transactions recorded by pasting a message or by a Shortcuts automation keep the original text here.",
+  "vi": "Giao dịch ghi bằng cách dán tin nhắn hoặc tự động hóa Phím tắt sẽ giữ nguyên văn tại đây."
+ },
+ "문자는 누구나 보낼 수 있습니다. 보낸 사람을 지정하지 않으면 다른 사람이 보낸 가짜 문자도 기록됩니다.": {
+  "en": "Anyone can send a text message. If you don't set the sender, fake messages from others will be recorded too.",
+  "vi": "Ai cũng có thể gửi tin nhắn. Nếu không đặt người gửi, tin nhắn giả từ người khác cũng sẽ được ghi."
+ },
+ "문자로 기록": {
+  "en": "Recorded from message",
+  "vi": "Ghi từ tin nhắn"
+ },
+ "문제 있는 행만 보기": {
+  "en": "Show only rows with problems",
+  "vi": "Chỉ xem hàng có vấn đề"
+ },
+ "미분류": {
+  "en": "Uncategorized",
+  "vi": "Chưa phân loại"
+ },
+ "받은 문자": {
+  "en": "Received messages",
+  "vi": "Tin nhắn đã nhận"
+ },
+ "받은 문자가 없습니다": {
+  "en": "No received messages",
+  "vi": "Chưa có tin nhắn nào"
+ },
+ "받은 승인 취소 문자": {
+  "en": "Cancellation message received",
+  "vi": "Tin hủy giao dịch đã nhận"
+ },
+ "보기": {
+  "en": "View",
+  "vi": "Xem"
+ },
+ "보험": {
+  "en": "Insurance",
+  "vi": "Bảo hiểm"
+ },
+ "보험료·월세·통신비처럼 매달 나가는 돈을 등록하세요.": {
+  "en": "Add money that goes out every month, like insurance, rent, or phone bills.",
+  "vi": "Hãy thêm các khoản chi hàng tháng như bảo hiểm, tiền thuê nhà, cước viễn thông."
+ },
+ "복사한 카드 문자 붙여넣기": {
+  "en": "Paste a copied card message",
+  "vi": "Dán tin nhắn thẻ đã sao chép"
+ },
+ "부동산": {
+  "en": "Real estate",
+  "vi": "Bất động sản"
+ },
+ "부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.": {
+  "en": "This is a liability account. Enter the amount owed as a negative (-) opening balance.",
+  "vi": "Đây là tài khoản nợ. Nhập số tiền phải trả là số âm (-) ở số dư ban đầu."
+ },
+ "분류": {
+  "en": "Category",
+  "vi": "Danh mục"
+ },
+ "분류 관리": {
+  "en": "Manage Categories",
+  "vi": "Quản lý danh mục"
+ },
+ "분류 이름": {
+  "en": "Category Name",
+  "vi": "Tên danh mục"
+ },
+ "분류 이름처럼 직접 입력한 글자는 바뀌지 않습니다.": {
+  "en": "Text you entered yourself, such as category names, won't be changed.",
+  "vi": "Chữ do bạn tự nhập, như tên danh mục, sẽ không bị thay đổi."
+ },
+ "분류를 하나도 고르지 않으면 모든 거래를 보여 줍니다. 고른 분류(미분류 포함)의 수입·지출만 남기고, 이체는 뺍니다.": {
+  "en": "With no category selected, all transactions are shown. Otherwise only income and expenses in the selected categories (including Uncategorized) remain, and transfers are hidden.",
+  "vi": "Không chọn danh mục nào thì hiện mọi giao dịch. Nếu chọn, chỉ giữ thu chi thuộc các danh mục đã chọn (kể cả Chưa phân loại) và ẩn chuyển khoản."
+ },
+ "분류별": {
+  "en": "By Category",
+  "vi": "Theo danh mục"
+ },
+ "분류별 예산 (매월)": {
+  "en": "Category budgets (monthly)",
+  "vi": "Ngân sách theo danh mục (hằng tháng)"
+ },
+ "분류별 예산의 합계입니다. 한 달 지출이 예산을 넘으면 저장할 때 알려 드리고, 저장은 막지 않습니다.": {
+  "en": "The sum of category budgets. If a month's spending goes over, you are warned when saving, but saving is never blocked.",
+  "vi": "Là tổng ngân sách các danh mục. Nếu chi tiêu trong tháng vượt ngân sách, bạn sẽ được cảnh báo khi lưu nhưng vẫn lưu được."
+ },
+ "비워 둔 분류는 예산이 없습니다. 다른 통화 지출은 그날 환율로 기준 통화(%@)로 바꿔 더합니다.": {
+  "en": "Empty categories have no budget. Spending in other currencies is converted to the base currency (%@) at that day's rate.",
+  "vi": "Danh mục để trống không có ngân sách. Chi tiêu bằng tiền tệ khác được quy đổi sang tiền tệ gốc (%@) theo tỷ giá ngày đó."
+ },
+ "사용": {
+  "en": "On",
+  "vi": "Bật"
+ },
+ "사용 안 함": {
+  "en": "Off",
+  "vi": "Tắt"
+ },
+ "사진": {
+  "en": "Photos",
+  "vi": "Ảnh"
+ },
+ "사진 삭제": {
+  "en": "Delete photo",
+  "vi": "Xóa ảnh"
+ },
+ "사진 있는 거래만": {
+  "en": "Only with photos",
+  "vi": "Chỉ giao dịch có ảnh"
+ },
+ "사진 추가": {
+  "en": "Add photos",
+  "vi": "Thêm ảnh"
+ },
+ "사진에서 선택": {
+  "en": "Choose from Photos",
+  "vi": "Chọn từ Ảnh"
+ },
+ "사진을 불러오지 못했습니다.": {
+  "en": "Couldn't load the photo.",
+  "vi": "Không thể tải ảnh."
+ },
+ "사진을 열 수 없습니다.": {
+  "en": "Couldn't open the photo.",
+  "vi": "Không thể mở ảnh."
+ },
+ "삭제": {
+  "en": "Delete",
+  "vi": "Xóa"
+ },
+ "상계 내역 (%lld쌍)": {
+  "en": "Offsets (%lld pairs)",
+  "vi": "Chi tiết bù trừ (%lld cặp)"
+ },
+ "새로 만든 계좌와 분류는 남습니다.": {
+  "en": "Newly created accounts and categories are kept.",
+  "vi": "Tài khoản và danh mục mới tạo sẽ được giữ lại."
+ },
+ "새로 만들 계좌": {
+  "en": "New Accounts to Create",
+  "vi": "Tài khoản sẽ tạo mới"
+ },
+ "선택": {
+  "en": "Select",
+  "vi": "Chọn"
+ },
+ "설정": {
+  "en": "Settings",
+  "vi": "Cài đặt"
+ },
+ "설정 방법 (iPhone)": {
+  "en": "How to set up (iPhone)",
+  "vi": "Cách cài đặt (iPhone)"
+ },
+ "소분류 추가": {
+  "en": "Add Subcategory",
+  "vi": "Thêm danh mục con"
+ },
+ "수입": {
+  "en": "Income",
+  "vi": "Thu nhập"
+ },
+ "수입 분류": {
+  "en": "Income categories",
+  "vi": "Danh mục thu"
+ },
+ "수입으로 기록": {
+  "en": "Record as Income",
+  "vi": "Ghi là thu nhập"
+ },
+ "수입으로 기록하면 통계에 수입으로 잡힙니다. 잔액만 맞추면 통계에는 잡히지 않고 시작 잔액이 바뀝니다.": {
+  "en": "Recording as income counts it as income in statistics. Adjusting only the balance isn't counted in statistics and changes the starting balance.",
+  "vi": "Nếu ghi là thu nhập, khoản này sẽ được tính là thu nhập trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi."
+ },
+ "숨기기": {
+  "en": "Hide",
+  "vi": "Ẩn"
+ },
+ "승인 취소": {
+  "en": "Cancelled approval",
+  "vi": "Hủy giao dịch"
+ },
+ "승인 취소 → 원래 거래(%@)를 지웁니다": {
+  "en": "Cancellation → deletes the original transaction (%@)",
+  "vi": "Hủy giao dịch → xóa giao dịch gốc (%@)"
+ },
+ "승인 취소 문자는 바로 지우지 않고 '확인할 승인 취소'로 모아 둡니다. 거래 화면에서 확인해야 원래 거래를 지웁니다.": {
+  "en": "Cancellation messages don't delete anything right away; they wait in 'Cancellations to review'. The original transaction is deleted only after you confirm on the transactions screen.",
+  "vi": "Tin hủy không xóa ngay mà được gom vào 'Hủy giao dịch cần xác nhận'. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận ở màn hình giao dịch."
+ },
+ "승인 취소 문자를 받았습니다. 원래 거래(%@)는 머니북에서 확인하면 지웁니다.": {
+  "en": "Cancellation received. The original transaction (%@) will be deleted after you confirm in MoneyBook.",
+  "vi": "Đã nhận tin hủy. Giao dịch gốc (%@) sẽ bị xóa sau khi bạn xác nhận trong MoneyBook."
+ },
+ "승인 취소: 원래 거래(%@)를 지웠습니다.": {
+  "en": "Cancellation: deleted the original transaction (%@).",
+  "vi": "Hủy giao dịch: đã xóa giao dịch gốc (%@)."
+ },
+ "시스템 설정 따르기": {
+  "en": "Follow System Setting",
+  "vi": "Theo cài đặt hệ thống"
+ },
+ "시작": {
+  "en": "Start",
+  "vi": "Bắt đầu"
+ },
+ "시작 잔액": {
+  "en": "Starting Balance",
+  "vi": "Số dư ban đầu"
+ },
+ "신용카드": {
+  "en": "Credit card",
+  "vi": "Thẻ tín dụng"
+ },
+ "실제 잔액": {
+  "en": "Actual Balance",
+  "vi": "Số dư thực tế"
+ },
+ "아래 입력줄에 \"커피 4,000원\"처럼 적거나 + 버튼을 누르세요.": {
+  "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
+  "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +."
+ },
+ "아직 없습니다.": {
+  "en": "None yet.",
+  "vi": "Chưa có."
+ },
+ "안전하게 쓰기": {
+  "en": "Using it safely",
+  "vi": "Dùng an toàn"
+ },
+ "앱을 완전히 종료했다가 다시 열면 바뀐 언어로 보입니다. / Restart the app to apply. / Khởi động lại ứng dụng để áp dụng.": {
+  "en": "Restart the app to apply.",
+  "vi": "Khởi động lại ứng dụng để áp dụng."
+ },
+ "언어 / Language": {
+  "en": "Language",
+  "vi": "Ngôn ngữ / Language"
+ },
+ "업로드": {
+  "en": "Upload",
+  "vi": "Tải lên"
+ },
+ "업로드 기록": {
+  "en": "Upload History",
+  "vi": "Lịch sử tải lên"
+ },
+ "업로드 템플릿 받기": {
+  "en": "Get Upload Template",
+  "vi": "Tải mẫu tải lên"
+ },
+ "없음": {
+  "en": "None",
+  "vi": "Không có"
+ },
+ "엑셀": {
+  "en": "Excel",
+  "vi": "Excel"
+ },
+ "엑셀 · 은행 명세서 대사": {
+  "en": "Excel · Bank reconciliation",
+  "vi": "Excel · Đối soát sao kê"
+ },
+ "엑셀·CSV 파일 가져오기": {
+  "en": "Import Excel/CSV File",
+  "vi": "Nhập tệp Excel/CSV"
+ },
+ "여러 문자를 한꺼번에 붙여넣기": {
+  "en": "Paste many messages at once",
+  "vi": "Dán nhiều tin nhắn cùng lúc"
+ },
+ "연간": {
+  "en": "Yearly",
+  "vi": "Hàng năm"
+ },
+ "열 매핑": {
+  "en": "Column Mapping",
+  "vi": "Ánh xạ cột"
+ },
+ "열: %@. 다른 머리글(거래일자, 적요 등)과 은행 내역의 출금·입금 열도 자동으로 알아봅니다.": {
+  "en": "Columns: %@. Other headers (transaction date, description, etc.) and the withdrawal/deposit columns of bank statements are also detected automatically.",
+  "vi": "Cột: %@. Ứng dụng cũng tự nhận diện các tiêu đề khác (ngày giao dịch, diễn giải, v.v.) và các cột rút tiền/gửi tiền trong sao kê ngân hàng."
+ },
+ "영수증": {
+  "en": "Receipt",
+  "vi": "Hóa đơn"
+ },
+ "영수증 촬영": {
+  "en": "Scan receipt",
+  "vi": "Chụp hóa đơn"
+ },
+ "영수증 통화(%@) 계좌가 없습니다. 계좌를 확인하세요.": {
+  "en": "No account in the receipt currency (%@). Check your accounts.",
+  "vi": "Không có tài khoản theo tiền tệ của hóa đơn (%@). Hãy kiểm tra tài khoản."
+ },
+ "영수증 합산 매칭": {
+  "en": "Receipt Sum Matching",
+  "vi": "Khớp theo tổng hóa đơn"
+ },
+ "영수증, 음식 사진 등 최대 %lld장. 사진은 줄여서 저장하고 iCloud로 동기화합니다.": {
+  "en": "Receipts, food photos and more, up to %lld. Photos are resized and synced via iCloud.",
+  "vi": "Hóa đơn, ảnh món ăn…, tối đa %lld ảnh. Ảnh được thu nhỏ và đồng bộ qua iCloud."
+ },
+ "영수증에서 읽은 값을 채웠습니다. 저장 전에 확인하세요.": {
+  "en": "Filled in values read from the receipt. Review before saving.",
+  "vi": "Đã điền các giá trị đọc từ hóa đơn. Hãy kiểm tra trước khi lưu."
+ },
+ "영수증을 읽지 못했습니다": {
+  "en": "Couldn't read the receipt",
+  "vi": "Không thể đọc hóa đơn"
+ },
+ "예산": {
+  "en": "Budget",
+  "vi": "Ngân sách"
+ },
+ "예산 설정": {
+  "en": "Budget settings",
+  "vi": "Cài đặt ngân sách"
+ },
+ "예산은 필터·검색과 상관없이 그달 전체 지출로 계산합니다.": {
+  "en": "Budgets use all of the month's spending, regardless of filters or search.",
+  "vi": "Ngân sách tính theo toàn bộ chi tiêu trong tháng, không phụ thuộc bộ lọc hay tìm kiếm."
+ },
+ "예산을 넘습니다": {
+  "en": "Over budget",
+  "vi": "Vượt ngân sách"
+ },
+ "예산이 없습니다. 분류별 예산을 정하면 넘을 때 알려 드립니다.": {
+  "en": "No budget. Set category budgets to be warned when you go over.",
+  "vi": "Chưa có ngân sách. Đặt ngân sách theo danh mục để được cảnh báo khi vượt."
+ },
+ "오기입 의심": {
+  "en": "Possible Entry Error",
+  "vi": "Nghi nhập sai"
+ },
+ "오기입 의심 — 가계부에만 있음": {
+  "en": "Possible Entry Error — only in ledger",
+  "vi": "Nghi nhập sai — chỉ có trong sổ thu chi"
+ },
+ "오늘 적용 환율 → %@": {
+  "en": "Today's rate → %@",
+  "vi": "Tỷ giá áp dụng hôm nay → %@"
+ },
+ "오류": {
+  "en": "Error",
+  "vi": "Lỗi"
+ },
+ "오류(제외)": {
+  "en": "Error (excluded)",
+  "vi": "Lỗi (loại trừ)"
+ },
+ "완료": {
+  "en": "Done",
+  "vi": "Xong"
+ },
+ "요약": {
+  "en": "Summary",
+  "vi": "Tóm tắt"
+ },
+ "요약 · %@": {
+  "en": "Summary · %@",
+  "vi": "Tóm tắt · %@"
+ },
+ "원래 거래": {
+  "en": "Original transaction",
+  "vi": "Giao dịch gốc"
+ },
+ "원래 거래 지우기": {
+  "en": "Delete original",
+  "vi": "Xóa giao dịch gốc"
+ },
+ "원래 승인 거래(%@)를 지울까요? 지우면 지출과 예산 사용액에서 빠집니다.": {
+  "en": "Delete the original transaction (%@)? It will be removed from spending and budget usage.",
+  "vi": "Xóa giao dịch gốc (%@)? Giao dịch sẽ bị trừ khỏi chi tiêu và ngân sách đã dùng."
+ },
+ "원래 승인을 찾지 못해 수입으로 기록합니다": {
+  "en": "Original approval not found; recorded as income",
+  "vi": "Không tìm thấy giao dịch gốc; ghi là khoản thu"
+ },
+ "월": {
+  "en": "Month",
+  "vi": "Tháng"
+ },
+ "월간": {
+  "en": "Monthly",
+  "vi": "Hàng tháng"
+ },
+ "월별": {
+  "en": "By Month",
+  "vi": "Theo tháng"
+ },
+ "월평균 수입": {
+  "en": "Avg. Monthly Income",
+  "vi": "Thu nhập TB hàng tháng"
+ },
+ "월평균 지출": {
+  "en": "Avg. Monthly Expense",
+  "vi": "Chi tiêu TB hàng tháng"
+ },
+ "위에서부터 처음 맞는 줄을 씁니다. '+'로 이으면 모두 들어 있어야 맞습니다(예: MOCA.,CORP + TID 31000010).": {
+  "en": "The first matching line from the top is used. When joined with '+', all parts must be present (e.g. MOCA.,CORP + TID 31000010).",
+  "vi": "Dùng dòng khớp đầu tiên từ trên xuống. Nếu nối bằng '+', tất cả phần phải có mặt mới khớp (VD: MOCA.,CORP + TID 31000010)."
+ },
+ "은행": {
+  "en": "Bank",
+  "vi": "Ngân hàng"
+ },
+ "은행 기말잔액": {
+  "en": "Bank Closing Balance",
+  "vi": "Số dư cuối kỳ của ngân hàng"
+ },
+ "은행 명세서 대사": {
+  "en": "Bank Statement Reconciliation",
+  "vi": "Đối soát sao kê ngân hàng"
+ },
+ "은행 앱 푸시 알림은 iPhone에서 읽을 방법이 없습니다. 은행 앱 설정에서 문자(SMS) 또는 메일 알림을 켜 두면 위 방법으로 자동 입력할 수 있습니다.": {
+  "en": "Bank app push notifications can't be read on iPhone. Turn on SMS or email alerts in your bank app's settings to use the automation above.",
+  "vi": "Không thể đọc thông báo đẩy của ứng dụng ngân hàng trên iPhone. Hãy bật thông báo SMS hoặc email trong cài đặt ứng dụng ngân hàng để dùng cách trên."
+ },
+ "은행 앱에 찍힌 잔액을 넣으세요. 저장할 때 차액을 지출·수입으로 기록할지 묻습니다.": {
+  "en": "Enter the balance shown in your bank app. When saving, you'll be asked whether to record the difference as an expense or income.",
+  "vi": "Nhập số dư hiển thị trên ứng dụng ngân hàng. Khi lưu, bạn sẽ được hỏi có ghi khoản chênh lệch là chi tiêu hay thu nhập không."
+ },
+ "은행: %@ %@ %@": {
+  "en": "Bank: %@ %@ %@",
+  "vi": "Ngân hàng: %@ %@ %@"
+ },
+ "이 기간 %@ 내역이 없습니다.": {
+  "en": "No %@ in this period.",
+  "vi": "Không có %@ trong khoảng thời gian này."
+ },
+ "이 분류를 삭제합니다.": {
+  "en": "This category will be deleted.",
+  "vi": "Danh mục này sẽ bị xóa."
+ },
+ "이 분류를 쓰는 거래 %lld건은 지워지지 않고 미분류가 됩니다.": {
+  "en": "%lld transactions using this category won't be deleted; they'll become Uncategorized.",
+  "vi": "%lld giao dịch dùng danh mục này sẽ không bị xóa mà chuyển thành Chưa phân loại."
+ },
+ "이 업로드로 들어온 거래 %lld건을 삭제할까요?": {
+  "en": "Delete the %lld transactions imported by this upload?",
+  "vi": "Xóa %lld giao dịch được nhập từ lần tải lên này?"
+ },
+ "이름": {
+  "en": "Name",
+  "vi": "Tên"
+ },
+ "이름 변경": {
+  "en": "Rename",
+  "vi": "Đổi tên"
+ },
+ "이미 기록된 거래는 지워지지 않습니다.": {
+  "en": "Transactions already recorded won't be deleted.",
+  "vi": "Các giao dịch đã ghi sẽ không bị xóa."
+ },
+ "이미 기록된 거래입니다": {
+  "en": "Already recorded",
+  "vi": "Giao dịch đã được ghi"
+ },
+ "이미 기록된 거래입니다.": {
+  "en": "This transaction is already recorded.",
+  "vi": "Giao dịch này đã được ghi."
+ },
+ "이미 기록했거나 같이 붙여 넣은 문자와 같아 뺐습니다": {
+  "en": "Excluded: already recorded or same as another pasted message",
+  "vi": "Đã bỏ: đã ghi trước đó hoặc trùng với tin nhắn dán cùng lúc"
+ },
+ "이미 받은 승인 취소 문자입니다.": {
+  "en": "This cancellation message was already received.",
+  "vi": "Tin hủy này đã được nhận trước đó."
+ },
+ "이번 달 것도 지금 기록": {
+  "en": "Also record this month's now",
+  "vi": "Ghi luôn khoản của tháng này"
+ },
+ "이번 달 지출이 없습니다": {
+  "en": "No spending this month",
+  "vi": "Tháng này chưa có chi tiêu"
+ },
+ "이체": {
+  "en": "Transfer",
+  "vi": "Chuyển khoản"
+ },
+ "인식된 글자 (%lld줄)": {
+  "en": "Recognized Text (%lld lines)",
+  "vi": "Văn bản nhận dạng (%lld dòng)"
+ },
+ "일일": {
+  "en": "Daily",
+  "vi": "Hằng ngày"
+ },
+ "읽은 거래 %lld건": {
+  "en": "%lld transactions read",
+  "vi": "Đã đọc %lld giao dịch"
+ },
+ "읽은 거래가 없습니다": {
+  "en": "No transactions found",
+  "vi": "Không đọc được giao dịch nào"
+ },
+ "입금 계좌": {
+  "en": "To account",
+  "vi": "Tài khoản nhận"
+ },
+ "입금(상계 후)": {
+  "en": "Deposits (after offset)",
+  "vi": "Tiền gửi vào (sau bù trừ)"
+ },
+ "입금액": {
+  "en": "Amount received",
+  "vi": "Số tiền nhận"
+ },
+ "자동 인식으로 되돌리기": {
+  "en": "Revert to Auto-Detect",
+  "vi": "Quay lại tự nhận diện"
+ },
+ "자동 입력이 어려우면 문자를 복사한 뒤 거래 화면 아래 붙여넣기 버튼을 누르세요. 여러 건은 '모아서 붙여넣기'로 한 번에 넣을 수 있습니다.": {
+  "en": "If automation isn't an option, copy the message and tap the paste button at the bottom of the transactions screen. Use 'Bulk paste' for several at once.",
+  "vi": "Nếu không dùng tự động hóa được, hãy sao chép tin nhắn rồi nhấn nút dán ở cuối màn hình giao dịch. Dùng 'Dán nhiều tin' để nhập nhiều tin cùng lúc."
+ },
+ "자산": {
+  "en": "Assets",
+  "vi": "Tài sản"
+ },
+ "잔액 수정": {
+  "en": "Edit Balance",
+  "vi": "Sửa số dư"
+ },
+ "잔액 체인이 깨진 명세서가 있어 상계와 대조를 멈췄습니다. 빠진 기간의 명세서를 받거나 은행에 문의하세요.": {
+  "en": "A statement has a broken balance chain, so offsetting and comparison were stopped. Get the statement for the missing period or contact the bank.",
+  "vi": "Có sao kê bị đứt chuỗi số dư nên đã dừng bù trừ và đối chiếu. Hãy lấy sao kê của giai đoạn còn thiếu hoặc liên hệ ngân hàng."
+ },
+ "잔액이 %@ 늘어납니다": {
+  "en": "Balance will increase by %@",
+  "vi": "Số dư sẽ tăng %@"
+ },
+ "잔액이 %@ 줄어듭니다": {
+  "en": "Balance will decrease by %@",
+  "vi": "Số dư sẽ giảm %@"
+ },
+ "저장": {
+  "en": "Save",
+  "vi": "Lưu"
+ },
+ "저장하면 매월 같은 날 자동으로 기록할 규칙을 확인합니다.": {
+  "en": "When you save, you'll be asked to confirm a rule to record this automatically on the same day each month.",
+  "vi": "Khi lưu, bạn sẽ được xác nhận quy tắc tự động ghi vào cùng ngày mỗi tháng."
+ },
+ "저장하지 못했습니다": {
+  "en": "Couldn't save",
+  "vi": "Không thể lưu"
+ },
+ "저장했습니다": {
+  "en": "Saved",
+  "vi": "Đã lưu"
+ },
+ "저축·적금": {
+  "en": "Savings",
+  "vi": "Tiết kiệm"
+ },
+ "저축률": {
+  "en": "Savings Rate",
+  "vi": "Tỷ lệ tiết kiệm"
+ },
+ "전체 거래 내보내기": {
+  "en": "Export All Transactions",
+  "vi": "Xuất tất cả giao dịch"
+ },
+ "전체 예산": {
+  "en": "Total budget",
+  "vi": "Tổng ngân sách"
+ },
+ "전체 예산 (분류별 합계)": {
+  "en": "Total budget (sum of categories)",
+  "vi": "Tổng ngân sách (tổng các danh mục)"
+ },
+ "전체 행": {
+  "en": "All Rows",
+  "vi": "Tất cả hàng"
+ },
+ "정리 후 기말잔액": {
+  "en": "Closing Balance after Cleanup",
+  "vi": "Số dư cuối kỳ sau đối soát"
+ },
+ "정리 후 잔액이 은행 기말잔액과 %@ 다릅니다.": {
+  "en": "The cleaned balance differs from the bank closing balance by %@.",
+  "vi": "Số dư sau đối soát chênh lệch %@ so với số dư cuối kỳ của ngân hàng."
+ },
+ "정리된 거래 · 정리 잔액": {
+  "en": "Cleaned Transactions · Cleaned Balance",
+  "vi": "Giao dịch đã đối soát · Số dư sau đối soát"
+ },
+ "종료": {
+  "en": "End",
+  "vi": "Kết thúc"
+ },
+ "종료일": {
+  "en": "End Date",
+  "vi": "Ngày kết thúc"
+ },
+ "종류": {
+  "en": "Type",
+  "vi": "Loại"
+ },
+ "중복 의심": {
+  "en": "Possible duplicate",
+  "vi": "Nghi trùng lặp"
+ },
+ "중복 의심 행도 가져오기": {
+  "en": "Also import possible duplicate rows",
+  "vi": "Nhập cả các hàng nghi trùng lặp"
+ },
+ "지금 갱신": {
+  "en": "Update Now",
+  "vi": "Cập nhật ngay"
+ },
+ "지금은 Techcombank 명세서(SaoKeTK_*.xlsx)를 읽습니다. 잔액 체인 검증 → 결제·환불 상계 → 가계부 대조 순서로 진행하고, 정리 후 잔액이 은행 기말잔액과 차이 0인지 확인합니다.": {
+  "en": "Currently reads Techcombank statements (SaoKeTK_*.xlsx). It verifies the balance chain, offsets payments and refunds, then compares with the ledger, and checks that the cleaned balance differs from the bank closing balance by 0.",
+  "vi": "Hiện đọc sao kê Techcombank (SaoKeTK_*.xlsx). Thực hiện theo thứ tự: xác minh chuỗi số dư, bù trừ thanh toán và hoàn tiền, đối chiếu sổ thu chi, rồi kiểm tra số dư sau đối soát chênh lệch 0 so với số dư cuối kỳ của ngân hàng."
+ },
+ "지난 확인: %@까지 %@": {
+  "en": "Last reviewed: through %@, %@",
+  "vi": "Lần xác nhận trước: đến %@, %@"
+ },
+ "지출": {
+  "en": "Expense",
+  "vi": "Chi tiêu"
+ },
+ "지출 (체크카드)": {
+  "en": "Spending (debit card)",
+  "vi": "Chi tiêu (thẻ ghi nợ)"
+ },
+ "지출 (카드)": {
+  "en": "Spending (credit card)",
+  "vi": "Chi tiêu (thẻ tín dụng)"
+ },
+ "지출 (현금, 은행)": {
+  "en": "Spending (cash, bank)",
+  "vi": "Chi tiêu (tiền mặt, ngân hàng)"
+ },
+ "지출 분류": {
+  "en": "Expense categories",
+  "vi": "Danh mục chi"
+ },
+ "지출·수입으로 기록할 때": {
+  "en": "When recording as expense/income",
+  "vi": "Khi ghi là chi tiêu/thu nhập"
+ },
+ "지출로 기록": {
+  "en": "Record as Expense",
+  "vi": "Ghi là chi tiêu"
+ },
+ "지출로 기록하면 통계에 지출로 잡힙니다. 잔액만 맞추면 통계에는 잡히지 않고 시작 잔액이 바뀝니다.": {
+  "en": "Recording as an expense counts it as an expense in statistics. Adjusting only the balance isn't counted in statistics and changes the starting balance.",
+  "vi": "Nếu ghi là chi tiêu, khoản này sẽ được tính là chi tiêu trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi."
+ },
+ "직접 입력한 환율": {
+  "en": "Manually Entered Rate",
+  "vi": "Tỷ giá nhập thủ công"
+ },
+ "차액": {
+  "en": "Difference",
+  "vi": "Chênh lệch"
+ },
+ "차이": {
+  "en": "Difference",
+  "vi": "Chênh lệch"
+ },
+ "체크카드": {
+  "en": "Debit card",
+  "vi": "Thẻ ghi nợ"
+ },
+ "초기화": {
+  "en": "Reset",
+  "vi": "Đặt lại"
+ },
+ "총자산 (오늘 환율)": {
+  "en": "Total Assets (today's rate)",
+  "vi": "Tổng tài sản (tỷ giá hôm nay)"
+ },
+ "촬영": {
+  "en": "Camera",
+  "vi": "Chụp"
+ },
+ "최근 6개월": {
+  "en": "Last 6 Months",
+  "vi": "6 tháng gần nhất"
+ },
+ "최대": {
+  "en": "Max",
+  "vi": "Tối đa"
+ },
+ "최소": {
+  "en": "Min",
+  "vi": "Tối thiểu"
+ },
+ "추가": {
+  "en": "Add",
+  "vi": "Thêm"
+ },
+ "추가됨": {
+  "en": "Added",
+  "vi": "Đã thêm"
+ },
+ "출금 계좌": {
+  "en": "From account",
+  "vi": "Tài khoản chuyển"
+ },
+ "출금 열에 값이 있으면 지출, 입금 열에 값이 있으면 수입으로 읽습니다(구분 열이 있으면 구분이 우선). 한 열은 한 항목에만 지정되고, 가져오면 이 매핑을 기억합니다.": {
+  "en": "A value in the withdrawal column is read as an expense, and a value in the deposit column as income (the Type column takes priority if present). Each column can be assigned to only one field, and this mapping is remembered after importing.",
+  "vi": "Giá trị ở cột rút tiền được hiểu là chi tiêu, giá trị ở cột gửi tiền được hiểu là thu nhập (nếu có cột Loại thì cột Loại được ưu tiên). Mỗi cột chỉ gán cho một mục và ánh xạ này sẽ được ghi nhớ sau khi nhập."
+ },
+ "출금(상계 후)": {
+  "en": "Withdrawals (after offset)",
+  "vi": "Tiền rút ra (sau bù trừ)"
+ },
+ "출처: %1$@, ECB가 고시하지 않는 통화(VND 등)는 %2$@. 주말·공휴일은 직전 고시일 환율을 씁니다.": {
+  "en": "Source: %1$@; currencies the ECB doesn't publish (such as VND) come from %2$@. Weekends and holidays use the rate from the previous publication date.",
+  "vi": "Nguồn: %1$@; các loại tiền ECB không niêm yết (như VND) lấy từ %2$@. Cuối tuần và ngày lễ dùng tỷ giá của ngày niêm yết trước đó."
+ },
+ "취소": {
+  "en": "Cancel",
+  "vi": "Hủy"
+ },
+ "취소 · %@": {
+  "en": "Cancelled · %@",
+  "vi": "Đã hủy · %@"
+ },
+ "카드 문자 기록": {
+  "en": "Record card message",
+  "vi": "Ghi tin nhắn thẻ"
+ },
+ "카드 문자 자동 입력": {
+  "en": "Card message auto-entry",
+  "vi": "Tự nhập tin nhắn thẻ"
+ },
+ "카드 문자로 거래 기록": {
+  "en": "Record transaction from card message",
+  "vi": "Ghi giao dịch từ tin nhắn thẻ"
+ },
+ "카드 승인·취소, 은행 입출금 문자를 여러 건 붙여 넣으세요. [Web발신]이나 빈 줄로 나눕니다.": {
+  "en": "Paste several card approval/cancellation or bank alert messages. They are split on [Web발신] or blank lines.",
+  "vi": "Dán nhiều tin nhắn duyệt/hủy thẻ hoặc biến động số dư ngân hàng. Tách theo [Web발신] hoặc dòng trống."
+ },
+ "카드 승인·취소, 은행 입출금 문자를 읽어 머니북에 거래로 저장합니다.": {
+  "en": "Reads card approval/cancellation and bank alert messages and saves them as transactions in MoneyBook.",
+  "vi": "Đọc tin nhắn duyệt/hủy thẻ và biến động số dư rồi lưu thành giao dịch trong MoneyBook."
+ },
+ "커피 4,000원": {
+  "en": "Coffee 4,000",
+  "vi": "Cà phê 40.000đ"
+ },
+ "클립보드에서 붙여넣기": {
+  "en": "Paste from clipboard",
+  "vi": "Dán từ bộ nhớ tạm"
+ },
+ "태그(쉼표로 구분)": {
+  "en": "Tags (comma-separated)",
+  "vi": "Thẻ (phân cách bằng dấu phẩy)"
+ },
+ "통계": {
+  "en": "Statistics",
+  "vi": "Thống kê"
+ },
+ "통계와 총자산을 이 통화로 보여 줍니다. 바꿔도 거래 데이터는 그대로이고 환산만 다시 합니다.": {
+  "en": "Statistics and total assets are shown in this currency. Changing it leaves transaction data untouched and only recalculates conversions.",
+  "vi": "Thống kê và tổng tài sản được hiển thị bằng tiền tệ này. Khi đổi, dữ liệu giao dịch được giữ nguyên và chỉ quy đổi lại."
+ },
+ "통화": {
+  "en": "Currency",
+  "vi": "Tiền tệ"
+ },
+ "투자": {
+  "en": "Investment",
+  "vi": "Đầu tư"
+ },
+ "파일": {
+  "en": "File",
+  "vi": "Tệp"
+ },
+ "파일에서 선택": {
+  "en": "Choose from Files",
+  "vi": "Chọn từ Tệp"
+ },
+ "패턴 (은행 상세내용에 들어 있는 글자)": {
+  "en": "Pattern (text found in the bank details)",
+  "vi": "Mẫu (chữ có trong chi tiết ngân hàng)"
+ },
+ "필수 항목을 지정하세요: %@": {
+  "en": "Assign required fields: %@",
+  "vi": "Hãy chỉ định các mục bắt buộc: %@"
+ },
+ "필터": {
+  "en": "Filter",
+  "vi": "Bộ lọc"
+ },
+ "필터 적용 중": {
+  "en": "Filter on",
+  "vi": "Đang lọc"
+ },
+ "한 열은 한 항목에만 지정됩니다. 가져오면 이 매핑을 기억했다가 같은 머리글의 파일에 다시 씁니다. 구분 열이 없으면 금액 부호로 판단합니다(음수 = 지출). 은행 내역처럼 출금·입금 열이 나뉘어 있으면 금액 대신 출금·입금을 지정하세요.": {
+  "en": "Each column can be assigned to only one field. After importing, this mapping is remembered and reused for files with the same headers. Without a Type column, the sign of the amount decides (negative = expense). If withdrawal and deposit are separate columns, as in bank statements, assign those instead of Amount.",
+  "vi": "Mỗi cột chỉ gán cho một mục. Sau khi nhập, ánh xạ này được ghi nhớ và dùng lại cho các tệp có cùng tiêu đề. Nếu không có cột Loại, ứng dụng dựa vào dấu của số tiền (âm = chi tiêu). Nếu rút tiền và gửi tiền nằm ở hai cột riêng như sao kê ngân hàng, hãy gán hai cột đó thay cho Số tiền."
+ },
+ "합계": {
+  "en": "Total",
+  "vi": "Tổng cộng"
+ },
+ "합계 항목을 못 찾아 가장 큰 금액을 넣었습니다": {
+  "en": "Couldn't find a total, so the largest amount was used",
+  "vi": "Không tìm thấy mục tổng cộng nên đã dùng số tiền lớn nhất"
+ },
+ "해제": {
+  "en": "Clear",
+  "vi": "Bỏ lọc"
+ },
+ "행": {
+  "en": "Row",
+  "vi": "Hàng"
+ },
+ "현금": {
+  "en": "Cash",
+  "vi": "Tiền mặt"
+ },
+ "현재 잔액": {
+  "en": "Current Balance",
+  "vi": "Số dư hiện tại"
+ },
+ "형식": {
+  "en": "Format",
+  "vi": "Định dạng"
+ },
+ "확인": {
+  "en": "OK",
+  "vi": "OK"
+ },
+ "확인 필요": {
+  "en": "Needs Review",
+  "vi": "Cần xem lại"
+ },
+ "확인할 승인 취소": {
+  "en": "Cancellations to review",
+  "vi": "Hủy giao dịch cần xác nhận"
+ },
+ "확인할 승인 취소 %lld건": {
+  "en": "%lld cancellations to review",
+  "vi": "%lld hủy giao dịch cần xác nhận"
+ },
+ "확인할 승인 취소가 없습니다": {
+  "en": "No cancellations to review",
+  "vi": "Không có hủy giao dịch cần xác nhận"
+ },
+ "환불 %@ (%@)의 원 결제를 못 찾았습니다.": {
+  "en": "Couldn't find the original payment for refund %@ (%@).",
+  "vi": "Không tìm thấy khoản thanh toán gốc của khoản hoàn tiền %@ (%@)."
+ },
+ "환산 통화": {
+  "en": "Quote currency",
+  "vi": "Tiền tệ quy đổi"
+ },
+ "환율": {
+  "en": "Exchange Rate",
+  "vi": "Tỷ giá"
+ },
+ "환율 (1 %@ = ? %@)": {
+  "en": "Exchange rate (1 %@ = ? %@)",
+  "vi": "Tỷ giá (1 %@ = ? %@)"
+ },
+ "환율 없음": {
+  "en": "No Exchange Rate",
+  "vi": "Không có tỷ giá"
+ },
+ "환율 직접 입력": {
+  "en": "Enter Exchange Rate",
+  "vi": "Nhập tỷ giá thủ công"
+ },
+ "환율 화면에서 갱신하거나 직접 입력하세요.": {
+  "en": "Update on the Exchange Rate screen or enter it manually.",
+  "vi": "Hãy cập nhật trong màn hình Tỷ giá hoặc nhập thủ công."
+ },
+ "환율이 없는 거래 %lld건은 합계에서 빠졌습니다": {
+  "en": "%lld transactions without an exchange rate were left out of the total",
+  "vi": "%lld giao dịch không có tỷ giá đã bị loại khỏi tổng"
+ },
+ "환율이 없어 빠진 거래": {
+  "en": "Transactions Left Out (No Rate)",
+  "vi": "Giao dịch bị loại (không có tỷ giá)"
+ },
+ "환율이 없어 빠진 통화: %@": {
+  "en": "Currencies left out (no rate): %@",
+  "vi": "Tiền tệ bị loại (không có tỷ giá): %@"
+ },
+ "회사 경비 후보 (교통·식대 등)": {
+  "en": "Company Expense Candidates (transport, meals, etc.)",
+  "vi": "Có thể là chi phí công ty (đi lại, ăn uống, v.v.)"
+ },
+ "회사 경비 후보 — 아직 청구 안 한 건": {
+  "en": "Company Expense Candidates — not yet billed",
+  "vi": "Có thể là chi phí công ty — chưa thanh toán/yêu cầu hoàn"
+ }
+}

@@ -107,3 +107,26 @@ class YearMonth implements Comparable<YearMonth> {
   @override
   String toString() => '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}';
 }
+
+/// 양 끝을 포함하는 날짜 구간. Swift `ClosedRange<LocalDay>` 대응.
+class DayRange {
+  const DayRange(this.lowerBound, this.upperBound);
+
+  final LocalDay lowerBound;
+  final LocalDay upperBound;
+
+  /// 한 달 전체.
+  factory DayRange.month(YearMonth month) => DayRange(month.firstDay, month.lastDay);
+
+  bool contains(LocalDay day) => lowerBound <= day && day <= upperBound;
+
+  @override
+  bool operator ==(Object other) =>
+      other is DayRange && other.lowerBound == lowerBound && other.upperBound == upperBound;
+
+  @override
+  int get hashCode => Object.hash(lowerBound, upperBound);
+
+  @override
+  String toString() => '$lowerBound...$upperBound';
+}

@@ -1,0 +1,439 @@
+import 'package:decimal/decimal.dart';
+import 'package:powersync/powersync.dart';
+import 'package:powersync/sqlite_async.dart' show SqliteWriteContext;
+import 'package:uuid/uuid.dart';
+
+import '../core/currency_code.dart';
+import '../core/decimal_text.dart';
+import '../core/local_day.dart';
+import '../core/records.dart';
+import 'models.dart';
+
+const _uuid = Uuid();
+String newId() => _uuid.v4();
+String _now() => DateTime.now().toUtc().toIso8601String();
+int _b(bool v) => v ? 1 : 0;
+
+/// 로그인 전(서버 연결 전) 기기 안에서 쓰는 사용자 id. 로그인하면 실제 user id 로 바꾼다(3단계).
+const localUserId = 'local';
+
+/// 거래 저장 값(새로 만들기·고치기 공통).
+class TxnDraft {
+  TxnDraft({
+    required this.day,
+    required this.kind,
+    required this.amount,
+    required this.accountId,
+    this.counterAccountId,
+    this.incomingAmount,
+    this.categoryId,
+    this.content = '',
+    this.memo = '',
+    this.tags = const [],
+    this.sourceMessage = '',
+    this.recurringKey,
+    this.importBatchId,
+  });
+
+  LocalDay day;
+  TransactionKind kind;
+  Decimal amount;
+  String accountId;
+  String? counterAccountId;
+  Decimal? incomingAmount;
+  String? categoryId;
+  String content;
+  String memo;
+  List<String> tags;
+  String sourceMessage;
+  String? recurringKey;
+  String? importBatchId;
+}
+
+/// 가계부 데이터 읽기·쓰기. 화면은 watch* 스트림을 구독한다.
+class LedgerRepository {
+  LedgerRepository(this.db, this.householdId);
+
+  final PowerSyncDatabase db;
+  final String householdId;
+
+  // ───────── 첫 실행 ─────────
+
+  /// 가계부가 없으면 만든다(기본 통화, 현금 계좌, 기본 분류). 가계부 id 를 돌려준다.
+  static Future<String> ensureDefaults(PowerSyncDatabase db, {required CurrencyCode baseCurrency}) async {
+    final existing = await db.getOptional('SELECT id FROM households ORDER BY created_at LIMIT 1');
+    if (existing != null) return existing['id'] as String;
+    final id = newId();
+    final now = _now();
+    await db.writeTransaction((tx) async {
+      await tx.execute(
+        'INSERT INTO households (id, name, base_currency, owner_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+        [id, '내 가계부', baseCurrency.code, localUserId, now, now],
+      );
+      await tx.execute(
+        'INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
+        "VALUES (?, ?, '현금', 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
+        [newId(), id, baseCurrency.code, localUserId, now, now],
+      );
+      for (final (kind, names) in [(TransactionKind.expense, defaultExpenseCategories), (TransactionKind.income, defaultIncomeCategories)]) {
+        for (var i = 0; i < names.length; i++) {
+          await tx.execute(
+            'INSERT INTO categories (id, household_id, parent_id, name, kind, sort_order, updated_at) VALUES (?, ?, NULL, ?, ?, ?, ?)',
+            [newId(), id, names[i], kind.name, i, now],
+          );
+        }
+      }
+    });
+    return id;
+  }
+
+  /// 첫 실행 때 만드는 분류. 이후에는 사용자가 분류 관리에서 자유롭게 고친다.
+  static const defaultExpenseCategories = [
+    '식비', '교통/차량', '문화생활', '간식비', '패션/미용', '생활용품', '주거/통신', '건강', '교육', '경조사/회비',
+    '부모님', '기타', '공과금', '회사환급', '세금', '기부금', '회사 관련', '친목', '선물',
+  ];
+  static const defaultIncomeCategories = ['월급', '부수입', '용돈', '상여', '금융소득', '기타', '환급금', '축의금'];
+
+  // ───────── 가계부 ─────────
+
+  Stream<Household> watchHousehold() =>
+      db.watch('SELECT * FROM households WHERE id = ?', parameters: [householdId]).map((rs) => Household(rs.first));
+
+  Future<void> setBaseCurrency(CurrencyCode currency) => db.execute(
+      'UPDATE households SET base_currency = ?, updated_at = ? WHERE id = ?', [currency.code, _now(), householdId]);
+
+  // ───────── 계좌 ─────────
+
+  Stream<List<Account>> watchAccounts() => db
+      .watch('SELECT * FROM accounts WHERE household_id = ? ORDER BY sort_order, created_at', parameters: [householdId])
+      .map((rs) => rs.map(Account.new).toList());
+
+  Stream<List<AccountGroup>> watchGroups() => db
+      .watch('SELECT * FROM account_groups WHERE household_id = ? ORDER BY sort_order, name', parameters: [householdId])
+      .map((rs) => rs.map(AccountGroup.new).toList());
+
+  Future<String> saveAccount({
+    String? id,
+    required String name,
+    required AccountKind kind,
+    required CurrencyCode currency,
+    required Decimal openingBalance,
+    String? groupId,
+    bool isPrivate = false,
+    bool isHidden = false,
+    int? sortOrder,
+  }) async {
+    final now = _now();
+    if (id == null) {
+      final newAccount = newId();
+      final order = sortOrder ??
+          ((await db.get('SELECT COALESCE(MAX(sort_order), -1) + 1 AS n FROM accounts WHERE household_id = ?', [householdId]))['n'] as int);
+      await db.execute(
+        'INSERT INTO accounts (id, household_id, group_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [newAccount, householdId, groupId, name, kind.name, currency.code, DecimalText.encode(openingBalance),
+          isPrivate ? 'private' : 'shared', localUserId, _b(isHidden), order, now, now],
+      );
+      return newAccount;
+    }
+    await db.execute(
+      'UPDATE accounts SET group_id = ?, name = ?, kind = ?, currency = ?, opening_balance = ?, visibility = ?, is_hidden = ?, '
+      'sort_order = COALESCE(?, sort_order), updated_at = ? WHERE id = ?',
+      [groupId, name, kind.name, currency.code, DecimalText.encode(openingBalance), isPrivate ? 'private' : 'shared',
+        _b(isHidden), sortOrder, now, id],
+    );
+    return id;
+  }
+
+  Future<bool> accountHasTransactions(String id) async =>
+      (await db.getOptional('SELECT 1 FROM transactions WHERE account_id = ? OR counter_account_id = ? LIMIT 1', [id, id])) != null;
+
+  /// 거래가 있는 계좌는 지우지 않는다(숨기기로 대신).
+  Future<void> deleteAccount(String id) async {
+    if (await accountHasTransactions(id)) throw StateError('account has transactions');
+    await db.writeTransaction((tx) async {
+      await tx.execute('DELETE FROM recurring_rules WHERE account_id = ?', [id]);
+      await tx.execute('DELETE FROM accounts WHERE id = ?', [id]);
+    });
+  }
+
+  Future<void> reorderAccounts(List<String> ids) => db.writeTransaction((tx) async {
+        for (var i = 0; i < ids.length; i++) {
+          await tx.execute('UPDATE accounts SET sort_order = ?, updated_at = ? WHERE id = ?', [i, _now(), ids[i]]);
+        }
+      });
+
+  Future<String> saveGroup({String? id, required String name}) async {
+    if (id == null) {
+      final g = newId();
+      final order = (await db.get('SELECT COALESCE(MAX(sort_order), -1) + 1 AS n FROM account_groups WHERE household_id = ?', [householdId]))['n'];
+      await db.execute('INSERT INTO account_groups (id, household_id, name, sort_order, updated_at) VALUES (?, ?, ?, ?, ?)',
+          [g, householdId, name, order, _now()]);
+      return g;
+    }
+    await db.execute('UPDATE account_groups SET name = ?, updated_at = ? WHERE id = ?', [name, _now(), id]);
+    return id;
+  }
+
+  Future<void> deleteGroup(String id) => db.writeTransaction((tx) async {
+        await tx.execute('UPDATE accounts SET group_id = NULL WHERE group_id = ?', [id]);
+        await tx.execute('DELETE FROM account_groups WHERE id = ?', [id]);
+      });
+
+  // ───────── 분류 ─────────
+
+  Stream<List<Category>> watchCategories() => db
+      .watch('SELECT * FROM categories WHERE household_id = ? ORDER BY sort_order, name', parameters: [householdId])
+      .map((rs) => rs.map(Category.new).toList());
+
+  Future<String> saveCategory({String? id, required String name, required TransactionKind kind, String? parentId}) async {
+    if (id == null) {
+      final c = newId();
+      final order = (await db.get(
+          'SELECT COALESCE(MAX(sort_order), -1) + 1 AS n FROM categories WHERE household_id = ? AND kind = ? AND parent_id IS ?',
+          [householdId, kind.name, parentId]))['n'];
+      await db.execute(
+          'INSERT INTO categories (id, household_id, parent_id, name, kind, sort_order, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+          [c, householdId, parentId, name, kind.name, order, _now()]);
+      return c;
+    }
+    await db.execute('UPDATE categories SET name = ?, updated_at = ? WHERE id = ?', [name, _now(), id]);
+    return id;
+  }
+
+  /// 분류를 지우면 소분류·예산도 지우고, 그 분류의 거래·고정 지출은 '미분류'가 된다.
+  Future<void> deleteCategory(String id) => db.writeTransaction((tx) async {
+        final ids = [id, ...(await tx.getAll('SELECT id FROM categories WHERE parent_id = ?', [id])).map((r) => r['id'] as String)];
+        for (final c in ids) {
+          await tx.execute('UPDATE transactions SET category_id = NULL WHERE category_id = ?', [c]);
+          await tx.execute('UPDATE recurring_rules SET category_id = NULL WHERE category_id = ?', [c]);
+          await tx.execute('DELETE FROM budgets WHERE category_id = ?', [c]);
+          await tx.execute('DELETE FROM categories WHERE id = ?', [c]);
+        }
+      });
+
+  Future<void> reorderCategories(List<String> ids) => db.writeTransaction((tx) async {
+        for (var i = 0; i < ids.length; i++) {
+          await tx.execute('UPDATE categories SET sort_order = ?, updated_at = ? WHERE id = ?', [i, _now(), ids[i]]);
+        }
+      });
+
+  // ───────── 거래 ─────────
+
+  static const _txnSelect = 'SELECT t.*, (SELECT COUNT(*) FROM attachments a WHERE a.transaction_id = t.id) AS attachment_count '
+      'FROM transactions t ';
+
+  /// 기간 안 거래(최근 날짜·최근 입력 순).
+  Stream<List<Txn>> watchTransactions(LocalDay from, LocalDay to) => db
+      .watch('$_txnSelect WHERE t.household_id = ? AND t.day_number BETWEEN ? AND ? ORDER BY t.day_number DESC, t.created_at DESC',
+          parameters: [householdId, from.dayNumber, to.dayNumber])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  /// 전체 거래(잔액·통계·내보내기).
+  Stream<List<Txn>> watchAllTransactions() => db
+      .watch('$_txnSelect WHERE t.household_id = ? ORDER BY t.day_number DESC, t.created_at DESC', parameters: [householdId])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  Future<List<Txn>> transactionsBetween(int lowDay, int highDay) async =>
+      (await db.getAll('$_txnSelect WHERE t.household_id = ? AND t.day_number BETWEEN ? AND ?', [householdId, lowDay, highDay]))
+          .map(Txn.new)
+          .toList();
+
+  Future<Txn?> transaction(String id) async {
+    final r = await db.getOptional('$_txnSelect WHERE t.id = ?', [id]);
+    return r == null ? null : Txn(r);
+  }
+
+  Stream<List<Txn>> watchPendingCancellations() => db
+      .watch("$_txnSelect WHERE t.household_id = ? AND t.pending_cancel_message != '' ORDER BY t.day_number DESC",
+          parameters: [householdId])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  Stream<List<Txn>> watchMessageTransactions() => db
+      .watch("$_txnSelect WHERE t.household_id = ? AND t.source_message != '' ORDER BY t.day_number DESC, t.created_at DESC",
+          parameters: [householdId])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  Future<String> saveTransaction(TxnDraft d, {String? id, SqliteWriteContext? tx}) async {
+    final now = _now();
+    final kind = d.kind;
+    final counter = kind == TransactionKind.transfer ? d.counterAccountId : null;
+    final incoming = kind == TransactionKind.transfer && d.incomingAmount != null ? DecimalText.encode(d.incomingAmount!) : null;
+    final category = kind == TransactionKind.transfer ? null : d.categoryId;
+    final exec = tx?.execute ?? db.execute;
+    if (id == null) {
+      final t = newId();
+      await exec(
+        'INSERT INTO transactions (id, household_id, account_id, counter_account_id, category_id, import_batch_id, day_number, kind, amount, '
+        "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, created_by, created_at, updated_at) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?)",
+        [t, householdId, d.accountId, counter, category, d.importBatchId, d.day.dayNumber, kind.name, DecimalText.encode(d.amount),
+          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, localUserId, now, now],
+      );
+      return t;
+    }
+    await exec(
+      'UPDATE transactions SET account_id = ?, counter_account_id = ?, category_id = ?, day_number = ?, kind = ?, amount = ?, '
+      'incoming_amount = ?, content = ?, memo = ?, tags = ?, updated_at = ? WHERE id = ?',
+      [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
+        d.tags.join(','), now, id],
+    );
+    return id;
+  }
+
+  Future<void> deleteTransactions(Iterable<String> ids) => db.writeTransaction((tx) async {
+        for (final id in ids) {
+          await tx.execute('DELETE FROM attachments WHERE transaction_id = ?', [id]);
+          await tx.execute('DELETE FROM transactions WHERE id = ?', [id]);
+        }
+      });
+
+  Future<void> setPendingCancel(String id, String message) => db.execute(
+      'UPDATE transactions SET pending_cancel_message = ?, updated_at = ? WHERE id = ?', [message, _now(), id]);
+
+  // ───────── 첨부 사진 ─────────
+
+  Stream<List<Attachment>> watchAttachments(String transactionId) => db
+      .watch(
+          'SELECT a.*, f.image_path, f.thumb_path AS local_thumb FROM attachments a LEFT JOIN attachment_files f ON f.id = a.id '
+          'WHERE a.transaction_id = ? ORDER BY a.sort_order, a.created_at',
+          parameters: [transactionId])
+      .map((rs) => rs.map(Attachment.new).toList());
+
+  Future<void> addAttachment({required String transactionId, required String imagePath, required String thumbPath, bool isReceipt = false}) async {
+    final id = newId();
+    await db.writeTransaction((tx) async {
+      final order = (await tx.get('SELECT COUNT(*) AS n FROM attachments WHERE transaction_id = ?', [transactionId]))['n'];
+      await tx.execute(
+        'INSERT INTO attachments (id, household_id, transaction_id, storage_path, thumb_path, is_receipt, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        [id, householdId, transactionId, '$householdId/$transactionId/$id.jpg', '$householdId/$transactionId/${id}_thumb.jpg', _b(isReceipt), order, _now()],
+      );
+      await tx.execute('INSERT INTO attachment_files (id, image_path, thumb_path) VALUES (?, ?, ?)', [id, imagePath, thumbPath]);
+    });
+  }
+
+  Future<void> deleteAttachment(String id) => db.writeTransaction((tx) async {
+        await tx.execute('DELETE FROM attachments WHERE id = ?', [id]);
+        await tx.execute('DELETE FROM attachment_files WHERE id = ?', [id]);
+      });
+
+  // ───────── 예산 ─────────
+
+  Stream<List<Budget>> watchBudgets() => db
+      .watch('SELECT * FROM budgets WHERE household_id = ?', parameters: [householdId])
+      .map((rs) => rs.map(Budget.new).toList());
+
+  Future<List<Budget>> budgets() async =>
+      (await db.getAll('SELECT * FROM budgets WHERE household_id = ?', [householdId])).map(Budget.new).toList();
+
+  /// 예산 하나를 정한다. amount 가 0 이하면 지운다. month 가 null 이면 '매월'.
+  Future<void> setBudget({required String categoryId, YearMonth? month, required Decimal amount}) async {
+    final key = month?.key ?? Budget.everyMonthKey;
+    await db.writeTransaction((tx) async {
+      await tx.execute('DELETE FROM budgets WHERE household_id = ? AND category_id = ? AND year_month_key = ?', [householdId, categoryId, key]);
+      if (amount > Decimal.zero) {
+        await tx.execute('INSERT INTO budgets (id, household_id, category_id, year_month_key, amount, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+            [newId(), householdId, categoryId, key, DecimalText.encode(amount), _now()]);
+      }
+    });
+  }
+
+  // ───────── 고정 지출 ─────────
+
+  Stream<List<RecurringRule>> watchRecurringRules() => db
+      .watch('SELECT * FROM recurring_rules WHERE household_id = ? ORDER BY day_of_month, created_at', parameters: [householdId])
+      .map((rs) => rs.map(RecurringRule.new).toList());
+
+  Future<List<RecurringRule>> recurringRules() async =>
+      (await db.getAll('SELECT * FROM recurring_rules WHERE household_id = ?', [householdId])).map(RecurringRule.new).toList();
+
+  Future<String> saveRecurringRule({
+    String? id,
+    required String content,
+    required TransactionKind kind,
+    required Decimal amount,
+    required int dayOfMonth,
+    required LocalDay start,
+    LocalDay? end,
+    required String accountId,
+    String? categoryId,
+    String memo = '',
+    bool isActive = true,
+  }) async {
+    final now = _now();
+    if (id == null) {
+      final r = newId();
+      await db.execute(
+        'INSERT INTO recurring_rules (id, household_id, account_id, category_id, content, kind, amount, day_of_month, start_day_number, '
+        'end_day_number, last_generated_day_number, is_active, memo, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)',
+        [r, householdId, accountId, categoryId, content, kind.name, DecimalText.encode(amount), dayOfMonth, start.dayNumber,
+          end?.dayNumber, _b(isActive), memo, now, now],
+      );
+      return r;
+    }
+    await db.execute(
+      'UPDATE recurring_rules SET account_id = ?, category_id = ?, content = ?, kind = ?, amount = ?, day_of_month = ?, '
+      'start_day_number = ?, end_day_number = ?, is_active = ?, memo = ?, updated_at = ? WHERE id = ?',
+      [accountId, categoryId, content, kind.name, DecimalText.encode(amount), dayOfMonth, start.dayNumber, end?.dayNumber,
+        _b(isActive), memo, now, id],
+    );
+    return id;
+  }
+
+  Future<void> deleteRecurringRule(String id) => db.execute('DELETE FROM recurring_rules WHERE id = ?', [id]);
+
+  // ───────── 환율 ─────────
+
+  Stream<List<RateRow>> watchRates() => db.watch(
+        "SELECT id, day_number, base, quote, rate, source, 1 AS manual FROM exchange_rates WHERE household_id = ? OR household_id IS NULL "
+        'UNION ALL SELECT id, day_number, base, quote, rate, source, 0 AS manual FROM fetched_rates ORDER BY day_number DESC',
+        parameters: [householdId],
+      ).map((rs) => rs.map((r) => RateRow(r, isManual: r['manual'] == 1)).toList());
+
+  Future<void> setManualRate({required LocalDay day, required CurrencyCode base, required CurrencyCode quote, required Decimal rate}) =>
+      db.writeTransaction((tx) async {
+        await tx.execute('DELETE FROM exchange_rates WHERE household_id = ? AND day_number = ? AND base = ? AND quote = ?',
+            [householdId, day.dayNumber, base.code, quote.code]);
+        await tx.execute(
+            "INSERT INTO exchange_rates (id, household_id, day_number, base, quote, rate, source, fetched_at) VALUES (?, ?, ?, ?, ?, ?, 'manual', ?)",
+            [newId(), householdId, day.dayNumber, base.code, quote.code, DecimalText.encode(rate), _now()]);
+      });
+
+  Future<void> deleteManualRate(String id) => db.execute('DELETE FROM exchange_rates WHERE id = ?', [id]);
+
+  /// API에서 받은 환율 저장(같은 날·통화쌍은 덮어쓴다).
+  Future<void> saveFetchedRates(Iterable<({LocalDay day, CurrencyCode base, CurrencyCode quote, Decimal rate, String source})> rates) =>
+      db.writeTransaction((tx) async {
+        for (final r in rates) {
+          await tx.execute('DELETE FROM fetched_rates WHERE day_number = ? AND base = ? AND quote = ?', [r.day.dayNumber, r.base.code, r.quote.code]);
+          await tx.execute('INSERT INTO fetched_rates (id, day_number, base, quote, rate, source, fetched_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+              [newId(), r.day.dayNumber, r.base.code, r.quote.code, DecimalText.encode(r.rate), r.source, _now()]);
+        }
+      });
+
+  // ───────── 엑셀 업로드 묶음 ─────────
+
+  Future<String> createImportBatch(String fileName, int rowCount, SqliteWriteContext tx) async {
+    final id = newId();
+    await tx.execute('INSERT INTO import_batches (id, household_id, file_name, row_count, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+        [id, householdId, fileName, rowCount, localUserId, _now()]);
+    return id;
+  }
+
+  Stream<List<ImportBatch>> watchImportBatches() => db
+      .watch(
+          'SELECT b.*, (SELECT COUNT(*) FROM transactions t WHERE t.import_batch_id = b.id) AS remaining FROM import_batches b '
+          'WHERE b.household_id = ? ORDER BY b.created_at DESC',
+          parameters: [householdId])
+      .map((rs) => rs.map(ImportBatch.new).toList());
+
+  /// 업로드 되돌리기: 그 업로드로 들어온 거래를 모두 지운다.
+  Future<void> undoImportBatch(String id) => db.writeTransaction((tx) async {
+        final ids = (await tx.getAll('SELECT id FROM transactions WHERE import_batch_id = ?', [id])).map((r) => r['id']);
+        for (final t in ids) {
+          await tx.execute('DELETE FROM attachments WHERE transaction_id = ?', [t]);
+        }
+        await tx.execute('DELETE FROM transactions WHERE import_batch_id = ?', [id]);
+        await tx.execute('DELETE FROM import_batches WHERE id = ?', [id]);
+      });
+}

@@ -78,16 +78,67 @@ void main() {
     expect(repo.accounts.any((a) => a.id == spare), isFalse);
   });
 
-  testWidgets('순서 편집', (tester) async {
+  testWidgets('편집 모드: 순서 손잡이·숨기기·삭제(거래 있으면 안내만)', (tester) async {
     final repo = FakeRepo();
-    await repo.saveAccount(name: '둘째', kind: AccountKind.cash, currency: CurrencyCode.krw, openingBalance: d('0'));
+    final cash = repo.accounts.single;
+    await repo.saveTransaction(TxnDraft(day: LocalDay.today(), kind: TransactionKind.expense, amount: d('100'), accountId: cash.id));
+    final spare = await repo.saveAccount(name: '빈 통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'));
     await pumpPage(tester, repo, const AccountsPage());
-    await tester.tap(find.byType(PopupMenuButton<String>));
+    expect(find.byIcon(Icons.edit_square), findsNothing);
+
+    await tester.tap(find.byKey(const Key('accounts.edit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(PopupMenuItem<String>, '순서 편집'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ReorderableListView), findsOneWidget);
     expect(find.byIcon(Icons.drag_handle), findsNWidgets(2));
+    expect(find.byIcon(Icons.remove_circle), findsNWidgets(2));
+
+    // 숨기기
+    await tester.tap(find.byIcon(Icons.visibility_outlined).last);
+    await tester.pumpAndSettle();
+    expect(repo.accounts.firstWhere((a) => a.id == spare).isHidden, isTrue);
+
+    // 거래 있는 현금은 지우지 않는다
+    await tester.tap(find.byIcon(Icons.remove_circle).first);
+    await tester.pumpAndSettle();
+    expect(find.text('거래가 있는 계좌는 삭제할 수 없습니다. 대신 숨기기를 쓰세요.'), findsOneWidget);
+    expect(repo.accounts.any((a) => a.id == cash.id), isTrue);
+
+    // 빈 통장은 확인 후 삭제
+    await tester.tap(find.byIcon(Icons.remove_circle).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('삭제'));
+    await tester.pumpAndSettle();
+    expect(repo.accounts.any((a) => a.id == spare), isFalse);
+
+    await tester.tap(find.byKey(const Key('accounts.doneEditing')));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.drag_handle), findsNothing);
+  });
+
+  testWidgets('계좌를 누르면 상세에서 현재 잔액을 눌러 잔액 수정', (tester) async {
+    final repo = FakeRepo();
+    final cash = repo.accounts.single;
+    await repo.saveTransaction(TxnDraft(day: LocalDay.today(), kind: TransactionKind.income, amount: d('5000'), accountId: cash.id));
+    await pumpPage(tester, repo, const AccountsPage());
+
+    await tester.tap(find.text('현금').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('accountEditor.balance')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('accountEditor.balance')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BalanceAdjustPage), findsOneWidget);
+
+    // 기록 없이 맞춘 뒤 상세에서 저장해도 새 시작 잔액이 유지된다
+    await tester.enterText(find.byKey(const Key('balanceAdjust.target')), '12,000');
+    await tester.pump();
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('기록 없이 잔액만 맞추기'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BalanceAdjustPage), findsNothing);
+    expect(repo.accounts.single.openingBalance, d('7000'));
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+    expect(repo.accounts.single.openingBalance, d('7000'));
   });
 
   testWidgets('잔액 수정: 기록 없이 시작 잔액만 맞추기', (tester) async {

@@ -90,13 +90,13 @@ class AccountsPage extends ConsumerStatefulWidget {
   ConsumerState<AccountsPage> createState() => _AccountsPageState();
 }
 
-const double _editButtonWidth = 48;
-
 class _AccountsPageState extends ConsumerState<AccountsPage> {
   bool _showHidden = true;
-  bool _reordering = false;
 
-  /// 순서 편집 중 화면에 바로 반영할 순서(저장이 스트림으로 돌아오기 전 깜빡임 방지).
+  /// 편집 모드: 계좌 삭제·순서 변경·숨기기.
+  bool _editing = false;
+
+  /// 편집 중 화면에 바로 반영할 순서(저장이 스트림으로 돌아오기 전 깜빡임 방지).
   List<String>? _order;
 
   @override
@@ -105,10 +105,33 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     final groups = ref.watch(groupsProvider).value ?? const <AccountGroup>[];
     return Scaffold(
       appBar: AppBar(
+        leading: _editing
+            ? IconButton(
+                key: const Key('accounts.doneEditing'),
+                icon: const Icon(Icons.close),
+                tooltip: tr(context, '완료'),
+                onPressed: () => setState(() => _editing = false),
+              )
+            : null,
         title: Text(tr(context, '자산')),
-        actions: _reordering
-            ? [TextButton(onPressed: () => setState(() => _reordering = false), child: Text(tr(context, '완료')))]
+        actions: _editing
+            ? [
+                IconButton(
+                  icon: const Icon(Icons.add),
+                  tooltip: tr(context, '계좌 추가'),
+                  onPressed: () => _openEditor(null, hasTransactions: false),
+                ),
+              ]
             : [
+                IconButton(
+                  key: const Key('accounts.edit'),
+                  icon: const Icon(Icons.edit_outlined),
+                  tooltip: tr(context, '편집'),
+                  onPressed: () => setState(() {
+                    _editing = true;
+                    _order = null;
+                  }),
+                ),
                 IconButton(
                   icon: const Icon(Icons.add),
                   tooltip: tr(context, '계좌 추가'),
@@ -118,7 +141,6 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                   onSelected: _onMenu,
                   itemBuilder: (c) => [
                     CheckedPopupMenuItem(value: 'hidden', checked: _showHidden, child: Text(tr(c, '숨긴 계좌 보기'))),
-                    PopupMenuItem(value: 'reorder', child: Text(tr(c, '순서 편집'))),
                     PopupMenuItem(value: 'groups', child: Text(tr(c, '그룹 관리'))),
                   ],
                 ),
@@ -128,9 +150,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
         builder: (context, snap) => asyncView(txns, (all) {
           final balances = snap.balances(all);
           final used = <String>{for (final t in all) t.accountId, ...all.map((t) => t.counterAccountId).whereType<String>()};
-          final content = _reordering
-              ? _reorderList(snap, balances)
-              : _list(context, snap, groups, balances, used);
+          final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used);
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: content),
@@ -144,11 +164,6 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     switch (value) {
       case 'hidden':
         setState(() => _showHidden = !_showHidden);
-      case 'reorder':
-        setState(() {
-          _reordering = true;
-          _order = null;
-        });
       case 'groups':
         showFormPage<void>(context, (_) => const AccountGroupsPage());
     }
@@ -251,13 +266,9 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           ]),
         ),
         const SizedBox(width: 12),
-        // 계좌 줄의 금액과 오른쪽 끝을 맞춘다(계좌 줄은 금액 뒤에 수정 버튼 48).
-        Padding(
-          padding: const EdgeInsets.only(right: _editButtonWidth),
-          child: AmountText(Money(subtotal.total, subtotal.baseCurrency),
-              kind: subtotal.total < Decimal.zero ? TransactionKind.expense : null,
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-        ),
+        AmountText(Money(subtotal.total, subtotal.baseCurrency),
+            kind: subtotal.total < Decimal.zero ? TransactionKind.expense : null,
+            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
       ]),
     );
   }
@@ -271,56 +282,27 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
       if (inCustomGroup) accountKindTitle(context, account.kind),
       if (account.isHidden) tr(context, '숨김'),
     ].join(' · ');
-    void menu(Offset position) => _showRowMenu(position, account, balance, hasTransactions);
     return Opacity(
       opacity: account.isHidden ? 0.5 : 1,
-      child: GestureDetector(
-        onSecondaryTapDown: (d) => menu(d.globalPosition),
-        onLongPressStart: (d) => menu(d.globalPosition),
-        child: ListTile(
-          leading: Icon(accountKindIcon(account.kind)),
-          title: Row(children: [
-            Flexible(child: Text(account.name, overflow: TextOverflow.ellipsis)),
-            if (account.isPrivate) ...[
-              const SizedBox(width: 6),
-              Tooltip(
-                message: tr(context, '개인 계좌'),
-                child: Icon(Icons.lock_outline, size: 16, color: theme.colorScheme.outline),
-              ),
-            ],
-          ]),
-          subtitle: Text(subtitle),
-          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-            AmountText(Money(balance, account.currency),
-                kind: balance < Decimal.zero ? TransactionKind.expense : null,
-                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0)),
-            IconButton(
-              constraints: const BoxConstraints.tightFor(width: _editButtonWidth, height: _editButtonWidth),
-              color: theme.colorScheme.outline,
-              icon: const Icon(Icons.edit_square, size: 20),
-              tooltip: tr(context, '잔액 수정'),
-              onPressed: () => BalanceAdjustPage.show(context, account, balance),
+      child: ListTile(
+        leading: Icon(accountKindIcon(account.kind)),
+        title: Row(children: [
+          Flexible(child: Text(account.name, overflow: TextOverflow.ellipsis)),
+          if (account.isPrivate) ...[
+            const SizedBox(width: 6),
+            Tooltip(
+              message: tr(context, '개인 계좌'),
+              child: Icon(Icons.lock_outline, size: 16, color: theme.colorScheme.outline),
             ),
-          ]),
-          onTap: () => _openEditor(account, hasTransactions: hasTransactions),
-        ),
+          ],
+        ]),
+        subtitle: Text(subtitle),
+        trailing: AmountText(Money(balance, account.currency),
+            kind: balance < Decimal.zero ? TransactionKind.expense : null,
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0)),
+        onTap: () => _openEditor(account, hasTransactions: hasTransactions),
       ),
     );
-  }
-
-  Future<void> _showRowMenu(Offset position, Account account, Decimal balance, bool hasTransactions) async {
-    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
-    final choice = await showMenu<String>(
-      context: context,
-      position: RelativeRect.fromRect(position & const Size(1, 1), Offset.zero & overlay.size),
-      items: [
-        PopupMenuItem(value: 'adjust', child: ListTile(leading: const Icon(Icons.edit_square), title: Text(tr(context, '잔액 수정')))),
-        PopupMenuItem(value: 'edit', child: ListTile(leading: const Icon(Icons.edit_outlined), title: Text(tr(context, '계좌 수정')))),
-      ],
-    );
-    if (!mounted) return;
-    if (choice == 'adjust') await BalanceAdjustPage.show(context, account, balance);
-    if (choice == 'edit') await _openEditor(account, hasTransactions: hasTransactions);
   }
 
   Future<void> _openEditor(Account? account, {required bool hasTransactions}) {
@@ -331,37 +313,122 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     );
   }
 
-  /// 순서 편집: 모든 계좌(숨긴 계좌 포함)를 한 줄로 놓고 끌어서 옮긴다.
-  Widget _reorderList(LedgerSnapshot snap, Map<String, Decimal> balances) {
-    final byId = snap.accountById;
-    final ids = (_order ?? snap.accounts.map((a) => a.id).toList()).where(byId.containsKey).toList();
-    for (final a in snap.accounts) {
-      if (!ids.contains(a.id)) ids.add(a.id);
+  /// 편집 모드: 그룹마다 계좌를 놓고(숨긴 계좌 포함) 삭제·숨기기·끌어서 순서 바꾸기.
+  /// 순서는 그룹 안에서만 옮기고, 저장할 때는 화면 순서 그대로 모든 계좌의 순서를 다시 매긴다.
+  Widget _editList(LedgerSnapshot snap, List<AccountGroup> groups, Set<String> used) {
+    final order = _order;
+    final accounts = [...snap.accounts];
+    if (order != null) {
+      int rank(Account a) {
+        final i = order.indexOf(a.id);
+        return i < 0 ? order.length : i;
+      }
+      accounts.sort((a, b) => rank(a).compareTo(rank(b)));
     }
-    return Column(children: [
-      SectionFooter(tr(context, '끌어서 순서를 바꾸세요.')),
-      Expanded(
-        child: ReorderableListView(
-          buildDefaultDragHandles: false,
-          onReorderItem: (from, to) {
-            final next = [...ids];
-            next.insert(to, next.removeAt(from));
-            setState(() => _order = next);
-            ref.read(repositoryProvider).reorderAccounts(next);
-          },
-          children: [
-            for (var i = 0; i < ids.length; i++)
-              ListTile(
-                key: ValueKey(ids[i]),
-                leading: Icon(accountKindIcon(byId[ids[i]]!.kind)),
-                title: Text(byId[ids[i]]!.name),
-                subtitle: Text(accountKindTitle(context, byId[ids[i]]!.kind)),
-                trailing: ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_handle)),
-              ),
-          ],
-        ),
-      ),
-    ]);
+    final sections = [
+      for (final section in allSections(groups))
+        (section, accounts.where((a) => sectionOf(a, groups) == section).toList()),
+    ].where((e) => e.$2.isNotEmpty).toList();
+    final theme = Theme.of(context);
+
+    void reorder(int sectionIndex, int from, int to) {
+      final members = [...sections[sectionIndex].$2];
+      members.insert(to, members.removeAt(from));
+      final ids = [
+        for (var i = 0; i < sections.length; i++) ...(i == sectionIndex ? members : sections[i].$2).map((a) => a.id),
+      ];
+      setState(() => _order = ids);
+      ref.read(repositoryProvider).reorderAccounts(ids);
+    }
+
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        SectionFooter(tr(context, '빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 그룹 안에서 순서를 바꾸세요.')),
+        for (var si = 0; si < sections.length; si++) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+            child: Text(
+              switch (sections[si].$1) {
+                KindSection(:final kind) => accountKindTitle(context, kind),
+                CustomSection(:final group) => group.name,
+              },
+              style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
+            ),
+          ),
+          ReorderableListView(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            onReorderItem: (from, to) => reorder(si, from, to),
+            children: [
+              for (final (i, account) in sections[si].$2.indexed)
+                ListTile(
+                  key: ValueKey(account.id),
+                  leading: IconButton(
+                    icon: const Icon(Icons.remove_circle, color: Colors.red),
+                    tooltip: tr(context, '삭제'),
+                    onPressed: () => _deleteAccount(account, hasTransactions: used.contains(account.id)),
+                  ),
+                  title: Text(account.name,
+                      overflow: TextOverflow.ellipsis,
+                      style: account.isHidden ? TextStyle(color: theme.colorScheme.outline) : null),
+                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                    IconButton(
+                      icon: Icon(account.isHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                      color: theme.colorScheme.outline,
+                      tooltip: account.isHidden ? tr(context, '숨김 해제') : tr(context, '숨기기'),
+                      onPressed: () => _setHidden(account, !account.isHidden),
+                    ),
+                    ReorderableDragStartListener(
+                      index: i,
+                      child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_handle)),
+                    ),
+                  ]),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Future<void> _setHidden(Account a, bool hidden) => ref.read(repositoryProvider).saveAccount(
+        id: a.id,
+        name: a.name,
+        kind: a.kind,
+        currency: a.currency,
+        openingBalance: a.openingBalance,
+        groupId: a.groupId,
+        isPrivate: a.isPrivate,
+        isHidden: hidden,
+      );
+
+  /// 거래가 있는 계좌는 지우지 않는다(숨기기로 대신). 저장소가 한 번 더 확인한다.
+  Future<void> _deleteAccount(Account a, {required bool hasTransactions}) async {
+    final blocked = tr(context, '거래가 있는 계좌는 삭제할 수 없습니다. 대신 숨기기를 쓰세요.');
+    if (hasTransactions) {
+      showMessage(context, blocked);
+      return;
+    }
+    final ok = await confirmDialog(
+      context,
+      title: tr(context, "'%@' 삭제", [a.name]),
+      message: tr(context, '이 계좌를 쓰는 고정 지출도 함께 삭제됩니다.'),
+      confirm: tr(context, '삭제'),
+      destructive: true,
+    );
+    if (!ok || !mounted) return;
+    final repo = ref.read(repositoryProvider);
+    try {
+      if (await repo.accountHasTransactions(a.id)) {
+        if (mounted) showMessage(context, blocked);
+        return;
+      }
+      await repo.deleteAccount(a.id);
+    } catch (e) {
+      if (mounted) showMessage(context, '$e');
+    }
   }
 }
 
@@ -387,6 +454,9 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
   String? _groupId;
   bool _saving = false;
 
+  /// 화면을 연 뒤 잔액 수정(기록 없이 맞추기)으로 시작 잔액이 바뀌면 입력칸도 따라가게 기억해 둔다.
+  Decimal? _openingSeen;
+
   Account? get account => widget.account;
 
   @override
@@ -395,6 +465,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     final a = account;
     _name = TextEditingController(text: a?.name ?? '');
     _opening = TextEditingController(text: a == null ? '0' : DecimalText.encode(a.openingBalance));
+    _openingSeen = a?.openingBalance;
     _currency = a?.currency ?? widget.defaultCurrency;
     _kind = a?.kind ?? AccountKind.bank;
     _isHidden = a?.isHidden ?? false;
@@ -434,6 +505,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             decoration: InputDecoration(labelText: tr(context, '이름')),
             onChanged: (_) => setState(() {}),
           ),
+          if (account != null) ...[gap, _balanceTile(context)],
           gap,
           DropdownButtonFormField<String>(
             key: ValueKey('accountEditor.group.${_groupValue(groups)}.$_pickerResets'),
@@ -521,6 +593,46 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
         ],
       ),
     );
+  }
+
+  /// 현재 잔액. 누르면 잔액 수정(차액을 지출·수입으로 기록할지 묻는다).
+  Widget _balanceTile(BuildContext context) {
+    final a = account!;
+    final snap = ref.watch(snapshotProvider).value;
+    final txns = ref.watch(allTransactionsProvider).value;
+    final live = snap?.accountById[a.id] ?? a;
+    final balance = snap != null && txns != null ? snap.balances(txns)[a.id] ?? live.openingBalance : null;
+    _followOpening(live.openingBalance);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        key: const Key('accountEditor.balance'),
+        title: Text(tr(context, '현재 잔액')),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (balance != null)
+            AmountText(Money(balance, live.currency),
+                kind: balance < Decimal.zero ? TransactionKind.expense : null,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+          const SizedBox(width: 4),
+          const Icon(Icons.chevron_right),
+        ]),
+        subtitle: Text(tr(context, '눌러서 잔액 수정')),
+        onTap: balance == null ? null : () => BalanceAdjustPage.show(context, live, balance),
+      ),
+    );
+  }
+
+  /// 시작 잔액이 바깥에서 바뀌었고 사용자가 입력칸을 고치지 않았으면 새 값으로 바꾼다(저장 때 옛 값으로 덮지 않도록).
+  void _followOpening(Decimal latest) {
+    final seen = _openingSeen;
+    if (seen == null || latest == seen) return;
+    final untouched = DecimalText.parseAmount(_opening.text) == seen;
+    _openingSeen = latest;
+    if (untouched) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _opening.text = DecimalText.encode(latest));
+      });
+    }
   }
 
   static const _newGroup = 'new';

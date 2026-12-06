@@ -639,6 +639,10 @@
   "en": "Tap to rename. Touch and hold (right-click on Mac) to add or delete subcategories. Deleting a category doesn't delete its transactions; they become 'Uncategorized'.",
   "vi": "Nhấn để đổi tên; nhấn giữ (nhấp chuột phải trên Mac) để thêm hoặc xóa danh mục con. Xóa danh mục không xóa giao dịch, các giao dịch sẽ thành 'Chưa phân loại'."
  },
+ "눌러서 잔액 수정": {
+  "en": "Tap to adjust balance",
+  "vi": "Nhấn để điều chỉnh số dư"
+ },
  "다른 방법": {
   "en": "Other ways",
   "vi": "Cách khác"
@@ -895,6 +899,10 @@
   "en": "Empty categories have no budget. Spending in other currencies is converted to the base currency (%@) at that day's rate.",
   "vi": "Danh mục để trống không có ngân sách. Chi tiêu bằng tiền tệ khác được quy đổi sang tiền tệ gốc (%@) theo tỷ giá ngày đó."
  },
+ "빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 그룹 안에서 순서를 바꾸세요.": {
+  "en": "Tap minus to delete. Drag the handle on the right to reorder within a group.",
+  "vi": "Nhấn dấu trừ để xóa. Kéo tay cầm bên phải để đổi thứ tự trong nhóm."
+ },
  "사용": {
   "en": "On",
   "vi": "Bật"
@@ -1038,6 +1046,10 @@
  "숨김": {
   "en": "Hidden",
   "vi": "Đã ẩn"
+ },
+ "숨김 해제": {
+  "en": "Unhide",
+  "vi": "Bỏ ẩn"
  },
  "승인 취소": {
   "en": "Cancelled approval",
@@ -1798,6 +1810,10 @@
  "패턴 (은행 상세내용에 들어 있는 글자)": {
   "en": "Pattern (text found in the bank details)",
   "vi": "Mẫu (chữ có trong chi tiết ngân hàng)"
+ },
+ "편집": {
+  "en": "Edit",
+  "vi": "Sửa"
  },
  "필수": {
   "en": "Required",

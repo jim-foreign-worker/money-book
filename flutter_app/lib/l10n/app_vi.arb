@@ -1,0 +1,19 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Sổ Thu Chi",
+  "tabTransactions": "Giao dịch",
+  "tabCalendar": "Lịch",
+  "tabAccounts": "Tài sản",
+  "tabStatistics": "Thống kê",
+  "tabSettings": "Cài đặt",
+  "addTransaction": "Thêm giao dịch",
+  "comingSoon": "Sắp ra mắt",
+  "emptyTransactions": "Chưa có giao dịch nào",
+  "settingsFamily": "Sổ gia đình",
+  "settingsFamilyHint": "Mời gia đình và tách tài khoản chung với tài khoản riêng",
+  "settingsLanguage": "Ngôn ngữ",
+  "settingsAbout": "Thông tin ứng dụng",
+  "income": "Thu nhập",
+  "expense": "Chi tiêu",
+  "total": "Tổng"
+}

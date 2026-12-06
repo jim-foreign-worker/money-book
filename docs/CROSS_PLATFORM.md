@@ -28,7 +28,7 @@
 ```
 money-book/
   App/, Packages/        ← 기존 SwiftUI 앱 (당분간 유지)
-  app/                   ← Flutter 앱 (Android·iOS·macOS·Windows)
+  flutter_app/           ← Flutter 앱 (macOS는 대소문자 구분이 없어 App/과 겹치지 않게) (Android·iOS·macOS·Windows)
     lib/core/            ← MoneyBookCore 이식 (통화·날짜·문자 파서·통계·환율)
     lib/data/            ← PowerSync 스키마·저장소
     lib/features/        ← 화면 (거래·달력·자산·통계·예산·가족·설정)

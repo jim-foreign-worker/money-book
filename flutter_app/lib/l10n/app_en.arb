@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "appTitle": "Money Book",
+  "tabTransactions": "Transactions",
+  "tabCalendar": "Calendar",
+  "tabAccounts": "Accounts",
+  "tabStatistics": "Statistics",
+  "tabSettings": "Settings",
+  "addTransaction": "Add transaction",
+  "comingSoon": "Coming soon",
+  "emptyTransactions": "No transactions yet",
+  "settingsFamily": "Family ledger",
+  "settingsFamilyHint": "Invite family and separate shared and personal accounts",
+  "settingsLanguage": "Language",
+  "settingsAbout": "About",
+  "income": "Income",
+  "expense": "Expense",
+  "total": "Total"
+}

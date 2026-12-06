@@ -104,3 +104,15 @@ iCloud 동기화를 켜려면 아래 세 가지를 같은 값으로 맞춥니다
 - 대사 사양서의 경비정산 대조(R4–R11, X1–X4)는 경비 데이터를 어떻게 받을지 정해진 뒤 구현합니다. 명세서 파서는 Techcombank 양식만 있습니다.
 - 대사 확인 시점(체크포인트)과 가맹점 규칙은 기기 설정에만 저장하고 iCloud로 동기화하지 않습니다.
 - 거래 목록과 통계는 전체 거래를 메모리에서 거릅니다. 거래가 많아지면 기간 조건 쿼리로 바꿔야 합니다.
+
+## Flutter 앱 (Android·iOS·macOS·Windows, 진행 중)
+
+설계는 [docs/CROSS_PLATFORM.md](docs/CROSS_PLATFORM.md). 앱은 `flutter_app/`, 서버 스키마는 `supabase/`.
+
+```bash
+cd flutter_app && flutter test          # core 이식 테스트 + 화면 테스트
+flutter run -d macos                    # Mac에서 실행
+sh ../supabase/tests/run.sh             # 서버 권한(RLS) 테스트 (도커 필요)
+```
+
+Windows 빌드는 Windows PC에서 `flutter build windows`로 한다(Mac에서는 만들 수 없다).

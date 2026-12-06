@@ -1,0 +1,19 @@
+{
+  "@@locale": "ko",
+  "appTitle": "머니북",
+  "tabTransactions": "거래",
+  "tabCalendar": "달력",
+  "tabAccounts": "자산",
+  "tabStatistics": "통계",
+  "tabSettings": "설정",
+  "addTransaction": "거래 추가",
+  "comingSoon": "준비 중입니다",
+  "emptyTransactions": "아직 거래가 없습니다",
+  "settingsFamily": "가족 가계부",
+  "settingsFamilyHint": "가족을 초대하고 공동·개인 계좌를 나눕니다",
+  "settingsLanguage": "언어",
+  "settingsAbout": "앱 정보",
+  "income": "수입",
+  "expense": "지출",
+  "total": "합계"
+}

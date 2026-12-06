@@ -149,7 +149,12 @@ section { padding: 96px 0; }
 }
 @media (max-width: 560px) {
   .feature-grid, .dl-grid, .cards { grid-template-columns: 1fr; }
-  .shot-row { grid-template-columns: 1fr; width: 260px; margin-left: auto; margin-right: auto; }
+  /* 휴대폰에서는 화면 세 장을 옆으로 넘겨 본다. 다음 장이 살짝 보이게 폭을 잡는다 */
+  .shot-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 230px; justify-content: start; gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; margin: 48px -24px 0; padding: 0 24px 28px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .shot-row::-webkit-scrollbar { display: none; }
+  .shot-row .phone { scroll-snap-align: start; }
   .hero-shots { height: 440px; }
   .hero-shots .phone { width: 190px; }
   .hero-shots .front { left: calc(50% - 170px); }

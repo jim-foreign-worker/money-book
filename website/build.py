@@ -4,6 +4,7 @@
 
 src/index.html 의 {{키}} 를 src/strings.json 의 언어별 문구로 바꾼다. 아이콘은 앱 아이콘 원본에서 만든다(Pillow 필요).
 다운로드 주소가 정해지면 아래 DOWNLOADS 의 url 을 채운다(None 이면 '출시 예정').
+휴대폰(Android·iPhone·iPad)으로 열면 그 기기의 스토어 하나만 보이고, 첫 화면 다운로드 버튼도 그 스토어로 바로 간다.
 """
 import html
 import json
@@ -20,10 +21,10 @@ SRC, OUT = ROOT / 'src', ROOT / 'public'
 ICON = ROOT.parent / 'flutter_app' / 'tool' / 'app_icon' / 'icon_full.png'
 
 DOWNLOADS = [
-    {'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
-    {'os': 'iPhone · iPad', 'req': 'iOS 15+', 'label': 'download.ios', 'url': None},
-    {'os': 'Mac', 'req': 'macOS 12+', 'label': 'download.mac', 'url': None},
-    {'os': 'Windows', 'req': 'Windows 10+', 'label': 'download.windows', 'url': None},
+    {'key': 'android', 'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
+    {'key': 'ios', 'os': 'iPhone · iPad', 'req': 'iOS 15+', 'label': 'download.ios', 'url': None},
+    {'key': 'mac', 'os': 'Mac', 'req': 'macOS 12+', 'label': 'download.mac', 'url': None},
+    {'key': 'windows', 'os': 'Windows', 'req': 'Windows 10+', 'label': 'download.windows', 'url': None},
 ]
 
 
@@ -55,7 +56,8 @@ def render(template, strings, lang):
             button = f'<a class="btn primary" href="{html.escape(d["url"])}">{t(d["label"])}</a>'
         else:
             button = f'<a class="btn" aria-disabled="true">{t("download.soon")}</a>'
-        cards.append(f'<div class="dl"><span class="os">{d["os"]}</span><p class="req">{d["req"]}</p>{button}</div>')
+        url_attr = f' data-url="{html.escape(d["url"])}"' if d['url'] else ''
+        cards.append(f'<div class="dl" data-os="{d["key"]}"{url_attr}><span class="os">{d["os"]}</span><p class="req">{d["req"]}</p>{button}</div>')
     special = {
         'lang': lang, 'root': root, 'self': root or './', 'langswitch': lang_links,
         'hreflang': hreflang, 'downloads': '\n        '.join(cards),

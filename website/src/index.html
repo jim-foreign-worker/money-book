@@ -37,7 +37,7 @@
         <h1>{{hero.title}}</h1>
         <p class="lead">{{hero.lead}}</p>
         <div class="cta">
-          <a class="btn primary" href="#download">{{hero.cta}}</a>
+          <a class="btn primary" id="hero-download" href="#download">{{hero.cta}}</a>
           <a class="btn ghost" href="#together">{{hero.cta2}}</a>
         </div>
         <p class="platforms">{{hero.platforms}}</p>
@@ -172,6 +172,18 @@
 </footer>
 
 <script>
+  // 휴대폰이면 그 기기의 스토어 하나만 보여 준다. iPadOS 는 Mac 처럼 보고하므로 터치 여부로 가린다.
+  (() => {
+    const ua = navigator.userAgent;
+    const os = /Android/i.test(ua) ? 'android'
+      : (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios' : null;
+    if (!os) return;
+    const grid = document.querySelector('.dl-grid');
+    grid.classList.add('one');
+    grid.querySelectorAll('.dl').forEach(card => { card.hidden = card.dataset.os !== os; });
+    const url = grid.querySelector(`.dl[data-os="${os}"]`).dataset.url;
+    if (url) document.getElementById('hero-download').href = url;
+  })();
   document.addEventListener('click', e => document.querySelectorAll('details.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach(d => d.open = false); });
 </script>

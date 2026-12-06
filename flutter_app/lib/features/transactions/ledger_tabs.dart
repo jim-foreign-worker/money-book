@@ -125,6 +125,9 @@ List<Widget> dailySections(
 }
 
 class TransactionRow extends ConsumerWidget {
+  /// 내용·결제 수단 칸의 최대 폭. 넘으면 말줄임표로 자른다.
+  static const _contentMaxWidth = 180.0;
+
   const TransactionRow({super.key, required this.item, required this.snap, required this.onTap});
 
   final Txn item;
@@ -170,7 +173,12 @@ class TransactionRow extends ConsumerWidget {
             const SizedBox(width: 10),
           ],
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            // 내용이 길어도 금액 쪽으로 붙지 않게 폭을 제한한다.
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Flexible(
                   child: Text(title,
@@ -178,7 +186,10 @@ class TransactionRow extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                       style: hasContent
                           ? Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)
-                          : Theme.of(context).textTheme.bodyLarge?.copyWith(color: secondary)),
+                          : isTransfer
+                              // 내용 없는 이체의 경로는 작게(본문의 약 70%) 흐리게
+                              ? Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)
+                              : Theme.of(context).textTheme.bodyLarge?.copyWith(color: secondary)),
                 ),
                 if (item.sourceMessage.isNotEmpty) ...[
                   const SizedBox(width: 4),
@@ -197,7 +208,9 @@ class TransactionRow extends ConsumerWidget {
               if (subtitle != null)
                 Text(subtitle,
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
-            ]),
+                ]),
+              ),
+            ),
           ),
           const SizedBox(width: 8),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [

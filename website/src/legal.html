@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{legal.{{page}}.title}} — {{brand}}</title>
+<link rel="icon" href="{{root}}assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}assets/icon-180.png">
+{{hreflang}}
+<link rel="stylesheet" href="{{root}}assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="{{self}}"><img src="{{root}}assets/icon-128.png" alt="" width="36" height="36"><span>{{brand}}</span></a>
+    <details class="lang" style="margin-left:auto">{{langswitch}}</details>
+  </div>
+</header>
+
+<main class="legal">
+  <article class="wrap narrow">
+    <h1>{{legal.{{page}}.title}}</h1>
+    <p class="effective">{{legal.effective}}: {{effective}}</p>
+{{content}}
+  </article>
+</main>
+
+{{footer}}
+
+<script>
+  document.addEventListener('click', e => document.querySelectorAll('details.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach(d => d.open = false); });
+</script>
+</body>
+</html>

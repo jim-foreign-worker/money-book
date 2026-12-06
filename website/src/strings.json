@@ -409,11 +409,6 @@
     "en": "Yes — import an Excel (.xlsx) or CSV export. If the column names differ, you can match them on screen.",
     "vi": "Được — nhập tệp Excel (.xlsx) hoặc CSV. Nếu tên cột khác, bạn có thể ghép lại trên màn hình."
   },
-  "footer.made": {
-    "ko": "만든 곳 Studio417",
-    "en": "Made by Studio417",
-    "vi": "Thực hiện bởi Studio417"
-  },
   "together.solo.title": {
     "ko": "나만의 가계부",
     "en": "Just for you",
@@ -423,5 +418,45 @@
     "ko": "내 분류, 내 예산, 내 통화로 꾸밉니다. 혼자 쓰는 기본 기능은 무료이고, 아무와도 나누지 않습니다.",
     "en": "Your categories, your budgets, your currency. The basics are free for one person, and nothing is shared unless you choose.",
     "vi": "Danh mục, ngân sách, tiền tệ theo ý bạn. Dùng một mình miễn phí, không chia sẻ gì nếu bạn không muốn."
+  },
+  "legal.terms.title": {
+    "ko": "이용약관",
+    "en": "Terms of Service",
+    "vi": "Điều khoản sử dụng"
+  },
+  "legal.privacy.title": {
+    "ko": "개인정보처리방침",
+    "en": "Privacy Policy",
+    "vi": "Chính sách quyền riêng tư"
+  },
+  "legal.delete_account.title": {
+    "ko": "계정 및 데이터 삭제",
+    "en": "Delete account and data",
+    "vi": "Xóa tài khoản và dữ liệu"
+  },
+  "legal.effective": {
+    "ko": "시행일",
+    "en": "Effective",
+    "vi": "Ngày hiệu lực"
+  },
+  "legal.missing": {
+    "ko": "미정",
+    "en": "TBD",
+    "vi": "Chưa có"
+  },
+  "footer.biz.name": {
+    "ko": "상호",
+    "en": "Business",
+    "vi": "Đơn vị"
+  },
+  "footer.biz.owner": {
+    "ko": "대표",
+    "en": "Owner",
+    "vi": "Đại diện"
+  },
+  "footer.biz.reg_no": {
+    "ko": "사업자등록번호",
+    "en": "Business reg. no.",
+    "vi": "Số ĐKKD"
   }
 }

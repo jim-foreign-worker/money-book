@@ -8,6 +8,7 @@ src/index.html 의 {{키}} 를 src/strings.json 의 언어별 문구로 바꾼�
 """
 import html
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -19,6 +20,19 @@ LANGS = {'ko': '한국어', 'en': 'English', 'vi': 'Tiếng Việt'}
 ROOT = Path(__file__).parent
 SRC, OUT = ROOT / 'src', ROOT / 'public'
 ICON = ROOT.parent / 'flutter_app' / 'tool' / 'app_icon' / 'icon_full.png'
+
+# 약관·개인정보처리방침에 들어가는 사업자 정보. 비어 있으면 로컬 빌드는 '[미정]'으로 표시하고,
+# GitHub Actions(CI) 빌드는 멈춘다 — 빈칸이 있는 약관이 공개되지 않도록.
+BUSINESS = {
+    'name': 'Studio417',
+    'owner': None,          # 대표자 이름
+    'reg_no': None,         # 사업자등록번호 (000-00-00000)
+    'address': None,        # 사업장 주소
+    'email': None,          # 문의·개인정보 요청 이메일
+    'officer': None,        # 개인정보 보호책임자 이름 (대표자와 같아도 된다)
+}
+LEGAL_EFFECTIVE = '2026-12-07'  # 약관·방침 시행일. 내용을 바꾸면 고친다.
+LEGAL_PAGES = ['terms', 'privacy', 'delete-account']  # src/legal/<언어>/<이름>.html
 
 DOWNLOADS = [
     {'key': 'android', 'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
@@ -32,24 +46,28 @@ def path_for(lang):
     return '/' if lang == 'ko' else f'/{lang}/'
 
 
-def render(template, strings, lang):
-    root = '' if lang == 'ko' else '../'
+def render(template, strings, lang, page=''):
+    """page: '' 면 첫 화면, 'terms/' 처럼 주면 그 하위 페이지."""
+    here = path_for(lang) + page
+    root = '../' * here.strip('/').count('/') + ('../' if here.strip('/') else '')
+    home = root + path_for(lang).lstrip('/') or './'
 
     def t(key):
         return strings[key][lang]  # 문구에는 <br> 만 쓰므로 그대로 넣는다
 
     current = ' aria-current="true"'
     items = ''.join(
-        f'<a href="{root}{path_for(code).lstrip("/")}" hreflang="{code}" lang="{code}"{current if code == lang else ""}>{name}</a>'
+        f'<a href="{root}{(path_for(code) + page).lstrip("/")}" hreflang="{code}" lang="{code}"'
+        f'{current if code == lang else ""}>{name}</a>'
         for code, name in LANGS.items())
     globe = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
              'stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9'
              'c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
     lang_links = f'<summary>{globe}<span>Language</span></summary><div class="lang-menu">{items}</div>'
     hreflang = '\n'.join(
-        [f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_for(code)}">' for code in LANGS]
-        + [f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/">',
-           f'<link rel="canonical" href="{SITE}{path_for(lang)}">'])
+        [f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_for(code)}{page}">' for code in LANGS]
+        + [f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/{page}">',
+           f'<link rel="canonical" href="{SITE}{here}">'])
     cards = []
     for d in DOWNLOADS:
         if d['url']:
@@ -59,9 +77,13 @@ def render(template, strings, lang):
         url_attr = f' data-url="{html.escape(d["url"])}"' if d['url'] else ''
         cards.append(f'<div class="dl" data-os="{d["key"]}"{url_attr}><span class="os">{d["os"]}</span><p class="req">{d["req"]}</p>{button}</div>')
     special = {
-        'lang': lang, 'root': root, 'self': root or './', 'langswitch': lang_links,
-        'hreflang': hreflang, 'downloads': '\n        '.join(cards),
+        'lang': lang, 'root': root, 'self': home, 'langswitch': lang_links,
+        'hreflang': hreflang, 'downloads': '\n        '.join(cards), 'effective': LEGAL_EFFECTIVE,
+        'year': '2010',
     }
+    for key, value in BUSINESS.items():
+        special[f'biz.{key}'] = html.escape(value) if value else f'[{t("legal.missing")}: {key}]'
+    template = template.replace('{{footer}}', (SRC / 'footer.html').read_text(encoding='utf-8'))
 
     def sub(m):
         key = m.group(1)
@@ -111,6 +133,19 @@ def main():
         target = OUT / path_for(lang).strip('/') / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(template, strings, lang), encoding='utf-8')
+    legal = (SRC / 'legal.html').read_text(encoding='utf-8')
+    for name in LEGAL_PAGES:
+        for lang in LANGS:
+            body = (SRC / 'legal' / lang / f'{name}.html').read_text(encoding='utf-8')
+            page = legal.replace('{{content}}', body).replace('{{page}}', name.replace('-', '_'))
+            target = OUT / path_for(lang).strip('/') / name / 'index.html'
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(render(page, strings, lang, f'{name}/'), encoding='utf-8')
+    missing_biz = [k for k, v in BUSINESS.items() if not v]
+    if missing_biz:
+        if os.environ.get('CI'):
+            raise SystemExit(f'build.py 의 BUSINESS 가 비어 있다: {missing_biz}. 채우기 전에는 배포하지 않는다.')
+        print('주의: 약관에 들어갈 사업자 정보가 비어 있다 →', ', '.join(missing_biz))
     (OUT / 'CNAME').write_text('moneybookplus.com\n')  # GitHub Pages 사용자 도메인
     print('built', ', '.join(str(OUT / path_for(l).strip('/')) for l in LANGS))
 

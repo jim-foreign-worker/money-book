@@ -39,6 +39,8 @@ select pg_temp.expect_fail($$select redeem_coupon('EXPIREDCODE1')$$, '기한 지
 select redeem_coupon(lower(' ' || (select c from made limit 1) || ' '));
 select pg_temp.expect((select ends_at::date from premium_grants where user_id = auth.uid()) = (now() + interval '3 months')::date, '3개월');
 select pg_temp.expect_fail($$select redeem_coupon((select c from made limit 1))$$, '같은 쿠폰 두 번(1회용)');
+do $$ begin perform redeem_coupon((select c from made limit 1)); exception when others then
+  perform pg_temp.expect(sqlerrm = 'coupon already used', '1회용 쿠폰을 내가 다시 넣으면 "이미 쓴 쿠폰"'); return; end $$;
 select redeem_coupon('onemonthtest');
 select pg_temp.expect_fail($$select redeem_coupon('ONEMONTHTEST')$$, '여러 명 쿠폰도 한 사람은 한 번');
 select pg_temp.expect((select max(ends_at)::date from premium_grants where user_id = auth.uid()) = (now() + interval '3 months' + interval '1 month')::date, '두 번째 쿠폰은 앞 기간 뒤에 이어 붙음');
@@ -47,6 +49,8 @@ select pg_temp.expect((select count(*) from premium_grants) = 2, '내 기간만 
 select pg_temp.as_user('b2b2b2b2-0000-0000-0000-000000000000');
 select pg_temp.expect((select count(*) from premium_grants) = 0, '남의 기간은 안 보인다');
 select pg_temp.expect_fail($$select redeem_coupon((select c from made limit 1))$$, '남이 쓴 1회용 쿠폰');
+do $$ begin perform redeem_coupon((select c from made limit 1)); exception when others then
+  perform pg_temp.expect(sqlerrm = 'coupon is invalid or expired', '남이 쓴 1회용 쿠폰은 "맞지 않음"(누가 썼는지 알려 주지 않음)'); return; end $$;
 select redeem_coupon('ONEMONTHTEST');
 select pg_temp.expect((select count(*) from premium_grants) = 1, '여러 명 쿠폰은 다른 사람도 쓴다');
 

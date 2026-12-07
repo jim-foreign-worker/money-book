@@ -175,6 +175,31 @@ void main() {
     }
   });
 
+  testWidgets('주인은 어른 구성원에게 주인을 넘길 수 있고, 자녀에게는 못 넘긴다', (tester) async {
+    final cloud = FakeCloud()
+      ..others = [
+        const FamilyMember(userId: 'p2', role: 'member', name: '지수'),
+        const FamilyMember(userId: 'kid', role: 'child', name: '민지'),
+      ];
+    await _pump(tester, cloud, const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'owner');
+    expect(find.byKey(const ValueKey('family.transfer.kid')), findsNothing);
+    expect(find.byKey(const ValueKey('family.transfer.u1')), findsNothing, reason: '나에게는 없다');
+
+    await tester.tap(find.byKey(const ValueKey('family.transfer.p2')));
+    await tester.pumpAndSettle();
+    expect(find.text('지수 님에게 가계부 주인을 넘길까요?'), findsOneWidget);
+    await tester.tap(find.text('넘기기'));
+    await tester.pumpAndSettle();
+    expect(cloud.calls, ['transfer:p2']);
+    expect(find.text('지수 님이 이제 가계부 주인입니다'), findsOneWidget);
+  });
+
+  testWidgets('주인이 아니면 주인 넘기기 버튼이 없다', (tester) async {
+    final cloud = FakeCloud()..others = [const FamilyMember(userId: 'p2', role: 'member', name: '지수')];
+    await _pump(tester, cloud, const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'admin');
+    expect(find.byKey(const ValueKey('family.transfer.p2')), findsNothing);
+  });
+
   testWidgets('구성원(member)에게는 초대 메뉴가 없다', (tester) async {
     await _pump(tester, FakeCloud(), const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'member');
     expect(find.byKey(const ValueKey('family.inviteChild')), findsNothing);

@@ -98,6 +98,11 @@ class FakeCloud implements CloudService {
   @override
   Future<void> removeMember(String householdId, String userId) async => _call('remove:$userId');
   @override
+  Future<void> transferOwnership(String householdId, String userId) async {
+    _call('transfer:$userId');
+    others = [for (final m in others) m.userId == userId ? FamilyMember(userId: m.userId, role: 'owner', name: m.name) : m];
+  }
+  @override
   Future<void> promoteChild(String householdId, String userId) async {
     _call('promote:$userId');
     others = [for (final m in others) m.userId == userId ? FamilyMember(userId: m.userId, role: 'member', name: m.name) : m];

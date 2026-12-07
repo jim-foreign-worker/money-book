@@ -51,6 +51,10 @@
   "en": "%@ left",
   "vi": "Còn %@"
  },
+ "%@ 님에게 가계부 주인을 넘길까요?": {
+  "en": "Make %@ the owner of this household book?",
+  "vi": "Chuyển quyền chủ sổ cho %@?"
+ },
  "%@ 님을 내보낼까요?": {
   "en": "Remove %@?",
   "vi": "Mời %@ ra khỏi sổ?"
@@ -58,6 +62,10 @@
  "%@ 님을 어른 구성원으로 바꿀까요?": {
   "en": "Change %@ to an adult member?",
   "vi": "Chuyển %@ thành thành viên người lớn?"
+ },
+ "%@ 님이 이제 가계부 주인입니다": {
+  "en": "%@ is now the owner",
+  "vi": "%@ giờ là chủ sổ"
  },
  "%@ 분류 추가": {
   "en": "Add %@ Category",
@@ -270,6 +278,10 @@
  "가계부 대조": {
   "en": "Ledger Comparison",
   "vi": "Đối chiếu sổ thu chi"
+ },
+ "가계부 주인 넘기기": {
+  "en": "Transfer ownership",
+  "vi": "Chuyển quyền chủ sổ"
  },
  "가계부에 들어왔습니다": {
   "en": "You joined the book",
@@ -790,6 +802,14 @@
  "내용·메모 검색": {
   "en": "Search description & notes",
   "vi": "Tìm nội dung & ghi chú"
+ },
+ "넘기기": {
+  "en": "Transfer",
+  "vi": "Chuyển"
+ },
+ "넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 새 주인이 머니북 Plus를 쓰지 않으면 새 가족 초대는 막힙니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.": {
+  "en": "You'll become an admin and can then leave this book. Shared accounts and records stay in the book. If the new owner doesn't use MoneyBook Plus, new family invites are blocked. To undo, the new owner has to transfer it back.",
+  "vi": "Bạn sẽ thành quản trị viên và sau đó có thể rời sổ này. Tài khoản và ghi chép chung vẫn ở lại trong sổ. Nếu chủ mới không dùng MoneyBook Plus, lời mời gia đình mới sẽ bị chặn. Muốn hoàn tác, chủ mới phải chuyển lại."
  },
  "눌러서 매월 예산과 이 달만 다른 예산을 정합니다. 이 달 예산을 비우면 매월 예산을 씁니다.": {
   "en": "Tap to set a monthly budget and a different budget for this month only. Leave this month's budget empty to use the monthly budget.",

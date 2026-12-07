@@ -71,6 +71,9 @@ abstract class CloudService {
 
   /// 자녀를 어른 구성원으로 바꾼다(주인만). 그 뒤로 부모는 그 사람의 개인 계좌를 보지 못한다. 되돌릴 수 없다.
   Future<void> promoteChild(String householdId, String userId);
+
+  /// 가계부 주인을 어른 구성원에게 넘긴다(주인만). 넘긴 사람은 관리자로 남는다.
+  Future<void> transferOwnership(String householdId, String userId);
   Future<String> displayName();
   Future<void> setDisplayName(String name);
 
@@ -243,6 +246,10 @@ class SupabaseCloud implements CloudService {
             .select('user_id');
         if (rows.isEmpty) throw const CloudException('서버에서 처리하지 못했습니다');
       });
+
+  @override
+  Future<void> transferOwnership(String householdId, String userId) =>
+      _guard(() => _c.rpc<void>('transfer_household', params: {'h': householdId, 'new_owner': userId}));
 
   @override
   Future<String> displayName() => _guard(() async {

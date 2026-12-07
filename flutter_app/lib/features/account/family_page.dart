@@ -167,6 +167,24 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
     });
   }
 
+  /// 주인 넘기기: 넘긴 뒤 나는 관리자로 남고, 원하면 그다음에 나갈 수 있다.
+  Future<void> _transfer(FamilyMember m) async {
+    final ok = await confirmDialog(context,
+        title: tr(context, '%@ 님에게 가계부 주인을 넘길까요?', [m.name]),
+        message: tr(context,
+            '넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 새 주인이 머니북 Plus를 쓰지 않으면 새 가족 초대는 막힙니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.'),
+        confirm: tr(context, '넘기기'),
+        destructive: true);
+    if (!ok) return;
+    final householdId = ref.read(repositoryProvider).householdId;
+    await _run(() async {
+      await _cloud.transferOwnership(householdId, m.userId);
+      if (!mounted) return;
+      setState(() => _loadMembers(householdId, force: true));
+      showMessage(context, tr(context, '%@ 님이 이제 가계부 주인입니다', [m.name]));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
@@ -281,15 +299,23 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
       icon: Icon(self ? Icons.logout : Icons.person_remove_outlined),
       onPressed: _busy ? null : () => _remove(m, self: self),
     );
-    // 자녀를 어른으로 바꾸는 것은 주인만(서버 규칙과 같다).
-    if (m.role != 'child' || myRole != 'owner') return remove;
+    if (myRole != 'owner' || self) return remove;
+    // 주인만: 자녀는 어른으로 바꾸고, 어른 구성원에게는 주인을 넘긴다(서버 규칙과 같다).
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      IconButton(
-        key: ValueKey('family.promote.${m.userId}'),
-        tooltip: tr(context, '어른 구성원으로 바꾸기'),
-        icon: const Icon(Icons.how_to_reg_outlined),
-        onPressed: _busy ? null : () => _promote(m),
-      ),
+      if (m.role == 'child')
+        IconButton(
+          key: ValueKey('family.promote.${m.userId}'),
+          tooltip: tr(context, '어른 구성원으로 바꾸기'),
+          icon: const Icon(Icons.how_to_reg_outlined),
+          onPressed: _busy ? null : () => _promote(m),
+        )
+      else
+        IconButton(
+          key: ValueKey('family.transfer.${m.userId}'),
+          tooltip: tr(context, '가계부 주인 넘기기'),
+          icon: const Icon(Icons.key_outlined),
+          onPressed: _busy ? null : () => _transfer(m),
+        ),
       remove,
     ]);
   }

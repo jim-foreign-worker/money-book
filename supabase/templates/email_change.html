@@ -1,0 +1,17 @@
+{{ $l := printf "%v" (index .Data "lang") }}<!DOCTYPE html>
+<!-- 머니북 인증 메일: email_change. 사용자 정보의 lang(ko/en/vi, 앱이 적어 둔다)이 있으면 그 언어로만, 없으면 세 언어로. -->
+<html lang="{{ if eq $l "en" }}en{{ else if eq $l "vi" }}vi{{ else }}ko{{ end }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;padding:24px;background:#f6f7f9;font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;color:#1f2328">
+  <div style="max-width:440px;margin:0 auto;background:#fff;border-radius:12px;padding:28px">
+    <p style="margin:0 0 4px;font-size:18px;font-weight:700">{{ if eq $l "ko" }}머니북{{ else if eq $l "en" }}MoneyBook{{ else if eq $l "vi" }}MoneyBook{{ else }}머니북 MoneyBook{{ end }}</p>
+    <p style="margin:0 0 20px;color:#57606a;font-size:14px">{{ if eq $l "ko" }}이메일 변경 확인{{ else if eq $l "en" }}Confirm email change{{ else if eq $l "vi" }}Xác nhận đổi email{{ else }}이메일 변경 확인 · Confirm email change · Xác nhận đổi email{{ end }}</p>
+    <p style="margin:0 0 20px;font-size:34px;font-weight:700;letter-spacing:8px">{{ .Token }}</p>
+    {{ if eq $l "ko" }}<p style="margin:0 0 20px;font-size:14px">로그인 이메일을 {{ .NewEmail }}(으)로 바꾸려면 이 6자리 코드를 넣거나 아래 버튼을 눌러 주세요. 1시간 동안 쓸 수 있습니다.</p>{{ else if eq $l "en" }}<p style="margin:0 0 20px;font-size:14px">To change your sign-in email to {{ .NewEmail }}, enter this 6-digit code or tap the button below. It works for 1 hour.</p>{{ else if eq $l "vi" }}<p style="margin:0 0 20px;font-size:14px">Để đổi email đăng nhập thành {{ .NewEmail }}, hãy nhập mã 6 chữ số này hoặc nhấn nút bên dưới. Mã có hiệu lực trong 1 giờ.</p>{{ else }}<p style="margin:0 0 6px;font-size:14px">로그인 이메일을 {{ .NewEmail }}(으)로 바꾸려면 이 6자리 코드를 넣거나 아래 버튼을 눌러 주세요. 1시간 동안 쓸 수 있습니다.</p>
+    <p style="margin:0 0 6px;font-size:14px;color:#57606a">To change your sign-in email to {{ .NewEmail }}, enter this 6-digit code or tap the button below. It works for 1 hour.</p>
+    <p style="margin:0 0 20px;font-size:14px;color:#57606a">Để đổi email đăng nhập thành {{ .NewEmail }}, hãy nhập mã 6 chữ số này hoặc nhấn nút bên dưới. Mã có hiệu lực trong 1 giờ.</p>{{ end }}
+    <p style="margin:0 0 20px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6feb;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px">{{ if eq $l "ko" }}변경 확인{{ else if eq $l "en" }}Confirm{{ else if eq $l "vi" }}Xác nhận{{ else }}변경 확인 · Confirm · Xác nhận{{ end }}</a></p>
+    <p style="margin:0;font-size:12px;color:#8c959f">{{ if eq $l "ko" }}직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다.{{ else if eq $l "en" }}If you didn't ask for this, you can ignore it.{{ else if eq $l "vi" }}Nếu bạn không yêu cầu, hãy bỏ qua email này.{{ else }}직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다. · If you didn't ask for this, you can ignore it. · Nếu bạn không yêu cầu, hãy bỏ qua email này.{{ end }}</p>
+  </div>
+</body>
+</html>

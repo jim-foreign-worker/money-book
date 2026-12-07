@@ -14,6 +14,7 @@ class MoneyBookApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(emailLanguageSyncProvider);
     final seed = Colors.teal;
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

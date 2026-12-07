@@ -74,8 +74,9 @@
       }
     }
 
+    // data.lang: 처음 가입할 때 메일 언어로 적힌다(페이지 언어). 이미 있는 계정은 앱이 적어 둔 언어를 쓴다.
     const sendCode = (email, createUser) => call('/auth/v1/otp', {
-      method: 'POST', query: { redirect_to: location.origin + location.pathname }, body: { email, create_user: createUser },
+      method: 'POST', query: { redirect_to: location.origin + location.pathname }, body: { email, create_user: createUser, data: { lang: document.documentElement.lang } },
     });
 
     async function verifyCode(email, token) {

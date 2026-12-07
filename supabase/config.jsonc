@@ -290,25 +290,37 @@
       //   "sender_name": "Admin"
       // },
 
-      // 로그인 메일(처음 가입도 같은 메일): 6자리 코드 + 링크. 한·영·베 함께.
+      // 로그인 메일(처음 가입도 같은 메일): 6자리 코드 + 링크.
       // 보내는 메일 서버: Resend(no-reply@moneybookplus.com). SMTP 값·키는 대시보드에만 두고 이 파일에는 적지 않는다
       // (config push 는 파일에 없는 항목을 건드리지 않는다). 무료 요금제는 자체 SMTP 가 있어야 메일 문구를 바꿀 수 있다.
+      // 메일은 사용자 정보의 lang(ko/en/vi)으로 한 언어만 보낸다. 앱이 가입·로그인·언어 변경 때 적어 둔다(cloud.dart setEmailLanguage).
+      // lang 이 없으면(예전 가입자·홈페이지) 세 언어를 함께 쓴다. 문구는 supabase/templates/*.html.
       "template": {
         "magic_link": {
-          "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
+          "subject": "{{ $l := printf \"%v\" (index .Data \"lang\") }}{{ if eq $l \"ko\" }}머니북 로그인 코드{{ else if eq $l \"en\" }}MoneyBook sign-in code{{ else if eq $l \"vi\" }}Mã đăng nhập MoneyBook{{ else }}머니북 로그인 코드 · MoneyBook sign-in code{{ end }}",
           "content_path": "./supabase/templates/magic_link.html"
         },
         "confirmation": {
-          "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
+          "subject": "{{ $l := printf \"%v\" (index .Data \"lang\") }}{{ if eq $l \"ko\" }}머니북 로그인 코드{{ else if eq $l \"en\" }}MoneyBook sign-in code{{ else if eq $l \"vi\" }}Mã đăng nhập MoneyBook{{ else }}머니북 로그인 코드 · MoneyBook sign-in code{{ end }}",
           "content_path": "./supabase/templates/magic_link.html"
+        },
+        "email_change": {
+          "subject": "{{ $l := printf \"%v\" (index .Data \"lang\") }}{{ if eq $l \"ko\" }}머니북 이메일 변경 확인{{ else if eq $l \"en\" }}Confirm your new MoneyBook email{{ else if eq $l \"vi\" }}Xác nhận email mới cho MoneyBook{{ else }}머니북 이메일 변경 확인 · Confirm your new MoneyBook email{{ end }}",
+          "content_path": "./supabase/templates/email_change.html"
+        },
+        "recovery": {
+          "subject": "{{ $l := printf \"%v\" (index .Data \"lang\") }}{{ if eq $l \"ko\" }}머니북 계정 복구 코드{{ else if eq $l \"en\" }}MoneyBook account recovery code{{ else if eq $l \"vi\" }}Mã khôi phục tài khoản MoneyBook{{ else }}머니북 계정 복구 코드 · MoneyBook account recovery code{{ end }}",
+          "content_path": "./supabase/templates/recovery.html"
+        },
+        "invite": {
+          "subject": "{{ $l := printf \"%v\" (index .Data \"lang\") }}{{ if eq $l \"ko\" }}머니북에 초대되었습니다{{ else if eq $l \"en\" }}You're invited to MoneyBook{{ else if eq $l \"vi\" }}Bạn được mời dùng MoneyBook{{ else }}머니북에 초대되었습니다 · You're invited to MoneyBook{{ end }}",
+          "content_path": "./supabase/templates/invite.html"
+        },
+        "reauthentication": {
+          "subject": "{{ $l := printf \"%v\" (index .Data \"lang\") }}{{ if eq $l \"ko\" }}머니북 본인 확인 코드{{ else if eq $l \"en\" }}MoneyBook verification code{{ else if eq $l \"vi\" }}Mã xác minh MoneyBook{{ else }}머니북 본인 확인 코드 · MoneyBook verification code{{ end }}",
+          "content_path": "./supabase/templates/reauthentication.html"
         }
       },
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
 
       // Uncomment to customize notification email template
       // "notification": {

@@ -14,6 +14,7 @@ import '../data/repository.dart';
 import '../l10n/tr.dart';
 import '../services/cloud.dart';
 import '../services/photo_sync.dart';
+import 'app_settings.dart';
 
 /// 앱이 지금 보여 줄 단계.
 enum SessionPhase {
@@ -65,6 +66,15 @@ final sessionDepsProvider = Provider<SessionDeps?>((ref) => null);
 final initialSessionProvider = Provider<SessionState>((ref) => const SessionState(SessionPhase.ready));
 final cloudProvider = Provider<CloudService?>((ref) => ref.watch(sessionDepsProvider)?.cloud);
 final sessionProvider = NotifierProvider<SessionController, SessionState>(SessionController.new);
+
+/// 메일 언어를 서버에 맞춰 둔다: 앱 언어가 바뀌거나 로그인하면 다시 보낸다(MoneyBookApp 이 지켜본다).
+final emailLanguageSyncProvider = Provider<void>((ref) {
+  final cloud = ref.watch(cloudProvider);
+  if (cloud == null) return;
+  final lang = emailLanguageOf(ref.watch(languageProvider), ref.watch(deviceLocaleProvider));
+  ref.watch(sessionProvider.select((s) => s.user?.id));
+  unawaited(cloud.setEmailLanguage(lang));
+});
 
 /// 지금 가계부에서 내 역할. 로그인 전이면 null.
 final myRoleProvider = StreamProvider<String?>((ref) => ref.watch(repositoryProvider).watchMyRole());

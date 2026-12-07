@@ -45,6 +45,12 @@ class LanguageNotifier extends Notifier<AppLanguage> {
 
 final languageProvider = NotifierProvider<LanguageNotifier, AppLanguage>(LanguageNotifier.new);
 
+/// 서버가 보내는 메일의 언어: 앱 언어, 시스템 설정이면 기기 언어. 앱이 지원하지 않는 언어면 영어.
+String emailLanguageOf(AppLanguage app, Locale device) {
+  final code = app.locale?.languageCode ?? device.languageCode;
+  return const {'ko', 'en', 'vi'}.contains(code) ? code : 'en';
+}
+
 Future<AppLanguage> loadLanguage() async {
   final prefs = await SharedPreferences.getInstance();
   return AppLanguage.fromName(prefs.getString(AppLanguage.storageKey));

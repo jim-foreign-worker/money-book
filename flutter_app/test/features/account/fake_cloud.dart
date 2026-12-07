@@ -37,6 +37,9 @@ class FakeCloud implements CloudService {
   bool get supportsProviderSignIn => true;
   @override
   bool get supportsApple => true;
+  String? emailLanguage;
+  @override
+  Future<void> setEmailLanguage(String lang) async => emailLanguage = lang;
 
   /// 가입한 이메일들. 여기 없는 이메일은 [allowSignUp] 없이는 코드를 보내지 않는다.
   Set<String> registered = {};

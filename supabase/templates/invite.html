@@ -1,0 +1,16 @@
+{{ $l := printf "%v" (index .Data "lang") }}<!DOCTYPE html>
+<!-- 머니북 인증 메일: invite. 사용자 정보의 lang(ko/en/vi, 앱이 적어 둔다)이 있으면 그 언어로만, 없으면 세 언어로. -->
+<html lang="{{ if eq $l "en" }}en{{ else if eq $l "vi" }}vi{{ else }}ko{{ end }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;padding:24px;background:#f6f7f9;font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;color:#1f2328">
+  <div style="max-width:440px;margin:0 auto;background:#fff;border-radius:12px;padding:28px">
+    <p style="margin:0 0 4px;font-size:18px;font-weight:700">{{ if eq $l "ko" }}머니북{{ else if eq $l "en" }}MoneyBook{{ else if eq $l "vi" }}MoneyBook{{ else }}머니북 MoneyBook{{ end }}</p>
+    <p style="margin:0 0 20px;color:#57606a;font-size:14px">{{ if eq $l "ko" }}초대{{ else if eq $l "en" }}Invitation{{ else if eq $l "vi" }}Lời mời{{ else }}초대 · Invitation · Lời mời{{ end }}</p>
+    {{ if eq $l "ko" }}<p style="margin:0 0 20px;font-size:14px">머니북에 초대되었습니다. 아래 버튼을 눌러 가입을 마쳐 주세요.</p>{{ else if eq $l "en" }}<p style="margin:0 0 20px;font-size:14px">You've been invited to MoneyBook. Tap the button below to finish signing up.</p>{{ else if eq $l "vi" }}<p style="margin:0 0 20px;font-size:14px">Bạn được mời dùng MoneyBook. Nhấn nút bên dưới để hoàn tất đăng ký.</p>{{ else }}<p style="margin:0 0 6px;font-size:14px">머니북에 초대되었습니다. 아래 버튼을 눌러 가입을 마쳐 주세요.</p>
+    <p style="margin:0 0 6px;font-size:14px;color:#57606a">You've been invited to MoneyBook. Tap the button below to finish signing up.</p>
+    <p style="margin:0 0 20px;font-size:14px;color:#57606a">Bạn được mời dùng MoneyBook. Nhấn nút bên dưới để hoàn tất đăng ký.</p>{{ end }}
+    <p style="margin:0 0 20px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6feb;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px">{{ if eq $l "ko" }}가입하기{{ else if eq $l "en" }}Accept invitation{{ else if eq $l "vi" }}Chấp nhận lời mời{{ else }}가입하기 · Accept invitation · Chấp nhận lời mời{{ end }}</a></p>
+    <p style="margin:0;font-size:12px;color:#8c959f">{{ if eq $l "ko" }}직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다.{{ else if eq $l "en" }}If you didn't ask for this, you can ignore it.{{ else if eq $l "vi" }}Nếu bạn không yêu cầu, hãy bỏ qua email này.{{ else }}직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다. · If you didn't ask for this, you can ignore it. · Nếu bạn không yêu cầu, hãy bỏ qua email này.{{ end }}</p>
+  </div>
+</body>
+</html>

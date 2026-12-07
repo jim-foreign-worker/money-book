@@ -57,6 +57,10 @@ abstract class CloudService {
   /// 로그인 코드를 보낸다. [allowSignUp] 이 false 이고 이 이메일로 가입한 계정이 없으면
   /// 아무것도 보내지 않고 false 를 돌려준다(그때 화면이 약관 동의를 받고 다시 부른다).
   Future<bool> sendEmailCode(String email, {required bool allowSignUp});
+
+  /// 서버가 보내는 메일(로그인 코드 등)의 언어(ko/en/vi). 처음 가입할 때 함께 보내고, 로그인돼 있으면
+  /// 서버의 사용자 정보에도 적어 둔다(메일 문구가 이 값으로 한 언어만 고른다). 실패해도 조용히 넘어간다.
+  Future<void> setEmailLanguage(String lang);
   Future<void> verifyEmailCode(String email, String code);
   Future<void> signInWith(SignInProvider provider);
   Future<void> signOut();
@@ -154,6 +158,7 @@ class SupabaseCloud implements CloudService {
           await _c.auth.signInWithOtp(
             email: email.trim(),
             shouldCreateUser: allowSignUp,
+            data: {'lang': _emailLanguage},
             emailRedirectTo: _hasDeepLinks ? CloudConfig.redirectUrl : null,
           );
           return true;
@@ -163,6 +168,20 @@ class SupabaseCloud implements CloudService {
           rethrow;
         }
       });
+
+  String _emailLanguage = 'en';
+
+  @override
+  Future<void> setEmailLanguage(String lang) async {
+    _emailLanguage = lang;
+    final user = _c.auth.currentUser;
+    if (user == null || user.userMetadata?['lang'] == lang) return;
+    try {
+      await _c.auth.updateUser(UserAttributes(data: {'lang': lang}));
+    } catch (e) {
+      debugPrint('email language ${e.runtimeType}');
+    }
+  }
 
   @override
   Future<void> verifyEmailCode(String email, String code) =>

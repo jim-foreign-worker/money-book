@@ -1,26 +1,45 @@
-    <p>How to delete the data you keep in MoneyBook. This is also the data deletion page we register with the App Store and Google Play.</p>
+    <p>How to delete your MoneyBook account and data. This is also the account and data deletion page we register with the App Store and Google Play.</p>
 
-    <h2>1. Current version: no account</h2>
-    <p>MoneyBook currently works without an account, and all your data lives only on your device. There is nothing to delete on our servers.</p>
+    <h2>1. If you use MoneyBook signed in: delete your account</h2>
     <ol>
-      <li>If you want a copy, first export it: <strong>Settings → Excel · Bank reconciliation → Export All Transactions</strong>.</li>
+      <li>If you want, first export your data in <strong>Settings → Excel · Bank reconciliation → Export All Transactions</strong>.</li>
+      <li>If you subscribe to MoneyBook Plus through an app store, cancel it in the App Store or Google Play first. Deleting your account does not cancel an app store subscription.</li>
+      <li>In the app, tap <strong>Settings → Account → Delete account</strong> and confirm twice.</li>
+      <li>If you cannot use the app, email {{biz.email}} from the address you signed up with and write "Delete my account". We will confirm it is you and then delete it.</li>
+    </ol>
+
+    <h3>What is deleted</h3>
+    <ul>
+      <li>Account information: email address, display name, sign-in provider identifier</li>
+      <li>Your <strong>private accounts</strong>, their transactions and attached photos</li>
+      <li>Every budget you used alone (transactions, accounts, categories, budgets, recurring entries, photos)</li>
+      <li>MoneyBook Plus coupon and period records, and invite codes you created</li>
+      <li>The budget and photos stored on this device (the app returns to the sign-in screen and clears them)</li>
+    </ul>
+    <p>Data on the server is deleted immediately, and photo files within an hour. Copies in our providers' backups are deleted within 30 days at the latest. Deleted data cannot be recovered.</p>
+
+    <h3>What happens to shared budgets</h3>
+    <ul>
+      <li><strong>Budgets you own:</strong> if there is another adult member, ownership passes to them automatically (an admin first, otherwise the member who joined earliest). If there is no other adult member, the whole budget is deleted, including any child's entries in it.</li>
+      <li><strong>Budgets that remain:</strong> transactions you added to shared accounts also belong to the other members, so they stay. Their author becomes the budget's owner, and your email and name are not kept.</li>
+      <li>Transfers between your private accounts and shared accounts stay as income or expense entries on the shared account, so its balance does not change.</li>
+      <li>A child's parent can ask us to delete the child's account or data by emailing {{biz.email}}.</li>
+    </ul>
+    <p>Where the law requires us to keep something, we keep it separately for that period only, then delete it.</p>
+
+    <h2>2. If you use MoneyBook without signing in</h2>
+    <p>Without signing in, all your data lives only on your device, and there is nothing to delete on our servers.</p>
+    <ol>
+      <li>If you want, export your data to Excel first.</li>
       <li>Deleting the app removes all transactions, accounts, categories, budgets and attached photos.
         <ul>
           <li>iPhone · iPad: touch and hold the app icon → Remove App → Delete App</li>
           <li>Android: Settings → Apps → MoneyBook → Uninstall</li>
-          <li>Mac: move MoneyBook from Applications to the Trash, then also delete the <code>~/Library/Containers/com.moneybookplus.app</code> folder.</li>
-          <li>Windows: Settings → Apps → MoneyBook → Uninstall, then also delete the <code>%APPDATA%\MoneyBook</code> folder.</li>
+          <li>Mac: move MoneyBook from the Applications folder to the Trash, then delete <code>~/Library/Containers/com.moneybookplus.app</code></li>
+          <li>Windows: Settings → Apps → MoneyBook → Uninstall, then delete <code>%APPDATA%\MoneyBook</code></li>
         </ul>
       </li>
-      <li>If you use iCloud or Google device backups, a copy may remain in those backups. You can delete it in your backup settings.</li>
-    </ol>
-
-    <h2>2. Once accounts are available: deleting your account</h2>
-    <ol>
-      <li>In the app, go to <strong>Settings → Account → Delete account</strong>. If you cannot use the app, email {{biz.email}} from the address you signed up with and ask us to delete your account. We will verify it is you, then delete it.</li>
-      <li>We delete your account details and all data in your personal budgets (transactions, accounts, photos) from our servers and backups <strong>without delay and within 30 days at the latest</strong>. Deleted data cannot be recovered.</li>
-      <li>Entries you added to shared budgets stay, because they also belong to the other members, and are shown as by "Deleted user". If you own a shared budget, hand ownership to another member or delete that budget before leaving.</li>
-      <li>Information the law requires us to keep (for example, payment records) is stored separately only for that period, then deleted. Subscriptions are billed by the app store, so please cancel yours there before leaving.</li>
+      <li>If iCloud or Google device backup is on, a copy may remain in the backup. You can delete it in the backup settings.</li>
     </ol>
 
     <h2>Contact</h2>

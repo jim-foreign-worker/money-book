@@ -1,52 +1,83 @@
-    <p>{{biz.name}} ("chúng tôi") xử lý thông tin cá nhân của người dùng ứng dụng và trang web MoneyBook (moneybookplus.com, gọi chung là "Dịch vụ") theo Luật Bảo vệ thông tin cá nhân của Hàn Quốc và các quy định liên quan, bao gồm Nghị định 13/2023/NĐ-CP của Việt Nam khi áp dụng. Chính sách này cho biết chúng tôi xử lý thông tin gì, để làm gì, trong bao lâu và quyền của bạn.</p>
+    <p>{{biz.name}} ("chúng tôi") xử lý thông tin cá nhân của người dùng ứng dụng và trang web MoneyBook (moneybookplus.com, gọi chung là "Dịch vụ") theo Luật Bảo vệ thông tin cá nhân của Hàn Quốc và các quy định liên quan, bao gồm Nghị định 13/2023/NĐ-CP của Việt Nam khi áp dụng. Chính sách này cho biết chúng tôi xử lý thông tin gì, để làm gì, trong bao lâu, ủy thác cho ai và quyền của bạn.</p>
 
     <div class="note"><strong>Tóm tắt</strong>
       <ul>
-        <li>Hiện tại MoneyBook dùng không cần tài khoản. Sổ chi tiêu và ảnh <strong>chỉ lưu trên thiết bị của bạn</strong>, không gửi lên máy chủ của chúng tôi.</li>
-        <li>Chữ trên hóa đơn được đọc ngay trên thiết bị. Ảnh không được tải lên.</li>
+        <li>Nếu dùng MoneyBook mà không đăng nhập, sổ chi tiêu và ảnh <strong>chỉ lưu trên thiết bị của bạn</strong>, không gửi lên máy chủ của chúng tôi.</li>
+        <li>Nếu đăng nhập, chúng tôi lưu sổ chi tiêu trên máy chủ (Seoul, Hàn Quốc) để các thiết bị và gia đình bạn dùng chung một sổ.</li>
+        <li>Chữ trên hóa đơn được đọc ngay trên thiết bị. Ảnh không được tải lên để đọc.</li>
         <li>Không có quảng cáo, và chúng tôi không dùng hay bán dữ liệu sổ chi tiêu cho quảng cáo.</li>
-        <li>Trước khi mở tính năng tài khoản, đồng bộ hay dùng chung, chúng tôi sẽ cập nhật chính sách này và thông báo trong ứng dụng và trên trang web.</li>
+        <li>Tài khoản của con chỉ được tạo qua lời mời và sự đồng ý của cha mẹ, và cha mẹ xem được sổ của con. Màn hình của con luôn hiển thị điều này.</li>
+        <li>Bạn có thể xóa tài khoản ngay trong ứng dụng; tài khoản và dữ liệu trên máy chủ sẽ bị xóa.</li>
       </ul>
     </div>
 
     <h2>1. Thông tin được xử lý và mục đích</h2>
-    <h3>a. Thông tin lưu trong ứng dụng (chúng tôi không thu thập)</h3>
-    <p>Giao dịch, tài khoản, danh mục, ngân sách, ghi chú, ảnh đính kèm, tin nhắn thẻ/ngân hàng đã dán và tệp Excel đã nhập chỉ nằm trên thiết bị của bạn. Chúng tôi không thể nhận hay xem các thông tin này.</p>
-    <h3>b. Thông tin được gửi ra ngoài khi dùng Dịch vụ</h3>
+    <h3>a. Khi dùng không đăng nhập (chúng tôi không thu thập)</h3>
+    <p>Giao dịch, tài khoản, danh mục, ngân sách, ghi chú, ảnh đính kèm, tin nhắn thẻ/ngân hàng bạn dán vào và nội dung tệp Excel bạn nhập chỉ lưu trên thiết bị của bạn. Chúng tôi không nhận và không xem được.</p>
+
+    <h3>b. Khi dùng có đăng nhập</h3>
     <table>
-      <tr><th>Khi nào</th><th>Thông tin gửi đi</th><th>Nơi nhận</th><th>Mục đích</th></tr>
-      <tr><td>Cập nhật tỷ giá</td><td>Mã tiền tệ, ngày và địa chỉ IP</td><td>Frankfurter (tỷ giá Ngân hàng Trung ương châu Âu), Currency API (qua jsDelivr và Cloudflare)</td><td>Lấy tỷ giá trong ngày</td></tr>
-      <tr><td>Đọc hóa đơn trên Android</td><td>Loại thiết bị, thông tin ứng dụng và thống kê sử dụng tính năng (không gửi ảnh hay nội dung chữ)</td><td>Google (ML Kit)</td><td>Đo chất lượng nhận dạng chữ</td></tr>
-      <tr><td>Truy cập trang web</td><td>Địa chỉ IP, thông tin trình duyệt</td><td>GitHub (lưu trữ trang web)</td><td>Cung cấp và bảo mật trang web</td></tr>
-      <tr><td>Gửi email liên hệ</td><td>Địa chỉ email, tên và nội dung</td><td>Chúng tôi</td><td>Trả lời bạn</td></tr>
+      <tr><th>Loại</th><th>Thông tin</th><th>Mục đích</th></tr>
+      <tr><td>Tài khoản</td><td>Địa chỉ email, tên hiển thị, mã người dùng của Google hoặc Apple nếu bạn đăng nhập bằng các dịch vụ đó, nhật ký đăng nhập (thời gian, địa chỉ IP, thông tin thiết bị và trình duyệt)</td><td>Xác minh danh tính, gửi email mã đăng nhập, quản lý tài khoản, ngăn chặn lạm dụng</td></tr>
+      <tr><td>Dữ liệu sổ chi tiêu</td><td>Giao dịch (ngày, số tiền, nội dung, ghi chú, thẻ), tài khoản, nhóm, danh mục, ngân sách, khoản cố định, bản ghi trả trước thẻ, nguyên văn tin nhắn thẻ/ngân hàng đã dán, bản ghi nhập Excel, ảnh đính kèm</td><td>Đồng bộ giữa các thiết bị và thành viên trong sổ, lưu trên máy chủ</td></tr>
+      <tr><td>Dùng chung</td><td>Danh sách thành viên và vai trò (chủ sổ, quản trị, thành viên, con), mã mời, xác nhận đồng ý của người giám hộ khi mời con</td><td>Dùng chung sổ, quản lý quyền</td></tr>
+      <tr><td>MoneyBook Plus</td><td>Trạng thái và thời hạn gói, lịch sử mua trên kho ứng dụng (mã giao dịch, gói, thời hạn), lịch sử dùng phiếu ưu đãi (mã, thời hạn)</td><td>Cung cấp tính năng trả phí</td></tr>
     </table>
-    <p>Trang web không dùng cookie hay công cụ phân tích truy cập. Ứng dụng không chứa công cụ quảng cáo hay theo dõi.</p>
-    <h3>c. Tính năng sắp ra mắt</h3>
-    <p>Đồng bộ nhiều thiết bị, sổ dùng chung với gia đình, người thương hay con cái, và gói trả phí (MoneyBook Plus) hiện chưa có. Khi ra mắt, chúng tôi sẽ xử lý thông tin tài khoản (email, tên, mã định danh của dịch vụ đăng nhập) và dữ liệu sổ bạn chọn đồng bộ. Hạng mục, mục đích, thời hạn lưu trữ, bên được ủy thác và việc chuyển dữ liệu ra nước ngoài sẽ được bổ sung vào chính sách này trước khi ra mắt. Thanh toán gói trả phí do App Store hoặc Google Play xử lý; chúng tôi không nhận số thẻ.</p>
+    <p>Thanh toán gói thuê bao do App Store, Google Play xử lý; chúng tôi không nhận số thẻ hay thông tin thanh toán. Bạn đăng nhập bằng mã dùng một lần gửi qua email hoặc bằng tài khoản Google, Apple; chúng tôi không nhận và không lưu mật khẩu.</p>
+
+    <h3>c. Thông tin gửi ra bên ngoài khi dùng Dịch vụ</h3>
+    <table>
+      <tr><th>Khi nào</th><th>Thông tin được gửi</th><th>Nơi nhận</th><th>Mục đích</th></tr>
+      <tr><td>Cập nhật tỷ giá</td><td>Mã tiền tệ và ngày, địa chỉ IP</td><td>Frankfurter (tỷ giá Ngân hàng Trung ương châu Âu), Currency API (qua jsDelivr, Cloudflare)</td><td>Lấy tỷ giá trong ngày</td></tr>
+      <tr><td>Đọc hóa đơn trên Android</td><td>Loại thiết bị, thông tin ứng dụng, thống kê sử dụng tính năng (không gửi ảnh và nội dung chữ)</td><td>Google (ML Kit)</td><td>Đo chất lượng nhận dạng chữ</td></tr>
+      <tr><td>Đăng nhập bằng Google, Apple</td><td>Yêu cầu đăng nhập</td><td>Google, Apple</td><td>Xác minh danh tính (áp dụng chính sách của các dịch vụ đó)</td></tr>
+      <tr><td>Truy cập trang web</td><td>Địa chỉ IP, thông tin trình duyệt</td><td>GitHub (lưu trữ trang web)</td><td>Cung cấp và bảo mật trang web</td></tr>
+      <tr><td>Gửi email liên hệ</td><td>Địa chỉ email, tên, nội dung</td><td>Chúng tôi</td><td>Trả lời bạn</td></tr>
+    </table>
+    <p>Trang web không dùng cookie và công cụ phân tích. Trang "Tài khoản của tôi" giữ trạng thái đăng nhập trong bộ nhớ của tab trình duyệt và bị xóa khi bạn đóng tab. Ứng dụng không có quảng cáo hay công cụ theo dõi.</p>
 
     <h2>2. Thời hạn lưu trữ và xóa</h2>
     <ul>
-      <li>Thông tin trong ứng dụng ở lại trên thiết bị cho đến khi bạn xóa nó hoặc xóa ứng dụng. Xem <a href="../delete-account/">Xóa tài khoản và dữ liệu</a>.</li>
-      <li>Email liên hệ được giữ một năm sau khi trả lời rồi xóa, trừ khi pháp luật yêu cầu lâu hơn.</li>
-      <li>Tệp điện tử được xóa không thể khôi phục; giấy tờ được hủy.</li>
+      <li>Tài khoản và dữ liệu sổ chi tiêu được giữ đến khi bạn xóa tài khoản, sau đó bị xóa ngay. Bản sao trong bản sao lưu của nhà cung cấp bị xóa chậm nhất trong 30 ngày. Xem <a href="../delete-account/">Xóa tài khoản và dữ liệu</a> để biết cụ thể những gì bị xóa.</li>
+      <li>Nhật ký đăng nhập bị xóa khi hết thời hạn lưu nhật ký của nhà cung cấp (tối đa 90 ngày). Nhật ký gửi email mã đăng nhập được giữ 30 ngày.</li>
+      <li>Thông tin trên thiết bị được giữ đến khi bạn xóa nó hoặc xóa ứng dụng.</li>
+      <li>Email liên hệ được giữ 1 năm sau khi trả lời rồi xóa.</li>
+      <li>Thông tin mà pháp luật yêu cầu lưu giữ được lưu riêng trong thời hạn đó.</li>
+      <li>Tệp điện tử được xóa không thể khôi phục; giấy tờ được hủy bằng máy.</li>
     </ul>
 
-    <h2>3. Cung cấp cho bên thứ ba</h2>
-    <p>Chúng tôi không cung cấp thông tin cá nhân của bạn cho bên thứ ba, trừ khi pháp luật yêu cầu theo đúng thủ tục.</p>
+    <h2>3. Cung cấp cho bên thứ ba và thành viên sổ</h2>
+    <p>Chúng tôi không cung cấp thông tin cá nhân của bạn cho bên thứ ba, trừ khi cơ quan có thẩm quyền yêu cầu theo đúng thủ tục pháp luật.</p>
+    <p>Thành viên của sổ mà bạn chọn dùng chung xem được các tài khoản chung và giao dịch trong sổ, cùng tên hiển thị của các thành viên (không xem được email). Tài khoản bạn đặt là "riêng tư" chỉ bạn xem được; riêng tài khoản riêng tư của con thì chủ sổ và quản trị (cha mẹ) cũng xem được.</p>
 
     <h2>4. Ủy thác xử lý và chuyển ra nước ngoài</h2>
-    <p>Hiện chúng tôi không ủy thác xử lý thông tin cá nhân cho công ty khác. Các dịch vụ ở mục 1-b do thiết bị của bạn kết nối trực tiếp, và máy chủ của họ có thể ở ngoài Hàn Quốc và Việt Nam (ví dụ châu Âu, Mỹ). Khi mở tính năng tài khoản, chúng tôi sẽ ghi rõ công ty và quốc gia đặt máy chủ tại đây.</p>
+    <p>Chúng tôi ủy thác việc xử lý dưới đây cho các nhà cung cấp sau. Vì đây là các công ty ngoài Hàn Quốc, chúng tôi công khai thông tin dưới đây theo Điều 28-8 Luật Bảo vệ thông tin cá nhân Hàn Quốc, như việc ủy thác và lưu trữ cần thiết để thực hiện hợp đồng với bạn.</p>
+    <table>
+      <tr><th>Bên nhận (liên hệ)</th><th>Quốc gia · nơi lưu</th><th>Công việc và thông tin</th><th>Thời điểm và cách thức</th><th>Thời hạn</th></tr>
+      <tr><td>Supabase<br>(supabase.com/privacy)</td><td>Công ty: Hoa Kỳ và nơi khác<br>Lưu trữ: Hàn Quốc (Seoul, AWS)</td><td>Quản lý tài khoản, đăng nhập; lưu dữ liệu sổ và ảnh<br>Mọi thông tin ở mục 1-b</td><td>Gửi qua kết nối mã hóa khi đăng nhập, đồng bộ</td><td>Đến khi xóa tài khoản (bản sao lưu thêm tối đa 30 ngày)</td></tr>
+      <tr><td>PowerSync (JourneyApps)<br>(powersync.com/privacy-policy)</td><td>Công ty Hoa Kỳ<br>Xử lý: Nhật Bản</td><td>Trung chuyển đồng bộ giữa thiết bị và máy chủ<br>Dữ liệu sổ, mã người dùng</td><td>Gửi qua kết nối mã hóa khi đồng bộ</td><td>Trong thời gian cần cho đồng bộ (xóa khi xóa tài khoản)</td></tr>
+      <tr><td>Resend (Plus Five Five, Inc.)<br>(support@resend.com)</td><td>Hoa Kỳ</td><td>Gửi email mã đăng nhập<br>Địa chỉ email, nội dung email (mã đăng nhập)</td><td>Gửi qua kết nối mã hóa khi bạn yêu cầu mã</td><td>30 ngày</td></tr>
+      <tr><td>RevenueCat, Inc.<br>(compliance@revenuecat.com)</td><td>Hoa Kỳ</td><td>Kiểm tra gói MoneyBook Plus<br>Mã người dùng, lịch sử mua trên kho ứng dụng</td><td>Gửi qua kết nối mã hóa khi mua hoặc kiểm tra gói</td><td>Đến khi xóa tài khoản</td></tr>
+    </table>
+    <p>Nếu không muốn dữ liệu được chuyển ra nước ngoài, hãy dùng ứng dụng mà không đăng nhập. Khi đó sổ chỉ lưu trên thiết bị, và không dùng được đồng bộ, dùng chung và MoneyBook Plus.</p>
 
     <h2>5. Quyền của bạn</h2>
-    <p>Bạn có thể yêu cầu xem, sửa, xóa thông tin cá nhân hoặc ngừng xử lý bất cứ lúc nào. Thông tin trong ứng dụng có thể sửa, xóa hoặc xuất ra Excel ngay trong ứng dụng. Với yêu cầu khác, hãy gửi email tới {{biz.email}}; chúng tôi trả lời trong 10 ngày. Người giám hộ hợp pháp hoặc người được bạn ủy quyền cũng có thể yêu cầu thay bạn.</p>
+    <p>Bạn có thể yêu cầu xem, sửa, xóa thông tin cá nhân hoặc ngừng xử lý bất cứ lúc nào. Sổ chi tiêu có thể sửa, xóa hoặc xuất ra Excel ngay trong ứng dụng. Bạn có thể đổi tên ở màn hình tài khoản và xóa tài khoản tại <strong>Cài đặt → Tài khoản → Xóa tài khoản</strong>. Với yêu cầu khác, hãy gửi email tới {{biz.email}}; chúng tôi trả lời trong 10 ngày. Người giám hộ hợp pháp hoặc người được bạn ủy quyền cũng có thể yêu cầu thay bạn.</p>
 
     <h2>6. Trẻ em</h2>
-    <p>Vì ứng dụng hiện tại không gửi thông tin cá nhân cho chúng tôi, mọi lứa tuổi đều dùng được. Khi tính năng tài khoản cho con ra mắt, tài khoản của trẻ dưới 14 tuổi chỉ được tạo qua lời mời của cha mẹ với sự đồng ý của người giám hộ hợp pháp, và dữ liệu của trẻ không bao giờ được dùng cho quảng cáo.</p>
+    <ul>
+      <li>Trẻ dưới 14 tuổi không thể tự đăng ký; chỉ tham gia bằng <strong>mã mời dành cho con</strong> do cha mẹ (người giám hộ hợp pháp) gửi. Cha mẹ đồng ý với tư cách người giám hộ khi tạo mã.</li>
+      <li>Thông tin xử lý cho tài khoản của con giống mục 1-b. Sổ của con được chủ sổ và quản trị (cha mẹ) xem, và màn hình của con luôn hiển thị "Bố mẹ có thể xem sổ này". Cha mẹ chỉ xem được, không sửa được ghi chép của con.</li>
+      <li>Dữ liệu của trẻ không bao giờ được dùng cho quảng cáo hay tiếp thị.</li>
+      <li>Người giám hộ hợp pháp có thể yêu cầu xem, sửa, xóa thông tin của con hoặc rút lại sự đồng ý qua {{biz.email}}.</li>
+    </ul>
 
     <h2>7. Biện pháp bảo mật</h2>
     <ul>
-      <li>Mọi kết nối với dịch vụ bên ngoài đều được mã hóa (HTTPS).</li>
-      <li>Ảnh hóa đơn được đọc trên thiết bị và không tải lên.</li>
+      <li>Mọi kết nối đều được mã hóa (HTTPS), và dữ liệu lưu trên máy chủ cũng được mã hóa.</li>
+      <li>Máy chủ kiểm tra quyền ở mỗi yêu cầu để bạn chỉ đọc và ghi được sổ mà bạn là thành viên.</li>
+      <li>Không dùng mật khẩu: bạn đăng nhập bằng mã dùng một lần hoặc tài khoản Google, Apple.</li>
+      <li>Ảnh hóa đơn được đọc trên thiết bị.</li>
       <li>Số người được tiếp cận thông tin cá nhân được giới hạn tối thiểu và có ghi nhật ký truy cập.</li>
     </ul>
 

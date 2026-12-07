@@ -1,52 +1,83 @@
-    <p>{{biz.name}} ("we") handles the personal information of people who use the MoneyBook app and website (moneybookplus.com, the "Service") in line with the Korean Personal Information Protection Act and other applicable laws. This policy explains what we handle, why, for how long, and your rights.</p>
+    <p>{{biz.name}} ("we") processes the personal information of people who use the MoneyBook app and website (moneybookplus.com, together the "Service") in line with Korea's Personal Information Protection Act and other applicable laws. This policy explains what we process, why, for how long, who we entrust it to, and your rights.</p>
 
-    <div class="note"><strong>In short</strong>
+    <div class="note"><strong>Summary</strong>
       <ul>
-        <li>MoneyBook currently works without an account. Your budget and photos are stored <strong>only on your device</strong> and are never sent to our servers.</li>
-        <li>Receipt text is read on your device. Photos are not uploaded.</li>
+        <li>If you use MoneyBook without signing in, your budget and photos are stored <strong>only on your device</strong> and are never sent to our servers.</li>
+        <li>If you sign in, we store your budget on our server (Seoul, South Korea) so that your devices and family can use the same budget.</li>
+        <li>Receipt text is read on your device. Photos are not uploaded to be read.</li>
         <li>There are no ads, and we never use or sell your budget data for advertising.</li>
-        <li>Before we launch accounts, sync or sharing, we will update this policy and let you know in the app and on this website.</li>
+        <li>Kids' accounts are created only with a parent's invitation and consent, and parents can see their child's budget. The child's screen always says so.</li>
+        <li>You can delete your account in the app at any time, which deletes your account and data on our server.</li>
       </ul>
     </div>
 
-    <h2>1. What we handle and why</h2>
-    <h3>a. Information kept inside the app (not collected by us)</h3>
-    <p>Transactions, accounts, categories, budgets, notes, attached photos, pasted card or bank messages and imported spreadsheets stay on your device. We cannot receive or see them.</p>
-    <h3>b. Information sent out while you use the Service</h3>
+    <h2>1. What we process and why</h2>
+    <h3>a. Using the app without signing in (we collect nothing)</h3>
+    <p>Your transactions, accounts, categories, budgets, notes, attached photos, pasted card or bank messages and imported Excel files are stored only on your device. We cannot receive or see them.</p>
+
+    <h3>b. Using the app signed in</h3>
+    <table>
+      <tr><th>Kind</th><th>Items</th><th>Purpose</th></tr>
+      <tr><td>Account</td><td>Email address, display name, your user identifier from Google or Apple if you sign in with them, sign-in records (time, IP address, device and browser information)</td><td>Identifying you, sending sign-in code emails, managing your account, preventing abuse</td></tr>
+      <tr><td>Budget data</td><td>Transactions (date, amount, description, note, tags), accounts, groups, categories, budgets, recurring entries, card early payment records, the original text of pasted card or bank messages, Excel import records, attached photos</td><td>Syncing between your devices and budget members, storing on the server</td></tr>
+      <tr><td>Sharing</td><td>Budget members and their roles (owner, admin, member, child), invite codes, the legal guardian's consent when inviting a child</td><td>Shared budgets, permissions</td></tr>
+      <tr><td>MoneyBook Plus</td><td>Subscription status and period, app store purchase records (purchase identifier, product, period), coupon redemptions (coupon code, period)</td><td>Providing paid features</td></tr>
+    </table>
+    <p>Subscriptions are paid through the App Store or Google Play; we never receive card numbers or other payment details. You sign in with a one-time code sent by email or with your Google or Apple account; we never receive or store passwords.</p>
+
+    <h3>c. Information sent to others while you use the Service</h3>
     <table>
       <tr><th>When</th><th>What is sent</th><th>To</th><th>Why</th></tr>
-      <tr><td>Updating exchange rates</td><td>Currency codes, dates and your IP address</td><td>Frankfurter (European Central Bank rates), Currency API (served via jsDelivr and Cloudflare)</td><td>Getting the day's rates</td></tr>
-      <tr><td>Reading receipts on Android</td><td>Device type, app details and feature usage statistics (never the photo or its text)</td><td>Google (ML Kit)</td><td>Measuring text recognition quality</td></tr>
-      <tr><td>Visiting the website</td><td>IP address and browser details</td><td>GitHub (website hosting)</td><td>Serving and securing the website</td></tr>
-      <tr><td>Emailing us</td><td>Email address, name and your message</td><td>Us</td><td>Answering you</td></tr>
+      <tr><td>Updating exchange rates</td><td>Currency codes and dates, your IP address</td><td>Frankfurter (European Central Bank rates), Currency API (served through jsDelivr and Cloudflare)</td><td>Getting the day's rates</td></tr>
+      <tr><td>Reading receipts on Android</td><td>Device type, app information and feature usage statistics (not your photos or the text)</td><td>Google (ML Kit)</td><td>Measuring the quality of text recognition</td></tr>
+      <tr><td>Signing in with Google or Apple</td><td>The sign-in request</td><td>Google, Apple</td><td>Identifying you (their policies apply)</td></tr>
+      <tr><td>Visiting this website</td><td>IP address, browser information</td><td>GitHub (website hosting)</td><td>Serving and securing the website</td></tr>
+      <tr><td>Emailing us</td><td>Email address, name, your message</td><td>Us</td><td>Replying to you</td></tr>
     </table>
-    <p>The website uses no cookies or analytics. The app contains no advertising or tracking tools.</p>
-    <h3>c. Features to come</h3>
-    <p>Sync across devices, budgets shared with family, partners or kids, and the paid subscription (MoneyBook Plus) are not available yet. When they launch we will handle account details (email, name, sign-in provider ID) and the budget data you choose to sync. We will add the items, purposes, retention periods, processors and any international transfers to this policy before launch. Subscription payments are processed by the App Store or Google Play; we never receive card numbers.</p>
+    <p>This website uses no cookies and no analytics. The website's "My account" page keeps your sign-in in the browser tab's storage, which is cleared when you close the tab. The app contains no ads or trackers.</p>
 
-    <h2>2. Retention and deletion</h2>
+    <h2>2. How long we keep it</h2>
     <ul>
-      <li>Information in the app stays on your device until you delete it or the app. See <a href="../delete-account/">Delete account and data</a>.</li>
-      <li>Support emails are kept for one year after we answer, then deleted, unless the law requires longer.</li>
+      <li>Your account and budget data are kept until you delete your account, and then deleted without delay. Copies in our providers' backups are deleted within 30 days at the latest. See <a href="../delete-account/">Delete account and data</a> for exactly what is deleted.</li>
+      <li>Sign-in records are deleted when our provider's log retention period ends (90 days at most). Records of sent sign-in emails are kept for 30 days.</li>
+      <li>Information on your device stays there until you delete it or the app.</li>
+      <li>Support emails are kept for one year after we reply, then deleted.</li>
+      <li>Where the law requires us to keep something, we keep it separately for that period only.</li>
       <li>Electronic files are deleted so they cannot be recovered; paper is shredded.</li>
     </ul>
 
-    <h2>3. Sharing with third parties</h2>
-    <p>We do not share your personal information with third parties, except where the law requires it and the proper procedure is followed.</p>
+    <h2>3. Sharing with third parties and budget members</h2>
+    <p>We do not give your personal information to third parties, except when required by law through proper procedures.</p>
+    <p>Members of a budget you choose to share can see its shared accounts and transactions and the members' display names (not email addresses). Accounts you mark as private are visible only to you, except that a child's private accounts are also visible to the budget's owner and admins (the parents).</p>
 
-    <h2>4. Processors and international transfers</h2>
-    <p>We currently do not entrust personal information to other companies. The services listed in 1-b are contacted directly by your device, and their servers may be outside Korea (for example in Europe or the US). When accounts launch, we will name the hosting companies and countries here.</p>
+    <h2>4. Processors and transfers abroad</h2>
+    <p>We entrust the processing below to these providers. Because they are companies outside Korea, we disclose the following under Article 28-8 of Korea's Personal Information Protection Act as entrustment and storage needed to perform our contract with you.</p>
+    <table>
+      <tr><th>Recipient (contact)</th><th>Country · storage</th><th>Task and data</th><th>When and how</th><th>Retention</th></tr>
+      <tr><td>Supabase<br>(supabase.com/privacy)</td><td>Company: United States and others<br>Storage: South Korea (Seoul, AWS)</td><td>Account and sign-in management, storing budget data and photos<br>All items in 1-b</td><td>Sent over an encrypted connection when you sign in or sync</td><td>Until you delete your account (backups up to 30 more days)</td></tr>
+      <tr><td>PowerSync (JourneyApps)<br>(powersync.com/privacy-policy)</td><td>United States company<br>Processing: Japan</td><td>Relaying sync between your devices and the server<br>Budget data, user identifier</td><td>Sent over an encrypted connection when syncing</td><td>As long as needed for sync (deleted when you delete your account)</td></tr>
+      <tr><td>Resend (Plus Five Five, Inc.)<br>(support@resend.com)</td><td>United States</td><td>Sending sign-in code emails<br>Email address, email content (sign-in code)</td><td>Sent over an encrypted connection when you request a code</td><td>30 days</td></tr>
+      <tr><td>RevenueCat, Inc.<br>(compliance@revenuecat.com)</td><td>United States</td><td>Checking MoneyBook Plus subscriptions<br>User identifier, app store purchase records</td><td>Sent over an encrypted connection when you buy or check a subscription</td><td>Until you delete your account</td></tr>
+    </table>
+    <p>If you do not want your data transferred abroad, use the app without signing in. Your budget then stays on your device, and sync, sharing and MoneyBook Plus are not available.</p>
 
     <h2>5. Your rights</h2>
-    <p>You can ask at any time to access, correct or delete your personal information, or to stop its processing. Information in the app can be edited, deleted or exported to Excel directly in the app. For anything else, email {{biz.email}} and we will reply within 10 days. A legal guardian or someone you authorize may also ask on your behalf.</p>
+    <p>You can ask at any time to access, correct or delete your personal information, or to stop its processing. Your budget can be edited, deleted or exported to Excel directly in the app. You can change your name on the app's account screen and delete your account in <strong>Settings → Account → Delete account</strong>. For anything else, email {{biz.email}} and we will reply within 10 days. A legal guardian or someone you authorize may also ask on your behalf.</p>
 
     <h2>6. Children</h2>
-    <p>Because the current app does not send personal information to us, it can be used at any age. When kids' accounts launch, accounts for children under 14 can only be created by a parent's invitation with a legal guardian's consent, and children's data will never be used for advertising.</p>
+    <ul>
+      <li>Children under 14 cannot sign up on their own. They join only with a <strong>child invite code</strong> sent by a parent (legal guardian), who gives consent as legal guardian when creating the code.</li>
+      <li>We process the same items for a child's account as listed in 1-b. A child's budget can be seen by the budget's owner and admins (the parents), and the child's screen always shows "Your parents can see this book." Parents can only view a child's entries, not change them.</li>
+      <li>Children's data is never used for advertising or marketing.</li>
+      <li>A legal guardian can ask to access, correct or delete the child's information, or withdraw consent, by emailing {{biz.email}}.</li>
+    </ul>
 
     <h2>7. Security</h2>
     <ul>
-      <li>All communication with outside services is encrypted (HTTPS).</li>
-      <li>Receipt photos are read on your device and never uploaded.</li>
+      <li>All communication is encrypted (HTTPS), and data stored on the server is encrypted.</li>
+      <li>The server checks permissions on every request so that you can only read and write budgets you belong to.</li>
+      <li>We do not use passwords: you sign in with a one-time code or your Google or Apple account.</li>
+      <li>Receipt photos are read on your device.</li>
       <li>Access to personal information is limited to the fewest people needed and is logged.</li>
     </ul>
 

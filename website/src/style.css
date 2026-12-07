@@ -151,7 +151,12 @@ section { padding: 96px 0; }
 .legal table { width: 100%; border-collapse: collapse; margin: 0 0 1em; font-size: .92rem; }
 .legal th, .legal td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .legal th { background: var(--bg-soft); }
-.legal td, .legal th { overflow-wrap: anywhere; }
+.legal td, .legal th { overflow-wrap: anywhere; word-break: keep-all; }
+/* 좁은 화면: 칸이 글자 하나씩 꺾이지 않게 표를 옆으로 밀어 보게 한다. */
+@media (max-width: 640px) {
+  .legal table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .legal th, .legal td { min-width: 140px; overflow-wrap: normal; }
+}
 .legal code { overflow-wrap: anywhere; background: var(--bg-soft); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
 .legal article { overflow-wrap: break-word; }
 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src {{supabase_origin}}; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>{{account.title}} — {{brand}}</title>
+<link rel="icon" href="{{root}}assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}assets/icon-180.png">
+{{hreflang}}
+<link rel="stylesheet" href="{{root}}assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="{{self}}"><img src="{{root}}assets/icon-128.png" alt="" width="36" height="36"><span>{{brand}}</span></a>
+    <details class="lang push">{{langswitch}}</details>
+  </div>
+</header>
+
+<main class="legal account" id="account" data-url="{{supabase_url}}" data-key="{{supabase_key}}" data-lang="{{lang}}">
+  <article class="wrap narrow">
+    <h1>{{account.title}}</h1>
+    <p class="section-lead">{{account.lead}}</p>
+
+    <noscript><p class="acc-error">{{account.noscript}}</p></noscript>
+    <p class="acc-error" id="acc-off" hidden>{{account.off}}</p>
+
+    <!-- 1. 로그인: 이메일 → 6자리 코드 -->
+    <section class="acc-card" id="acc-login" hidden>
+      <h2>{{account.login.title}}</h2>
+      <p>{{account.login.help}}</p>
+      <form id="acc-email-form" novalidate>
+        <label class="acc-field"><span>{{account.email}}</span>
+          <input id="acc-email" type="email" autocomplete="email" inputmode="email" required></label>
+        <label class="acc-check"><input id="acc-agree" type="checkbox">
+          <span>{{account.agree}} <a href="{{self}}terms/" target="_blank" rel="noopener">{{legal.terms.title}}</a> · <a href="{{self}}privacy/" target="_blank" rel="noopener">{{legal.privacy.title}}</a></span></label>
+        <p class="acc-note">{{account.kids}}</p>
+        <button class="btn primary" id="acc-send" type="submit" disabled>{{account.send}}</button>
+      </form>
+      <form id="acc-code-form" novalidate hidden>
+        <p id="acc-sent-to"></p>
+        <label class="acc-field"><span>{{account.code}}</span>
+          <input id="acc-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+        <button class="btn primary" type="submit">{{account.verify}}</button>
+        <button class="btn ghost" id="acc-back" type="button">{{account.other_email}}</button>
+      </form>
+    </section>
+
+    <!-- 2. 로그인한 뒤: Plus 상태와 쿠폰 -->
+    <section class="acc-card" id="acc-me" hidden>
+      <p class="acc-who"><span id="acc-who"></span> <button class="link" id="acc-signout" type="button">{{account.signout}}</button></p>
+      <h2>{{account.plus.title}}</h2>
+      <p class="acc-status" id="acc-status"></p>
+      <ul class="acc-grants" id="acc-grants"></ul>
+
+      <h2>{{account.coupon.title}}</h2>
+      <form id="acc-coupon-form" novalidate>
+        <label class="acc-field"><span>{{account.coupon.label}}</span>
+          <input id="acc-coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX" required></label>
+        <button class="btn primary" type="submit">{{account.coupon.apply}}</button>
+      </form>
+      <p class="acc-note">{{account.coupon.note}}</p>
+    </section>
+
+    <p class="acc-msg" id="acc-msg" role="status" aria-live="polite"></p>
+    <p class="acc-error" id="acc-error" role="alert" aria-live="assertive"></p>
+  </article>
+</main>
+
+{{footer}}
+
+<script type="application/json" id="acc-text">{{account_js_text}}</script>
+<script src="{{root}}assets/account.js"></script>
+</body>
+</html>

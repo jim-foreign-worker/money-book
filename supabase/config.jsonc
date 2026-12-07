@@ -57,9 +57,9 @@
       // Configure one of the supported pooler modes: `transaction`, `session`.
       "pool_mode": "transaction",
       // How many server connections to allow per user/database pair.
-      "default_pool_size": 20,
+      "default_pool_size": 15,
       // Maximum number of client connections allowed.
-      "max_client_conn": 100
+      "max_client_conn": 200
     },
 
     // "vault": {
@@ -171,9 +171,7 @@
 
     // Store vector embeddings in S3 for large and durable datasets
     "vector": {
-      "enabled": true,
-      "max_buckets": 10,
-      "max_indexes": 5,
+      "enabled": false,
 
       // Vector Buckets is available to Supabase Pro plan.
       // "buckets": {
@@ -186,11 +184,18 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://127.0.0.1:3000",
+    "site_url": "https://moneybookplus.com",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": [
+      // 앱(iOS·Android·Mac)의 로그인 메일 링크·Google·Apple
+      "com.moneybookplus.app://login-callback",
+      // 홈페이지 계정 페이지(쿠폰 입력). 언어별 /account/, /en/account/, /vi/account/
+      "https://moneybookplus.com/**",
+      // 홈페이지를 이 컴퓨터에서 띄워 시험할 때(python3 -m http.server 8417 --directory website/public)
+      "http://localhost:8417/**"
+    ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -212,7 +217,7 @@
     "minimum_password_length": 6,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
     // are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
-    "password_requirements": "",
+    // "password_requirements": "",
 
     // Configure passkey sign-ins.
     // "passkey": {
@@ -258,15 +263,16 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
-      "enable_confirmations": false,
+      // 처음 가입하는 사람은 confirmation 메일을 받는다(magic_link 와 같은 내용).
+      "enable_confirmations": true,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
       "secure_password_change": false,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
       // "require_current_password": true,
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-      "max_frequency": "1s",
-      // Number of characters used in the email OTP.
+      "max_frequency": "1m0s",
+      // Number of characters used in the email OTP. 앱·홈페이지 화면이 6자리를 받는다.
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 3600,
@@ -282,7 +288,17 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
+      // 로그인 메일(처음 가입도 같은 메일): 6자리 코드 + 링크. 한·영·베 함께.
+      "template": {
+        "magic_link": {
+          "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
+          "content_path": "./supabase/templates/magic_link.html"
+        },
+        "confirmation": {
+          "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
+          "content_path": "./supabase/templates/magic_link.html"
+        }
+      },
       // "template": {
       //   "invite": {
       //     "subject": "You have been invited",
@@ -305,7 +321,7 @@
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": false,
       // If enabled, users need to confirm their phone number before signing in.
-      "enable_confirmations": false,
+      "enable_confirmations": true,
       // Template for sending OTP to users
       "template": "Your code is {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.
@@ -355,8 +371,8 @@
 
       // Control MFA via App Authenticator (TOTP)
       "totp": {
-        "enroll_enabled": false,
-        "verify_enabled": false
+        "enroll_enabled": true,
+        "verify_enabled": true
       },
 
       // Configure MFA via Phone Messaging

@@ -34,6 +34,24 @@ BUSINESS = {
 LEGAL_EFFECTIVE = '2026-12-07'  # 약관·방침 시행일. 내용을 바꾸면 고친다.
 LEGAL_PAGES = ['terms', 'privacy', 'delete-account']  # src/legal/<언어>/<이름>.html
 
+
+def cloud_config():
+    """계정 페이지가 부를 Supabase 주소와 공개(publishable) 키.
+    GitHub Actions 는 저장소 변수(Settings → Variables: MB_SUPABASE_URL, MB_SUPABASE_KEY)에서,
+    이 컴퓨터는 앱과 같은 flutter_app/cloud.json(저장소에 올리지 않음)에서 읽는다.
+    공개 키는 브라우저에 보이는 키다(권한은 DB 의 RLS 가 막는다). 비밀(secret) 키는 절대 넣지 않는다.
+    둘 다 없으면 계정 페이지는 '준비 중'으로 나온다."""
+    url, key = os.environ.get('MB_SUPABASE_URL', ''), os.environ.get('MB_SUPABASE_KEY', '')
+    local = ROOT.parent / 'flutter_app' / 'cloud.json'
+    if not (url and key) and local.exists():
+        data = json.loads(local.read_text(encoding='utf-8'))
+        url, key = data.get('MB_SUPABASE_URL', ''), data.get('MB_SUPABASE_KEY', '')
+    if key.startswith('sb_secret_') or '"role":"service_role"' in key:
+        raise SystemExit('홈페이지에 비밀 키를 넣으려 했다. 공개(publishable) 키만 쓴다.')
+    if url and not re.fullmatch(r'https://[a-z0-9-]+\.supabase\.co', url):
+        raise SystemExit(f'MB_SUPABASE_URL 모양이 이상하다: {url}')
+    return url, key
+
 DOWNLOADS = [
     {'key': 'android', 'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
     {'key': 'ios', 'os': 'iPhone · iPad', 'req': 'iOS 15+', 'label': 'download.ios', 'url': None},
@@ -46,7 +64,7 @@ def path_for(lang):
     return '/' if lang == 'ko' else f'/{lang}/'
 
 
-def render(template, strings, lang, page=''):
+def render(template, strings, lang, page='', extra=None):
     """page: '' 면 첫 화면, 'terms/' 처럼 주면 그 하위 페이지."""
     here = path_for(lang) + page
     root = '../' * here.strip('/').count('/') + ('../' if here.strip('/') else '')
@@ -80,6 +98,7 @@ def render(template, strings, lang, page=''):
         'lang': lang, 'root': root, 'self': home, 'langswitch': lang_links,
         'hreflang': hreflang, 'downloads': '\n        '.join(cards), 'effective': LEGAL_EFFECTIVE,
         'year': '2010',
+        **(extra or {}),
     }
     for key, value in BUSINESS.items():
         special[f'biz.{key}'] = html.escape(value) if value else f'[{t("legal.missing")}: {key}]'
@@ -141,6 +160,22 @@ def main():
             target = OUT / path_for(lang).strip('/') / name / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(page, strings, lang, f'{name}/'), encoding='utf-8')
+    # 계정·쿠폰 페이지
+    url, key = cloud_config()
+    shutil.copy(SRC / 'account.js', assets / 'account.js')
+    account = (SRC / 'account.html').read_text(encoding='utf-8')
+    for lang in LANGS:
+        text = {k.split('.', 1)[1]: v[lang] for k, v in strings.items() if k.startswith('accjs.')}
+        extra = {
+            'supabase_url': html.escape(url), 'supabase_key': html.escape(key),
+            'supabase_origin': url or "'none'",
+            'account_js_text': json.dumps(text, ensure_ascii=False).replace('</', '<\\/'),
+        }
+        target = OUT / path_for(lang).strip('/') / 'account' / 'index.html'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(render(account, strings, lang, 'account/', extra), encoding='utf-8')
+    if not (url and key):
+        print('주의: Supabase 설정이 없어 계정 페이지가 \'준비 중\'으로 나온다')
     missing_biz = [k for k, v in BUSINESS.items() if not v]
     if missing_biz:
         if os.environ.get('CI'):

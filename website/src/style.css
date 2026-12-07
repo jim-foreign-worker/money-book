@@ -186,3 +186,28 @@ section { padding: 96px 0; }
   .phone { border-radius: 34px; padding: 8px; }
   .phone img { border-radius: 27px; }
 }
+
+/* 계정·쿠폰 페이지 */
+.account .acc-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 28px 0 8px; background: #fff; }
+.account .acc-card h2 { font-size: 1.25rem; margin: 0 0 .5em; }
+.account .acc-card h2:not(:first-child) { margin-top: 1.6em; }
+.account form { display: grid; gap: 14px; justify-items: start; }
+.account .acc-field { display: grid; gap: 6px; width: 100%; font-weight: 600; }
+.account .acc-field input { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #d5d5da; border-radius: 12px; width: 100%; box-sizing: border-box; }
+.account .acc-field input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: transparent; }
+.account #acc-code, .account #acc-coupon { font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; }
+.account .acc-check { display: flex; gap: 10px; align-items: flex-start; }
+.account .acc-check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--red); }
+.account .acc-check a { color: var(--red); text-decoration: underline; }
+.account .acc-note { color: var(--ink-2); font-size: .92rem; margin: 0; }
+.account button.btn { border: none; cursor: pointer; font: inherit; font-weight: 700; }
+.account button.btn.ghost { background: none; border: 2px solid var(--ink); }
+.account button.btn:disabled { background: #f2f2f4; color: #8a8a92; cursor: default; transform: none; }
+.account button.link { background: none; border: none; padding: 0; font: inherit; color: var(--red); text-decoration: underline; cursor: pointer; }
+.account .acc-who { color: var(--ink-2); margin: 0 0 1.2em; }
+.account .acc-status { font-size: 1.15rem; font-weight: 700; margin: 0 0 .4em; }
+.account .acc-grants { color: var(--ink-2); padding-left: 1.2em; margin: 0 0 .4em; }
+.account .acc-msg { color: #1a7f37; font-weight: 600; min-height: 1.6em; }
+.account .acc-error { color: var(--red); font-weight: 600; min-height: 1.6em; }
+.account [hidden] { display: none !important; }
+.nav-inner .lang.push { margin-left: auto; }

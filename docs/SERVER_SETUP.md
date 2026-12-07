@@ -19,12 +19,14 @@
 
 ### 1-1. 로그인 설정 (Authentication)
 
-- **URL Configuration → Redirect URLs**에 `com.moneybookplus.app://login-callback`을 추가합니다.
-  - Site URL은 `https://moneybookplus.com`으로 둡니다.
-- **Email**: 기본으로 켜져 있습니다.
-  - **Email Templates → Magic Link** 본문에 6자리 코드 `{{ .Token }}`를 넣어야 합니다. 앱은 코드 입력과 링크 둘 다 받습니다.
-  - Windows는 메일 링크로 앱이 열리지 않아서 코드로만 로그인합니다.
-  - 예: `로그인 코드: {{ .Token }}` 다음 줄에 `<a href="{{ .ConfirmationURL }}">앱에서 로그인</a>`
+- 주소·코드 길이·메일 문구는 저장소의 `supabase/config.jsonc`(auth 부분)와 `supabase/templates/magic_link.html`이 정본입니다. 대시보드에서 바꾸지 말고 파일을 고친 뒤 반영합니다.
+  ```bash
+  supabase config diff        # 무엇이 바뀌는지 먼저 본다
+  supabase config push --yes  # 반영
+  ```
+  - Site URL: `https://moneybookplus.com`
+  - Redirect URLs: 앱 `com.moneybookplus.app://login-callback`, 홈페이지 `https://moneybookplus.com/**`, 로컬 시험 `http://localhost:8417/**`
+  - 메일 코드 6자리, 1시간 유효. 메일 한 통에 코드와 링크가 함께 있고 한·영·베 문구입니다. Windows는 메일 링크로 앱이 열리지 않아 코드로만 로그인합니다.
 - **SMTP**: 기본 메일 서버는 시간당 발송 수가 매우 적습니다. 출시 전에 **SMTP Settings**에서 자체 메일 서버를 연결하세요(Resend, SES 등). 보내는 주소 예: `help@studio417.com`.
 - **Google**: Google Cloud Console에서 OAuth 클라이언트를 만듭니다.
   - 유형은 **웹 애플리케이션**입니다.
@@ -76,10 +78,19 @@ flutter run --dart-define-from-file=cloud.json
   - 국외 이전: 서버 나라
   - 자녀(만 14세 미만) 처리
   - 탈퇴 동작: 주인 가계부는 다른 어른에게 자동으로 넘어감. 지금 안내문은 "탈퇴 전에 넘기라"고 되어 있습니다.
-- **가족 초대는 Plus 전용입니다.** 서버가 초대 수락 때 주인의 `premium`을 확인합니다. 결제를 붙이기 전에 테스트하려면 SQL Editor에서 테스트 계정에 권한을 줍니다.
+- **가족 초대는 Plus 전용입니다.** 서버가 초대 수락 때 주인의 Plus(스토어 구독 또는 쿠폰·지급 기간)를 확인합니다.
+- **Plus 쿠폰·직접 지급**(SQL Editor에서만, 앱·홈페이지에서는 부를 수 없음):
   ```sql
-  insert into entitlements (user_id, entitlement, store) values ('<사용자 id>', 'premium', 'test');
+  -- 3개월 쿠폰 10장(1장 1명, 90일 안에 사용). 코드는 XXXX-XXXX-XXXX
+  select * from admin_create_coupons(months => 3, how_many => 10, note => '베타 테스터');
+  -- 여러 명이 쓰는 이벤트 쿠폰(1인 1회, 500명까지)
+  select * from admin_create_coupons(months => 1, max_uses => 500, valid_days => 30, note => '출시 이벤트');
+  -- 가입한 사람에게 바로 2개월
+  select admin_grant_premium('someone@example.com', 2, '불편 보상');
   ```
+  - 쿠폰은 홈페이지 **moneybookplus.com/account/** 에서 넣습니다. 앱 안에는 쿠폰 입력을 두지 않습니다(스토어 규칙 3.1.1).
+  - 쿠폰·지급 기간은 남은 기간 뒤에 이어 붙습니다. 스토어 구독과 겹치면 둘 중 늦게 끝나는 날까지 Plus입니다.
+- **홈페이지 계정 페이지 켜기**: GitHub 저장소 **Settings → Secrets and variables → Actions → Variables**에 `MB_SUPABASE_URL`, `MB_SUPABASE_KEY`(공개 publishable 키)를 넣습니다. 없으면 계정 페이지는 "준비 중"으로 나옵니다. 비밀(secret) 키는 넣으면 빌드가 멈춥니다.
 - **첨부 사진 업로드는 아직 없습니다.** 사진 행(attachments)은 동기화되지만 파일은 아직 각 기기에만 있습니다. 탈퇴할 때 서버의 사진 파일을 지우는 정리 작업도 사진 업로드와 함께 만듭니다.
 
 ## 5. 서버 SQL 테스트 (로컬)

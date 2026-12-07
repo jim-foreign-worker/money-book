@@ -458,5 +458,210 @@
     "ko": "사업자등록번호",
     "en": "Business reg. no.",
     "vi": "Số ĐKKD"
+  },
+  "account.title": {
+    "ko": "내 계정 · 쿠폰",
+    "en": "My account · Coupons",
+    "vi": "Tài khoản · Phiếu ưu đãi"
+  },
+  "account.lead": {
+    "ko": "머니북 계정으로 로그인해 머니북 Plus 기간을 확인하고 쿠폰을 넣을 수 있습니다.",
+    "en": "Sign in with your MoneyBook account to see your MoneyBook Plus period and redeem a coupon.",
+    "vi": "Đăng nhập tài khoản MoneyBook để xem thời hạn MoneyBook Plus và nhập phiếu ưu đãi."
+  },
+  "account.noscript": {
+    "ko": "이 페이지는 JavaScript가 켜져 있어야 합니다.",
+    "en": "This page needs JavaScript.",
+    "vi": "Trang này cần bật JavaScript."
+  },
+  "account.off": {
+    "ko": "계정 기능을 준비하고 있습니다. 잠시 뒤에 다시 와 주세요.",
+    "en": "Accounts are coming soon. Please check back later.",
+    "vi": "Tính năng tài khoản sắp ra mắt. Vui lòng quay lại sau."
+  },
+  "account.login.title": {
+    "ko": "로그인",
+    "en": "Sign in",
+    "vi": "Đăng nhập"
+  },
+  "account.login.help": {
+    "ko": "앱에서 쓰는 이메일을 넣으면 6자리 로그인 코드를 보내 드립니다. 처음이면 자동으로 가입됩니다.",
+    "en": "Enter the email you use in the app and we will send a 6-digit sign-in code. If you are new, an account is created for you.",
+    "vi": "Nhập email bạn dùng trong ứng dụng, chúng tôi sẽ gửi mã đăng nhập 6 chữ số. Nếu là lần đầu, tài khoản sẽ được tạo tự động."
+  },
+  "account.email": {
+    "ko": "이메일",
+    "en": "Email",
+    "vi": "Email"
+  },
+  "account.agree": {
+    "ko": "만 14세 이상이며, 다음에 동의합니다:",
+    "en": "I am 14 or older and agree to the",
+    "vi": "Tôi từ 14 tuổi trở lên và đồng ý với"
+  },
+  "account.kids": {
+    "ko": "만 14세 미만은 앱에서 부모님이 보낸 자녀 초대 코드로 가입해 주세요.",
+    "en": "Under 14? Please join in the app with the child invite code from your parent.",
+    "vi": "Dưới 14 tuổi? Hãy đăng ký trong ứng dụng bằng mã mời dành cho con do bố mẹ gửi."
+  },
+  "account.send": {
+    "ko": "로그인 코드 받기",
+    "en": "Send sign-in code",
+    "vi": "Gửi mã đăng nhập"
+  },
+  "account.code": {
+    "ko": "6자리 코드",
+    "en": "6-digit code",
+    "vi": "Mã 6 chữ số"
+  },
+  "account.verify": {
+    "ko": "로그인",
+    "en": "Sign in",
+    "vi": "Đăng nhập"
+  },
+  "account.other_email": {
+    "ko": "다른 이메일 · 다시 보내기",
+    "en": "Use another email · Resend",
+    "vi": "Email khác · Gửi lại"
+  },
+  "account.signout": {
+    "ko": "로그아웃",
+    "en": "Sign out",
+    "vi": "Đăng xuất"
+  },
+  "account.plus.title": {
+    "ko": "머니북 Plus",
+    "en": "MoneyBook Plus",
+    "vi": "MoneyBook Plus"
+  },
+  "account.coupon.title": {
+    "ko": "쿠폰 넣기",
+    "en": "Redeem a coupon",
+    "vi": "Nhập phiếu ưu đãi"
+  },
+  "account.coupon.label": {
+    "ko": "쿠폰 코드",
+    "en": "Coupon code",
+    "vi": "Mã phiếu"
+  },
+  "account.coupon.apply": {
+    "ko": "쿠폰 사용",
+    "en": "Redeem",
+    "vi": "Sử dụng"
+  },
+  "account.coupon.note": {
+    "ko": "쿠폰 기간은 지금 남은 Plus 기간이 끝난 뒤에 이어집니다. 앱에서는 다시 로그인하거나 잠시 뒤에 반영됩니다.",
+    "en": "Coupon time is added after your current Plus period ends. The app picks it up after a moment or the next sign-in.",
+    "vi": "Thời gian của phiếu được cộng nối sau khi thời hạn Plus hiện tại kết thúc. Ứng dụng sẽ cập nhật sau ít phút hoặc khi đăng nhập lại."
+  },
+  "footer.account": {
+    "ko": "내 계정 · 쿠폰",
+    "en": "My account · Coupons",
+    "vi": "Tài khoản · Phiếu ưu đãi"
+  },
+  "accjs.loading": {
+    "ko": "확인하는 중…",
+    "en": "Checking…",
+    "vi": "Đang kiểm tra…"
+  },
+  "accjs.sending": {
+    "ko": "보내는 중…",
+    "en": "Sending…",
+    "vi": "Đang gửi…"
+  },
+  "accjs.sent_to": {
+    "ko": "%s 로 6자리 코드를 보냈습니다. 메일의 링크를 눌러도 됩니다.",
+    "en": "We sent a 6-digit code to %s. You can also tap the link in the email.",
+    "vi": "Đã gửi mã 6 chữ số tới %s. Bạn cũng có thể bấm vào liên kết trong email."
+  },
+  "accjs.bad_email": {
+    "ko": "이메일 주소를 확인해 주세요.",
+    "en": "Please check the email address.",
+    "vi": "Vui lòng kiểm tra địa chỉ email."
+  },
+  "accjs.bad_code": {
+    "ko": "코드가 맞지 않거나 시간이 지났습니다.",
+    "en": "The code is wrong or has expired.",
+    "vi": "Mã không đúng hoặc đã hết hạn."
+  },
+  "accjs.rate": {
+    "ko": "잠시 뒤에 다시 시도해 주세요.",
+    "en": "Please try again in a moment.",
+    "vi": "Vui lòng thử lại sau ít phút."
+  },
+  "accjs.network": {
+    "ko": "인터넷 연결을 확인해 주세요.",
+    "en": "Please check your internet connection.",
+    "vi": "Vui lòng kiểm tra kết nối Internet."
+  },
+  "accjs.generic": {
+    "ko": "처리하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.",
+    "en": "Something went wrong. Please try again later.",
+    "vi": "Đã có lỗi. Vui lòng thử lại sau."
+  },
+  "accjs.link_failed": {
+    "ko": "메일의 링크가 맞지 않거나 시간이 지났습니다. 코드로 로그인해 주세요.",
+    "en": "The email link is invalid or has expired. Please sign in with the code.",
+    "vi": "Liên kết trong email không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập bằng mã."
+  },
+  "accjs.signed_in_as": {
+    "ko": "%s 로 로그인했습니다.",
+    "en": "Signed in as %s.",
+    "vi": "Đã đăng nhập: %s."
+  },
+  "accjs.signed_out": {
+    "ko": "로그아웃했습니다.",
+    "en": "Signed out.",
+    "vi": "Đã đăng xuất."
+  },
+  "accjs.plus_none": {
+    "ko": "지금은 Plus를 쓰고 있지 않습니다.",
+    "en": "You don’t have Plus right now.",
+    "vi": "Hiện bạn chưa dùng Plus."
+  },
+  "accjs.plus_until": {
+    "ko": "%s까지 Plus를 쓸 수 있습니다.",
+    "en": "Plus is active until %s.",
+    "vi": "Plus có hiệu lực đến %s."
+  },
+  "accjs.plus_life": {
+    "ko": "Plus를 기간 없이 쓸 수 있습니다.",
+    "en": "Plus is active with no end date.",
+    "vi": "Plus có hiệu lực không thời hạn."
+  },
+  "accjs.until": {
+    "ko": "%s까지",
+    "en": "until %s",
+    "vi": "đến %s"
+  },
+  "accjs.src_store": {
+    "ko": "스토어 구독",
+    "en": "Store subscription",
+    "vi": "Gói đăng ký qua cửa hàng"
+  },
+  "accjs.src_coupon": {
+    "ko": "쿠폰 %s개월",
+    "en": "Coupon, %s months",
+    "vi": "Phiếu %s tháng"
+  },
+  "accjs.src_admin": {
+    "ko": "머니북 제공 %s개월",
+    "en": "From MoneyBook, %s months",
+    "vi": "MoneyBook tặng %s tháng"
+  },
+  "accjs.coupon_ok": {
+    "ko": "쿠폰을 넣었습니다. %s까지 Plus를 쓸 수 있습니다.",
+    "en": "Coupon redeemed. Plus is active until %s.",
+    "vi": "Đã dùng phiếu. Plus có hiệu lực đến %s."
+  },
+  "accjs.coupon_bad": {
+    "ko": "쿠폰 코드가 맞지 않거나 기간이 지났습니다.",
+    "en": "The coupon code is invalid or has expired.",
+    "vi": "Mã phiếu không đúng hoặc đã hết hạn."
+  },
+  "accjs.coupon_used": {
+    "ko": "이미 쓴 쿠폰입니다.",
+    "en": "You have already used this coupon.",
+    "vi": "Bạn đã dùng phiếu này rồi."
   }
 }

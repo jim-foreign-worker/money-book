@@ -29,6 +29,10 @@ jobs:
           python-version: '3.12'
       - run: pip install Pillow
       - run: python website/build.py
+        env:
+          # 계정·쿠폰 페이지가 부를 Supabase 주소와 공개(publishable) 키. 저장소 Settings → Variables 에 둔다(비밀 키 금지).
+          MB_SUPABASE_URL: ${{ vars.MB_SUPABASE_URL }}
+          MB_SUPABASE_KEY: ${{ vars.MB_SUPABASE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/public

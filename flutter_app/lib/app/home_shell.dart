@@ -76,7 +76,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   @override
   Widget build(BuildContext context) {
     final pages = <(IconData, IconData, String, Widget)>[
-      // Mac·Windows: 거래는 일일·월별만, 달력은 왼쪽 메뉴의 따로 된 화면, 요약은 자산 화면에.
+      // Mac·Windows: 거래는 일일·월별만, 달력은 왼쪽 메뉴의 따로 된 화면(아래에 월 요약).
       if (isDesktop) ...[
         (Icons.list_alt_outlined, Icons.list_alt, tr(context, '거래'),
             const TransactionsPage(tabs: [LedgerTab.daily, LedgerTab.monthly])),

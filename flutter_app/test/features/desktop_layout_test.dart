@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:money_book/app/home_shell.dart' show isDesktop;
 import 'package:money_book/core/local_day.dart';
 import 'package:money_book/ui/components.dart';
 import 'package:money_book/features/accounts/accounts_page.dart';
@@ -9,7 +8,7 @@ import 'package:money_book/features/transactions/transactions_page.dart';
 
 import 'feature_test_helpers.dart';
 
-/// Mac·Windows 화면 배치: 거래는 일일·월별, 달력은 따로 된 화면, 요약은 자산 화면.
+/// Mac·Windows 화면 배치: 거래는 일일·월별, 달력은 따로 된 화면(아래에 월 요약).
 void main() {
   testWidgets('거래 화면은 고른 보기만 탭으로 보여 준다', (tester) async {
     await pumpPage(tester, FakeRepo(), const TransactionsPage(tabs: [LedgerTab.daily, LedgerTab.monthly]),
@@ -24,14 +23,18 @@ void main() {
     expect(find.byType(CalendarSection), findsOneWidget);
   });
 
-  testWidgets('데스크톱 자산 화면에 월 요약이 있다', (tester) async {
+  testWidgets('월 요약은 자산이 아니라 데스크톱 달력 화면 아래에 있다', (tester) async {
     await pumpPage(tester, FakeRepo(), const AccountsPage(), size: const Size(900, 1400));
-    expect(find.text('월 요약'), isDesktop ? findsOneWidget : findsNothing);
-    if (isDesktop) {
-      expect(find.byKey(const Key('accounts.summaryMonth')), findsOneWidget);
-      expect(find.text('계좌 종류별 지출'), findsOneWidget);
-      expect(find.text('예산'), findsOneWidget);
-    }
+    expect(find.text('월 요약'), findsNothing);
+
+    await pumpPage(tester, FakeRepo(), const TransactionsPage(tabs: [LedgerTab.calendar]), size: const Size(900, 2000));
+    expect(find.byKey(const Key('calendar.monthSummary')), findsOneWidget);
+    expect(find.text('계좌 종류별 지출'), findsOneWidget);
+    expect(find.text('예산'), findsOneWidget);
+
+    // 휴대폰처럼 탭이 여럿인 화면의 달력 보기에는 붙이지 않는다(요약 탭이 따로 있다).
+    await pumpPage(tester, FakeRepo(), const TransactionsPage(), size: const Size(500, 2000));
+    expect(find.byKey(const Key('calendar.monthSummary')), findsNothing);
   });
 
   testWidgets('넓은 화면의 월 이동에는 이번 달 버튼이 있고, 제목은 가운데에 머문다', (tester) async {

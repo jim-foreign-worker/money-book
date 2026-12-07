@@ -12,9 +12,7 @@ import '../../data/ledger_snapshot.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
-import '../../app/home_shell.dart' show isDesktop;
 import '../../ui/components.dart';
-import '../transactions/ledger_tabs.dart' show summarySections;
 import 'balance_adjust.dart';
 import 'card_prepay.dart';
 
@@ -102,9 +100,6 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
   /// 편집 중 화면에 바로 반영할 순서(저장이 스트림으로 돌아오기 전 깜빡임 방지).
   List<String>? _order;
 
-  /// Mac·Windows: 거래 화면에서 옮겨 온 월 요약(계좌 종류별 지출·예산)이 보는 달.
-  YearMonth _summaryMonth = LocalDay.today().yearMonth;
-
   @override
   Widget build(BuildContext context) {
     final txns = ref.watch(allTransactionsProvider);
@@ -156,10 +151,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
         builder: (context, snap) => asyncView(txns, (all) {
           final balances = snap.balances(all);
           final used = <String>{for (final t in all) t.accountId, ...all.map((t) => t.counterAccountId).whereType<String>()};
-          final content = _editing
-              ? _editList(snap, groups, used)
-              : _list(context, snap, groups, balances, used,
-                  summary: isDesktop ? _monthSummary(context, snap, all, ref.watch(budgetsProvider).value ?? const []) : const []);
+          final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used);
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: content),
@@ -178,29 +170,8 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     }
   }
 
-  /// 데스크톱의 월 요약: 달을 골라 계좌 종류별 지출과 예산 진행을 본다(휴대폰은 거래 화면의 요약 탭).
-  List<Widget> _monthSummary(BuildContext context, LedgerSnapshot snap, List<Txn> all, List<Budget> budgets) {
-    final month = _summaryMonth;
-    final items = all.where((t) => month.contains(t.day)).toList();
-    return [
-      const Divider(height: 32),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(children: [
-          Expanded(
-            child: Text(tr(context, '월 요약'),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-          ),
-          MonthPicker(key: const Key('accounts.summaryMonth'), month: month, onChanged: (m) => setState(() => _summaryMonth = m)),
-        ]),
-      ),
-      ...summarySections(context, snap,
-          month: month, items: items, budgetItems: items, budgets: budgets, spendingTitle: '계좌 종류별 지출'),
-    ];
-  }
-
   Widget _list(BuildContext context, LedgerSnapshot snap, List<AccountGroup> groups, Map<String, Decimal> balances,
-      Set<String> used, {List<Widget> summary = const []}) {
+      Set<String> used) {
     final today = LocalDay.today();
     final base = snap.baseCurrency;
     NetWorth worthOf(Iterable<Account> list) => BalanceCalculator.netWorth(
@@ -266,7 +237,6 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
             _row(context, snap, account, balances[account.id] ?? account.openingBalance, used,
                 inCustomGroup: sectionOf(account, groups) is CustomSection),
         ],
-        ...summary,
       ],
     );
   }

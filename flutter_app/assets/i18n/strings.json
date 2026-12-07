@@ -659,6 +659,10 @@
   "en": "Period",
   "vi": "Khoảng thời gian"
  },
+ "기간 지정": {
+  "en": "Custom range",
+  "vi": "Chọn khoảng"
+ },
  "기록 없이 잔액만 맞추기": {
   "en": "Adjust balance only, without recording",
   "vi": "Chỉ điều chỉnh số dư, không ghi giao dịch"
@@ -751,6 +755,10 @@
   "en": "Remove",
   "vi": "Mời ra"
  },
+ "내보낼 기간": {
+  "en": "Export period",
+  "vi": "Khoảng thời gian xuất"
+ },
  "내역 %lld건": {
   "en": "%lld charges",
   "vi": "%lld khoản"
@@ -778,6 +786,10 @@
  "눌러서 매월 예산과 이 달만 다른 예산을 정합니다. 이 달 예산을 비우면 매월 예산을 씁니다.": {
   "en": "Tap to set a monthly budget and a different budget for this month only. Leave this month's budget empty to use the monthly budget.",
   "vi": "Chạm để đặt ngân sách hằng tháng và ngân sách riêng cho tháng này. Để trống ngân sách tháng này thì dùng ngân sách hằng tháng."
+ },
+ "눌러서 시작일·종료일 바꾸기": {
+  "en": "Tap to change the start and end dates",
+  "vi": "Chạm để đổi ngày bắt đầu và kết thúc"
  },
  "눌러서 이름을 바꾸고, 길게 누르면(Mac은 오른쪽 클릭) 소분류 추가·삭제를 할 수 있습니다. 분류를 지워도 거래는 지워지지 않고 '미분류'가 됩니다.": {
   "en": "Tap to rename. Touch and hold (right-click on Mac) to add or delete subcategories. Deleting a category doesn't delete its transactions; they become 'Uncategorized'.",
@@ -1290,6 +1302,10 @@
  "선택": {
   "en": "Select",
   "vi": "Chọn"
+ },
+ "선택한 기간 거래 내보내기": {
+  "en": "Export transactions in this period",
+  "vi": "Xuất giao dịch trong khoảng này"
  },
  "설정": {
   "en": "Settings",
@@ -1943,6 +1959,10 @@
   "en": "Savings Rate",
   "vi": "Tỷ lệ tiết kiệm"
  },
+ "전체": {
+  "en": "All",
+  "vi": "Tất cả"
+ },
  "전체 거래 내보내기": {
   "en": "Export All Transactions",
   "vi": "Xuất tất cả giao dịch"
@@ -2042,6 +2062,10 @@
  "지난 확인: %@까지 %@": {
   "en": "Last reviewed: through %@, %@",
   "vi": "Lần xác nhận trước: đến %@, %@"
+ },
+ "지난달": {
+  "en": "Last month",
+  "vi": "Tháng trước"
  },
  "지우고 계정의 가계부 쓰기": {
   "en": "Delete and use my account's book",

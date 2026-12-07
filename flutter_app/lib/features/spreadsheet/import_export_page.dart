@@ -29,6 +29,42 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
   ExportFormat _format = ExportFormat.xlsx;
   bool _busy = false;
 
+  /// 형식·기간 버튼을 같은 폭으로 맞춘다(칸도 같은 폭으로 나뉜다).
+  static const _segmentWidth = 240.0;
+
+  /// 내보낼 기간. null 이면 전체.
+  DayRange? _range;
+
+  /// 빠른 기간: 이번 달 · 지난달 · 올해.
+  List<(String, DayRange)> _presets() {
+    final today = LocalDay.today();
+    final month = today.yearMonth;
+    return [
+      ('이번 달', DayRange.month(month)),
+      ('지난달', DayRange.month(month.previous)),
+      ('올해', DayRange(YearMonth(month.year, 1).firstDay, YearMonth(month.year, 12).lastDay)),
+    ];
+  }
+
+  Future<void> _pickRange() async {
+    final today = LocalDay.today();
+    final initial = _range ?? DayRange.month(today.yearMonth);
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(1990),
+      lastDate: DateTime(2100),
+      initialDateRange: DateTimeRange(start: initial.lowerBound.startDate, end: initial.upperBound.startDate),
+      helpText: tr(context, '내보낼 기간'),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _range = DayRange(LocalDay.fromDateTime(picked.start), LocalDay.fromDateTime(picked.end)));
+  }
+
+  String _rangeText(BuildContext context, DayRange range) {
+    final format = DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag());
+    return '${format.format(range.lowerBound.startDate)} – ${format.format(range.upperBound.startDate)}';
+  }
+
   SpreadsheetService get _service => SpreadsheetService(ref.read(repositoryProvider));
 
   @override
@@ -87,7 +123,9 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
                 runSpacing: 8,
                 children: [
                   Text(tr(context, '형식')),
-                  SegmentedButton<ExportFormat>(
+                  SizedBox(
+                    width: _segmentWidth,
+                    child: SegmentedButton<ExportFormat>(
                     showSelectedIcon: false,
                     segments: [
                       ButtonSegment(value: ExportFormat.xlsx, label: Text(tr(context, 'Excel (.xlsx)'))),
@@ -96,22 +134,69 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
                     selected: {_format},
                     onSelectionChanged: (s) => setState(() => _format = s.first),
                   ),
+                  ),
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  Text(tr(context, '기간')),
+                  SizedBox(
+                    width: _segmentWidth,
+                    child: SegmentedButton<bool>(
+                    key: const Key('export.rangeMode'),
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(value: false, label: Text(tr(context, '전체'))),
+                      ButtonSegment(value: true, label: Text(tr(context, '기간 지정'))),
+                    ],
+                    selected: {_range != null},
+                    onSelectionChanged: (s) => setState(() => _range = s.first ? DayRange.month(LocalDay.today().yearMonth) : null),
+                  ),
+                  ),
+                ],
+              ),
+            ),
+            if (_range case final range?) ...[
+              ListTile(
+                key: const Key('export.range'),
+                leading: const Icon(Icons.date_range_outlined),
+                title: Text(_rangeText(context, range)),
+                subtitle: Text(tr(context, '눌러서 시작일·종료일 바꾸기')),
+                enabled: !_busy,
+                onTap: _pickRange,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(spacing: 8, children: [
+                  for (final (label, preset) in _presets())
+                    ChoiceChip(
+                      label: Text(tr(context, label)),
+                      selected: range == preset,
+                      onSelected: _busy ? null : (_) => setState(() => _range = preset),
+                    ),
+                ]),
+              ),
+            ],
             Builder(
               builder: (tileContext) => ListTile(
+                key: const Key('export.run'),
                 leading: const Icon(Icons.ios_share),
-                title: Text(tr(context, '전체 거래 내보내기')),
+                title: Text(tr(context, _range == null ? '전체 거래 내보내기' : '선택한 기간 거래 내보내기')),
                 enabled: !_busy,
                 onTap: () {
                   final format = _format;
-                  _deliver(
-                    tileContext,
-                    () => _service.export(format),
-                    'money-book-${LocalDay.today().iso}.${format.extension}',
-                    format,
-                  );
+                  final range = _range;
+                  final name = range == null
+                      ? 'money-book-${LocalDay.today().iso}'
+                      : 'money-book-${range.lowerBound.iso}_${range.upperBound.iso}';
+                  _deliver(tileContext, () => _service.export(format, range: range), '$name.${format.extension}', format);
                 },
               ),
             ),

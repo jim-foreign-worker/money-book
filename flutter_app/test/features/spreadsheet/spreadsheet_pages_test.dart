@@ -74,6 +74,34 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('기간을 정해 내보내기 ($label)', (tester) async {
+      await open(tester, const ImportExportPage(), size);
+      expect(find.text('전체 거래 내보내기'), findsOneWidget);
+      expect(find.byKey(const Key('export.range')), findsNothing);
+
+      await tester.ensureVisible(find.text('기간 지정'));
+      await tester.tap(find.text('기간 지정'));
+      await settle(tester, 2);
+      expect(find.byKey(const Key('export.range')), findsOneWidget);
+      expect(find.text('선택한 기간 거래 내보내기'), findsOneWidget);
+      // 처음은 이번 달.
+      ChoiceChip chip(String label) => tester.widget(find.widgetWithText(ChoiceChip, label));
+      expect(chip('이번 달').selected, isTrue);
+
+      await tester.ensureVisible(find.text('지난달'));
+      await tester.tap(find.text('지난달'));
+      await settle(tester, 2);
+      expect(chip('지난달').selected, isTrue);
+      expect(chip('이번 달').selected, isFalse);
+
+      await tester.ensureVisible(find.text('전체'));
+      await tester.tap(find.text('전체'));
+      await settle(tester, 2);
+      expect(find.byKey(const Key('export.range')), findsNothing);
+      expect(find.text('전체 거래 내보내기'), findsOneWidget);
+      await close(tester);
+    });
+
     testWidgets('미리보기 ($label)', (tester) async {
       const csv = '은행 거래내역\n거래일자,적요,출금,입금,계좌\n03/04/2025,김밥,12000,,현금\n05/04/2025,월급,,3000000,현금\n';
       final table = CSV.parse(csv);

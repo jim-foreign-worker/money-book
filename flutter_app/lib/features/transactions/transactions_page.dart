@@ -26,7 +26,7 @@ class TransactionsPage extends ConsumerStatefulWidget {
   const TransactionsPage({super.key, this.tabs = LedgerTab.values});
 
   /// 위쪽 탭으로 보여 줄 보기. Mac·Windows 는 거래 화면에 일일·월별만 두고 달력은 왼쪽 메뉴의 따로 된 화면으로,
-  /// 요약은 자산 화면으로 옮긴다. 하나뿐이면 탭 줄을 감춘다.
+  /// 요약은 그 달력 화면 아래로 옮긴다. 하나뿐이면 탭 줄을 감춘다.
   final List<LedgerTab> tabs;
 
   /// 탭이 하나뿐인 화면(데스크톱 달력)은 마지막 탭을 기억하지 않는다.
@@ -384,6 +384,22 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                 title: Text(tr(context, '%@에 추가', [dayTitle(context, selectedDay!)])),
                 onTap: () => _openEditor(prefill: TransactionPrefill(day: selectedDay)),
               ),
+            ],
+            // Mac·Windows 달력 화면: 휴대폰의 요약 탭 내용(계좌 종류별 지출·예산)을 달력 아래에 둔다. 위쪽에서 고른 달을 따른다.
+            if (widget._single) ...[
+              const Divider(height: 32),
+              Padding(
+                key: const Key('calendar.monthSummary'),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(tr(context, '월 요약'),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+              ),
+              ...summarySections(context, snap,
+                  month: month,
+                  items: periodItems,
+                  budgetItems: items.where((t) => month.contains(t.day)).toList(),
+                  budgets: budgets,
+                  spendingTitle: '계좌 종류별 지출'),
             ],
           ],
         LedgerTab.monthly => monthlySection(context, snap, month.year, matching, (picked) {

@@ -289,18 +289,18 @@
       // },
 
       // 로그인 메일(처음 가입도 같은 메일): 6자리 코드 + 링크. 한·영·베 함께.
-      // ⚠ 무료 요금제 + 기본 메일 서버에서는 Supabase 가 메일 문구 변경을 거부한다(entitlement_required).
-      //   자체 SMTP 를 연결한 뒤 아래 주석을 풀고 supabase config push 한다. 그전까지 기본 메일에는 링크만 있고 코드는 없다.
-      // "template": {
-      //   "magic_link": {
-      //     "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
-      //     "content_path": "./supabase/templates/magic_link.html"
-      //   },
-      //   "confirmation": {
-      //     "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
-      //     "content_path": "./supabase/templates/magic_link.html"
-      //   }
-      // },
+      // 보내는 메일 서버: Resend(no-reply@moneybookplus.com). SMTP 값·키는 대시보드에만 두고 이 파일에는 적지 않는다
+      // (config push 는 파일에 없는 항목을 건드리지 않는다). 무료 요금제는 자체 SMTP 가 있어야 메일 문구를 바꿀 수 있다.
+      "template": {
+        "magic_link": {
+          "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
+          "content_path": "./supabase/templates/magic_link.html"
+        },
+        "confirmation": {
+          "subject": "머니북 로그인 코드 · MoneyBook sign-in code",
+          "content_path": "./supabase/templates/magic_link.html"
+        }
+      },
       // "template": {
       //   "invite": {
       //     "subject": "You have been invited",

@@ -78,6 +78,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             _agreed = false;
           }
         });
+        // 새로 나온 동의 칸이 키보드에 가리지 않게.
+        if (!sent) FocusManager.instance.primaryFocus?.unfocus();
       });
 
   Future<void> _verify() => _run(() => _cloud.verifyEmailCode(_email.text, _code.text));

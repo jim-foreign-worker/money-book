@@ -616,6 +616,16 @@ class LedgerRepository {
     return id;
   }
 
+  // ───────── 서버가 받지 않은 변경 ─────────
+
+  /// 이 기기에 남은, 서버가 받지 않은 변경. 최근 것부터. 가계부와 상관없이 이 기기 전체.
+  Stream<List<RejectedUpload>> watchRejectedUploads() =>
+      db.watch('SELECT * FROM rejected_uploads ORDER BY created_at DESC').map((rs) => rs.map(RejectedUpload.new).toList());
+
+  Future<void> deleteRejectedUpload(String id) => db.execute('DELETE FROM rejected_uploads WHERE id = ?', [id]);
+
+  Future<void> clearRejectedUploads() => db.execute('DELETE FROM rejected_uploads');
+
   Stream<List<ImportBatch>> watchImportBatches() => db
       .watch(
           'SELECT b.*, (SELECT COUNT(*) FROM transactions t WHERE t.import_batch_id = b.id) AS remaining FROM import_batches b '

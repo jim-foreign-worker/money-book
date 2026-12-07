@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_settings.dart';
 import '../../app/session.dart';
 import '../account/account_page.dart';
+import '../account/rejected_uploads_page.dart';
 import '../account/family_page.dart';
 import '../account/login_page.dart';
 import '../../core/week_start.dart';
@@ -75,7 +76,8 @@ class SettingsPage extends ConsumerWidget {
                 subtitle: Text(tr(context, '로그아웃 · 계정 삭제 · 동기화 상태')),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => push(const AccountPage()),
-              )
+              ),
+            if (ref.watch(sessionProvider).user != null) const RejectedUploadsTile()
             else
               ListTile(
                 key: const ValueKey('settings.login'),

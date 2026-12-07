@@ -279,6 +279,10 @@
   "en": "Ledger Comparison",
   "vi": "Đối chiếu sổ thu chi"
  },
+ "가계부 설정": {
+  "en": "Household book settings",
+  "vi": "Cài đặt sổ chi tiêu"
+ },
  "가계부 주인 넘기기": {
   "en": "Transfer ownership",
   "vi": "Chuyển quyền chủ sổ"
@@ -479,6 +483,10 @@
   "en": "Accounts",
   "vi": "Tài khoản"
  },
+ "계좌 그룹": {
+  "en": "Account group",
+  "vi": "Nhóm tài khoản"
+ },
  "계좌 삭제": {
   "en": "Delete Account",
   "vi": "Xóa tài khoản"
@@ -547,6 +555,10 @@
   "en": "No Recurring Items",
   "vi": "Chưa có chi tiêu cố định"
  },
+ "고침": {
+  "en": "edited",
+  "vi": "đã sửa"
+ },
  "공과금": {
   "en": "Utilities",
   "vi": "Hóa đơn tiện ích"
@@ -586,6 +598,10 @@
  "구성원": {
   "en": "Members",
   "vi": "Thành viên"
+ },
+ "권한이 없습니다. 이 가계부에서 나갔거나, 역할이 바뀌었거나, 다른 사람의 개인 계좌일 수 있습니다.": {
+  "en": "No permission. You may have left this household book, your role may have changed, or it may be someone else's private account.",
+  "vi": "Không có quyền. Có thể bạn đã rời sổ này, vai trò đã thay đổi, hoặc đây là tài khoản riêng của người khác."
  },
  "규칙 삭제": {
   "en": "Delete Rule",
@@ -723,6 +739,10 @@
   "en": "Other",
   "vi": "Khác"
  },
+ "기타 항목": {
+  "en": "Other item",
+  "vi": "Mục khác"
+ },
  "끌어서 순서를 바꾸세요.": {
   "en": "Drag to reorder.",
   "vi": "Kéo để sắp xếp lại."
@@ -831,6 +851,10 @@
   "en": "Tap to adjust balance",
   "vi": "Nhấn để điều chỉnh số dư"
  },
+ "다른 기기에 반영되지 않았습니다. 눌러서 확인하세요.": {
+  "en": "They didn't reach your other devices. Tap to review.",
+  "vi": "Chưa có trên các thiết bị khác. Nhấn để xem."
+ },
  "다른 방법": {
   "en": "Other ways",
   "vi": "Cách khác"
@@ -842,6 +866,10 @@
  "다른 이메일 쓰기 · 다시 보내기": {
   "en": "Use another email · Resend",
   "vi": "Dùng email khác · Gửi lại"
+ },
+ "다시 입력": {
+  "en": "Re-enter",
+  "vi": "Nhập lại"
  },
  "다운로드": {
   "en": "Download",
@@ -1071,9 +1099,21 @@
   "en": "The opening balance was not found in the statement.",
   "vi": "Không tìm thấy số dư đầu kỳ (Opening balance) trong sao kê."
  },
+ "모두 지우기": {
+  "en": "Clear all",
+  "vi": "Xóa tất cả"
+ },
+ "모든 변경이 서버에 올라갔습니다.": {
+  "en": "All changes have been uploaded to the server.",
+  "vi": "Mọi thay đổi đã được tải lên máy chủ."
+ },
  "모아서 붙여넣기": {
   "en": "Bulk paste",
   "vi": "Dán nhiều tin"
+ },
+ "목록을 모두 지울까요?": {
+  "en": "Clear the whole list?",
+  "vi": "Xóa toàn bộ danh sách?"
  },
  "무시": {
   "en": "Ignore",
@@ -1122,6 +1162,10 @@
  "바꾸기": {
   "en": "Change",
   "vi": "Đổi"
+ },
+ "반복 거래": {
+  "en": "Recurring transaction",
+  "vi": "Giao dịch định kỳ"
  },
  "받은 문자": {
   "en": "Received messages",
@@ -1311,13 +1355,45 @@
   "en": "New Accounts to Create",
   "vi": "Tài khoản sẽ tạo mới"
  },
+ "새로 만듦": {
+  "en": "new",
+  "vi": "tạo mới"
+ },
  "생활용품": {
   "en": "Household",
   "vi": "Đồ gia dụng"
  },
- "서버가 받지 않은 변경 %@건이 있습니다. 이 기기에 따로 보관해 두었습니다.": {
-  "en": "%@ changes were not accepted by the server. They are kept separately on this device.",
-  "vi": "Máy chủ không nhận %@ thay đổi. Chúng được lưu riêng trên thiết bị này."
+ "서버 규칙에 맞지 않는 값입니다.": {
+  "en": "The value doesn't meet the server's rules.",
+  "vi": "Giá trị không đúng quy tắc của máy chủ."
+ },
+ "서버 규칙이 이 변경을 막았습니다.": {
+  "en": "A server rule blocked this change.",
+  "vi": "Quy tắc của máy chủ đã chặn thay đổi này."
+ },
+ "서버가 받을 수 없는 값입니다. 앱을 최신 버전으로 업데이트해 주세요.": {
+  "en": "The server can't accept this value. Please update the app.",
+  "vi": "Máy chủ không nhận giá trị này. Vui lòng cập nhật ứng dụng."
+ },
+ "서버가 받지 않았습니다.": {
+  "en": "The server didn't accept it.",
+  "vi": "Máy chủ không nhận."
+ },
+ "서버가 받지 않은 변경": {
+  "en": "Changes the server didn't accept",
+  "vi": "Thay đổi máy chủ không nhận"
+ },
+ "서버가 받지 않은 변경 %@건": {
+  "en": "%@ changes not accepted by the server",
+  "vi": "%@ thay đổi máy chủ không nhận"
+ },
+ "서버가 받지 않은 변경이 없습니다": {
+  "en": "No rejected changes",
+  "vi": "Không có thay đổi bị từ chối"
+ },
+ "서버에 같은 항목이 이미 있습니다.": {
+  "en": "The same item already exists on the server.",
+  "vi": "Mục này đã có trên máy chủ."
  },
  "서버에서 처리하지 못했습니다": {
   "en": "The server couldn't complete this",
@@ -1467,6 +1543,10 @@
   "en": "Rate actually applied: 1 %@ = %@ %@",
   "vi": "Tỷ giá thực tế: 1 %@ = %@ %@"
  },
+ "아래 변경은 서버가 받지 않아 다른 기기에 반영되지 않았고, 이 기기의 화면도 서버 값으로 돌아갔습니다. 필요한 것은 다시 입력하고, 확인한 것은 지우세요.": {
+  "en": "The server didn't accept the changes below, so they didn't reach your other devices, and this device went back to the server's values. Re-enter what you still need and clear what you've checked.",
+  "vi": "Máy chủ không nhận các thay đổi dưới đây nên chúng không có trên các thiết bị khác, và thiết bị này đã trở về giá trị của máy chủ. Hãy nhập lại những gì cần và xóa những gì đã kiểm tra."
+ },
  "아래 입력줄에 \"커피 4,000원\"처럼 적거나 + 버튼을 누르세요.": {
   "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
   "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +."
@@ -1531,6 +1611,10 @@
   "en": "Excel · Bank reconciliation",
   "vi": "Excel · Đối soát sao kê"
  },
+ "엑셀 업로드": {
+  "en": "Excel upload",
+  "vi": "Tải lên Excel"
+ },
  "엑셀·CSV 파일 가져오기": {
   "en": "Import Excel/CSV File",
   "vi": "Nhập tệp Excel/CSV"
@@ -1546,6 +1630,10 @@
  "연간": {
   "en": "Yearly",
   "vi": "Hàng năm"
+ },
+ "연결된 계좌나 분류가 서버에서 지워졌습니다.": {
+  "en": "The linked account or category was deleted on the server.",
+  "vi": "Tài khoản hoặc danh mục liên kết đã bị xóa trên máy chủ."
  },
  "연결됨": {
   "en": "Connected",
@@ -1762,6 +1850,10 @@
  "이 기기 기록을 지울까요?": {
   "en": "Delete this device's records?",
   "vi": "Xóa dữ liệu trên thiết bị này?"
+ },
+ "이 기기에 남겨 둔 기록만 지웁니다. 서버와 다른 기기에는 영향이 없습니다.": {
+  "en": "Only the records kept on this device are removed. The server and other devices are not affected.",
+  "vi": "Chỉ xóa bản ghi lưu trên thiết bị này. Máy chủ và các thiết bị khác không bị ảnh hưởng."
  },
  "이 기기에서 계정의 가계부를 지웁니다. 계정에는 그대로 남아 있어 다시 로그인하면 받아옵니다.": {
   "en": "Your account's books are removed from this device. They stay in your account and come back when you sign in again.",
@@ -2163,6 +2255,10 @@
   "en": "Delete",
   "vi": "Xóa"
  },
+ "지움": {
+  "en": "deleted",
+  "vi": "đã xóa"
+ },
  "지출": {
   "en": "Expense",
   "vi": "Chi tiêu"
@@ -2222,6 +2318,10 @@
  "처음이면 계속할 때 만 14세 이상이며 이용약관과 개인정보처리방침에 동의하는 것으로 합니다.": {
   "en": "If you are new, continuing means you are 14 or older and agree to the Terms and Privacy Policy.",
   "vi": "Nếu bạn mới dùng, tiếp tục nghĩa là bạn từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư."
+ },
+ "첨부 사진": {
+  "en": "Attached photo",
+  "vi": "Ảnh đính kèm"
  },
  "체크카드": {
   "en": "Debit card",

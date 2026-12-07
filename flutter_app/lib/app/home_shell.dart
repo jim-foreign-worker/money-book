@@ -91,6 +91,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
       (Icons.settings_outlined, Icons.settings, tr(context, '설정'), const SettingsPage()),
     ];
     final index = _index.clamp(0, pages.length - 1);
+    // 서버가 받지 않은 변경이 있으면 설정 탭에 점을 찍는다(입력한 것이 말없이 사라진 것처럼 보이지 않게).
+    final alert = (ref.watch(rejectedUploadsProvider).value?.isNotEmpty ?? false);
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final stack = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
     // 자녀 화면에는 부모님이 볼 수 있다는 것을 항상 보여 준다(몰래 보는 기능이 아니라 함께 보는 기능).
@@ -106,8 +108,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
             onDestinationSelected: (i) => setState(() => _index = i),
             labelType: NavigationRailLabelType.all,
             destinations: [
-              for (final (icon, selected, label, _) in pages)
-                NavigationRailDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: Text(label)),
+              for (final (icon, selected, label, page) in pages)
+                NavigationRailDestination(icon: _badged(icon, alert && page is SettingsPage), selectedIcon: _badged(selected, alert && page is SettingsPage), label: Text(label)),
             ],
           ),
           const VerticalDivider(width: 1),
@@ -121,13 +123,15 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
-          for (final (icon, selected, label, _) in pages)
-            NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
+          for (final (icon, selected, label, page) in pages)
+            NavigationDestination(icon: _badged(icon, alert && page is SettingsPage), selectedIcon: _badged(selected, alert && page is SettingsPage), label: label),
         ],
       ),
     );
   }
 }
+
+Widget _badged(IconData icon, bool alert) => alert ? Badge(child: Icon(icon)) : Icon(icon);
 
 class _ParentsCanSeeBanner extends StatelessWidget {
   const _ParentsCanSeeBanner();

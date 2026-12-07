@@ -34,6 +34,15 @@ abstract class UploadTarget {
   Future<bool> update(String table, String id, Map<String, Object?> data);
   Future<void> insert(String table, Map<String, Object?> row);
   Future<void> delete(String table, String id);
+
+  /// [ids] 가운데 서버에 있고 이 사용자에게 보이는 것.
+  Future<Set<String>> existingIds(String table, List<String> ids);
+
+  /// 여러 행을 한 번에 넣는다. 하나라도 거부되면 하나도 들어가지 않는다(한 문장).
+  Future<void> insertAll(String table, List<Map<String, Object?>> rows);
+
+  /// 여러 행을 한 번에 지운다. 하나라도 거부되면 하나도 지워지지 않는다.
+  Future<void> deleteAll(String table, List<String> ids);
 }
 
 class UploadRejected implements Exception {
@@ -44,22 +53,37 @@ class UploadRejected implements Exception {
   String toString() => 'UploadRejected($code)';
 }
 
-/// 변경 묶음 하나를 올린다. 올린 뒤 묶음을 끝낸다.
+/// 한 번에 묶어 보내는 행 수. 있는지 묻는 요청이 id 를 주소에 담으므로 너무 크게 하지 않는다.
+const uploadChunk = 100;
+
+/// 변경 목록을 올리고, 다 올리면 [complete] 로 끝낸다. 서버가 거부한 행 수를 돌려준다.
 ///
-/// - 새 행(PUT)은 먼저 고쳐 보고, 없으면 넣는다. upsert(INSERT … ON CONFLICT)는 쓰지 않는다:
+/// - 같은 표에 이어진 새 행(PUT)은 묶는다: 서버에 이미 있는 id 를 한 번에 묻고, 없는 행은 한 번에 넣고, 있는 행만 하나씩 고친다.
+///   행마다 "고쳐 보고 없으면 넣기"를 하면 새 행 하나에 왕복이 두 번이라 엑셀 가져오기 같은 큰 묶음이 몇 분씩 걸렸다.
+///   묶음 안의 다른 새 행을 가리키는 행(수수료 → 이체 등)에서는 묶음을 끊는다. 같은 문장 안의 행은 서버 검사에서 안 보일 수 있다.
+/// - 같은 표에 이어진 삭제도 한 번에 지운다.
+/// - 묶음이 거부되면(한 행이라도) 그 묶음만 한 행씩 다시 보내, 거부된 행만 골라낸다.
+/// - 새 행(PUT)은 upsert(INSERT … ON CONFLICT)로 넣지 않는다:
 ///   Postgres 는 그때 새 행에 읽기 정책도 검사하는데, 가계부·계좌의 읽기 정책은 행이 들어간 뒤에야 참이 되므로
 ///   새 행이 모두 권한 오류(42501)로 거부된다.
 /// - 서버가 거부한 행은 버리지 않고 이 기기의 rejected_uploads 에 남기고 다음 행을 계속 올린다.
 ///   묶음째 버리면 그 안의 다른 행까지 서버에 없게 되고, 다음 동기화 때 기기에서도 지워진다.
-/// - 네트워크 등 다른 오류는 그대로 던진다(묶음을 끝내지 않아 PowerSync 가 다시 시도한다. 같은 행을 다시 보내도 결과가 같다).
-///
-/// 서버가 거부한 행 수를 돌려준다.
-Future<int> uploadCrudTransaction(PowerSyncDatabase db, CrudTransaction tx, UploadTarget target,
+/// - 네트워크 등 다른 오류는 그대로 던진다(끝내지 않아 PowerSync 가 다시 시도한다. 같은 행을 다시 보내도 결과가 같다).
+Future<int> uploadChanges(PowerSyncDatabase db, List<CrudEntry> ops, Future<void> Function() complete, UploadTarget target,
     {required String userId, required String localUserId}) async {
   var rejected = 0;
-  for (final op in tx.crud) {
-    if (downloadOnlyTables.contains(op.table)) continue;
-    final data = serverRow(op.opData ?? const {}, userId: userId, localUserId: localUserId);
+  Map<String, Object?> rowOf(CrudEntry op) => serverRow(op.opData ?? const {}, userId: userId, localUserId: localUserId);
+
+  Future<void> keep(CrudEntry op, UploadRejected e) async {
+    rejected++;
+    await db.execute(
+      'INSERT INTO rejected_uploads (id, table_name, row_id, op, data, code, message, created_at) VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?)',
+      [op.table, op.id, op.op.name, jsonEncode(op.opData), e.code, e.message, DateTime.now().toUtc().toIso8601String()],
+    );
+  }
+
+  Future<void> one(CrudEntry op) async {
+    final data = rowOf(op);
     try {
       switch (op.op) {
         case UpdateType.put:
@@ -70,13 +94,77 @@ Future<int> uploadCrudTransaction(PowerSyncDatabase db, CrudTransaction tx, Uplo
           await target.delete(op.table, op.id);
       }
     } on UploadRejected catch (e) {
-      rejected++;
-      await db.execute(
-        'INSERT INTO rejected_uploads (id, table_name, row_id, op, data, code, message, created_at) VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?)',
-        [op.table, op.id, op.op.name, jsonEncode(op.opData), e.code, e.message, DateTime.now().toUtc().toIso8601String()],
-      );
+      await keep(op, e);
     }
   }
-  await tx.complete();
+
+  Future<void> puts(List<CrudEntry> run) async {
+    final table = run.first.table;
+    final Set<String> existing;
+    try {
+      existing = await target.existingIds(table, [for (final op in run) op.id]);
+    } on UploadRejected {
+      for (final op in run) {
+        await one(op);
+      }
+      return;
+    }
+    final fresh = [for (final op in run) if (!existing.contains(op.id)) op];
+    if (fresh.length == 1) {
+      final op = fresh.single; // 서버에 없다는 것을 방금 물었으니 바로 넣는다
+      try {
+        await target.insert(table, {...rowOf(op), 'id': op.id});
+      } on UploadRejected catch (e) {
+        await keep(op, e);
+      }
+    } else if (fresh.isNotEmpty) {
+      try {
+        await target.insertAll(table, [for (final op in fresh) {...rowOf(op), 'id': op.id}]);
+      } on UploadRejected {
+        for (final op in fresh) {
+          await one(op);
+        }
+      }
+    }
+    for (final op in run) {
+      if (existing.contains(op.id)) await one(op);
+    }
+  }
+
+  Future<void> deletes(List<CrudEntry> run) async {
+    try {
+      await target.deleteAll(run.first.table, [for (final op in run) op.id]);
+    } on UploadRejected {
+      for (final op in run) {
+        await one(op);
+      }
+    }
+  }
+
+  final todo = [for (final op in ops) if (!downloadOnlyTables.contains(op.table)) op];
+  var i = 0;
+  while (i < todo.length) {
+    final first = todo[i];
+    final run = [first];
+    if (first.op != UpdateType.patch) {
+      final ids = {first.id};
+      for (var j = i + 1; j < todo.length && run.length < uploadChunk; j++) {
+        final op = todo[j];
+        if (op.op != first.op || op.table != first.table || ids.contains(op.id)) break;
+        if (op.op == UpdateType.put && (op.opData?.values.any(ids.contains) ?? false)) break;
+        run.add(op);
+        ids.add(op.id);
+      }
+    }
+    i += run.length;
+    if (run.length == 1) {
+      await one(first);
+    } else if (first.op == UpdateType.put) {
+      await puts(run);
+    } else {
+      await deletes(run);
+    }
+  }
+  await complete();
   return rejected;
 }

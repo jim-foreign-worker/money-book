@@ -41,6 +41,33 @@ class FakeTarget implements UploadTarget {
     _check(id);
     rows[table]?.remove(id);
   }
+
+  @override
+  Future<Set<String>> existingIds(String table, List<String> ids) async {
+    calls.add('existing $table ${ids.length}');
+    if (offline) throw const SocketException('offline');
+    return {for (final id in ids) if (rows[table]?.containsKey(id) ?? false) id};
+  }
+
+  @override
+  Future<void> insertAll(String table, List<Map<String, Object?>> list) async {
+    calls.add('insertAll $table ${list.length}');
+    for (final row in list) {
+      _check(row['id'] as String); // 하나라도 거부되면 하나도 넣지 않는다
+    }
+    for (final row in list) {
+      (rows[table] ??= {})[row['id'] as String] = {...row};
+    }
+  }
+
+  @override
+  Future<void> deleteAll(String table, List<String> ids) async {
+    calls.add('deleteAll $table ${ids.length}');
+    ids.forEach(_check);
+    for (final id in ids) {
+      rows[table]?.remove(id);
+    }
+  }
 }
 
 void main() {
@@ -82,7 +109,10 @@ void main() {
       return id;
     }
 
-    Future<int> uploadNext() async => uploadCrudTransaction(db, (await db.getNextCrudTransaction())!, server, userId: 'u1', localUserId: 'local');
+    Future<int> uploadNext() async {
+      final batch = (await db.getCrudBatch(limit: 500))!;
+      return uploadChanges(db, batch.crud, batch.complete, server, userId: 'u1', localUserId: 'local');
+    }
 
     test('새 행은 넣고(upsert 아님), 있는 행은 고친다', () async {
       final a = await addCategory('식비');
@@ -95,7 +125,7 @@ void main() {
       await uploadNext();
       expect(server.calls, ['update categories']);
       expect(server.rows['categories']![a]!['name'], '외식');
-      expect(await db.getNextCrudTransaction(), isNull);
+      expect(await db.getCrudBatch(), isNull);
     });
 
     test('거부된 행만 따로 보관하고 같은 묶음의 다른 행은 올린다', () async {
@@ -116,19 +146,76 @@ void main() {
       expect(kept['op'], 'put');
       expect(kept['code'], '42501');
       expect(kept['data'], contains('교통'));
-      expect(await db.getNextCrudTransaction(), isNull, reason: '묶음은 끝났다');
+      expect(await db.getCrudBatch(), isNull, reason: '묶음은 끝났다');
     });
 
     test('네트워크 오류면 묶음을 끝내지 않아 다시 시도한다', () async {
       await addCategory('건강');
       server.offline = true;
       await expectLater(uploadNext(), throwsA(isA<SocketException>()));
-      expect(await db.getNextCrudTransaction(), isNotNull);
+      expect(await db.getCrudBatch(), isNotNull);
       expect(await db.getAll('SELECT * FROM rejected_uploads'), isEmpty);
 
       server.offline = false;
       await uploadNext();
       expect(server.rows['categories'], hasLength(1));
+    });
+
+    test('이어진 새 행은 있는지 한 번 묻고 한 번에 넣는다', () async {
+      final ids = <String>[];
+      await db.writeTransaction((tx) async {
+        for (var i = 0; i < 250; i++) {
+          final id = newId();
+          ids.add(id);
+          await tx.execute("INSERT INTO categories (id, household_id, kind, name) VALUES (?, 'h', 'expense', ?)", [id, 'c$i']);
+        }
+      });
+      expect(await uploadNext(), 0);
+      // 행마다 고쳐 보고 넣으면 500번이다.
+      expect(server.calls, ['existing categories 100', 'insertAll categories 100', 'existing categories 100', 'insertAll categories 100', 'existing categories 50', 'insertAll categories 50']);
+      expect(server.rows['categories'], hasLength(250));
+      expect(await db.getCrudBatch(), isNull);
+    });
+
+    test('여러 번 나눠 쓴 변경도 함께 묶고, 서버에 이미 있는 행만 하나씩 고친다', () async {
+      final a = await addCategory('식비');
+      final b = await addCategory('교통');
+      server.rows['categories'] = {a: {'id': a, 'name': '옛 이름'}};
+      await uploadNext();
+      expect(server.calls, ['existing categories 2', 'insert categories', 'update categories']);
+      expect(server.rows['categories']![a]!['name'], '식비');
+      expect(server.rows['categories']![b]!['name'], '교통', reason: '하나 남은 새 행은 따로 넣는다');
+    });
+
+    test('묶음이 거부되면 한 행씩 다시 보내 거부된 행만 남긴다', () async {
+      final ids = [for (final n in ['가', '나', '다', '라']) await addCategory(n)];
+      server.reject.add(ids[2]);
+      expect(await uploadNext(), 1);
+      expect(server.rows['categories']!.keys.toSet(), {ids[0], ids[1], ids[3]});
+      expect((await db.get('SELECT row_id FROM rejected_uploads'))['row_id'], ids[2]);
+    });
+
+    test('묶음 안의 다른 새 행을 가리키는 행에서는 묶음을 끊는다', () async {
+      final a = await addCategory('부모');
+      final b = newId();
+      await db.execute("INSERT INTO categories (id, household_id, kind, name, parent_id) VALUES (?, 'h', 'expense', '자식', ?)", [b, a]);
+      await addCategory('다음');
+      await uploadNext();
+      // a 만 먼저 올라가고, b 부터 새 묶음.
+      expect(server.calls.first, 'update categories');
+      expect(server.calls.skip(2).first, 'existing categories 2');
+      expect(server.rows['categories'], hasLength(3));
+    });
+
+    test('이어진 삭제는 한 번에 지운다', () async {
+      final ids = [for (final n in ['가', '나', '다']) await addCategory(n)];
+      await uploadNext();
+      server.calls.clear();
+      await db.execute('DELETE FROM categories');
+      await uploadNext();
+      expect(server.calls, ['deleteAll categories 3']);
+      expect(server.rows['categories'], isEmpty);
+      expect(ids, hasLength(3));
     });
   });
 }

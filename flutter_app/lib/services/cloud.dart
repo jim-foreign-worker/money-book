@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform, SocketException;
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show ValueNotifier, debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:powersync/powersync.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -317,15 +317,14 @@ class _SupabaseConnector extends PowerSyncBackendConnector {
 
   @override
   Future<void> uploadData(PowerSyncDatabase database) async {
-    final tx = await database.getNextCrudTransaction();
-    if (tx == null) return;
+    // 여러 거래(트랜잭션)에 걸친 변경을 한 번에 가져와 묶어 올린다. 남은 변경이 있으면 PowerSync 가 다시 부른다.
+    final batch = await database.getCrudBatch(limit: 500);
+    if (batch == null) return;
     final userId = _c.auth.currentUser?.id;
     if (userId == null) return;
-    final rejected = await uploadCrudTransaction(database, tx, _SupabaseTarget(_c), userId: userId, localUserId: localUserId);
-    if (rejected > 0) {
-      debugPrint('upload rejected $rejected');
-      rejectedUploads.value += rejected;
-    }
+    final rejected = await uploadChanges(database, batch.crud, batch.complete, _SupabaseTarget(_c), userId: userId, localUserId: localUserId);
+    // 거부된 변경은 rejected_uploads 에 남고, 설정 화면이 그 표를 보고 알린다.
+    if (rejected > 0) debugPrint('upload rejected $rejected');
   }
 }
 
@@ -353,7 +352,18 @@ class _SupabaseTarget implements UploadTarget {
 
   @override
   Future<void> delete(String table, String id) => _run(() => _c.from(table).delete().eq('id', id));
-}
 
-/// 서버가 받지 않은 변경 수(설정 → 계정에 표시). 그 변경은 rejected_uploads 에 남아 있다.
-final rejectedUploads = ValueNotifier<int>(0);
+  @override
+  Future<Set<String>> existingIds(String table, List<String> ids) => _run(() async {
+        final rows = await _c.from(table).select('id').inFilter('id', ids);
+        return {for (final r in rows) r['id'] as String};
+      });
+
+  // defaultToNull: false — 일부 행에만 없는 칸은 한 행씩 넣을 때처럼 서버 기본값을 쓴다.
+  @override
+  Future<void> insertAll(String table, List<Map<String, Object?>> rows) =>
+      _run(() => _c.from(table).insert(rows, defaultToNull: false));
+
+  @override
+  Future<void> deleteAll(String table, List<String> ids) => _run(() => _c.from(table).delete().inFilter('id', ids));
+}

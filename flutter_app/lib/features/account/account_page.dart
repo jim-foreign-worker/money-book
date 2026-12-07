@@ -9,6 +9,7 @@ import '../../services/cloud.dart';
 import '../../ui/components.dart';
 import '../settings/settings_common.dart';
 import 'login_page.dart';
+import 'rejected_uploads_page.dart';
 
 /// 계정의 가계부를 받아오는 중.
 class SyncingPage extends ConsumerWidget {
@@ -210,12 +211,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
               );
             },
           ),
-          ValueListenableBuilder<int>(
-            valueListenable: rejectedUploads,
-            builder: (context, n, _) => n == 0
-                ? const SizedBox.shrink()
-                : SectionFooter(tr(context, '서버가 받지 않은 변경 %@건이 있습니다. 이 기기에 따로 보관해 두었습니다.', [n])),
-          ),
+          const RejectedUploadsTile(),
           const SizedBox(height: 16),
           ListTile(
             key: const ValueKey('account.signOut'),

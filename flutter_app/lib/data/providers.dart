@@ -59,4 +59,5 @@ final ratesProvider = StreamProvider<List<RateRow>>((ref) => ref.watch(repositor
 final pendingCancellationsProvider =
     StreamProvider<List<Txn>>((ref) => ref.watch(repositoryProvider).watchPendingCancellations());
 final messageTransactionsProvider = StreamProvider<List<Txn>>((ref) => ref.watch(repositoryProvider).watchMessageTransactions());
+final rejectedUploadsProvider = StreamProvider<List<RejectedUpload>>((ref) => ref.watch(repositoryProvider).watchRejectedUploads());
 final importBatchesProvider = StreamProvider<List<ImportBatch>>((ref) => ref.watch(repositoryProvider).watchImportBatches());

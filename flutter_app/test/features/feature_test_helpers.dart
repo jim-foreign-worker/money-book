@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:decimal/decimal.dart';
@@ -64,6 +65,7 @@ class FakeRepo implements LedgerRepository {
   final categories = <Category>[];
   final txns = <Txn>[];
   final rates = <RateRow>[];
+  final rejected = <RejectedUpload>[];
   final _changes = StreamController<void>.broadcast();
 
   void _changed() => _changes.add(null);
@@ -96,6 +98,39 @@ class FakeRepo implements LedgerRepository {
 
   @override
   Stream<List<RateRow>> watchRates() => _watch(() => [...rates]);
+
+  /// 서버가 거부한 변경을 하나 남긴다(sync_upload 가 rejected_uploads 에 쓰는 것과 같은 모양).
+  void addRejected({required String table, required String op, required Map<String, Object?> data, required String code}) {
+    rejected.add(RejectedUpload(_row({
+      'id': newId(),
+      'table_name': table,
+      'row_id': data['id'] ?? newId(),
+      'op': op,
+      'data': jsonEncode(data),
+      'code': code,
+      'message': 'server message',
+      'created_at': DateTime.utc(2026, 12, 7, 9).toIso8601String(),
+    })));
+    _changed();
+  }
+
+  @override
+  Future<List<Budget>> budgets() async => const [];
+
+  @override
+  Stream<List<RejectedUpload>> watchRejectedUploads() => _watch(() => [...rejected]);
+
+  @override
+  Future<void> deleteRejectedUpload(String id) async {
+    rejected.removeWhere((r) => r.id == id);
+    _changed();
+  }
+
+  @override
+  Future<void> clearRejectedUploads() async {
+    rejected.clear();
+    _changed();
+  }
 
   @override
   Future<String> saveAccount({

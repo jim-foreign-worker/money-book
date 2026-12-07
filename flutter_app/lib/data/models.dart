@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:decimal/decimal.dart';
 import 'package:powersync/sqlite3_common.dart' show Row;
 
@@ -267,6 +269,41 @@ class ImportBatch {
 
   /// 아직 남아 있는 거래 수(목록 쿼리에서 채움).
   final int remaining;
+}
+
+/// 서버가 받지 않은 변경 하나(이 기기에만 남는다). 화면의 값은 서버 값으로 돌아갔다.
+class RejectedUpload {
+  RejectedUpload(Row r)
+      : id = r['id'] as String,
+        table = _str(r['table_name']),
+        rowId = _str(r['row_id']),
+        op = _str(r['op']),
+        data = _json(r['data']),
+        code = _str(r['code']),
+        message = _str(r['message']),
+        createdAt = _str(r['created_at']);
+  final String id;
+  final String table;
+  final String rowId;
+
+  /// put(추가), patch(수정), delete(삭제).
+  final String op;
+
+  /// 올리려던 값. 삭제는 비어 있다.
+  final Map<String, Object?> data;
+  final String code;
+  final String message;
+  final String createdAt;
+
+  static Map<String, Object?> _json(Object? v) {
+    if (v is! String || v.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(v);
+      return decoded is Map<String, Object?> ? decoded : const {};
+    } on FormatException {
+      return const {};
+    }
+  }
 }
 
 /// 환율 한 줄(수동 또는 API).

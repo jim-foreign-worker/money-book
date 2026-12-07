@@ -18,8 +18,8 @@
     <h3>b. Using the app signed in</h3>
     <table>
       <tr><th>Kind</th><th>Items</th><th>Purpose</th></tr>
-      <tr><td>Account</td><td>Email address, display name, your user identifier from Google or Apple if you sign in with them, sign-in records (time, IP address, device and browser information)</td><td>Identifying you, sending sign-in code emails, managing your account, preventing abuse</td></tr>
-      <tr><td>Budget data</td><td>Transactions (date, amount, description, note, tags), accounts, groups, categories, budgets, recurring entries, card early payment records, the original text of pasted card or bank messages, Excel import records, attached photos</td><td>Syncing between your devices and budget members, storing on the server</td></tr>
+      <tr><td>Account</td><td>Email address, display name, your user identifier from Google or Apple if you sign in with them, email language (your app language), sign-in records (time, IP address, device and browser information)</td><td>Identifying you, sending sign-in code and other account emails (in your language), managing your account, preventing abuse</td></tr>
+      <tr><td>Budget data</td><td>Transactions (date, amount, description, note, tags), accounts, groups, categories, budgets, recurring entries, card payment day, payment account and early payment records, exchange rates and fees of currency transfers, the original text of pasted card or bank messages, Excel import records, attached photos</td><td>Syncing between your devices and budget members, storing on the server</td></tr>
       <tr><td>Sharing</td><td>Budget members and their roles (owner, admin, member, child), invite codes, the legal guardian's consent when inviting a child</td><td>Shared budgets, permissions</td></tr>
       <tr><td>MoneyBook Plus</td><td>Subscription status and period, app store purchase records (purchase identifier, product, period), coupon redemptions (coupon code, period)</td><td>Providing paid features</td></tr>
     </table>
@@ -39,7 +39,7 @@
     <h2>2. How long we keep it</h2>
     <ul>
       <li>Your account and budget data are kept until you delete your account, and then deleted without delay. Copies in our providers' backups are deleted within 30 days at the latest. See <a href="../delete-account/">Delete account and data</a> for exactly what is deleted.</li>
-      <li>Sign-in records are deleted when our provider's log retention period ends (90 days at most). Records of sent sign-in emails are kept for 30 days.</li>
+      <li>Sign-in records are deleted when our provider's log retention period ends (90 days at most). Records of sent sign-in and other account emails are kept for 30 days.</li>
       <li>Information on your device stays there until you delete it or the app.</li>
       <li>Support emails are kept for one year after we reply, then deleted.</li>
       <li>Where the law requires us to keep something, we keep it separately for that period only.</li>
@@ -48,7 +48,7 @@
 
     <h2>3. Sharing with third parties and budget members</h2>
     <p>We do not give your personal information to third parties, except when required by law through proper procedures.</p>
-    <p>Members of a budget you choose to share can see its shared accounts and transactions and the members' display names (not email addresses). Accounts you mark as private are visible only to you, except that a child's private accounts are also visible to the budget's owner and admins (the parents).</p>
+    <p>Members of a budget you choose to share can see its shared accounts and transactions and the members' display names (not email addresses). Accounts you mark as private are visible only to you, except that a child's private accounts are also visible to the budget's owner and admins (the parents). Once a parent changes a child to an adult member, their private accounts are visible only to them.</p>
 
     <h2>4. Processors and transfers abroad</h2>
     <p>We entrust the processing below to these providers. Because they are companies outside Korea, we disclose the following under Article 28-8 of Korea's Personal Information Protection Act as entrustment and storage needed to perform our contract with you.</p>
@@ -56,7 +56,7 @@
       <tr><th>Recipient (contact)</th><th>Country · storage</th><th>Task and data</th><th>When and how</th><th>Retention</th></tr>
       <tr><td>Supabase<br>(supabase.com/privacy)</td><td>Company: United States and others<br>Storage: South Korea (Seoul, AWS)</td><td>Account and sign-in management, storing budget data and photos<br>All items in 1-b</td><td>Sent over an encrypted connection when you sign in or sync</td><td>Until you delete your account (backups up to 30 more days)</td></tr>
       <tr><td>PowerSync (JourneyApps)<br>(powersync.com/privacy-policy)</td><td>United States company<br>Processing: Japan</td><td>Relaying sync between your devices and the server<br>Budget data, user identifier</td><td>Sent over an encrypted connection when syncing</td><td>As long as needed for sync (deleted when you delete your account)</td></tr>
-      <tr><td>Resend (Plus Five Five, Inc.)<br>(support@resend.com)</td><td>United States</td><td>Sending sign-in code emails<br>Email address, email content (sign-in code)</td><td>Sent over an encrypted connection when you request a code</td><td>30 days</td></tr>
+      <tr><td>Resend (Plus Five Five, Inc.)<br>(support@resend.com)</td><td>United States</td><td>Sending sign-in code and other account emails<br>Email address, email content (sign-in or verification code, email language)</td><td>Sent over an encrypted connection when you request a code</td><td>30 days</td></tr>
       <tr><td>RevenueCat, Inc.<br>(compliance@revenuecat.com)</td><td>United States</td><td>Checking MoneyBook Plus subscriptions<br>User identifier, app store purchase records</td><td>Sent over an encrypted connection when you buy or check a subscription</td><td>Until you delete your account</td></tr>
     </table>
     <p>If you do not want your data transferred abroad, use the app without signing in. Your budget then stays on your device, and sync, sharing and MoneyBook Plus are not available.</p>

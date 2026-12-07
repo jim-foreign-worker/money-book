@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform, SocketException;
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show ValueNotifier, debugPrint, kIsWeb;
 import 'package:powersync/powersync.dart';
@@ -43,6 +44,9 @@ class CloudException implements Exception {
 
 /// 서버(로그인·가족·동기화) 기능. 테스트는 가짜로 바꾼다.
 abstract class CloudService {
+  /// 서버가 거부했다(권한·규칙). 다시 보내도 같다.
+  static const rejected = '서버에서 처리하지 못했습니다';
+
   CloudUser? get currentUser;
   Stream<CloudUser?> get userChanges;
 
@@ -66,6 +70,12 @@ abstract class CloudService {
   Future<void> setDisplayName(String name);
 
   PowerSyncBackendConnector connector();
+
+  /// 첨부 사진 파일(저장소 attachments 버킷). 이미 있으면 올린 것으로 친다.
+  Future<void> uploadPhoto(String path, Uint8List bytes);
+
+  /// 없으면(아직 안 올라왔으면) null.
+  Future<Uint8List?> downloadPhoto(String path);
 }
 
 bool get _hasDeepLinks => !kIsWeb && (Platform.isIOS || Platform.isAndroid || Platform.isMacOS);
@@ -218,6 +228,32 @@ class SupabaseCloud implements CloudService {
 
   @override
   PowerSyncBackendConnector connector() => _SupabaseConnector(_c);
+
+  StorageFileApi get _photos => _c.storage.from('attachments');
+
+  @override
+  Future<void> uploadPhoto(String path, Uint8List bytes) async {
+    try {
+      await _photos.uploadBinary(path, bytes, fileOptions: const FileOptions(contentType: 'image/jpeg'));
+    } on StorageException catch (e) {
+      if (e.statusCode == '409' || e.message.contains('already exists')) return; // 다른 기기나 지난번에 이미 올렸다
+      throw CloudException(e.statusCode == '403' || e.statusCode == '400' ? CloudService.rejected : '인터넷 연결을 확인해 주세요');
+    } on SocketException {
+      throw const CloudException('인터넷 연결을 확인해 주세요');
+    }
+  }
+
+  @override
+  Future<Uint8List?> downloadPhoto(String path) async {
+    try {
+      return await _photos.download(path);
+    } on StorageException catch (e) {
+      if (e.statusCode == '404' || e.statusCode == '400' || e.message.contains('not found')) return null;
+      throw const CloudException('인터넷 연결을 확인해 주세요');
+    } on SocketException {
+      throw const CloudException('인터넷 연결을 확인해 주세요');
+    }
+  }
 }
 
 /// PowerSync ↔ Supabase. 받기는 PowerSync 서비스가, 올리기는 이 클래스가 Supabase 에 직접 한다(RLS 를 거친다).

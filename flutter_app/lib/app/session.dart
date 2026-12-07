@@ -13,6 +13,7 @@ import '../data/providers.dart';
 import '../data/repository.dart';
 import '../l10n/tr.dart';
 import '../services/cloud.dart';
+import '../services/photo_sync.dart';
 
 /// 앱이 지금 보여 줄 단계.
 enum SessionPhase {
@@ -44,10 +45,20 @@ class SessionState {
 
 /// 세션이 쓰는 것들. main() 이 넣는다(위젯 테스트에서는 없음 → 서버 없는 앱).
 class SessionDeps {
-  SessionDeps({required this.db, required this.cloud, required this.prefs});
+  SessionDeps({required this.db, required this.cloud, required this.prefs, PhotoSync? photos})
+      : photos = photos ?? (cloud == null ? null : PhotoSync(db, cloud));
   final PowerSyncDatabase db;
   final CloudService? cloud;
   final SharedPreferences prefs;
+
+  /// 첨부 사진 파일 올리기·받기(서버가 있을 때만)
+  final PhotoSync? photos;
+
+  /// 계정의 가계부와 사진을 서버와 맞추기 시작한다.
+  void connect() {
+    unawaited(db.connect(connector: cloud!.connector()));
+    photos?.start();
+  }
 }
 
 final sessionDepsProvider = Provider<SessionDeps?>((ref) => null);
@@ -80,7 +91,7 @@ class SessionController extends Notifier<SessionState> {
   static Future<SessionState> start(SessionDeps d) async {
     final user = d.cloud?.currentUser;
     if (user != null) {
-      unawaited(d.db.connect(connector: d.cloud!.connector()));
+      d.connect();
       final repo = await _pick(d, user.id);
       return repo == null ? SessionState(SessionPhase.syncing, user: user) : SessionState(SessionPhase.ready, repo: repo, user: user);
     }
@@ -177,15 +188,16 @@ class SessionController extends Notifier<SessionState> {
     await LedgerRepository.ensureDefaults(d.db, baseCurrency: localeCurrency(), name: defaultNamer(), owner: user.id);
     final repo = (await _pick(d, user.id))!;
     await d.prefs.setString(_householdKey, repo.householdId);
-    unawaited(d.db.connect(connector: d.cloud!.connector()));
+    d.connect();
     state = SessionState(SessionPhase.ready, repo: repo, user: user);
   }
 
   Future<void> _clearAndSync(CloudUser user) async {
     final d = _d;
+    await d.photos?.stop();
     await d.db.disconnectAndClear();
     await _deletePhotos();
-    unawaited(d.db.connect(connector: d.cloud!.connector()));
+    d.connect();
     await _syncThenOpen(user);
   }
 
@@ -258,6 +270,7 @@ class SessionController extends Notifier<SessionState> {
   Future<void> _resetToSignedOut() async {
     final d = _d;
     state = const SessionState(SessionPhase.syncing);
+    await d.photos?.stop();
     await d.db.disconnectAndClear();
     await _deletePhotos();
     await d.prefs.remove(_householdKey);

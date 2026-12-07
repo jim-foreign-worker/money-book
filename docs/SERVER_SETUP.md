@@ -96,7 +96,15 @@ flutter run --dart-define-from-file=cloud.json
   - 쿠폰은 홈페이지 **moneybookplus.com/account/** 에서 넣습니다. 앱 안에는 쿠폰 입력을 두지 않습니다(스토어 규칙 3.1.1).
   - 쿠폰·지급 기간은 남은 기간 뒤에 이어 붙습니다. 스토어 구독과 겹치면 둘 중 늦게 끝나는 날까지 Plus입니다.
 - **홈페이지 계정 페이지 켜기**: GitHub 저장소 **Settings → Secrets and variables → Actions → Variables**에 `MB_SUPABASE_URL`, `MB_SUPABASE_KEY`(공개 publishable 키)를 넣습니다. 없으면 계정 페이지는 "준비 중"으로 나옵니다. 비밀(secret) 키는 넣으면 빌드가 멈춥니다.
-- **첨부 사진 업로드는 아직 없습니다.** 사진 행(attachments)은 동기화되지만 파일은 아직 각 기기에만 있습니다. 탈퇴할 때 서버의 사진 파일을 지우는 정리 작업도 사진 업로드와 함께 만듭니다.
+- **첨부 사진**: 로그인한 기기는 사진 파일을 저장소(`attachments` 버킷)에 올리고, 다른 기기·가족의 사진을 받습니다(`lib/services/photo_sync.dart`).
+  사진 행이 지워지면(거래·계좌·가계부 삭제, 탈퇴 포함) 서버가 경로를 `storage_trash`에 적고, 한 시간마다 Edge Function `storage-cleanup`이 파일을 지웁니다. 처음 한 번 설정:
+  ```bash
+  supabase functions deploy storage-cleanup --no-verify-jwt   # 정리 함수(누가 불러도 storage_trash 에 적힌 것만 지운다)
+  ```
+  ```sql
+  -- SQL Editor: 주기 실행이 부를 프로젝트 주소(저장소에는 적지 않는다)
+  select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+  ```
 
 ## 5. 서버 SQL 테스트 (로컬)
 

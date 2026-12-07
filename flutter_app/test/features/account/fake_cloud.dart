@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:money_book/services/cloud.dart';
 import 'package:powersync/powersync.dart';
@@ -91,6 +92,21 @@ class FakeCloud implements CloudService {
 
   @override
   PowerSyncBackendConnector connector() => _NoServer();
+
+  /// 가짜 저장소: 경로 → 파일
+  final storage = <String, Uint8List>{};
+
+  @override
+  Future<void> uploadPhoto(String path, Uint8List bytes) async {
+    _call('upload:$path');
+    storage[path] = bytes;
+  }
+
+  @override
+  Future<Uint8List?> downloadPhoto(String path) async {
+    _call('download:$path');
+    return storage[path];
+  }
 }
 
 /// 서버에 연결하지 않는 연결자(자격 증명이 없으면 PowerSync 는 연결을 시도하지 않는다).

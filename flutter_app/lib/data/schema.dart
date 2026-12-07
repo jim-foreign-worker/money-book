@@ -136,8 +136,10 @@ const schema = Schema([
     Column.text('fetched_at'),
   ]),
   // 첨부 사진의 이 기기 파일 경로(attachments.id 와 같은 id).
+  // uploaded: 1 = 서버 저장소에 올렸거나 서버에서 받은 사진. 없거나 0 = 아직 올리지 않음(PhotoSync 가 올린다).
   Table.localOnly('attachment_files', [
     Column.text('image_path'),
     Column.text('thumb_path'),
+    Column.integer('uploaded'),
   ]),
 ]);

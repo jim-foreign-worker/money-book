@@ -1,0 +1,132 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:money_book/core/currency_code.dart';
+import 'package:money_book/data/repository.dart';
+import 'package:money_book/data/schema.dart';
+import 'package:money_book/services/cloud.dart';
+import 'package:money_book/services/photo_sync.dart';
+import 'package:powersync/powersync.dart';
+
+import '../features/account/fake_cloud.dart';
+
+void main() {
+  late Directory dir;
+  late PowerSyncDatabase db;
+  late LedgerRepository repo;
+  late FakeCloud cloud;
+  late PhotoSync sync;
+  late String txn;
+
+  /// 서버에 올라간 것으로 치고 대기열을 비운다.
+  Future<void> serverAcceptsAll() async {
+    while (true) {
+      final tx = await db.getNextCrudTransaction();
+      if (tx == null) return;
+      await tx.complete();
+    }
+  }
+
+  Future<String> photoFile(String name, List<int> bytes) async {
+    final f = File('${dir.path}/$name');
+    await f.writeAsBytes(bytes);
+    return f.path;
+  }
+
+  setUp(() async {
+    dir = await Directory.systemTemp.createTemp('mbphoto');
+    db = PowerSyncDatabase(schema: schema, path: '${dir.path}/test.db');
+    await db.initialize();
+    final household = await LedgerRepository.ensureDefaults(db, baseCurrency: CurrencyCode.krw, owner: 'u1');
+    repo = LedgerRepository(db, household, userId: 'u1');
+    final account = (await repo.watchAccounts().first).first.id;
+    txn = newId();
+    await db.execute(
+        "INSERT INTO transactions (id, household_id, account_id, day_number, kind, amount, created_by, created_at, updated_at) "
+        "VALUES (?, ?, ?, 20000, 'expense', '1000', 'u1', '2026-12-07', '2026-12-07')",
+        [txn, household, account]);
+    cloud = FakeCloud()..signInAs(const CloudUser(id: 'u1'));
+    sync = PhotoSync(db, cloud, folder: () async => '${dir.path}/downloaded');
+  });
+
+  tearDown(() async {
+    await sync.stop();
+    await db.close();
+    await dir.delete(recursive: true);
+  });
+
+  test('사진 행이 서버에 올라간 뒤에 파일을 올리고, 한 번만 올린다', () async {
+    final image = await photoFile('a.jpg', [1, 2, 3]);
+    final thumb = await photoFile('a_thumb.jpg', [4]);
+    await repo.addAttachment(transactionId: txn, imagePath: image, thumbPath: thumb);
+    final a = (await repo.watchAttachments(txn).first).single;
+
+    await sync.runOnce();
+    expect(cloud.calls.where((c) => c.startsWith('upload')), isEmpty, reason: '사진 행이 아직 서버에 없다');
+
+    await serverAcceptsAll();
+    await sync.runOnce();
+    final base = '${repo.householdId}/$txn/${a.id}';
+    expect(cloud.storage.keys, unorderedEquals(['$base.jpg', '${base}_thumb.jpg']));
+    expect(cloud.storage['$base.jpg'], Uint8List.fromList([1, 2, 3]));
+
+    cloud.calls.clear();
+    await sync.runOnce();
+    expect(cloud.calls.where((c) => c.startsWith('upload')), isEmpty, reason: '이미 올렸다');
+  });
+
+  test('서버가 거부한 사진은 건너뛰고 다른 사진은 올린다', () async {
+    await repo.addAttachment(transactionId: txn, imagePath: await photoFile('x.jpg', [9]), thumbPath: await photoFile('x_t.jpg', [9]));
+    await repo.addAttachment(transactionId: txn, imagePath: await photoFile('y.jpg', [8]), thumbPath: await photoFile('y_t.jpg', [8]));
+    await serverAcceptsAll();
+    cloud.failNext = const CloudException(CloudService.rejected);
+    await sync.runOnce();
+    expect(cloud.storage.length, 2, reason: '거부된 한 장(사진+썸네일 중 첫 파일에서 멈춤)을 빼고 다른 한 장');
+    final left = await db.getAll('SELECT id FROM attachment_files WHERE COALESCE(uploaded, 0) = 0');
+    expect(left, hasLength(1));
+  });
+
+  test('다른 기기에서 올린 사진을 받고, 그 사진이 지워지면 이 기기 파일도 지운다', () async {
+    // 다른 기기가 만든 사진 행(동기화로 내려온 것처럼 attachments 에만 있다)
+    final id = newId();
+    final base = '${repo.householdId}/$txn/$id';
+    await db.execute(
+        'INSERT INTO attachments (id, household_id, transaction_id, storage_path, thumb_path, is_receipt, sort_order, created_at) '
+        "VALUES (?, ?, ?, ?, ?, 0, 0, '2026-12-07')",
+        [id, repo.householdId, txn, '$base.jpg', '${base}_thumb.jpg']);
+    await serverAcceptsAll();
+
+    await sync.runOnce();
+    expect(await db.getAll('SELECT * FROM attachment_files'), isEmpty, reason: '아직 서버에 파일이 없다');
+
+    cloud.storage['$base.jpg'] = Uint8List.fromList([7, 7]);
+    cloud.storage['${base}_thumb.jpg'] = Uint8List.fromList([7]);
+    await sync.runOnce();
+    expect(await db.getAll('SELECT * FROM attachment_files'), isEmpty, reason: '없던 사진은 다음 주기까지 다시 묻지 않는다');
+
+    final again = PhotoSync(db, cloud, folder: () async => '${dir.path}/downloaded'); // 다음 주기(또는 앱 다시 시작)
+    await again.runOnce();
+    final row = await db.get('SELECT * FROM attachment_files WHERE id = ?', [id]);
+    expect(row['uploaded'], 1);
+    expect(await File(row['image_path'] as String).readAsBytes(), [7, 7]);
+    expect(await File(row['thumb_path'] as String).readAsBytes(), [7]);
+    final shown = (await repo.watchAttachments(txn).first).single;
+    expect(shown.imagePath, row['image_path']);
+
+    // 다른 기기에서 지웠다(동기화로 행이 사라짐)
+    await db.execute('DELETE FROM attachments WHERE id = ?', [id]);
+    await again.runOnce();
+    expect(await db.getAll('SELECT * FROM attachment_files'), isEmpty);
+    expect(File(row['image_path'] as String).existsSync(), isFalse);
+  });
+
+  test('로그인하지 않았으면 아무것도 하지 않는다', () async {
+    await repo.addAttachment(transactionId: txn, imagePath: await photoFile('z.jpg', [1]), thumbPath: await photoFile('z_t.jpg', [1]));
+    await serverAcceptsAll();
+    await cloud.signOut();
+    cloud.calls.clear();
+    await sync.runOnce();
+    expect(cloud.calls, isEmpty);
+  });
+}

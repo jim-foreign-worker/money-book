@@ -559,10 +559,6 @@
   "en": "Members",
   "vi": "Thành viên"
  },
- "권한이 없어 서버가 받지 않은 변경 %@건을 되돌렸습니다.": {
-  "en": "Reverted %@ changes the server didn't accept (no permission).",
-  "vi": "Đã hoàn lại %@ thay đổi mà máy chủ không nhận (không có quyền)."
- },
  "규칙 삭제": {
   "en": "Delete Rule",
   "vi": "Xóa quy tắc"
@@ -1254,6 +1250,10 @@
  "생활용품": {
   "en": "Household",
   "vi": "Đồ gia dụng"
+ },
+ "서버가 받지 않은 변경 %@건이 있습니다. 이 기기에 따로 보관해 두었습니다.": {
+  "en": "%@ changes were not accepted by the server. They are kept separately on this device.",
+  "vi": "Máy chủ không nhận %@ thay đổi. Chúng được lưu riêng trên thiết bị này."
  },
  "서버에서 처리하지 못했습니다": {
   "en": "The server couldn't complete this",

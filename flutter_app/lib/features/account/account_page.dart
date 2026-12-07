@@ -214,7 +214,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
             valueListenable: rejectedUploads,
             builder: (context, n, _) => n == 0
                 ? const SizedBox.shrink()
-                : SectionFooter(tr(context, '권한이 없어 서버가 받지 않은 변경 %@건을 되돌렸습니다.', [n])),
+                : SectionFooter(tr(context, '서버가 받지 않은 변경 %@건이 있습니다. 이 기기에 따로 보관해 두었습니다.', [n])),
           ),
           const SizedBox(height: 16),
           ListTile(

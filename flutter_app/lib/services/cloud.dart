@@ -286,33 +286,39 @@ class _SupabaseConnector extends PowerSyncBackendConnector {
     if (tx == null) return;
     final userId = _c.auth.currentUser?.id;
     if (userId == null) return;
-    try {
-      for (final op in tx.crud) {
-        if (downloadOnlyTables.contains(op.table)) continue;
-        final table = _c.from(op.table);
-        final data = serverRow(op.opData ?? const {}, userId: userId, localUserId: localUserId);
-        switch (op.op) {
-          case UpdateType.put:
-            await table.upsert({...data, 'id': op.id});
-          case UpdateType.patch:
-            await table.update(data).eq('id', op.id);
-          case UpdateType.delete:
-            await table.delete().eq('id', op.id);
-        }
-      }
-      await tx.complete();
-    } on PostgrestException catch (e) {
-      if (isRejectedByServer(e.code)) {
-        // 다시 보내도 같은 결과: 버리고 다음으로. 서버 값이 다시 내려와 기기의 값이 되돌아간다.
-        debugPrint('upload rejected ${e.code}');
-        rejectedUploads.value++;
-        await tx.complete();
-      } else {
-        rethrow; // 네트워크 등: PowerSync 가 잠시 뒤 다시 시도한다
-      }
+    final rejected = await uploadCrudTransaction(database, tx, _SupabaseTarget(_c), userId: userId, localUserId: localUserId);
+    if (rejected > 0) {
+      debugPrint('upload rejected $rejected');
+      rejectedUploads.value += rejected;
     }
   }
 }
 
-/// 서버가 거부해 되돌린 변경 수(설정 → 계정에 표시).
+class _SupabaseTarget implements UploadTarget {
+  _SupabaseTarget(this._c);
+  final SupabaseClient _c;
+
+  Future<T> _run<T>(Future<T> Function() f) async {
+    try {
+      return await f();
+    } on PostgrestException catch (e) {
+      if (isRejectedByServer(e.code)) throw UploadRejected(e.code!, e.message);
+      rethrow; // 네트워크 등: PowerSync 가 잠시 뒤 다시 시도한다
+    }
+  }
+
+  @override
+  Future<bool> update(String table, String id, Map<String, Object?> data) => _run(() async {
+        final rows = await _c.from(table).update(data).eq('id', id).select('id');
+        return rows.isNotEmpty;
+      });
+
+  @override
+  Future<void> insert(String table, Map<String, Object?> row) => _run(() => _c.from(table).insert(row));
+
+  @override
+  Future<void> delete(String table, String id) => _run(() => _c.from(table).delete().eq('id', id));
+}
+
+/// 서버가 받지 않은 변경 수(설정 → 계정에 표시). 그 변경은 rejected_uploads 에 남아 있다.
 final rejectedUploads = ValueNotifier<int>(0);

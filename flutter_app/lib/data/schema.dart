@@ -145,4 +145,14 @@ const schema = Schema([
     Column.text('thumb_path'),
     Column.integer('uploaded'),
   ]),
+  // 서버가 거부한 변경(권한·제약). 버리지 않고 남겨 둔다(문의 대응·복구용). op: put·patch·delete, data: 올리려던 값(JSON).
+  Table.localOnly('rejected_uploads', [
+    Column.text('table_name'),
+    Column.text('row_id'),
+    Column.text('op'),
+    Column.text('data'),
+    Column.text('code'),
+    Column.text('message'),
+    Column.text('created_at'),
+  ]),
 ]);

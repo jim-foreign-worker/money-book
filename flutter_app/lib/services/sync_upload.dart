@@ -33,6 +33,7 @@ abstract class UploadTarget {
   /// 행이 있으면 고치고 true. 없거나 보이지 않으면 false.
   Future<bool> update(String table, String id, Map<String, Object?> data);
   Future<void> insert(String table, Map<String, Object?> row);
+  /// 지운다. 지울 권한이 없어 행이 남으면 [UploadRejected].
   Future<void> delete(String table, String id);
 
   /// [ids] 가운데 서버에 있고 이 사용자에게 보이는 것.
@@ -41,7 +42,7 @@ abstract class UploadTarget {
   /// 여러 행을 한 번에 넣는다. 하나라도 거부되면 하나도 들어가지 않는다(한 문장).
   Future<void> insertAll(String table, List<Map<String, Object?>> rows);
 
-  /// 여러 행을 한 번에 지운다. 하나라도 거부되면 하나도 지워지지 않는다.
+  /// 여러 행을 한 번에 지운다. 하나라도 거부되면(지울 권한이 없어 남은 행 포함) [UploadRejected] 를 던진다.
   Future<void> deleteAll(String table, List<String> ids);
 }
 

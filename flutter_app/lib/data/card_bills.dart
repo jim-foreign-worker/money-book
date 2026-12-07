@@ -41,13 +41,27 @@ Decimal unpaidInStatement(Account card, CardStatement s, Iterable<Txn> txns) {
   return total;
 }
 
+/// 오늘 날짜. 켜 둔 채 날이 바뀌면 HomeShell 이 [TodayNotifier.refresh] 로 바꾼다(결제일 7일 안에 든 대금을 알아챈다).
+final todayProvider = NotifierProvider<TodayNotifier, LocalDay>(TodayNotifier.new);
+
+class TodayNotifier extends Notifier<LocalDay> {
+  @override
+  LocalDay build() => LocalDay.today();
+
+  void refresh() {
+    final today = LocalDay.today();
+    if (today != state) state = today;
+  }
+}
+
 /// 결제 계좌 잔액이 다가오는 카드 대금보다 적은 대금들(휴대폰 알림). 아직 읽는 중이면 null
 /// (빈 목록과 구별해야 읽는 동안 띄워 둔 알림을 거두지 않는다).
 final cardShortfallsProvider = Provider<List<CardBillOutlook>?>((ref) {
   final snap = ref.watch(snapshotProvider).value;
   final txns = ref.watch(allTransactionsProvider).value;
+  final today = ref.watch(todayProvider);
   if (snap == null || txns == null) return null;
-  return [for (final b in cardBillOutlooks(snap, txns, snap.balances(txns), LocalDay.today())) if (b.shortfall != null) b];
+  return [for (final b in cardBillOutlooks(snap, txns, snap.balances(txns), today)) if (b.shortfall != null) b];
 });
 
 /// 결제 계좌 잔액이 다가오는 카드 대금보다 적은 카드가 있나(자산 탭에 점을 찍는다).

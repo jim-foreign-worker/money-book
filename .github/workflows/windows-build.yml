@@ -38,19 +38,27 @@ jobs:
           cache: true
 
       - name: 서버 값 넣기
+        # 고른 환경의 비밀값만 쓴다. 운영 값이 없을 때 개발 값으로 넘어가면 이름만 운영인 앱이 개발 서버에 붙는다.
         env:
-          SUPABASE_URL: ${{ (inputs.env || 'dev') == 'prod' && secrets.PROD_SUPABASE_URL || secrets.DEV_SUPABASE_URL }}
-          SUPABASE_KEY: ${{ (inputs.env || 'dev') == 'prod' && secrets.PROD_SUPABASE_KEY || secrets.DEV_SUPABASE_KEY }}
-          POWERSYNC_URL: ${{ (inputs.env || 'dev') == 'prod' && secrets.PROD_POWERSYNC_URL || secrets.DEV_POWERSYNC_URL }}
+          PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          PROD_SUPABASE_KEY: ${{ secrets.PROD_SUPABASE_KEY }}
+          PROD_POWERSYNC_URL: ${{ secrets.PROD_POWERSYNC_URL }}
+          DEV_SUPABASE_URL: ${{ secrets.DEV_SUPABASE_URL }}
+          DEV_SUPABASE_KEY: ${{ secrets.DEV_SUPABASE_KEY }}
+          DEV_POWERSYNC_URL: ${{ secrets.DEV_POWERSYNC_URL }}
         run: |
-          if (-not $env:SUPABASE_URL -or -not $env:SUPABASE_KEY -or -not $env:POWERSYNC_URL) {
-            throw "저장소 비밀값($($env:MB_ENV.ToUpper())_SUPABASE_URL 등)이 없습니다"
+          $p = $env:MB_ENV.ToUpper()
+          $url = [Environment]::GetEnvironmentVariable("${p}_SUPABASE_URL")
+          $key = [Environment]::GetEnvironmentVariable("${p}_SUPABASE_KEY")
+          $sync = [Environment]::GetEnvironmentVariable("${p}_POWERSYNC_URL")
+          if (-not $url -or -not $key -or -not $sync) {
+            throw "저장소 비밀값(${p}_SUPABASE_URL 등)이 없습니다"
           }
           [ordered]@{
             MB_ENV = $env:MB_ENV
-            MB_SUPABASE_URL = $env:SUPABASE_URL
-            MB_SUPABASE_KEY = $env:SUPABASE_KEY
-            MB_POWERSYNC_URL = $env:POWERSYNC_URL
+            MB_SUPABASE_URL = $url
+            MB_SUPABASE_KEY = $key
+            MB_POWERSYNC_URL = $sync
           } | ConvertTo-Json | Set-Content "cloud.$env:MB_ENV.json" -Encoding utf8NoBOM
 
       - name: 빌드

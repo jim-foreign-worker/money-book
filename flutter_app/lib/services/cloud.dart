@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform, SocketException;
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show PlatformDispatcher, debugPrint, kIsWeb;
 import 'package:powersync/powersync.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -169,7 +169,11 @@ class SupabaseCloud implements CloudService {
         }
       });
 
-  String _emailLanguage = 'en';
+  // 앱이 정해 주기 전(첫 화면 등)에도 기기 언어로 보낸다. 모르는 언어면 영어.
+  String _emailLanguage = switch (PlatformDispatcher.instance.locale.languageCode) {
+    final code when const {'ko', 'en', 'vi'}.contains(code) => code,
+    _ => 'en',
+  };
 
   @override
   Future<void> setEmailLanguage(String lang) async {
@@ -393,8 +397,15 @@ class _SupabaseTarget implements UploadTarget {
   @override
   Future<void> insert(String table, Map<String, Object?> row) => _run(() => _c.from(table).insert(row));
 
+  // 지울 권한이 없으면 서버는 오류 없이 0행을 지운다. 그 행이 아직 보이면 거부로 알린다
+  // (그냥 넘어가면 다음 동기화 때 말없이 되살아난다). 이미 다른 기기가 지웠으면 보이지 않으니 그대로 끝.
+  static const _notDeleted = UploadRejected('42501', 'row was not deleted (no permission)');
+
   @override
-  Future<void> delete(String table, String id) => _run(() => _c.from(table).delete().eq('id', id));
+  Future<void> delete(String table, String id) => _run(() async {
+        final deleted = await _c.from(table).delete().eq('id', id).select('id');
+        if (deleted.isEmpty && (await _c.from(table).select('id').eq('id', id)).isNotEmpty) throw _notDeleted;
+      });
 
   @override
   Future<Set<String>> existingIds(String table, List<String> ids) => _run(() async {
@@ -407,6 +418,11 @@ class _SupabaseTarget implements UploadTarget {
   Future<void> insertAll(String table, List<Map<String, Object?>> rows) =>
       _run(() => _c.from(table).insert(rows, defaultToNull: false));
 
+  // 하나라도 남으면 거부로 알린다: 부르는 쪽이 한 행씩 다시 지워 남은 행만 거부로 기록한다.
   @override
-  Future<void> deleteAll(String table, List<String> ids) => _run(() => _c.from(table).delete().inFilter('id', ids));
+  Future<void> deleteAll(String table, List<String> ids) => _run(() async {
+        final deleted = {for (final r in await _c.from(table).delete().inFilter('id', ids).select('id')) r['id'] as String};
+        final left = [for (final id in ids) if (!deleted.contains(id)) id];
+        if (left.isNotEmpty && (await existingIds(table, left)).isNotEmpty) throw _notDeleted;
+      });
 }

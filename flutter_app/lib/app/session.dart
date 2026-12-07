@@ -14,6 +14,7 @@ import '../data/repository.dart';
 import '../l10n/tr.dart';
 import '../services/cloud.dart';
 import '../services/photo_sync.dart';
+import '../services/shortfall_notifications.dart';
 import 'app_settings.dart';
 
 /// 앱이 지금 보여 줄 단계.
@@ -285,6 +286,7 @@ class SessionController extends Notifier<SessionState> {
     await _deletePhotos();
     await d.prefs.remove(_householdKey);
     await d.prefs.remove(_skipLoginKey);
+    await ShortfallNotifications.instance.clear();
     state = const SessionState(SessionPhase.login);
   }
 

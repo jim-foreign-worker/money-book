@@ -47,7 +47,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     WidgetsBinding.instance.addObserver(this);
     unawaited(_startupTasks());
     // 밤에 미뤄 둔 잔액 부족 알림은 아침에 앱이 켜져 있으면 띄운다.
-    _alertTimer = Timer.periodic(const Duration(hours: 1), (_) => _notifyShortfalls());
+    // 날이 바뀌면 오늘을 바꿔 결제일 7일 안에 새로 든 대금도 알아챈다.
+    _alertTimer = Timer.periodic(const Duration(hours: 1), (_) => _refreshToday());
     WidgetsBinding.instance.addPostFrameCallback((_) => _notifyShortfalls());
   }
 
@@ -62,8 +63,16 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(_startupTasks());
-      _notifyShortfalls();
+      _refreshToday();
     }
+  }
+
+  /// 오늘이 바뀌었으면 잔액 부족 목록이 다시 계산되고(listen 이 알림을 맞춘다), 아니면 미뤄 둔 알림만 다시 본다.
+  void _refreshToday() {
+    if (!mounted) return;
+    final before = ref.read(todayProvider);
+    ref.read(todayProvider.notifier).refresh();
+    if (ref.read(todayProvider) == before) _notifyShortfalls();
   }
 
   /// 결제 계좌 잔액 부족을 휴대폰 알림으로(카드·결제일마다 한 번, 9~21시). 채우면 알림을 거둔다.
@@ -71,11 +80,12 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     if (!mounted || !ShortfallNotifications.supported) return;
     final current = bills ?? ref.read(cardShortfallsProvider);
     if (current == null) return;
+    final householdId = ref.read(repositoryProvider).householdId;
     final context = this.context;
     final alerts = [
       for (final b in current)
         ShortfallAlert(
-          key: '${b.card.id}:${b.statement.payDate.dayNumber}',
+          key: shortfallAlertKey(householdId, b.card.id, b.statement.payDate.dayNumber),
           title: tr(context, '%@ 결제 계좌 잔액 부족', [b.card.name]),
           body: tr(context, '%@ %@ 결제 예정 · %@ 잔액이 %@ 모자랍니다', [
             dayTitle(context, b.statement.payDate),
@@ -85,7 +95,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
           ]),
         ),
     ];
-    unawaited(ShortfallNotifications.instance.sync(alerts, channelName: tr(context, '카드 대금 잔액 부족')));
+    unawaited(ShortfallNotifications.instance.sync(householdId, alerts, channelName: tr(context, '카드 대금 잔액 부족')));
   }
 
   Future<void> _startupTasks() async {

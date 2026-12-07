@@ -55,7 +55,7 @@ money-book/
   supabase/
     migrations/          ← 테이블·RLS·함수 (SQL)
     functions/           ← Edge Functions (RevenueCat 웹훅, 환율 수집)
-  powersync/sync-rules.yaml
+  powersync/sync-config.yaml  ← PowerSync 동기화 설정(Sync Streams)
   docs/CROSS_PLATFORM.md ← 이 문서
 ```
 

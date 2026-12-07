@@ -1,0 +1,41 @@
+# PowerSync 동기화 설정(Sync Streams): 기기는 볼 수 있는 행만 받는다(서버 RLS 와 같은 뜻).
+# PowerSync 대시보드 → Sync Streams 편집 창에 이 파일 내용을 통째로 붙여 넣고 Validate → Deploy 한다.
+# 공동/개인 구분은 서버 트리거가 채우는 sync_* 열과 private_viewers 표를 쓴다
+# (supabase/migrations/20261208000001_sync_columns.sql).
+# 서버 표에 열을 더하면: 마이그레이션 반영 → 여기 다시 배포 → 앱 배포 순서로 한다.
+config:
+  edition: 3
+
+streams:
+  # 내가 속한 가계부의 공통 데이터 + 공동 계좌
+  household:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM households WHERE id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT household_id || ':' || user_id AS id, household_id, user_id, role FROM household_members WHERE household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM account_groups WHERE household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM categories WHERE household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM budgets WHERE household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM import_batches WHERE household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM exchange_rates WHERE household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM accounts WHERE visibility = 'shared' AND household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM transactions WHERE sync_shared = true AND household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM recurring_rules WHERE sync_shared = true AND household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+      - SELECT * FROM attachments WHERE sync_shared = true AND household_id IN (SELECT household_id FROM household_members WHERE user_id = auth.user_id())
+
+  # 개인 계좌: 본인, 그리고 주인이 자녀면 그 가계부의 부모(owner·admin).
+  # (가계부, 주인) 짝을 함께 맞춰야 하므로 조인한다. 가계부·주인을 따로 IN 으로 거르면 다른 가계부의 자녀 행까지 섞인다.
+  private:
+    auto_subscribe: true
+    queries:
+      - SELECT accounts.* FROM accounts JOIN private_viewers ON private_viewers.household_id = accounts.household_id AND private_viewers.owner_id = accounts.owner_id WHERE private_viewers.viewer_id = auth.user_id() AND accounts.visibility = 'private'
+      - SELECT transactions.* FROM transactions JOIN private_viewers ON private_viewers.household_id = transactions.household_id AND private_viewers.owner_id = transactions.sync_owner WHERE private_viewers.viewer_id = auth.user_id()
+      - SELECT transactions.* FROM transactions JOIN private_viewers ON private_viewers.household_id = transactions.household_id AND private_viewers.owner_id = transactions.sync_counter_owner WHERE private_viewers.viewer_id = auth.user_id()
+      - SELECT recurring_rules.* FROM recurring_rules JOIN private_viewers ON private_viewers.household_id = recurring_rules.household_id AND private_viewers.owner_id = recurring_rules.sync_owner WHERE private_viewers.viewer_id = auth.user_id()
+      - SELECT attachments.* FROM attachments JOIN private_viewers ON private_viewers.household_id = attachments.household_id AND private_viewers.owner_id = attachments.sync_owner WHERE private_viewers.viewer_id = auth.user_id()
+      - SELECT attachments.* FROM attachments JOIN private_viewers ON private_viewers.household_id = attachments.household_id AND private_viewers.owner_id = attachments.sync_counter_owner WHERE private_viewers.viewer_id = auth.user_id()
+
+  # 서버가 모은 공통 환율(모두 읽기)
+  global_rates:
+    auto_subscribe: true
+    query: SELECT * FROM exchange_rates WHERE household_id IS NULL

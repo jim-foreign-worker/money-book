@@ -37,19 +37,29 @@
 
 ## 2. PowerSync
 
-1. https://www.powersync.com 에서 계정을 만들고 인스턴스를 만듭니다. 지역은 Supabase와 가까운 곳으로 고릅니다.
-2. Supabase **SQL Editor**에서 PowerSync 전용 DB 사용자를 만듭니다. 비밀번호는 직접 정하고 비밀번호 관리자에 보관합니다.
+1. https://www.powersync.com 에서 계정을 만들고 프로젝트를 만듭니다. 인스턴스는 **Production 하나만, 지역은 일본(JP)** 으로 합니다(개인정보처리방침에 처리 국가를 일본으로 적었다. 바꾸면 방침 3개 언어를 먼저 고친다). Supabase 프로젝트가 하나라 Development 인스턴스는 두지 않습니다.
+2. Supabase **SQL Editor**에서 PowerSync 전용 DB 사용자를 만듭니다. 비밀번호는 직접 정하고(영문·숫자 24자 이상) 비밀번호 관리자에 보관합니다. 실행한 뒤 자동 저장된 쿼리는 지웁니다(비밀번호가 남는다).
    ```sql
    create role powersync_role with replication bypassrls login password '여기에_비밀번호';
-   grant select on all tables in schema public to powersync_role;
-   alter default privileges in schema public grant select on tables to powersync_role;
+   grant usage on schema public to powersync_role;
+   grant select on
+     public.households, public.household_members, public.profiles, public.private_viewers,
+     public.account_groups, public.accounts, public.categories, public.import_batches,
+     public.recurring_rules, public.transactions, public.attachments, public.budgets, public.exchange_rates
+   to powersync_role;
    ```
-   publication(`powersync`)은 마이그레이션에서 이미 만들었습니다.
-3. PowerSync 인스턴스의 **Database connection**에 Supabase 접속 정보를 넣습니다.
-   - 사용자는 `powersync_role`입니다.
-   - Supabase **Connect → Direct connection**의 호스트를 씁니다.
-4. **Client Auth**에서 **Use Supabase Auth**를 켭니다. 새 JWT 서명 키를 쓰면 JWKS URI가 자동으로 잡힙니다.
-5. **Sync Rules**에 `supabase/powersync/sync-rules.yaml` 내용을 붙여 넣고 **Deploy**합니다.
+   - 동기화하는 13개 표만 읽게 합니다(쿠폰·지급 내역·관리자 명단 등은 못 읽고, 쓰기 권한은 없음). 동기화할 표를 더하면 여기와 publication 에 함께 더합니다.
+   - publication(`powersync`)은 마이그레이션에서 이미 만들었습니다.
+3. PowerSync **Database Connection → Connect Postgres Manually**(가이드 설정 "Set Up with Supabase"는 Supabase 계정 권한을 넘기므로 쓰지 않는다).
+   - Host: Supabase **Connect → Direct connection**의 `db.<프로젝트>.supabase.co`, Port `5432`, Database `postgres`
+   - Username `powersync_role`, SSL Mode `verify-full`(인증서는 비워 두어도 연결됨)
+4. **Client Auth**: **Use Supabase Auth** 체크, Legacy JWT Secret 은 비움.
+   - JWKS URI: `https://<프로젝트>.supabase.co/auth/v1/.well-known/jwks.json` (프로젝트가 ES256 비대칭 키를 쓴다)
+   - JWT Audience: `authenticated`
+   - **Save and Deploy**
+5. **Sync Streams**에 `supabase/powersync/sync-config.yaml` 내용을 통째로 붙여 넣고 **Validate → Deploy** 합니다.
+   - 새 형식(Sync Streams, `edition: 3`)이라 앱의 PowerSync SDK 1.17 이상이 필요합니다(지금 2.6.x). 시간 값이 ISO 형식으로 내려와 앱이 쓰는 값과 같다.
+   - 서버 표에 열을 더하면 **마이그레이션 → 이 설정 다시 배포 → 앱 배포** 순서로 합니다. 거꾸로 하면 앱이 올리는 변경이 서버에서 거부돼 대기열이 막힐 수 있습니다.
 6. 인스턴스 URL(`https://xxxx.powersync.journeyapps.com`)을 적어 둡니다.
 
 ## 3. 앱에 넣기

@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -7,7 +9,7 @@ plugins {
 // 빌드할 때 넣은 MB_ENV(cloud.dev.json)가 dev 면 개발용 앱: 운영 앱과 한 기기에 나란히 깔리게 앱 id·이름을 바꾼다.
 val mbEnv: String = (project.findProperty("dart-defines") as String?)
     ?.split(",")
-    ?.map { String(java.util.Base64.getDecoder().decode(it)) }
+    ?.map { String(Base64.getDecoder().decode(it)) }
     ?.firstOrNull { it.startsWith("MB_ENV=") }
     ?.substringAfter("=") ?: "prod"
 

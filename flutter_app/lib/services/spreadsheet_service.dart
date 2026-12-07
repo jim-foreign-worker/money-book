@@ -246,6 +246,9 @@ class SpreadsheetService {
         counterCurrency: counter?.currency,
         memo: t.memo,
         tags: t.tags,
+        quotedRate: t.quotedRate,
+        quotedRateUnit: t.quotedRateUnit,
+        isTransferFee: t.feeFor != null,
       ));
     }
     return switch (format) {

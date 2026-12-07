@@ -347,12 +347,13 @@ void main() {
                 id: 'tx-2', day: day('2024-01-02'), kind: TransactionKind.transfer, amount: d('500000'),
                 currency: krw, accountId: krwAccount.id, counterAccountId: usdAccount.id, incomingAmount: d('380')),
             accountName: krwAccount.name, counterAccountName: usdAccount.name, counterCurrency: usd,
+            quotedRate: d('1315.5'), quotedRateUnit: usd,
           ),
           ExportRow(
             record: TransactionRecord(
                 id: 'tx-3', day: day('2023-12-01'), kind: TransactionKind.expense, amount: d('1'),
                 currency: usd, accountId: usdAccount.id),
-            accountName: usdAccount.name,
+            accountName: usdAccount.name, isTransferFee: true,
           ),
         ];
 
@@ -366,6 +367,12 @@ void main() {
       expect(table[3][14], SheetCell.number(d('1312.345')));
       expect(table[3][15], const SheetCell.text('2024-01-02'));
       expect(table[3][9], const SheetCell.text("'=cmd"));
+      // 환전 기록: 이체의 고시 환율과 단위, 수수료 행 표시
+      expect(table[2][16], SheetCell.number(d('1315.5')));
+      expect(table[2][17], const SheetCell.text('USD'));
+      expect(table[1][18], const SheetCell.text('예'));
+      expect(table[3][16], SheetCell.empty);
+      expect(table[3][18], SheetCell.empty);
     });
 
     test('exportedFileImportsBack', () {

@@ -19,6 +19,9 @@ class ExportRow {
     this.counterCurrency,
     this.memo = '',
     this.tags = const [],
+    this.quotedRate,
+    this.quotedRateUnit,
+    this.isTransferFee = false,
   });
 
   final TransactionRecord record;
@@ -27,14 +30,24 @@ class ExportRow {
   final CurrencyCode? counterCurrency;
   final String memo;
   final List<String> tags;
+
+  /// 환전 이체의 은행 고시 환율(기록용): 1 [quotedRateUnit] = [quotedRate] (상대 통화).
+  final Decimal? quotedRate;
+  final CurrencyCode? quotedRateUnit;
+
+  /// 이체에 딸린 수수료 지출인가.
+  final bool isTransferFee;
 }
 
 /// 엑셀 다운로드(F14). 앞 12열은 업로드 템플릿과 같아서 내려받은 파일을 그대로 다시 올릴 수 있다.
-/// 뒤에 환산 열(기준 통화, 환산 금액, 적용 환율, 환율 기준일)을 붙인다.
+/// 뒤에 환산 열(기준 통화, 환산 금액, 적용 환율, 환율 기준일)과 환전 기록 열(고시 환율, 고시 환율 단위, 이체 수수료)을 붙인다.
+/// 뒤의 열은 다시 올릴 때 읽지 않는다(수수료 행은 보통 지출로 들어온다).
 abstract final class ExportBuilder {
   static const conversionHeaders = ['기준 통화', '환산 금액', '적용 환율', '환율 기준일'];
+  static const exchangeHeaders = ['고시 환율', '고시 환율 단위', '이체 수수료'];
 
-  static List<String> get header => [...ImportField.templateFields.map((f) => f.title), ...conversionHeaders];
+  static List<String> get header =>
+      [...ImportField.templateFields.map((f) => f.title), ...conversionHeaders, ...exchangeHeaders];
 
   static List<List<SheetCell>> table({
     required List<ExportRow> rows,
@@ -69,6 +82,9 @@ abstract final class ExportBuilder {
         converted != null ? SheetCell.number(converted.converted.roundedForDisplay) : const SheetCell.text('환율 없음'),
         converted != null ? SheetCell.number(converted.applied.rate.round(scale: 8)) : SheetCell.empty,
         publishedDay != null ? SheetCell.text(publishedDay.iso) : SheetCell.empty,
+        row.quotedRate != null ? SheetCell.number(row.quotedRate!) : SheetCell.empty,
+        row.quotedRate != null && row.quotedRateUnit != null ? SheetCell.text(row.quotedRateUnit!.code) : SheetCell.empty,
+        row.isTransferFee ? const SheetCell.text('예') : SheetCell.empty,
       ]);
     }
     return table;

@@ -55,6 +55,10 @@
   "en": "Remove %@?",
   "vi": "Mời %@ ra khỏi sổ?"
  },
+ "%@ 님을 어른 구성원으로 바꿀까요?": {
+  "en": "Change %@ to an adult member?",
+  "vi": "Chuyển %@ thành thành viên người lớn?"
+ },
  "%@ 분류 추가": {
   "en": "Add %@ Category",
   "vi": "Thêm danh mục %@"
@@ -1087,6 +1091,10 @@
   "en": "Uncategorized",
   "vi": "Chưa phân loại"
  },
+ "바꾸기": {
+  "en": "Change",
+  "vi": "Đổi"
+ },
  "받은 문자": {
   "en": "Received messages",
   "vi": "Tin nhắn đã nhận"
@@ -1451,6 +1459,10 @@
   "en": "Restart the app to apply.",
   "vi": "Khởi động lại ứng dụng để áp dụng."
  },
+ "어른 구성원으로 바꾸기": {
+  "en": "Change to adult member",
+  "vi": "Chuyển thành thành viên người lớn"
+ },
  "언어 / Language": {
   "en": "Language",
   "vi": "Ngôn ngữ / Language"
@@ -1811,6 +1823,10 @@
   "en": "Show %lld older",
   "vi": "Xem %lld mục cũ hơn"
  },
+ "이제 %@ 님의 개인 계좌와 기록은 본인만 봅니다. 공동 계좌는 계속 함께 씁니다. 다시 자녀로 되돌릴 수는 없습니다.": {
+  "en": "From now on only %@ can see their private accounts and records. Shared accounts stay shared. This can't be changed back to child.",
+  "vi": "Từ giờ chỉ %@ xem được tài khoản và ghi chép cá nhân của mình. Tài khoản chung vẫn dùng chung. Không thể chuyển lại thành con."
+ },
  "이체": {
   "en": "Transfer",
   "vi": "Chuyển khoản"
@@ -1890,6 +1906,10 @@
  "자녀가 머니북 로그인 화면에서 '만 14세 미만인가요?'를 누르고 이 코드를 넣습니다. 7일 동안, 한 번 쓸 수 있습니다.": {
   "en": "On the MoneyBook sign-in screen, your child taps 'Under 14?' and enters this code. It works once, for 7 days.",
   "vi": "Trên màn hình đăng nhập MoneyBook, con bấm 'Dưới 14 tuổi?' và nhập mã này. Dùng được một lần, trong 7 ngày."
+ },
+ "자녀가 자라 더 볼 필요가 없으면 자녀 옆 버튼으로 어른 구성원으로 바꾸세요. 그때부터 개인 계좌는 본인만 봅니다.": {
+  "en": "When a child no longer needs oversight, use the button next to them to make them an adult member. From then on only they can see their private accounts.",
+  "vi": "Khi con không còn cần theo dõi, dùng nút bên cạnh để chuyển thành thành viên người lớn. Từ đó chỉ người đó xem được tài khoản cá nhân của mình."
  },
  "자녀는 이 코드로 가입해 이 가계부에 들어옵니다. 부모(주인·관리자)는 자녀의 개인 계좌와 기록을 볼 수 있지만 고칠 수는 없고, 자녀 화면에는 부모님이 볼 수 있다고 항상 표시됩니다.": {
   "en": "Your child signs up with this code and joins this book. Parents (owner and admins) can see the child's private accounts and records but can't edit them, and the child's screen always says that parents can see it.",

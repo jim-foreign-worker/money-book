@@ -153,6 +153,20 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
     });
   }
 
+  /// 자녀를 어른 구성원으로: 그 사람의 개인 계좌·기록을 부모도 더 이상 보지 않는다.
+  Future<void> _promote(FamilyMember m) async {
+    final ok = await confirmDialog(context,
+        title: tr(context, '%@ 님을 어른 구성원으로 바꿀까요?', [m.name]),
+        message: tr(context, '이제 %@ 님의 개인 계좌와 기록은 본인만 봅니다. 공동 계좌는 계속 함께 씁니다. 다시 자녀로 되돌릴 수는 없습니다.', [m.name]),
+        confirm: tr(context, '바꾸기'));
+    if (!ok) return;
+    final householdId = ref.read(repositoryProvider).householdId;
+    await _run(() async {
+      await _cloud.promoteChild(householdId, m.userId);
+      if (mounted) setState(() => _loadMembers(householdId, force: true));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
@@ -211,6 +225,8 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
           if (role == 'child') SectionFooter(tr(context, '부모님(주인·관리자)이 내 개인 계좌와 기록을 볼 수 있어요. 고칠 수는 없어요.')),
           if (role == 'owner' || role == 'admin')
             SectionFooter(tr(context, '공동 계좌는 모두가 보고, 개인 계좌는 만든 사람만 봅니다. 자녀의 개인 계좌는 주인·관리자도 볼 수 있습니다.')),
+          if (role == 'owner')
+            SectionFooter(tr(context, '자녀가 자라 더 볼 필요가 없으면 자녀 옆 버튼으로 어른 구성원으로 바꾸세요. 그때부터 개인 계좌는 본인만 봅니다.')),
 
           if (canInvite) ...[
             SectionHeader(tr(context, '초대')),
@@ -260,10 +276,21 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
     final self = m.userId == me;
     final canRemove = self || myRole == 'owner' || (myRole == 'admin' && (m.role == 'member' || m.role == 'child'));
     if (!canRemove) return null;
-    return IconButton(
+    final remove = IconButton(
       tooltip: tr(context, self ? '나가기' : '내보내기'),
       icon: Icon(self ? Icons.logout : Icons.person_remove_outlined),
       onPressed: _busy ? null : () => _remove(m, self: self),
     );
+    // 자녀를 어른으로 바꾸는 것은 주인만(서버 규칙과 같다).
+    if (m.role != 'child' || myRole != 'owner') return remove;
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      IconButton(
+        key: ValueKey('family.promote.${m.userId}'),
+        tooltip: tr(context, '어른 구성원으로 바꾸기'),
+        icon: const Icon(Icons.how_to_reg_outlined),
+        onPressed: _busy ? null : () => _promote(m),
+      ),
+      remove,
+    ]);
   }
 }

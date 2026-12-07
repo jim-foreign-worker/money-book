@@ -91,9 +91,17 @@ class FakeCloud implements CloudService {
 
   @override
   Future<List<FamilyMember>> members(String householdId) async =>
-      [FamilyMember(userId: _user?.id ?? 'u1', role: 'owner', name: '나')];
+      [FamilyMember(userId: _user?.id ?? 'u1', role: 'owner', name: '나'), ...others];
+
+  /// 나 말고 다른 구성원(테스트가 넣는다).
+  List<FamilyMember> others = [];
   @override
   Future<void> removeMember(String householdId, String userId) async => _call('remove:$userId');
+  @override
+  Future<void> promoteChild(String householdId, String userId) async {
+    _call('promote:$userId');
+    others = [for (final m in others) m.userId == userId ? FamilyMember(userId: m.userId, role: 'member', name: m.name) : m];
+  }
   @override
   Future<String> displayName() async => '나';
   @override

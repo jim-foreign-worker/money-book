@@ -144,6 +144,37 @@ void main() {
     expect(find.text('CODE123'), findsOneWidget);
   });
 
+  testWidgets('주인은 자녀를 어른 구성원으로 바꿀 수 있다(확인 후)', (tester) async {
+    final cloud = FakeCloud()..others = [const FamilyMember(userId: 'kid', role: 'child', name: '민지')];
+    await _pump(tester, cloud, const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'owner');
+    final promote = find.byKey(const ValueKey('family.promote.kid'));
+    expect(promote, findsOneWidget);
+
+    // 취소하면 아무것도 하지 않는다.
+    await tester.tap(promote);
+    await tester.pumpAndSettle();
+    expect(find.text('민지 님을 어른 구성원으로 바꿀까요?'), findsOneWidget);
+    await tester.tap(find.text('취소'));
+    await tester.pumpAndSettle();
+    expect(cloud.calls, isEmpty);
+
+    await tester.tap(promote);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('바꾸기'));
+    await tester.pumpAndSettle();
+    expect(cloud.calls, ['promote:kid']);
+    expect(find.byKey(const ValueKey('family.promote.kid')), findsNothing, reason: '이제 자녀가 아니다');
+    expect(find.text('구성원'), findsWidgets);
+  });
+
+  testWidgets('관리자나 일반 구성원에게는 어른으로 바꾸기 버튼이 없다', (tester) async {
+    for (final role in ['admin', 'member']) {
+      final cloud = FakeCloud()..others = [const FamilyMember(userId: 'kid', role: 'child', name: '민지')];
+      await _pump(tester, cloud, const FamilyPage(), user: const CloudUser(id: 'u1'), role: role);
+      expect(find.byKey(const ValueKey('family.promote.kid')), findsNothing, reason: role);
+    }
+  });
+
   testWidgets('구성원(member)에게는 초대 메뉴가 없다', (tester) async {
     await _pump(tester, FakeCloud(), const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'member');
     expect(find.byKey(const ValueKey('family.inviteChild')), findsNothing);

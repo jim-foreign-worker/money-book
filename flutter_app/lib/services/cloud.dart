@@ -68,6 +68,9 @@ abstract class CloudService {
   Future<String> acceptInvite(String code);
   Future<List<FamilyMember>> members(String householdId);
   Future<void> removeMember(String householdId, String userId);
+
+  /// 자녀를 어른 구성원으로 바꾼다(주인만). 그 뒤로 부모는 그 사람의 개인 계좌를 보지 못한다. 되돌릴 수 없다.
+  Future<void> promoteChild(String householdId, String userId);
   Future<String> displayName();
   Future<void> setDisplayName(String name);
 
@@ -227,6 +230,19 @@ class SupabaseCloud implements CloudService {
   @override
   Future<void> removeMember(String householdId, String userId) => _guard(
       () => _c.from('household_members').delete().eq('household_id', householdId).eq('user_id', userId));
+
+  @override
+  Future<void> promoteChild(String householdId, String userId) => _guard(() async {
+        // 권한이 없으면 서버는 오류 없이 0행을 바꾼다: 바뀐 행이 없으면 실패로 본다.
+        final rows = await _c
+            .from('household_members')
+            .update({'role': 'member'})
+            .eq('household_id', householdId)
+            .eq('user_id', userId)
+            .eq('role', 'child')
+            .select('user_id');
+        if (rows.isEmpty) throw const CloudException('서버에서 처리하지 못했습니다');
+      });
 
   @override
   Future<String> displayName() => _guard(() async {

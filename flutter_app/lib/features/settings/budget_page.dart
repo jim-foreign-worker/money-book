@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/currency_code.dart';
-import '../../core/decimal_text.dart';
 import '../../core/ledger/budget_check.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
@@ -14,6 +13,7 @@ import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 import 'settings_common.dart';
 
 /// 그달 지출(기준 통화)을 대분류별로 모은 값.
@@ -130,9 +130,9 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
   }
 
   Future<void> _edit(Category c, Budget? every, Budget? override, CurrencyCode base) async {
-    final everyCtl = TextEditingController(text: every == null ? '' : DecimalText.encode(every.amount));
-    final monthCtl = TextEditingController(text: override == null ? '' : DecimalText.encode(override.amount));
-    Decimal? parse(String text) => DecimalText.parseAmount(text)?.abs();
+    final everyCtl = TextEditingController(text: every == null ? '' : AmountSeparators.of(context).format(every.amount));
+    final monthCtl = TextEditingController(text: override == null ? '' : AmountSeparators.of(context).format(override.amount));
+    Decimal? parse(String text) => AmountSeparators.of(context).parse(text)?.abs();
     final saved = await showDialog<bool>(
       context: context,
       builder: (dc) => AlertDialog(
@@ -142,12 +142,14 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
             controller: everyCtl,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
             decoration: InputDecoration(labelText: tr(dc, '매월'), hintText: tr(dc, '없음'), suffixText: base.code),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: monthCtl,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
             decoration: InputDecoration(
               labelText: tr(dc, '%@만', [monthTitle(dc, _month)]),
               hintText: tr(dc, '매월 예산 사용'),

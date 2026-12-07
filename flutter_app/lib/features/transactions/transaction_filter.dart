@@ -7,6 +7,7 @@ import '../../data/ledger_snapshot.dart';
 import '../../data/models.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 
 /// 거래 필터. 비어 있는 조건은 '전부'. Swift TransactionFilter 대응.
 class TransactionFilter {
@@ -97,8 +98,14 @@ class TransactionFilterPage extends ConsumerStatefulWidget {
 
 class _TransactionFilterPageState extends ConsumerState<TransactionFilterPage> {
   late TransactionFilter filter = widget.initial;
-  late final minController = TextEditingController(text: widget.initial.minAmountText);
-  late final maxController = TextEditingController(text: widget.initial.maxAmountText);
+  late final minController = TextEditingController(text: _shown(widget.initial.minAmountText));
+  late final maxController = TextEditingController(text: _shown(widget.initial.maxAmountText));
+
+  /// 필터에는 기계용 글자(1234.5)로 두고, 칸에는 앱 언어의 기호로 보여 준다.
+  String _shown(String canonical) {
+    final v = DecimalText.parseAmount(canonical);
+    return v == null ? '' : AmountSeparators.of(context).format(v);
+  }
 
   @override
   void dispose() {
@@ -149,8 +156,9 @@ class _TransactionFilterPageState extends ConsumerState<TransactionFilterPage> {
                     child: TextField(
                       controller: minController,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                       decoration: InputDecoration(labelText: tr(context, '최소')),
-                      onChanged: (v) => setState(() => filter = filter.copyWith(minAmountText: v)),
+                      onChanged: (v) => setState(() => filter = filter.copyWith(minAmountText: AmountSeparators.of(context).normalize(v))),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -158,8 +166,9 @@ class _TransactionFilterPageState extends ConsumerState<TransactionFilterPage> {
                     child: TextField(
                       controller: maxController,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                       decoration: InputDecoration(labelText: tr(context, '최대')),
-                      onChanged: (v) => setState(() => filter = filter.copyWith(maxAmountText: v)),
+                      onChanged: (v) => setState(() => filter = filter.copyWith(maxAmountText: AmountSeparators.of(context).normalize(v))),
                     ),
                   ),
                 ]),

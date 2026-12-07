@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/currency_code.dart';
-import '../../core/decimal_text.dart';
 import '../../core/ledger/statistics.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
@@ -13,6 +12,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 import 'balance_adjust.dart';
 import 'card_prepay.dart';
 
@@ -496,12 +496,24 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
 
   Account? get account => widget.account;
 
+  bool _openingShown = false;
+
+  /// 시작 잔액은 앱 언어의 천 단위 기호로 보여 준다(언어는 initState 에서 읽을 수 없다).
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_openingShown) return;
+    _openingShown = true;
+    final a = account;
+    if (a != null) _opening.text = AmountSeparators.of(context).format(a.openingBalance);
+  }
+
   @override
   void initState() {
     super.initState();
     final a = account;
     _name = TextEditingController(text: a?.name ?? '');
-    _opening = TextEditingController(text: a == null ? '0' : DecimalText.encode(a.openingBalance));
+    _opening = TextEditingController(text: '0');
     _openingSeen = a?.openingBalance;
     _currency = a?.currency ?? widget.defaultCurrency;
     _kind = a?.kind ?? AccountKind.bank;
@@ -518,7 +530,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     super.dispose();
   }
 
-  bool get _valid => _name.text.trim().isNotEmpty && DecimalText.parseAmount(_opening.text) != null;
+  bool get _valid => _name.text.trim().isNotEmpty && AmountSeparators.of(context).parse(_opening.text) != null;
 
   @override
   Widget build(BuildContext context) {
@@ -605,6 +617,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             key: const Key('accountEditor.opening'),
             controller: _opening,
             keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+            inputFormatters: [AmountInputFormatter(AmountSeparators.of(context), allowNegative: true)],
             decoration: InputDecoration(labelText: tr(context, '시작 잔액'), suffixText: _currency.code),
             onChanged: (_) => setState(() {}),
           ),
@@ -694,11 +707,11 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
   void _followOpening(Decimal latest) {
     final seen = _openingSeen;
     if (seen == null || latest == seen) return;
-    final untouched = DecimalText.parseAmount(_opening.text) == seen;
+    final untouched = AmountSeparators.of(context).parse(_opening.text) == seen;
     _openingSeen = latest;
     if (untouched) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => _opening.text = DecimalText.encode(latest));
+        if (mounted) setState(() => _opening.text = AmountSeparators.of(context).format(latest));
       });
     }
   }
@@ -736,7 +749,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
   }
 
   Future<void> _save() async {
-    final opening = DecimalText.parseAmount(_opening.text);
+    final opening = AmountSeparators.of(context).parse(_opening.text);
     if (opening == null) return;
     setState(() => _saving = true);
     try {

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/decimal_text.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
 import '../../core/records.dart';
@@ -12,6 +11,7 @@ import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 
 /// 휴대폰은 전체 화면, 넓은 화면(≥ 720)은 대화상자로 연다.
 Future<T?> showFormPage<T>(BuildContext context, Widget Function(BuildContext) builder) {
@@ -56,7 +56,7 @@ class _BalanceAdjustPageState extends ConsumerState<BalanceAdjustPage> {
   Account get account => widget.account;
 
   Decimal? get _difference {
-    final target = DecimalText.parseAmount(_target.text);
+    final target = AmountSeparators.of(context).parse(_target.text);
     return target == null ? null : target - widget.currentBalance;
   }
 
@@ -113,6 +113,7 @@ class _BalanceAdjustPageState extends ConsumerState<BalanceAdjustPage> {
               controller: _target,
               autofocus: true,
               keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+              inputFormatters: [AmountInputFormatter(AmountSeparators.of(context), allowNegative: true)],
               decoration: InputDecoration(labelText: tr(context, '실제 잔액'), suffixText: account.currency.code),
               onChanged: (_) => setState(() {}),
             ),

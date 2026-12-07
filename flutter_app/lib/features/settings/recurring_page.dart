@@ -2,7 +2,6 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/decimal_text.dart';
 import '../../core/ledger/monthly_schedule.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
@@ -13,6 +12,7 @@ import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 import 'settings_common.dart';
 
 extension on RecurringRule {
@@ -132,6 +132,18 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
   bool _defaultAccountChosen = false;
   bool _saving = false;
 
+  /// 처음 보여 줄 금액. 앱 언어의 천 단위 기호로 채운다(언어는 initState 에서 읽을 수 없다).
+  Decimal? _initialAmount;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final v = _initialAmount;
+    if (v == null) return;
+    _initialAmount = null;
+    _amount.text = AmountSeparators.of(context).format(v);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -139,7 +151,7 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
     if (rule != null) {
       _kind = rule.kind;
       _content.text = rule.content;
-      _amount.text = DecimalText.encode(rule.amount);
+      _initialAmount = rule.amount;
       _dayOfMonth = rule.dayOfMonth;
       _start = LocalDay.fromDayNumber(rule.startDayNumber);
       _hasEnd = rule.endDayNumber != null;
@@ -152,7 +164,7 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
     } else if (template != null) {
       _kind = template.kind == TransactionKind.income ? TransactionKind.income : TransactionKind.expense;
       _content.text = template.content;
-      _amount.text = DecimalText.encode(template.amount);
+      _initialAmount = template.amount;
       _dayOfMonth = template.day.day;
       _start = template.day;
       _accountId = template.accountId;
@@ -170,7 +182,7 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
     super.dispose();
   }
 
-  Decimal? get _amountValue => DecimalText.parseAmount(_amount.text)?.abs();
+  Decimal? get _amountValue => AmountSeparators.of(context).parse(_amount.text)?.abs();
   bool get _isValid => (_amountValue ?? Decimal.zero) > Decimal.zero && _accountId != null;
 
   /// 시작 달의 기록일이 이미 지났는지(지났으면 이번 달 것을 바로 기록할지 묻는다).
@@ -218,6 +230,7 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
             TextField(
               controller: _amount,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
               decoration: InputDecoration(labelText: tr(context, '금액'), suffixText: currency?.code),
             ),
             const SizedBox(height: 12),

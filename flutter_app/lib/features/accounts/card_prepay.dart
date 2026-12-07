@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/decimal_text.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
 import '../../core/records.dart';
@@ -13,6 +12,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 import 'balance_adjust.dart' show showFormPage;
 
 /// 선결제를 쓸 수 있는 계좌(신용카드).
@@ -119,7 +119,7 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
   void _followTotal(List<Txn> charges) {
     if (_amountTouched) return;
     final total = _total(charges);
-    _amount.text = total > Decimal.zero ? DecimalText.encode(total) : '';
+    _amount.text = total > Decimal.zero ? AmountSeparators.of(context).format(total) : '';
   }
 
   @override
@@ -128,8 +128,8 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
     final choices = paymentAccountChoices(accounts, card.id, ref.watch(repositoryProvider).userId);
     final payment = choices.where((a) => a.id == _paymentId).firstOrNull;
     final otherCurrency = payment != null && payment.currency != card.currency;
-    final amount = DecimalText.parseAmount(_amount.text);
-    final paid = DecimalText.parseAmount(_paid.text);
+    final amount = AmountSeparators.of(context).parse(_amount.text);
+    final paid = AmountSeparators.of(context).parse(_paid.text);
     final ready = payment != null &&
         amount != null &&
         amount > Decimal.zero &&
@@ -217,6 +217,7 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
                   key: const Key('cardPrepay.amount'),
                   controller: _amount,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                   decoration: InputDecoration(labelText: tr(context, '카드에 갚는 금액'), suffixText: card.currency.code),
                   onChanged: (_) => setState(() => _amountTouched = _amount.text.isNotEmpty),
                 ),
@@ -228,6 +229,7 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
                     key: const Key('cardPrepay.paid'),
                     controller: _paid,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                     decoration: InputDecoration(labelText: tr(context, '결제 계좌에서 빠진 금액'), suffixText: payment.currency.code),
                     onChanged: (_) => setState(() {}),
                   ),

@@ -38,7 +38,7 @@ void main() {
 
     await tester.enterText(find.byKey(const Key('editor.rate')), '1385');
     await tester.pump();
-    expect(text(tester, 'editor.incoming'), '138500');
+    expect(text(tester, 'editor.incoming'), '138,500');
 
     // 통장에 실제로 들어온 금액으로 고치면, 고시 환율과의 차이가 환전 비용으로 보인다.
     await tester.enterText(find.byKey(const Key('editor.incoming')), '137000');
@@ -68,7 +68,7 @@ void main() {
     expect(find.text('1 USD = '), findsOneWidget);
     await tester.enterText(find.byKey(const Key('editor.rate')), '1385');
     await tester.pump();
-    expect(text(tester, 'editor.incoming'), '1000');
+    expect(text(tester, 'editor.incoming'), '1,000');
 
     // 방향을 바꾸면 숫자도 뒤집는다.
     await tester.tap(find.byKey(const Key('editor.rateFlip')));
@@ -81,7 +81,7 @@ void main() {
     final (repo, _, krw, item) = await setUp(fromUsd: true, amount: '100', incoming: '137000');
     await repo.setTransferFee(item.id, amount: Decimal.parse('3000'), accountId: krw, day: day, content: '환전 수수료');
     await pumpPage(tester, repo, TransactionEditorPage(item: item), size: const Size(500, 1400));
-    expect(text(tester, 'editor.fee'), '3000');
+    expect(text(tester, 'editor.fee'), '3,000');
     final from = tester.widget<SegmentedButton<bool>>(find.byKey(const Key('editor.feeFrom')));
     expect(from.selected, {true}, reason: '입금(원화) 계좌에서 빠졌다');
 

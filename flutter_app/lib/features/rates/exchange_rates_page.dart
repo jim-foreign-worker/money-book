@@ -16,6 +16,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../services/rate_sync.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 
 /// home_shell 과 같은 키(하루 한 번 자동 갱신한 날의 day_number).
 const _lastSyncKey = 'lastRateSyncDay';
@@ -215,7 +216,7 @@ class _ManualRateEditorState extends ConsumerState<ManualRateEditor> {
   bool _saving = false;
 
   Decimal? get _value {
-    final v = DecimalText.parseAmount(_rate.text);
+    final v = AmountSeparators.of(context).parse(_rate.text);
     return v != null && v > Decimal.zero ? v : null;
   }
 
@@ -259,6 +260,7 @@ class _ManualRateEditorState extends ConsumerState<ManualRateEditor> {
           key: const Key('manualRate.rate'),
           controller: _rate,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
           decoration: InputDecoration(labelText: tr(context, '환율 (1 %@ = ? %@)', [_base.code, _quote.code])),
           onChanged: (_) => setState(() {}),
         ),

@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/currency_code.dart';
-import '../../core/decimal_text.dart';
 import '../../core/local_day.dart';
 import '../../core/messages/card_message_parser.dart';
 import '../../core/money.dart';
@@ -19,6 +18,7 @@ import '../../l10n/tr.dart';
 import '../../services/photo_tools.dart';
 import '../../services/receipt_scanner.dart';
 import '../../ui/components.dart';
+import '../../ui/amount_input.dart';
 import '../settings/recurring_page.dart';
 import 'attachments.dart';
 
@@ -139,7 +139,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       if (prefill != null) {
         kind = prefill.kind;
         if (prefill.day != null) day = prefill.day!;
-        if (prefill.amount != null) amountController.text = DecimalText.encode(prefill.amount!);
+        if (prefill.amount != null) amountController.text = AmountSeparators.of(context).format(prefill.amount!);
         if (prefill.accountId != null && snap.accountById.containsKey(prefill.accountId)) {
           accountId = prefill.accountId;
         } else if (prefill.currency != null) {
@@ -155,7 +155,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         final draft = scan.draft;
         kind = TransactionKind.expense;
         if (draft.day != null) day = draft.day!;
-        if (draft.amount != null) amountController.text = DecimalText.encode(draft.amount!);
+        if (draft.amount != null) amountController.text = AmountSeparators.of(context).format(draft.amount!);
         if (draft.currency != null) {
           accountId = visible.where((a) => a.currency == draft.currency).firstOrNull?.id ?? accountId;
         }
@@ -165,24 +165,24 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     }
     kind = item.kind;
     day = item.day;
-    amountController.text = DecimalText.encode(item.amount);
+    amountController.text = AmountSeparators.of(context).format(item.amount);
     accountId = item.accountId;
     counterAccountId = item.counterAccountId;
-    incomingController.text = item.incomingAmount == null ? '' : DecimalText.encode(item.incomingAmount!);
+    incomingController.text = item.incomingAmount == null ? '' : AmountSeparators.of(context).format(item.incomingAmount!);
     categoryId = item.categoryId;
     contentController.text = item.content;
     memoController.text = item.memo;
     tagsController.text = item.tags.join(', ');
     sourceMessage = item.sourceMessage;
     if (item.quotedRate != null) {
-      rateController.text = DecimalText.encode(item.quotedRate!);
+      rateController.text = AmountSeparators.of(context).format(item.quotedRate!);
       rateUnit = item.quotedRateUnit;
     }
     if (item.kind == TransactionKind.transfer) {
       ref.read(repositoryProvider).feeOf(item.id).then((fee) {
         if (fee == null || !mounted) return;
         setState(() {
-          feeController.text = DecimalText.encode(fee.amount);
+          feeController.text = AmountSeparators.of(context).format(fee.amount);
           feeFromCounter = fee.accountId == item.counterAccountId;
         });
       });
@@ -192,14 +192,14 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     });
   }
 
-  Decimal? get amount => DecimalText.parseAmount(amountController.text)?.abs();
-  Decimal? get incomingAmount => DecimalText.parseAmount(incomingController.text)?.abs();
+  Decimal? get amount => AmountSeparators.of(context).parse(amountController.text)?.abs();
+  Decimal? get incomingAmount => AmountSeparators.of(context).parse(incomingController.text)?.abs();
   Decimal? get quotedRate {
-    final r = DecimalText.parseAmount(rateController.text)?.abs();
+    final r = AmountSeparators.of(context).parse(rateController.text)?.abs();
     return r == null || r == Decimal.zero ? null : r;
   }
 
-  Decimal? get fee => DecimalText.parseAmount(feeController.text)?.abs();
+  Decimal? get fee => AmountSeparators.of(context).parse(feeController.text)?.abs();
 
   /// 환율을 "1 A = r B" 로 적을 때의 A. 한 단위가 더 비싼 통화(1 USD = 1,380 KRW 처럼 1보다 큰 숫자가 되게).
   CurrencyCode rateUnitFor(LedgerSnapshot snap, Account from, Account to) {
@@ -219,7 +219,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     if (from == null || to == null || a == null || r == null || (!force && !incomingFromRate)) return;
     final unit = rateUnitFor(snap, from, to);
     final value = unit == from.currency ? a * r : (a / r).toDecimal(scaleOnInfinitePrecision: 12);
-    incomingController.text = DecimalText.encode(value.round(scale: to.currency.minorUnits));
+    incomingController.text = AmountSeparators.of(context).format(value.round(scale: to.currency.minorUnits));
     incomingFromRate = true;
   }
 
@@ -377,6 +377,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         key: const Key('editor.rate'),
         controller: rateController,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
         decoration: InputDecoration(
           labelText: tr(context, '은행 고시 환율 (선택)'),
           prefixText: '1 ${unit.code} = ',
@@ -389,7 +390,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
               final r = quotedRate;
               rateUnit = other;
               if (r != null) {
-                rateController.text = DecimalText.encode((Decimal.one / r).toDecimal(scaleOnInfinitePrecision: 10).round(scale: 6));
+                rateController.text = AmountSeparators.of(context).format((Decimal.one / r).toDecimal(scaleOnInfinitePrecision: 10).round(scale: 6));
               }
             }),
           ),
@@ -434,6 +435,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         key: const Key('editor.fee'),
         controller: feeController,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
         decoration: InputDecoration(labelText: tr(context, '수수료 (선택)'), suffixText: feeAccount.currency.code),
         onChanged: (_) => setState(() {}),
       ),
@@ -524,6 +526,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   controller: amountController,
                   autofocus: widget.item == null && amountController.text.isEmpty,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                   decoration: InputDecoration(labelText: tr(context, '금액'), suffixText: account?.currency.code),
                   onChanged: (_) => setState(() => fillIncomingFromRate(snap)),
                 ),
@@ -536,6 +539,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                       key: const Key('editor.incoming'),
                       controller: incomingController,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                       decoration: InputDecoration(labelText: tr(context, '입금액'), suffixText: counter.currency.code),
                       onChanged: (_) => setState(() => incomingFromRate = false),
                     ),

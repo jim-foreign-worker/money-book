@@ -358,7 +358,7 @@ void main() {
       await tester.tap(find.byKey(Key('cardPrepay.charge.$lunch')));
       await tester.tap(find.byKey(Key('cardPrepay.charge.$refund')));
       await tester.pump();
-      expect(tester.widget<TextField>(find.byKey(const Key('cardPrepay.amount'))).controller!.text, '10000', reason: '12,000 − 2,000');
+      expect(tester.widget<TextField>(find.byKey(const Key('cardPrepay.amount'))).controller!.text, '10,000', reason: '12,000 − 2,000');
 
       await tester.tap(find.byKey(const Key('cardPrepay.save')));
       await tester.pumpAndSettle();

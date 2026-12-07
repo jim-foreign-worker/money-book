@@ -72,7 +72,7 @@ void main() {
       ]));
       await tester.pumpAndSettle();
       expect(find.text('실손보험료'), findsOneWidget);
-      expect(find.text('55000'), findsOneWidget);
+      expect(find.text('55,000'), findsOneWidget);
       expect(find.text('30일'), findsOneWidget);
       expect(find.text('카드 (KRW)'), findsOneWidget);
       expect(find.text('식비'), findsOneWidget);

@@ -14,6 +14,7 @@ import '../features/rates/exchange_rates_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/spreadsheet/import_export_page.dart';
 import '../features/statistics/statistics_page.dart';
+import '../features/transactions/ledger_tabs.dart' show LedgerTab;
 import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
@@ -75,7 +76,14 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   @override
   Widget build(BuildContext context) {
     final pages = <(IconData, IconData, String, Widget)>[
-      (Icons.list_alt_outlined, Icons.list_alt, tr(context, '거래'), const TransactionsPage()),
+      // Mac·Windows: 거래는 일일·월별만, 달력은 왼쪽 메뉴의 따로 된 화면, 요약은 자산 화면에.
+      if (isDesktop) ...[
+        (Icons.list_alt_outlined, Icons.list_alt, tr(context, '거래'),
+            const TransactionsPage(tabs: [LedgerTab.daily, LedgerTab.monthly])),
+        (Icons.calendar_month_outlined, Icons.calendar_month, tr(context, '달력'),
+            const TransactionsPage(tabs: [LedgerTab.calendar])),
+      ] else
+        (Icons.list_alt_outlined, Icons.list_alt, tr(context, '거래'), const TransactionsPage()),
       (Icons.account_balance_wallet_outlined, Icons.account_balance_wallet, tr(context, '자산'), const AccountsPage()),
       (Icons.pie_chart_outline, Icons.pie_chart, tr(context, '통계'), const StatisticsPage()),
       (Icons.currency_exchange_outlined, Icons.currency_exchange, tr(context, '환율'), const ExchangeRatesPage()),

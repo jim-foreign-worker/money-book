@@ -380,6 +380,7 @@ List<Widget> summarySections(
   required List<Txn> items,
   required List<Txn> budgetItems,
   required List<Budget> budgets,
+  String spendingTitle = '자산',
 }) {
   final base = snap.baseCurrency;
   final summary = snap.calculator.summarize(snap.records(budgetItems), DayRange.month(month));
@@ -397,7 +398,7 @@ List<Widget> summarySections(
   final secondary = Theme.of(context).colorScheme.outline;
 
   return [
-    SectionHeader(tr(context, '자산')),
+    SectionHeader(tr(context, spendingTitle)),
     for (final key in groups)
       ListTile(dense: true, title: Text(tr(context, key)), trailing: AmountText(Money(totals[key]!, base))),
     if (groups.isEmpty)

@@ -23,14 +23,21 @@ import 'transaction_filter.dart';
 
 /// 거래 탭. Swift TransactionsView 대응: 일일·달력·월별·요약, 검색·필터, 빠른 입력줄, 문자 붙여넣기, 영수증.
 class TransactionsPage extends ConsumerStatefulWidget {
-  const TransactionsPage({super.key});
+  const TransactionsPage({super.key, this.tabs = LedgerTab.values});
+
+  /// 위쪽 탭으로 보여 줄 보기. Mac·Windows 는 거래 화면에 일일·월별만 두고 달력은 왼쪽 메뉴의 따로 된 화면으로,
+  /// 요약은 자산 화면으로 옮긴다. 하나뿐이면 탭 줄을 감춘다.
+  final List<LedgerTab> tabs;
+
+  /// 탭이 하나뿐인 화면(데스크톱 달력)은 마지막 탭을 기억하지 않는다.
+  bool get _single => tabs.length == 1;
 
   @override
   ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
 }
 
 class _TransactionsPageState extends ConsumerState<TransactionsPage> {
-  LedgerTab tab = LedgerTab.daily;
+  late LedgerTab tab = widget.tabs.first;
   YearMonth month = LocalDay.today().yearMonth;
   TransactionFilter filter = const TransactionFilter();
   LocalDay? selectedDay;
@@ -47,8 +54,10 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   @override
   void initState() {
     super.initState();
+    if (widget._single) return;
     SharedPreferences.getInstance().then((prefs) {
-      if (mounted) setState(() => tab = LedgerTab.fromName(prefs.getString('ledgerTab')));
+      final saved = LedgerTab.fromName(prefs.getString('ledgerTab'));
+      if (mounted) setState(() => tab = widget.tabs.contains(saved) ? saved : widget.tabs.first);
     });
   }
 
@@ -61,7 +70,9 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   }
 
   void _setTab(LedgerTab value) {
+    if (!widget.tabs.contains(value)) return;
     setState(() => tab = value);
+    if (widget._single) return;
     SharedPreferences.getInstance().then((p) => p.setString('ledgerTab', value.name));
   }
 
@@ -233,7 +244,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         const SingleActivator(LogicalKeyboardKey.keyN, control: true): () => _openEditor(prefill: TransactionPrefill(day: defaultDay)),
       },
       child: Focus(
-        autofocus: isDesktop,
+        autofocus: isDesktop && !widget._single,
         child: Scaffold(
           appBar: AppBar(
             titleSpacing: 0,
@@ -327,11 +338,12 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ),
         SectionFooter(tr(context, '단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.')),
       ],
+      if (!widget._single)
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
         child: SegmentedButton<LedgerTab>(
           showSelectedIcon: false,
-          segments: [for (final t in LedgerTab.values) ButtonSegment(value: t, label: Text(tr(context, t.titleKey)))],
+          segments: [for (final t in widget.tabs) ButtonSegment(value: t, label: Text(tr(context, t.titleKey)))],
           selected: {tab},
           onSelectionChanged: (s) => _setTab(s.first),
         ),

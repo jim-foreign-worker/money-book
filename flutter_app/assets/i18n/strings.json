@@ -475,6 +475,10 @@
   "en": "No account",
   "vi": "Không có tài khoản"
  },
+ "계좌 종류별 지출": {
+  "en": "Spending by account type",
+  "vi": "Chi tiêu theo loại tài khoản"
+ },
  "계좌 추가": {
   "en": "Add Account",
   "vi": "Thêm tài khoản"
@@ -1586,6 +1590,10 @@
  "월": {
   "en": "Month",
   "vi": "Tháng"
+ },
+ "월 요약": {
+  "en": "Monthly summary",
+  "vi": "Tóm tắt tháng"
  },
  "월/일/연도 (03/04 = 3월 4일)": {
   "en": "Month/Day/Year (03/04 = March 4)",

@@ -63,7 +63,8 @@ class Account {
         isPrivate = r['visibility'] == 'private',
         ownerId = _str(r['owner_id']),
         isHidden = _bool(r['is_hidden']),
-        sortOrder = r['sort_order'] as int? ?? 0;
+        sortOrder = r['sort_order'] as int? ?? 0,
+        paymentAccountId = r['payment_account_id'] as String?;
   final String id;
   final String? groupId;
   final String name;
@@ -74,6 +75,9 @@ class Account {
   final String ownerId;
   final bool isHidden;
   final int sortOrder;
+
+  /// 카드 대금이 빠져나가는 계좌(카드만). 선결제 때 이 계좌 → 카드 이체를 만든다.
+  final String? paymentAccountId;
 
   AccountRecord get record => AccountRecord(id: id, name: name, currency: currency, openingBalance: openingBalance);
 }
@@ -112,6 +116,7 @@ class Txn {
         recurringKey = r['recurring_key'] as String?,
         sourceMessage = _str(r['source_message']),
         pendingCancelMessage = _str(r['pending_cancel_message']),
+        settledBy = r['settled_by'] as String?,
         createdAt = _str(r['created_at']),
         attachmentCount = r['attachment_count'] as int? ?? 0;
   final String id;
@@ -129,6 +134,9 @@ class Txn {
   final String? recurringKey;
   final String sourceMessage;
   final String pendingCancelMessage;
+
+  /// 카드 사용 내역을 미리 갚은 이체 거래 id. 그 이체를 지우면 비워진다.
+  final String? settledBy;
   final String createdAt;
 
   /// 목록 쿼리에서만 채운다.

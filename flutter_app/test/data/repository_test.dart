@@ -105,4 +105,71 @@ void main() {
     final days = (await repo.transactionsBetween(0, today.dayNumber)).map((t) => t.day.iso).toList()..sort();
     expect(days, ['2026-01-31', '2026-02-28', '2026-03-31']);
   });
+
+  group('카드 선결제', () {
+    late String bank, card, usdBank;
+    setUp(() async {
+      bank = await repo.saveAccount(name: '통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: Decimal.parse('100000'));
+      card = await repo.saveAccount(name: '카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: Decimal.zero);
+      usdBank = await repo.saveAccount(name: '달러', kind: AccountKind.bank, currency: CurrencyCode.usd, openingBalance: Decimal.zero);
+    });
+
+    Future<String> charge(String amount, {TransactionKind kind = TransactionKind.expense}) => repo.saveTransaction(
+        TxnDraft(day: LocalDay.of(2026, 12, 1)!, kind: kind, amount: Decimal.parse(amount), accountId: card));
+
+    test('고른 내역을 갚으면 이체가 생기고 그 내역은 안 갚은 목록에서 빠진다', () async {
+      await repo.setPaymentAccount(card, bank);
+      expect((await repo.watchAccounts().first).firstWhere((a) => a.id == card).paymentAccountId, bank);
+      final a = await charge('10000');
+      final b = await charge('5000');
+      final refund = await charge('2000', kind: TransactionKind.income);
+      expect((await repo.watchUnsettledCardCharges(card).first).map((t) => t.id), [a, b, refund]);
+
+      final transfer = await repo.prepayCard(
+          cardId: card, paymentAccountId: bank, day: LocalDay.of(2026, 12, 7)!, cardAmount: Decimal.parse('8000'), chargeIds: [a, refund]);
+      final t = (await repo.transaction(transfer))!;
+      expect(t.kind, TransactionKind.transfer);
+      expect(t.accountId, bank);
+      expect(t.counterAccountId, card);
+      expect(t.amount, Decimal.parse('8000'));
+      expect(t.incomingAmount, isNull);
+      expect((await repo.watchUnsettledCardCharges(card).first).map((t) => t.id), [b]);
+      expect((await repo.transaction(a))!.settledBy, transfer);
+      final prepays = await repo.watchCardPrepayments(card).first;
+      expect(prepays.single.$1.id, transfer);
+      expect(prepays.single.$2, 2);
+
+      // 이체를 지우면 다시 안 갚은 내역
+      await repo.deleteTransactions([transfer]);
+      expect((await repo.watchUnsettledCardCharges(card).first).map((t) => t.id), [a, b, refund]);
+      expect(await repo.watchCardPrepayments(card).first, isEmpty);
+    });
+
+    test('금액만 갚기, 통화가 다른 결제 계좌, 잘못된 값', () async {
+      final only = await repo.prepayCard(cardId: card, paymentAccountId: bank, day: LocalDay.today(), cardAmount: Decimal.parse('3000'));
+      expect((await repo.watchCardPrepayments(card).first).single, isA<(Txn, int)>().having((p) => p.$2, '갚은 내역', 0));
+      final fx = await repo.prepayCard(
+          cardId: card, paymentAccountId: usdBank, day: LocalDay.today(), cardAmount: Decimal.parse('13000'), paidAmount: Decimal.parse('10'));
+      final t = (await repo.transaction(fx))!;
+      expect(t.amount, Decimal.parse('10'));
+      expect(t.incomingAmount, Decimal.parse('13000'));
+      expect(only, isNot(fx));
+      expect(() => repo.prepayCard(cardId: card, paymentAccountId: bank, day: LocalDay.today(), cardAmount: Decimal.zero), throwsArgumentError);
+      expect(() => repo.prepayCard(cardId: card, paymentAccountId: card, day: LocalDay.today(), cardAmount: Decimal.one), throwsArgumentError);
+    });
+
+    test('이미 갚은 내역·다른 계좌 내역은 다시 표시하지 않고, 결제 계좌를 지우면 비워진다', () async {
+      final a = await charge('1000');
+      final first = await repo.prepayCard(cardId: card, paymentAccountId: bank, day: LocalDay.today(), cardAmount: Decimal.parse('1000'), chargeIds: [a]);
+      final other = await repo.saveTransaction(TxnDraft(day: LocalDay.today(), kind: TransactionKind.expense, amount: Decimal.one, accountId: bank));
+      await repo.prepayCard(cardId: card, paymentAccountId: bank, day: LocalDay.today(), cardAmount: Decimal.parse('1000'), chargeIds: [a, other]);
+      expect((await repo.transaction(a))!.settledBy, first);
+      expect((await repo.transaction(other))!.settledBy, isNull);
+
+      final spare = await repo.saveAccount(name: '빈 통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: Decimal.zero);
+      await repo.setPaymentAccount(card, spare);
+      await repo.deleteAccount(spare);
+      expect((await repo.watchAccounts().first).firstWhere((x) => x.id == card).paymentAccountId, isNull);
+    });
+  });
 }

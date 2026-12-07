@@ -7,6 +7,7 @@ import 'package:money_book/data/models.dart';
 import 'package:money_book/data/repository.dart';
 import 'package:money_book/features/accounts/accounts_page.dart';
 import 'package:money_book/features/accounts/balance_adjust.dart';
+import 'package:money_book/features/accounts/card_prepay.dart';
 
 import 'feature_test_helpers.dart';
 
@@ -262,6 +263,106 @@ void main() {
       final saved = repo.accounts.firstWhere((a) => a.name == '여행 통장');
       expect(saved.groupId, isNull);
       expect(saved.kind, AccountKind.savings);
+    });
+  });
+
+  group('카드 선결제', () {
+    late FakeRepo repo;
+    late String bank, card, lunch, coffee, refund;
+
+    Future<void> setUpCard({bool withPayment = true}) async {
+      repo = FakeRepo();
+      bank = await repo.saveAccount(name: '월급통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('500000'));
+      card = await repo.saveAccount(name: '신한카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: d('0'));
+      if (withPayment) await repo.setPaymentAccount(card, bank);
+      Future<String> use(String what, String amount, [TransactionKind kind = TransactionKind.expense]) => repo.saveTransaction(
+          TxnDraft(day: LocalDay.of(2026, 12, 1)!, kind: kind, amount: d(amount), accountId: card, content: what));
+      lunch = await use('점심', '12000');
+      coffee = await use('커피', '4500');
+      refund = await use('환불', '2000', TransactionKind.income);
+    }
+
+    Account cardAccount() => repo.accounts.firstWhere((a) => a.id == card);
+
+    testWidgets('내역을 골라 갚으면 합계로 이체를 기록하고, 취소하면 되돌린다', (tester) async {
+      await setUpCard();
+      await pumpPage(tester, repo, CardPrepayPage(card: cardAccount()), size: const Size(400, 1200));
+      expect(find.text('월급통장 · KRW'), findsOneWidget, reason: '정해 둔 결제 계좌');
+
+      await tester.tap(find.byKey(Key('cardPrepay.charge.$lunch')));
+      await tester.tap(find.byKey(Key('cardPrepay.charge.$refund')));
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byKey(const Key('cardPrepay.amount'))).controller!.text, '10000', reason: '12,000 − 2,000');
+
+      await tester.tap(find.byKey(const Key('cardPrepay.save')));
+      await tester.pumpAndSettle();
+      final transfer = repo.txns.singleWhere((t) => t.kind == TransactionKind.transfer);
+      expect(transfer.accountId, bank);
+      expect(transfer.counterAccountId, card);
+      expect(transfer.amount, d('10000'));
+      expect(transfer.content, '카드 선결제');
+      expect(repo.settledBy, {lunch: transfer.id, refund: transfer.id});
+      expect(find.byKey(Key('cardPrepay.charge.$lunch')), findsNothing, reason: '갚은 내역은 목록에서 빠진다');
+      expect(find.byKey(Key('cardPrepay.charge.$coffee')), findsOneWidget);
+      expect(find.textContaining('내역 2건'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('선결제 취소'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, '선결제 취소'));
+      await tester.pumpAndSettle();
+      expect(repo.txns.where((t) => t.kind == TransactionKind.transfer), isEmpty);
+      expect(repo.settledBy, isEmpty);
+      expect(find.byKey(Key('cardPrepay.charge.$lunch')), findsOneWidget);
+    });
+
+    testWidgets('금액만 갚기: 결제 계좌를 고르면 카드에 저장된다', (tester) async {
+      await setUpCard(withPayment: false);
+      await pumpPage(tester, repo, CardPrepayPage(card: cardAccount()), size: const Size(400, 1200));
+      expect(tester.widget<FilledButton>(find.byKey(const Key('cardPrepay.save'))).onPressed, isNull, reason: '결제 계좌 없음');
+
+      await tester.tap(find.text('대금이 빠져나가는 계좌를 고르세요'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('월급통장 · KRW').last);
+      await tester.pumpAndSettle();
+      expect(repo.paymentOf[card], bank);
+
+      await tester.enterText(find.byKey(const Key('cardPrepay.amount')), '50,000');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('cardPrepay.save')));
+      await tester.pumpAndSettle();
+      expect(repo.txns.singleWhere((t) => t.kind == TransactionKind.transfer).amount, d('50000'));
+      expect(repo.settledBy, isEmpty);
+    });
+
+    testWidgets('카드 편집 화면: 결제 계좌 고르기와 선결제 열기', (tester) async {
+      await setUpCard(withPayment: false);
+      await pumpPage(tester, repo, AccountEditorPage(account: cardAccount(), defaultCurrency: CurrencyCode.krw, hasTransactions: true),
+          size: const Size(400, 1400));
+      await tester.tap(find.text('정하지 않음'));
+      await tester.pumpAndSettle();
+      expect(find.text('현금 · KRW'), findsWidgets);
+      await tester.tap(find.text('월급통장 · KRW').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('저장'));
+      await tester.pumpAndSettle();
+      expect(repo.paymentOf[card], bank);
+    });
+
+    testWidgets('카드 편집 화면에서 선결제 열기', (tester) async {
+      await setUpCard();
+      await pumpPage(tester, repo, AccountEditorPage(account: cardAccount(), defaultCurrency: CurrencyCode.krw, hasTransactions: true),
+          size: const Size(400, 1400));
+      expect(find.text('월급통장 · KRW'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('accountEditor.prepay')));
+      await tester.pumpAndSettle();
+      expect(find.text('신한카드 선결제'), findsOneWidget);
+    });
+
+    testWidgets('은행 계좌 편집 화면에는 결제 계좌가 없다', (tester) async {
+      await setUpCard();
+      await pumpPage(tester, repo, AccountEditorPage(account: repo.accounts.firstWhere((a) => a.id == bank), defaultCurrency: CurrencyCode.krw, hasTransactions: false));
+      expect(find.text('결제 계좌'), findsNothing);
+      expect(find.byKey(const Key('accountEditor.prepay')), findsNothing);
     });
   });
 }

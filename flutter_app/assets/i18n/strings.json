@@ -59,6 +59,14 @@
   "en": "Add %@ Category",
   "vi": "Thêm danh mục %@"
  },
+ "%@ 선결제": {
+  "en": "%@ early payment",
+  "vi": "Trả trước %@"
+ },
+ "%@ 선결제를 기록했습니다.": {
+  "en": "Recorded an early payment of %@.",
+  "vi": "Đã ghi khoản trả trước %@."
+ },
  "%@ 잔액 수정": {
   "en": "Edit %@ Balance",
   "vi": "Sửa số dư %@"
@@ -166,6 +174,10 @@
  "(기표 %@)": {
   "en": "(posted %@)",
   "vi": "(ghi sổ %@)"
+ },
+ "(내용 없음)": {
+  "en": "(No description)",
+  "vi": "(Không có nội dung)"
  },
  "(머리글 없음)": {
   "en": "(no header)",
@@ -327,6 +339,14 @@
   "en": "Offset by an approval pasted with it; both excluded",
   "vi": "Bù trừ với giao dịch duyệt dán cùng lúc; đã bỏ cả hai"
  },
+ "갚을 금액": {
+  "en": "Amount to pay",
+  "vi": "Số tiền thanh toán"
+ },
+ "갚을 내역이 없습니다.": {
+  "en": "No unpaid charges.",
+  "vi": "Không có khoản nào chưa trả."
+ },
  "개인 계좌": {
   "en": "Private account",
   "vi": "Tài khoản cá nhân"
@@ -386,6 +406,18 @@
  "검색": {
   "en": "Search",
   "vi": "Tìm kiếm"
+ },
+ "결제 계좌": {
+  "en": "Paying account",
+  "vi": "Tài khoản thanh toán"
+ },
+ "결제 계좌로 쓸 은행·현금 계좌를 먼저 추가하세요.": {
+  "en": "First add a bank or cash account to pay from.",
+  "vi": "Hãy thêm tài khoản ngân hàng hoặc tiền mặt để thanh toán trước."
+ },
+ "결제 계좌에서 빠진 금액": {
+  "en": "Amount taken from the paying account",
+  "vi": "Số tiền trừ từ tài khoản thanh toán"
  },
  "결제 직후 같은 날 부분 환불 → 순액으로 합침": {
   "en": "Partial refund on the same day right after payment → merged into the net amount",
@@ -719,6 +751,14 @@
   "en": "Remove",
   "vi": "Mời ra"
  },
+ "내역 %lld건": {
+  "en": "%lld charges",
+  "vi": "%lld khoản"
+ },
+ "내역을 고르지 않고 금액만 갚아도 됩니다. 고른 내역은 금액과 상관없이 \"갚음\"으로 표시됩니다. 앱에 기록만 하며, 실제 결제는 카드사·은행 앱에서 하세요.": {
+  "en": "You can also pay just an amount without picking charges. Picked charges are marked \"paid\" whatever the amount. This only records it in the app; make the actual payment in your card or bank app.",
+  "vi": "Bạn có thể chỉ nhập số tiền mà không chọn khoản nào. Các khoản đã chọn sẽ được đánh dấu \"đã trả\" bất kể số tiền. Ứng dụng chỉ ghi lại; hãy thanh toán thật trong ứng dụng thẻ hoặc ngân hàng."
+ },
  "내용 (예: 실손보험료)": {
   "en": "Description (e.g. health insurance)",
   "vi": "Nội dung (VD: phí bảo hiểm y tế)"
@@ -774,6 +814,10 @@
  "달력 시작 요일": {
   "en": "First day of the week",
   "vi": "Ngày bắt đầu tuần"
+ },
+ "대금이 빠져나가는 계좌를 고르세요": {
+  "en": "Choose the account the bill is paid from",
+  "vi": "Chọn tài khoản dùng để trả hóa đơn thẻ"
  },
  "대분류": {
   "en": "Category",
@@ -1127,6 +1171,10 @@
   "en": "On",
   "vi": "Bật"
  },
+ "사용 내역을 골라 미리 갚은 것으로 기록": {
+  "en": "Pick charges and record them as paid early",
+  "vi": "Chọn các khoản chi và ghi là đã trả trước"
+ },
  "사용 안 함": {
   "en": "Off",
   "vi": "Tắt"
@@ -1206,6 +1254,18 @@
  "서버에서 처리하지 못했습니다": {
   "en": "The server couldn't complete this",
   "vi": "Máy chủ không xử lý được"
+ },
+ "선결제": {
+  "en": "Early payment",
+  "vi": "Trả trước"
+ },
+ "선결제 기록": {
+  "en": "Record early payment",
+  "vi": "Ghi trả trước"
+ },
+ "선결제 취소": {
+  "en": "Cancel early payment",
+  "vi": "Hủy trả trước"
  },
  "선물": {
   "en": "Gifts",
@@ -1323,6 +1383,10 @@
   "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
   "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +."
  },
+ "아직 갚지 않은 내역": {
+  "en": "Unpaid charges",
+  "vi": "Khoản chưa trả"
+ },
  "아직 서버에 올라가지 않은 변경이 %@건 있습니다. 지금 로그아웃하면 이 변경은 사라집니다.": {
   "en": "%@ changes haven't been uploaded yet. If you sign out now, they will be lost.",
   "vi": "Có %@ thay đổi chưa được tải lên. Nếu đăng xuất bây giờ, các thay đổi này sẽ mất."
@@ -1334,6 +1398,10 @@
  "안전하게 쓰기": {
   "en": "Using it safely",
   "vi": "Dùng an toàn"
+ },
+ "알 수 없는 계좌": {
+  "en": "Unknown account",
+  "vi": "Tài khoản không xác định"
  },
  "앱 정보": {
   "en": "About",
@@ -1574,6 +1642,14 @@
  "이 가계부의 기록이 이 기기에서 사라집니다. 다시 들어오려면 초대 코드가 필요합니다.": {
   "en": "This book's records disappear from this device. You'll need an invite code to rejoin.",
   "vi": "Dữ liệu của sổ này sẽ biến mất khỏi thiết bị. Cần mã mời để tham gia lại."
+ },
+ "이 결제 기록을 지우고 내역 %lld건을 다시 갚지 않은 내역으로 돌립니다.": {
+  "en": "This deletes the payment record and returns %lld charges to unpaid.",
+  "vi": "Bản ghi thanh toán sẽ bị xóa và %lld khoản trở lại thành chưa trả."
+ },
+ "이 결제 기록을 지웁니다.": {
+  "en": "This payment record will be deleted.",
+  "vi": "Bản ghi thanh toán này sẽ bị xóa."
  },
  "이 계좌를 쓰는 고정 지출도 함께 삭제됩니다.": {
   "en": "Recurring items using this account will also be deleted.",
@@ -1843,6 +1919,10 @@
   "en": "Export All Transactions",
   "vi": "Xuất tất cả giao dịch"
  },
+ "전체 선택": {
+  "en": "Select all",
+  "vi": "Chọn tất cả"
+ },
  "전체 예산": {
   "en": "Total budget",
   "vi": "Tổng ngân sách"
@@ -1870,6 +1950,10 @@
  "정말 삭제할까요?": {
   "en": "Really delete?",
   "vi": "Thật sự xóa?"
+ },
+ "정하지 않음": {
+  "en": "Not set",
+  "vi": "Chưa chọn"
  },
  "종료": {
   "en": "End",
@@ -2043,6 +2127,10 @@
   "en": "Last 6 Months",
   "vi": "6 tháng gần nhất"
  },
+ "최근 카드 결제": {
+  "en": "Recent card payments",
+  "vi": "Thanh toán thẻ gần đây"
+ },
  "최대": {
   "en": "Max",
   "vi": "Tối đa"
@@ -2095,9 +2183,17 @@
   "en": "Cancelled · %@",
   "vi": "Đã hủy · %@"
  },
+ "취소하면 이 결제 기록을 지우고, 갚음으로 표시한 내역은 다시 갚지 않은 내역이 됩니다.": {
+  "en": "Cancelling deletes this payment record, and the charges it marked as paid become unpaid again.",
+  "vi": "Khi hủy, bản ghi thanh toán này bị xóa và các khoản đã đánh dấu là đã trả sẽ trở lại thành chưa trả."
+ },
  "친목": {
   "en": "Socializing",
   "vi": "Giao lưu"
+ },
+ "카드 대금이 빠져나가는 계좌입니다. 선결제할 때 이 계좌에서 카드로 이체한 것으로 기록합니다.": {
+  "en": "The account your card bill is paid from. Early payments are recorded as a transfer from this account to the card.",
+  "vi": "Tài khoản dùng để trả hóa đơn thẻ. Khi trả trước, ứng dụng ghi một khoản chuyển từ tài khoản này sang thẻ."
  },
  "카드 문자 기록": {
   "en": "Record card message",
@@ -2111,6 +2207,10 @@
   "en": "Record transaction from card message",
   "vi": "Ghi giao dịch từ tin nhắn thẻ"
  },
+ "카드 선결제": {
+  "en": "Card early payment",
+  "vi": "Trả trước thẻ"
+ },
  "카드 승인·취소, 은행 입출금 문자를 여러 건 붙여 넣으세요. [Web발신]이나 빈 줄로 나눕니다.": {
   "en": "Paste several card approval/cancellation or bank alert messages. They are split on [Web발신] or blank lines.",
   "vi": "Dán nhiều tin nhắn duyệt/hủy thẻ hoặc biến động số dư ngân hàng. Tách theo [Web발신] hoặc dòng trống."
@@ -2118,6 +2218,10 @@
  "카드 승인·취소, 은행 입출금 문자를 읽어 머니북에 거래로 저장합니다.": {
   "en": "Reads card approval/cancellation and bank alert messages and saves them as transactions in MoneyBook.",
   "vi": "Đọc tin nhắn duyệt/hủy thẻ và biến động số dư rồi lưu thành giao dịch trong MoneyBook."
+ },
+ "카드에 갚는 금액": {
+  "en": "Amount paid to the card",
+  "vi": "Số tiền trả cho thẻ"
  },
  "커피 4,000원": {
   "en": "Coffee 4,000",

@@ -207,6 +207,71 @@ class FakeRepo implements LedgerRepository {
     _changed();
   }
 
+  // ── 카드 선결제 ──
+  /// 결제 계좌(카드 id → 계좌 id)와 갚음 표시(내역 id → 선결제 이체 id).
+  final paymentOf = <String, String?>{};
+  final settledBy = <String, String>{};
+
+  @override
+  Future<void> setPaymentAccount(String cardId, String? paymentAccountId) async {
+    paymentOf[cardId] = paymentAccountId;
+    final i = accounts.indexWhere((a) => a.id == cardId);
+    final a = accounts[i];
+    accounts[i] = Account(_row({
+      'id': a.id, 'group_id': a.groupId, 'name': a.name, 'kind': a.kind.name, 'currency': a.currency.code,
+      'opening_balance': DecimalText.encode(a.openingBalance), 'visibility': a.isPrivate ? 'private' : 'shared',
+      'is_hidden': a.isHidden ? 1 : 0, 'sort_order': a.sortOrder, 'payment_account_id': paymentAccountId,
+    }));
+    _changed();
+  }
+
+  @override
+  Stream<List<Txn>> watchUnsettledCardCharges(String cardId) => _watch(() => txns
+      .where((t) => t.accountId == cardId && t.kind != TransactionKind.transfer && !settledBy.containsKey(t.id))
+      .toList());
+
+  @override
+  Stream<List<(Txn, int)>> watchCardPrepayments(String cardId) => _watch(() => [
+        for (final t in txns.reversed)
+          if (t.kind == TransactionKind.transfer && t.counterAccountId == cardId) (t, settledBy.values.where((v) => v == t.id).length),
+      ]);
+
+  @override
+  Future<String> prepayCard({
+    required String cardId,
+    required String paymentAccountId,
+    required LocalDay day,
+    required Decimal cardAmount,
+    Decimal? paidAmount,
+    Iterable<String> chargeIds = const [],
+    String content = '',
+    String memo = '',
+  }) async {
+    final id = await saveTransaction(TxnDraft(
+      day: day,
+      kind: TransactionKind.transfer,
+      amount: paidAmount ?? cardAmount,
+      incomingAmount: paidAmount == null ? null : cardAmount,
+      accountId: paymentAccountId,
+      counterAccountId: cardId,
+      content: content,
+      memo: memo,
+    ));
+    for (final c in chargeIds) {
+      settledBy.putIfAbsent(c, () => id);
+    }
+    _changed();
+    return id;
+  }
+
+  @override
+  Future<void> deleteTransactions(Iterable<String> ids) async {
+    final gone = ids.toSet();
+    txns.removeWhere((t) => gone.contains(t.id));
+    settledBy.removeWhere((_, v) => gone.contains(v));
+    _changed();
+  }
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

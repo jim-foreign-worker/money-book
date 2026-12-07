@@ -38,6 +38,7 @@ const schema = Schema([
     Column.text('owner_id'),
     Column.integer('is_hidden'),
     Column.integer('sort_order'),
+    Column.text('payment_account_id'),
     Column.text('created_at'),
     Column.text('updated_at'),
   ], indexes: [
@@ -90,6 +91,7 @@ const schema = Schema([
     Column.text('recurring_key'),
     Column.text('source_message'),
     Column.text('pending_cancel_message'),
+    Column.text('settled_by'),
     Column.text('created_by'),
     Column.text('created_at'),
     Column.text('updated_at'),
@@ -97,6 +99,7 @@ const schema = Schema([
     Index('transactions_day', [IndexedColumn('household_id'), IndexedColumn('day_number')]),
     Index('transactions_account', [IndexedColumn('account_id')]),
     Index('transactions_counter', [IndexedColumn('counter_account_id')]),
+    Index('transactions_settled', [IndexedColumn('settled_by')]),
   ]),
   Table('attachments', [
     Column.text('household_id'),

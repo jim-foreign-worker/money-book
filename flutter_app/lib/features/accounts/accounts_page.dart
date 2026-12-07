@@ -14,6 +14,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
 import 'balance_adjust.dart';
+import 'card_prepay.dart';
 
 /// 계좌 종류 이름(앱 언어). DB 에는 enum name 만 저장한다.
 String accountKindTitle(BuildContext context, AccountKind kind) => tr(context, switch (kind) {
@@ -452,6 +453,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
   late bool _isHidden;
   late bool _isPrivate;
   String? _groupId;
+  String? _paymentId;
   bool _saving = false;
 
   /// 화면을 연 뒤 잔액 수정(기록 없이 맞추기)으로 시작 잔액이 바뀌면 입력칸도 따라가게 기억해 둔다.
@@ -471,6 +473,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     _isHidden = a?.isHidden ?? false;
     _isPrivate = a?.isPrivate ?? false;
     _groupId = a?.groupId;
+    _paymentId = a?.paymentAccountId;
   }
 
   @override
@@ -541,6 +544,16 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             const SizedBox(height: 6),
             Text(tr(context, '부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.'), style: note),
           ],
+          if (canPrepay(_kind)) ...[
+            gap,
+            PaymentAccountField(cardId: account?.id, value: _paymentId, onChanged: (v) => setState(() => _paymentId = v)),
+            const SizedBox(height: 6),
+            Text(tr(context, '카드 대금이 빠져나가는 계좌입니다. 선결제할 때 이 계좌에서 카드로 이체한 것으로 기록합니다.'), style: note),
+            if (account != null && canPrepay(account!.kind)) ...[
+              gap,
+              _prepayTile(context),
+            ],
+          ],
           gap,
           CurrencyField(
             label: tr(context, '통화'),
@@ -594,6 +607,22 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
       ),
     );
   }
+
+  /// 카드 선결제 화면 열기.
+  Widget _prepayTile(BuildContext context) => Card(
+        margin: EdgeInsets.zero,
+        child: ListTile(
+          key: const Key('accountEditor.prepay'),
+          leading: const Icon(Icons.price_check),
+          title: Text(tr(context, '선결제')),
+          subtitle: Text(tr(context, '사용 내역을 골라 미리 갚은 것으로 기록')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () {
+            final live = ref.read(accountsProvider).value?.where((a) => a.id == account!.id).firstOrNull ?? account!;
+            CardPrepayPage.show(context, live);
+          },
+        ),
+      );
 
   /// 현재 잔액. 누르면 잔액 수정(차액을 지출·수입으로 기록할지 묻는다).
   Widget _balanceTile(BuildContext context) {
@@ -672,7 +701,8 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     if (opening == null) return;
     setState(() => _saving = true);
     try {
-      await ref.read(repositoryProvider).saveAccount(
+      final repo = ref.read(repositoryProvider);
+      final id = await repo.saveAccount(
             id: account?.id,
             name: _name.text.trim(),
             kind: _kind,
@@ -682,6 +712,8 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             isPrivate: _isPrivate,
             isHidden: _isHidden,
           );
+      final payment = canPrepay(_kind) ? _paymentId : null;
+      if (payment != account?.paymentAccountId) await repo.setPaymentAccount(id, payment);
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {

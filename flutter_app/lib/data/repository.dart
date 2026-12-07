@@ -186,6 +186,7 @@ class LedgerRepository {
     if (await accountHasTransactions(id)) throw StateError('account has transactions');
     await db.writeTransaction((tx) async {
       await tx.execute('DELETE FROM recurring_rules WHERE account_id = ?', [id]);
+      await tx.execute('UPDATE accounts SET payment_account_id = NULL, updated_at = ? WHERE payment_account_id = ?', [_now(), id]);
       await tx.execute('DELETE FROM accounts WHERE id = ?', [id]);
     });
   }
@@ -320,6 +321,7 @@ class LedgerRepository {
     await db.writeTransaction((tx) async {
       for (final id in ids) {
         files.addAll(await _deleteAttachmentsOf(tx, id));
+        await _unsettleBy(tx, id);
         await tx.execute('DELETE FROM transactions WHERE id = ?', [id]);
       }
     });
@@ -346,6 +348,71 @@ class LedgerRepository {
         await File(path).delete();
       } catch (_) {}
     }
+  }
+
+  /// 선결제 이체를 지우면 그 이체로 갚았다고 표시한 내역을 다시 "안 갚음"으로 돌린다(서버는 FK 가 같은 일을 한다).
+  Future<void> _unsettleBy(SqliteWriteContext tx, String transactionId) => tx.execute(
+      'UPDATE transactions SET settled_by = NULL, updated_at = ? WHERE settled_by = ?', [_now(), transactionId]);
+
+  // ───────── 카드 선결제 ─────────
+
+  /// 카드의 결제 계좌를 정한다(없애려면 null).
+  Future<void> setPaymentAccount(String cardId, String? paymentAccountId) => db.execute(
+      'UPDATE accounts SET payment_account_id = ?, updated_at = ? WHERE id = ?',
+      [paymentAccountId == cardId ? null : paymentAccountId, _now(), cardId]);
+
+  /// 카드에서 아직 갚지 않은 사용 내역(지출, 그리고 환불·캐시백 같은 수입). 오래된 것부터.
+  Stream<List<Txn>> watchUnsettledCardCharges(String cardId) => db
+      .watch("$_txnSelect WHERE t.account_id = ? AND t.kind IN ('expense', 'income') AND t.settled_by IS NULL "
+          'ORDER BY t.day_number, t.created_at', parameters: [cardId])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  /// 카드로 들어온 최근 결제(이체) 20건과 각 이체로 갚았다고 표시한 내역 수.
+  Stream<List<(Txn, int)>> watchCardPrepayments(String cardId) => db
+      .watch("$_txnSelect WHERE t.counter_account_id = ? AND t.kind = 'transfer' ORDER BY t.day_number DESC, t.created_at DESC LIMIT 20",
+          parameters: [cardId])
+      .asyncMap((rs) async => [
+            for (final r in rs)
+              (Txn(r), (await db.get('SELECT COUNT(*) AS n FROM transactions WHERE settled_by = ?', [r['id']]))['n'] as int),
+          ]);
+
+  /// 카드 선결제: 결제 계좌 → 카드 이체를 만들고 고른 내역을 "갚음"으로 표시한다(한 번에).
+  /// [cardAmount] 는 카드 통화 금액, [paidAmount] 는 결제 계좌 통화가 다를 때 결제 계좌에서 빠진 금액.
+  /// 내역을 고르지 않고 금액만 갚아도 된다. 실제 돈을 옮기지 않는 기록이다.
+  Future<String> prepayCard({
+    required String cardId,
+    required String paymentAccountId,
+    required LocalDay day,
+    required Decimal cardAmount,
+    Decimal? paidAmount,
+    Iterable<String> chargeIds = const [],
+    String content = '',
+    String memo = '',
+  }) async {
+    if (cardAmount <= Decimal.zero) throw ArgumentError('amount must be positive');
+    if (paymentAccountId == cardId) throw ArgumentError('payment account is the card');
+    final sameCurrency = paidAmount == null;
+    return db.writeTransaction((tx) async {
+      final transfer = await saveTransaction(
+        TxnDraft(
+          day: day,
+          kind: TransactionKind.transfer,
+          amount: sameCurrency ? cardAmount : paidAmount,
+          incomingAmount: sameCurrency ? null : cardAmount,
+          accountId: paymentAccountId,
+          counterAccountId: cardId,
+          content: content,
+          memo: memo,
+        ),
+        tx: tx,
+      );
+      for (final c in chargeIds) {
+        await tx.execute(
+            "UPDATE transactions SET settled_by = ?, updated_at = ? WHERE id = ? AND account_id = ? AND settled_by IS NULL",
+            [transfer, _now(), c, cardId]);
+      }
+      return transfer;
+    });
   }
 
   Future<void> setPendingCancel(String id, String message) => db.execute(
@@ -494,6 +561,7 @@ class LedgerRepository {
       final ids = (await tx.getAll('SELECT id FROM transactions WHERE import_batch_id = ?', [id])).map((r) => r['id'] as String);
       for (final t in ids) {
         files.addAll(await _deleteAttachmentsOf(tx, t));
+        await _unsettleBy(tx, t);
       }
       await tx.execute('DELETE FROM transactions WHERE import_batch_id = ?', [id]);
       await tx.execute('DELETE FROM import_batches WHERE id = ?', [id]);

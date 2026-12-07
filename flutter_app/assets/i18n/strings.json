@@ -723,6 +723,10 @@
   "en": "No date → today",
   "vi": "Không có ngày → hôm nay"
  },
+ "날짜를 2026-12-01 처럼 적어 주세요": {
+  "en": "Enter dates like 2026-12-01",
+  "vi": "Nhập ngày dạng 2026-12-01"
+ },
  "날짜를 읽을 수 없습니다: %@": {
   "en": "Couldn't read the date: %@",
   "vi": "Không đọc được ngày: %@"
@@ -787,10 +791,6 @@
   "en": "Tap to set a monthly budget and a different budget for this month only. Leave this month's budget empty to use the monthly budget.",
   "vi": "Chạm để đặt ngân sách hằng tháng và ngân sách riêng cho tháng này. Để trống ngân sách tháng này thì dùng ngân sách hằng tháng."
  },
- "눌러서 시작일·종료일 바꾸기": {
-  "en": "Tap to change the start and end dates",
-  "vi": "Chạm để đổi ngày bắt đầu và kết thúc"
- },
  "눌러서 이름을 바꾸고, 길게 누르면(Mac은 오른쪽 클릭) 소분류 추가·삭제를 할 수 있습니다. 분류를 지워도 거래는 지워지지 않고 '미분류'가 됩니다.": {
   "en": "Tap to rename. Touch and hold (right-click on Mac) to add or delete subcategories. Deleting a category doesn't delete its transactions; they become 'Uncategorized'.",
   "vi": "Nhấn để đổi tên; nhấn giữ (nhấp chuột phải trên Mac) để thêm hoặc xóa danh mục con. Xóa danh mục không xóa giao dịch, các giao dịch sẽ thành 'Chưa phân loại'."
@@ -830,6 +830,10 @@
  "달력 시작 요일": {
   "en": "First day of the week",
   "vi": "Ngày bắt đầu tuần"
+ },
+ "달력에서 고르기": {
+  "en": "Pick on calendar",
+  "vi": "Chọn trên lịch"
  },
  "대금이 빠져나가는 계좌를 고르세요": {
   "en": "Choose the account the bill is paid from",
@@ -1394,6 +1398,10 @@
  "시작 잔액": {
   "en": "Starting Balance",
   "vi": "Số dư ban đầu"
+ },
+ "시작일": {
+  "en": "Start date",
+  "vi": "Ngày bắt đầu"
  },
  "식비": {
   "en": "Food",
@@ -2010,6 +2018,10 @@
  "종료일": {
   "en": "End Date",
   "vi": "Ngày kết thúc"
+ },
+ "종료일이 시작일보다 앞입니다": {
+  "en": "The end date is before the start date",
+  "vi": "Ngày kết thúc trước ngày bắt đầu"
  },
  "종류": {
   "en": "Type",

@@ -94,6 +94,31 @@ void main() {
       expect(chip('지난달').selected, isTrue);
       expect(chip('이번 달').selected, isFalse);
 
+      // 날짜 직접 입력: 지난달 프리셋이 입력칸에 들어와 있다. 고치면 기간이 바뀌고, 틀리면 내보내기를 막는다.
+      final start = find.byKey(const Key('export.start')), end = find.byKey(const Key('export.end'));
+      expect(tester.widget<TextField>(start).controller!.text, matches(RegExp(r'^\d{4}-\d{2}-01$')));
+      ListTile run() => tester.widget(find.byKey(const Key('export.run')));
+      await tester.enterText(start, '2025.01.05');
+      await tester.enterText(end, '20250110');
+      await settle(tester, 2);
+      final summary = tester.widget<Text>(find.byKey(const Key('export.rangeText'))).data!;
+      expect(summary, contains('2025'));
+      expect(summary, isNot(contains('2026')));
+      expect(chip('지난달').selected, isFalse);
+      expect(run().enabled, isTrue);
+      await tester.enterText(end, '2025-01-01');
+      await settle(tester, 2);
+      expect(find.text('종료일이 시작일보다 앞입니다'), findsOneWidget);
+      expect(run().enabled, isFalse);
+      await tester.enterText(end, '2025-13');
+      await settle(tester, 2);
+      expect(find.text('날짜를 2026-12-01 처럼 적어 주세요'), findsOneWidget);
+      await tester.ensureVisible(find.text('올해'));
+      await tester.tap(find.text('올해'));
+      await settle(tester, 2);
+      expect(find.text('날짜를 2026-12-01 처럼 적어 주세요'), findsNothing);
+      expect(run().enabled, isTrue);
+
       await tester.ensureVisible(find.text('전체'));
       await tester.tap(find.text('전체'));
       await settle(tester, 2);

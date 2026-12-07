@@ -35,6 +35,54 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
   /// 내보낼 기간. null 이면 전체.
   DayRange? _range;
 
+  /// 시작일·종료일 직접 입력(2026-12-01, 2026.12.01, 20261201 모두 받는다).
+  final _startText = TextEditingController();
+  final _endText = TextEditingController();
+  String? _rangeError;
+
+  @override
+  void dispose() {
+    _startText.dispose();
+    _endText.dispose();
+    super.dispose();
+  }
+
+  /// 프리셋·달력·전체/기간 전환으로 기간이 바뀌면 입력칸도 맞춘다.
+  void _setRange(DayRange? range) => setState(() {
+        _range = range;
+        _rangeError = null;
+        if (range != null) {
+          _startText.text = range.lowerBound.iso;
+          _endText.text = range.upperBound.iso;
+        }
+      });
+
+  static LocalDay? parseTypedDay(String text) {
+    final t = text.trim();
+    final digits = RegExp(r'^(\d{4})(\d{2})(\d{2})$').firstMatch(t);
+    if (digits != null) return LocalDay.of(int.parse(digits[1]!), int.parse(digits[2]!), int.parse(digits[3]!));
+    final parts = t.split(RegExp(r'\s*[-./]\s*')).where((p) => p.isNotEmpty).toList();
+    if (parts.length != 3) return null;
+    final y = int.tryParse(parts[0]), m = int.tryParse(parts[1]), d = int.tryParse(parts[2]);
+    if (y == null || m == null || d == null || y < 1900) return null;
+    return LocalDay.of(y, m, d);
+  }
+
+  /// 입력칸을 고칠 때: 둘 다 맞는 날짜이고 시작 ≤ 종료면 기간을 바꾼다. 아니면 이유를 보여 주고 내보내기를 막는다.
+  void _onTyped() {
+    final start = parseTypedDay(_startText.text), end = parseTypedDay(_endText.text);
+    setState(() {
+      if (start == null || end == null) {
+        _rangeError = '날짜를 2026-12-01 처럼 적어 주세요';
+      } else if (end < start) {
+        _rangeError = '종료일이 시작일보다 앞입니다';
+      } else {
+        _rangeError = null;
+        _range = DayRange(start, end);
+      }
+    });
+  }
+
   /// 빠른 기간: 이번 달 · 지난달 · 올해.
   List<(String, DayRange)> _presets() {
     final today = LocalDay.today();
@@ -57,8 +105,22 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
       helpText: tr(context, '내보낼 기간'),
     );
     if (picked == null || !mounted) return;
-    setState(() => _range = DayRange(LocalDay.fromDateTime(picked.start), LocalDay.fromDateTime(picked.end)));
+    _setRange(DayRange(LocalDay.fromDateTime(picked.start), LocalDay.fromDateTime(picked.end)));
   }
+
+  Widget _dayField(BuildContext context, Key key, TextEditingController controller, String label) => TextField(
+        key: key,
+        controller: controller,
+        enabled: !_busy,
+        keyboardType: TextInputType.datetime,
+        decoration: InputDecoration(
+          labelText: tr(context, label),
+          hintText: '2026-12-01',
+          isDense: true,
+          border: const OutlineInputBorder(),
+        ),
+        onChanged: (_) => _onTyped(),
+      );
 
   String _rangeText(BuildContext context, DayRange range) {
     final format = DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag());
@@ -157,21 +219,39 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
                       ButtonSegment(value: true, label: Text(tr(context, '기간 지정'))),
                     ],
                     selected: {_range != null},
-                    onSelectionChanged: (s) => setState(() => _range = s.first ? DayRange.month(LocalDay.today().yearMonth) : null),
+                    onSelectionChanged: (s) => _setRange(s.first ? DayRange.month(LocalDay.today().yearMonth) : null),
                   ),
                   ),
                 ],
               ),
             ),
             if (_range case final range?) ...[
-              ListTile(
+              Padding(
                 key: const Key('export.range'),
-                leading: const Icon(Icons.date_range_outlined),
-                title: Text(_rangeText(context, range)),
-                subtitle: Text(tr(context, '눌러서 시작일·종료일 바꾸기')),
-                enabled: !_busy,
-                onTap: _pickRange,
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 4),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: _dayField(context, const Key('export.start'), _startText, '시작일')),
+                  const Padding(padding: EdgeInsets.fromLTRB(8, 16, 8, 0), child: Text('–')),
+                  Expanded(child: _dayField(context, const Key('export.end'), _endText, '종료일')),
+                  IconButton(
+                    key: const Key('export.calendar'),
+                    tooltip: tr(context, '달력에서 고르기'),
+                    icon: const Icon(Icons.date_range_outlined),
+                    onPressed: _busy ? null : _pickRange,
+                  ),
+                ]),
               ),
+              if (_rangeError case final error?)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(tr(context, error),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error)),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(_rangeText(context, range), key: const Key('export.rangeText'), style: Theme.of(context).textTheme.bodySmall),
+                ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Wrap(spacing: 8, children: [
@@ -179,7 +259,7 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
                     ChoiceChip(
                       label: Text(tr(context, label)),
                       selected: range == preset,
-                      onSelected: _busy ? null : (_) => setState(() => _range = preset),
+                      onSelected: _busy ? null : (_) => _setRange(preset),
                     ),
                 ]),
               ),
@@ -189,7 +269,7 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
                 key: const Key('export.run'),
                 leading: const Icon(Icons.ios_share),
                 title: Text(tr(context, _range == null ? '전체 거래 내보내기' : '선택한 기간 거래 내보내기')),
-                enabled: !_busy,
+                enabled: !_busy && _rangeError == null,
                 onTap: () {
                   final format = _format;
                   final range = _range;

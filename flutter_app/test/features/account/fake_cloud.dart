@@ -38,8 +38,17 @@ class FakeCloud implements CloudService {
   @override
   bool get supportsApple => true;
 
+  /// 가입한 이메일들. 여기 없는 이메일은 [allowSignUp] 없이는 코드를 보내지 않는다.
+  Set<String> registered = {};
   @override
-  Future<void> sendEmailCode(String email) async => _call('sendEmailCode:$email');
+  Future<bool> sendEmailCode(String email, {required bool allowSignUp}) async {
+    if (!allowSignUp && !registered.contains(email)) {
+      _call('noAccount:$email');
+      return false;
+    }
+    _call('sendEmailCode:$email${allowSignUp ? ':signUp' : ''}');
+    return true;
+  }
   @override
   Future<void> verifyEmailCode(String email, String code) async => _call('verify:$email:$code');
   @override

@@ -54,7 +54,9 @@ abstract class CloudService {
   bool get supportsProviderSignIn;
   bool get supportsApple;
 
-  Future<void> sendEmailCode(String email);
+  /// 로그인 코드를 보낸다. [allowSignUp] 이 false 이고 이 이메일로 가입한 계정이 없으면
+  /// 아무것도 보내지 않고 false 를 돌려준다(그때 화면이 약관 동의를 받고 다시 부른다).
+  Future<bool> sendEmailCode(String email, {required bool allowSignUp});
   Future<void> verifyEmailCode(String email, String code);
   Future<void> signInWith(SignInProvider provider);
   Future<void> signOut();
@@ -136,10 +138,20 @@ class SupabaseCloud implements CloudService {
   }
 
   @override
-  Future<void> sendEmailCode(String email) => _guard(() => _c.auth.signInWithOtp(
-        email: email.trim(),
-        emailRedirectTo: _hasDeepLinks ? CloudConfig.redirectUrl : null,
-      ));
+  Future<bool> sendEmailCode(String email, {required bool allowSignUp}) => _guard(() async {
+        try {
+          await _c.auth.signInWithOtp(
+            email: email.trim(),
+            shouldCreateUser: allowSignUp,
+            emailRedirectTo: _hasDeepLinks ? CloudConfig.redirectUrl : null,
+          );
+          return true;
+        } on AuthException catch (e) {
+          // 가입하지 않은 이메일: 서버가 'Signups not allowed for otp'(otp_disabled)로 거절한다.
+          if (!allowSignUp && (e.code == 'otp_disabled' || e.message.contains('Signups not allowed'))) return false;
+          rethrow;
+        }
+      });
 
   @override
   Future<void> verifyEmailCode(String email, String code) =>

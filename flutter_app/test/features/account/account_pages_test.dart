@@ -41,16 +41,14 @@ Future<void> _pump(WidgetTester tester, FakeCloud cloud, Widget page, {CloudUser
 }
 
 void main() {
-  testWidgets('동의해야 로그인할 수 있고, 이메일 코드로 로그인한다', (tester) async {
-    final cloud = FakeCloud();
+  testWidgets('이미 가입한 계정은 동의 없이 이메일 코드로 로그인한다', (tester) async {
+    final cloud = FakeCloud()..registered = {'me@example.com'};
     await _pump(tester, cloud, const LoginPage(firstRun: true));
     FilledButton send() => tester.widget(find.byKey(const ValueKey('login.sendCode')));
-    expect(send().onPressed, isNull);
+    expect(find.byKey(const ValueKey('login.agree')), findsNothing);
     expect(find.text('Apple로 계속하기'), findsOneWidget);
     expect(find.text('로그인 없이 이 기기에서만 쓰기'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('login.agree')));
-    await tester.pump();
     await tester.enterText(find.byKey(const ValueKey('login.email')), 'not-an-email');
     await tester.tap(find.byKey(const ValueKey('login.sendCode')));
     await tester.pumpAndSettle();
@@ -58,12 +56,50 @@ void main() {
     expect(cloud.calls, isEmpty);
 
     await tester.enterText(find.byKey(const ValueKey('login.email')), 'me@example.com');
+    expect(send().onPressed, isNotNull);
     await tester.tap(find.byKey(const ValueKey('login.sendCode')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('login.agree')), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('login.code')), '123456');
     await tester.tap(find.byKey(const ValueKey('login.verify')));
     await tester.pumpAndSettle();
     expect(cloud.calls, ['sendEmailCode:me@example.com', 'verify:me@example.com:123456']);
+  });
+
+  testWidgets('가입한 계정이 없는 이메일은 동의해야 가입 코드를 보낸다', (tester) async {
+    final cloud = FakeCloud();
+    await _pump(tester, cloud, const LoginPage(firstRun: true));
+    FilledButton send() => tester.widget(find.byKey(const ValueKey('login.sendCode')));
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'new@example.com');
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(cloud.calls, ['noAccount:new@example.com']);
+    expect(find.byKey(const ValueKey('login.agree')), findsOneWidget);
+    expect(find.text('동의하고 가입 코드 받기'), findsOneWidget);
+    expect(send().onPressed, isNull);
+
+    await tester.tap(find.byKey(const ValueKey('login.agree')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(cloud.calls.last, 'sendEmailCode:new@example.com:signUp');
+    expect(find.byKey(const ValueKey('login.code')), findsOneWidget);
+  });
+
+  testWidgets('새 가입 안내가 뜬 뒤 이메일을 바꾸면 다시 로그인 전용으로 알아본다', (tester) async {
+    final cloud = FakeCloud()..registered = {'me@example.com'};
+    await _pump(tester, cloud, const LoginPage(firstRun: true));
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'typo@example.com');
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('login.agree')), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'me@example.com');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('login.agree')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(cloud.calls.last, 'sendEmailCode:me@example.com');
   });
 
   testWidgets('만 14세 미만은 자녀 초대 코드를 확인해야 로그인할 수 있다', (tester) async {
@@ -87,6 +123,10 @@ void main() {
     await tester.tap(find.text('확인'));
     await tester.pumpAndSettle();
     expect(send().onPressed, isNotNull);
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'kid@example.com');
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(cloud.calls.last, 'sendEmailCode:kid@example.com:signUp');
   });
 
   testWidgets('자녀 초대는 법정대리인 동의를 받아야 코드를 만든다', (tester) async {

@@ -8,6 +8,8 @@ import '../../services/cloud.dart';
 
 /// 로그인·가입(처음이면 가입). 이메일 코드(또는 메일의 링크), Google, Apple.
 /// 만 14세 미만은 부모에게 받은 자녀 초대 코드가 있어야 가입할 수 있다(법정대리인 동의).
+/// 약관 동의는 새로 가입할 때만 받는다: 이메일은 먼저 로그인 전용으로 코드를 청하고,
+/// 가입한 계정이 없다고 하면 그때 동의 칸을 보여 준다.
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key, this.firstRun = false});
 
@@ -25,6 +27,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   bool _agreed = false;
   bool _childMode = false;
   bool _childInviteOk = false;
+  /// 이 이메일로 가입한 계정이 없다(새 가입이라 약관 동의가 필요하다).
+  bool _newAccount = false;
   bool _codeSent = false;
   bool _busy = false;
   String? _error;
@@ -37,7 +41,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     super.dispose();
   }
 
-  bool get _canSignIn => _agreed && (!_childMode || _childInviteOk);
+  bool get _needsConsent => _childMode || _newAccount;
+
+  /// 이메일 코드 보내기: 이미 가입한 계정이면 동의 없이, 새 가입이면 동의(자녀는 초대 코드까지) 뒤에.
+  bool get _canSendCode => !_needsConsent || (_agreed && (!_childMode || _childInviteOk));
+
+  /// Google·Apple: 계정이 있는지 미리 알 수 없어 성인은 버튼 아래 고지로 갈음하고, 자녀는 동의·초대 코드가 먼저다.
+  bool get _canUseProvider => !_childMode || (_agreed && _childInviteOk);
 
   Future<void> _run(Future<void> Function() action) async {
     setState(() {
@@ -58,8 +68,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Future<void> _sendCode() => _run(() async {
         final email = _email.text.trim();
         if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) throw const CloudException('이메일 주소를 확인해 주세요');
-        await _cloud.sendEmailCode(email);
-        if (mounted) setState(() => _codeSent = true);
+        final sent = await _cloud.sendEmailCode(email, allowSignUp: _needsConsent);
+        if (!mounted) return;
+        setState(() {
+          if (sent) {
+            _codeSent = true;
+          } else {
+            _newAccount = true;
+            _agreed = false;
+          }
+        });
       });
 
   Future<void> _verify() => _run(() => _cloud.verifyEmailCode(_email.text, _code.text));
@@ -94,7 +112,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final cloud = ref.watch(cloudProvider)!;
     final theme = Theme.of(context);
     final error = _error ?? session.message;
-    final enabled = _canSignIn && !_busy;
+    final canSend = _canSendCode && !_busy;
+    final canProvider = _canUseProvider && !_busy;
 
     return Scaffold(
       appBar: widget.firstRun ? null : AppBar(title: Text(tr(context, '로그인'))),
@@ -131,25 +150,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 const SizedBox(height: 8),
               ],
 
-              CheckboxListTile(
-                key: const ValueKey('login.agree'),
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: _agreed,
-                onChanged: (v) => setState(() => _agreed = v ?? false),
-                title: Text(tr(context,
-                    _childMode ? '부모님과 함께 이용약관과 개인정보처리방침을 읽고 동의합니다' : '만 14세 이상이며, 이용약관과 개인정보처리방침에 동의합니다')),
-              ),
-              Wrap(spacing: 4, children: [
-                TextButton(onPressed: () => _open('terms'), child: Text(tr(context, '이용약관'))),
-                TextButton(onPressed: () => _open('privacy'), child: Text(tr(context, '개인정보처리방침'))),
-              ]),
-              const SizedBox(height: 8),
+              if (_childMode) ...[
+                _consentBox(context),
+                const SizedBox(height: 8),
+              ],
 
               if (cloud.supportsProviderSignIn) ...[
                 if (cloud.supportsApple)
-                  _providerButton(context, Icons.apple, 'Apple로 계속하기', enabled ? () => _provider(SignInProvider.apple) : null),
-                _providerButton(context, Icons.g_mobiledata, 'Google로 계속하기', enabled ? () => _provider(SignInProvider.google) : null),
+                  _providerButton(context, Icons.apple, 'Apple로 계속하기', canProvider ? () => _provider(SignInProvider.apple) : null),
+                _providerButton(context, Icons.g_mobiledata, 'Google로 계속하기', canProvider ? () => _provider(SignInProvider.google) : null),
+                if (!_childMode) ...[
+                  Text(tr(context, '처음이면 계속할 때 만 14세 이상이며 이용약관과 개인정보처리방침에 동의하는 것으로 합니다.'),
+                      style: theme.textTheme.bodySmall),
+                  _termsLinks(context),
+                ],
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Row(children: [
@@ -164,18 +178,27 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 key: const ValueKey('login.email'),
                 controller: _email,
                 enabled: !_codeSent,
+                // 이메일을 바꾸면 새 가입인지 다시 알아본다.
+                onChanged: (_) {
+                  if (_newAccount) setState(() => _newAccount = false);
+                },
                 keyboardType: TextInputType.emailAddress,
                 autofillHints: const [AutofillHints.email],
                 decoration: InputDecoration(labelText: tr(context, '이메일'), border: const OutlineInputBorder()),
               ),
               const SizedBox(height: 8),
-              if (!_codeSent)
+              if (!_codeSent) ...[
+                if (_newAccount && !_childMode) ...[
+                  Text(tr(context, '이 이메일로 가입한 계정이 없습니다. 약관에 동의하면 가입 코드를 보내 드립니다.'),
+                      style: theme.textTheme.bodyMedium),
+                  _consentBox(context),
+                ],
                 FilledButton(
                   key: const ValueKey('login.sendCode'),
-                  onPressed: enabled ? _sendCode : null,
-                  child: Text(tr(context, '이메일로 로그인 코드 받기')),
-                )
-              else ...[
+                  onPressed: canSend ? _sendCode : null,
+                  child: Text(tr(context, _needsConsent ? '동의하고 가입 코드 받기' : '이메일로 로그인 코드 받기')),
+                ),
+              ] else ...[
                 Text(tr(context, '메일로 보낸 6자리 코드를 넣어 주세요. 메일의 링크를 눌러도 로그인됩니다.'), style: theme.textTheme.bodySmall),
                 const SizedBox(height: 8),
                 TextField(
@@ -218,6 +241,24 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       ),
     );
   }
+
+  Widget _consentBox(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        CheckboxListTile(
+          key: const ValueKey('login.agree'),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          value: _agreed,
+          onChanged: (v) => setState(() => _agreed = v ?? false),
+          title: Text(tr(context,
+              _childMode ? '부모님과 함께 이용약관과 개인정보처리방침을 읽고 동의합니다' : '만 14세 이상이며, 이용약관과 개인정보처리방침에 동의합니다')),
+        ),
+        _termsLinks(context),
+      ]);
+
+  Widget _termsLinks(BuildContext context) => Wrap(spacing: 4, children: [
+        TextButton(onPressed: () => _open('terms'), child: Text(tr(context, '이용약관'))),
+        TextButton(onPressed: () => _open('privacy'), child: Text(tr(context, '개인정보처리방침'))),
+      ]);
 
   Widget _providerButton(BuildContext context, IconData icon, String key, VoidCallback? onPressed) => Padding(
         padding: const EdgeInsets.only(bottom: 8),

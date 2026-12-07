@@ -839,6 +839,10 @@
   "en": "Syncing",
   "vi": "Đang đồng bộ"
  },
+ "동의하고 가입 코드 받기": {
+  "en": "Agree and get sign-up code",
+  "vi": "Đồng ý và nhận mã đăng ký"
+ },
  "동작 추가 → 머니북 → '카드 문자로 거래 기록'": {
   "en": "Add Action → MoneyBook → 'Record transaction from card message'",
   "vi": "Thêm tác vụ → MoneyBook → 'Ghi giao dịch từ tin nhắn thẻ'"
@@ -1695,6 +1699,10 @@
   "en": "Delete the %lld transactions imported by this upload?",
   "vi": "Xóa %lld giao dịch được nhập từ lần tải lên này?"
  },
+ "이 이메일로 가입한 계정이 없습니다. 약관에 동의하면 가입 코드를 보내 드립니다.": {
+  "en": "There is no account for this email. Agree to the terms and we will send you a sign-up code.",
+  "vi": "Chưa có tài khoản nào với email này. Hãy đồng ý với điều khoản, chúng tôi sẽ gửi mã đăng ký."
+ },
  "이 작업은 되돌릴 수 없습니다.": {
   "en": "This can't be undone.",
   "vi": "Không thể hoàn tác."
@@ -2082,6 +2090,10 @@
  "참여": {
   "en": "Join",
   "vi": "Tham gia"
+ },
+ "처음이면 계속할 때 만 14세 이상이며 이용약관과 개인정보처리방침에 동의하는 것으로 합니다.": {
+  "en": "If you are new, continuing means you are 14 or older and agree to the Terms and Privacy Policy.",
+  "vi": "Nếu bạn mới dùng, tiếp tục nghĩa là bạn từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư."
  },
  "체크카드": {
   "en": "Debit card",

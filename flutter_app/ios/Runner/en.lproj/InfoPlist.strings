@@ -1,2 +1,3 @@
+"CFBundleDisplayName" = "MoneyBook";
 "NSCameraUsageDescription" = "Take photos of receipts and purchases to attach to transactions.";
 "NSPhotoLibraryUsageDescription" = "Choose receipt and purchase photos to attach to transactions.";

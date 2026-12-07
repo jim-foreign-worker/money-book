@@ -1,1 +1,6 @@
 #include "Generated.xcconfig"
+
+// 앱 id·홈 화면 이름. 개발용 앱은 tool/env.sh 가 만든 Env.xcconfig 가 덮어쓴다.
+MB_BUNDLE_ID = com.moneybookplus.app
+MB_DISPLAY_NAME = 머니북
+#include? "Env.xcconfig"

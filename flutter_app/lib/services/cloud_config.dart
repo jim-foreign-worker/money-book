@@ -1,6 +1,7 @@
 /// 서버 주소·키는 저장소에 넣지 않고 빌드할 때 넣는다(docs/SERVER_SETUP.md).
 ///
-///     flutter run --dart-define-from-file=cloud.json
+///     tool/env.sh dev run      # cloud.dev.json (개발 서버)
+///     tool/env.sh prod run     # cloud.prod.json (운영 서버)
 ///
 /// 셋 중 하나라도 비면 로그인·동기화 없이 기기 안에서만 쓰는 앱으로 동작한다.
 class CloudConfig {
@@ -11,6 +12,10 @@ class CloudConfig {
 
   static bool get enabled => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty && powerSyncUrl.isNotEmpty;
 
-  /// 로그인 메일 링크·Google·Apple 로그인이 앱으로 돌아오는 주소. Supabase 의 Redirect URLs 에도 넣는다.
-  static const redirectUrl = 'com.moneybookplus.app://login-callback';
+  /// 개발용 앱인가(cloud.dev.json 의 MB_ENV=dev). 개발용은 개발 서버에 붙고, 앱 id·이름·기기 안 DB 가
+  /// 운영 앱과 달라 한 기기에 나란히 깔린다(tool/env.sh, docs/SERVER_SETUP.md).
+  static const isDev = String.fromEnvironment('MB_ENV') == 'dev';
+
+  /// 로그인 메일 링크·Google·Apple 로그인이 앱으로 돌아오는 주소(앱 id 와 같다). Supabase 의 Redirect URLs 에도 넣는다.
+  static const redirectUrl = isDev ? 'com.moneybookplus.app.dev://login-callback' : 'com.moneybookplus.app://login-callback';
 }

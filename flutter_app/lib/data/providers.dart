@@ -8,6 +8,7 @@ import 'package:powersync/powersync.dart';
 
 import '../core/currency_code.dart';
 import '../l10n/tr.dart';
+import '../services/cloud_config.dart';
 import 'models.dart';
 import 'repository.dart';
 import 'schema.dart';
@@ -19,7 +20,7 @@ final repositoryProvider = Provider<LedgerRepository>((ref) => throw Unimplement
 Future<PowerSyncDatabase> openDatabase({String? directory}) async {
   final dir = directory ?? (await getApplicationSupportDirectory()).path;
   await Directory(dir).create(recursive: true);
-  final db = PowerSyncDatabase(schema: schema, path: p.join(dir, 'moneybook.db'));
+  final db = PowerSyncDatabase(schema: schema, path: p.join(dir, CloudConfig.isDev ? 'moneybook-dev.db' : 'moneybook.db'));
   await db.initialize();
   return db;
 }

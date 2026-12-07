@@ -19,3 +19,7 @@ website/public/
 
 # 서버 주소·키(빌드할 때 --dart-define-from-file 로 넣는다). 저장소에 올리지 않는다.
 flutter_app/cloud.json
+flutter_app/cloud.*.json
+# 개발/운영 앱 구분(tool/env.sh 가 만든다)
+flutter_app/ios/Flutter/Env.xcconfig
+flutter_app/macos/Runner/Configs/Env.xcconfig

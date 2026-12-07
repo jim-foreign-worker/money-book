@@ -4,6 +4,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// 빌드할 때 넣은 MB_ENV(cloud.dev.json)가 dev 면 개발용 앱: 운영 앱과 한 기기에 나란히 깔리게 앱 id·이름을 바꾼다.
+val mbEnv: String = (project.findProperty("dart-defines") as String?)
+    ?.split(",")
+    ?.map { String(java.util.Base64.getDecoder().decode(it)) }
+    ?.firstOrNull { it.startsWith("MB_ENV=") }
+    ?.substringAfter("=") ?: "prod"
+
 android {
     namespace = "com.moneybookplus.app"
     compileSdk = flutter.compileSdkVersion
@@ -27,6 +34,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        if (mbEnv == "dev") applicationIdSuffix = ".dev"
+        manifestPlaceholders["appLabel"] = if (mbEnv == "dev") "@string/app_name_dev" else "@string/app_name"
     }
 
     buildTypes {

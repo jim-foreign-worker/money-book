@@ -191,6 +191,8 @@
     "additional_redirect_urls": [
       // 앱(iOS·Android·Mac)의 로그인 메일 링크·Google·Apple
       "com.moneybookplus.app://login-callback",
+      // 개발용 앱(tool/env.sh dev). 개발 서버에서 쓴다
+      "com.moneybookplus.app.dev://login-callback",
       // 홈페이지 계정 페이지(쿠폰 입력). 언어별 /account/, /en/account/, /vi/account/
       "https://moneybookplus.com/**",
       // 홈페이지를 이 컴퓨터에서 띄워 시험할 때(python3 -m http.server 8417 --directory website/public)

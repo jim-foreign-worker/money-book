@@ -1,7 +1,8 @@
 # 서버 설정 (Supabase + PowerSync)
 
 > 로그인·동기화·가족 초대를 켜는 방법입니다. 계정과 프로젝트는 직접 만드셔야 합니다.
-> 앱 코드와 SQL은 준비되어 있습니다. 아래 순서대로 값을 넣고 `cloud.json`을 만들면 켜집니다.
+> 앱 코드와 SQL은 준비되어 있습니다. 아래 순서대로 값을 넣고 `cloud.prod.json`·`cloud.dev.json`을 만들면 켜집니다.
+> 서버는 **운영**과 **개발** 두 벌입니다(같은 순서로 각각 만든다). 개발 서버에서 먼저 시험하고 운영에 반영합니다.
 > 서버 값이 없으면 앱은 지금처럼 로그인 없이 기기 안에서만 동작합니다.
 
 ## 1. Supabase 프로젝트
@@ -37,7 +38,7 @@
 
 ## 2. PowerSync
 
-1. https://www.powersync.com 에서 계정을 만들고 프로젝트를 만듭니다. 인스턴스는 **Production 하나만, 지역은 일본(JP)** 으로 합니다(개인정보처리방침에 처리 국가를 일본으로 적었다. 바꾸면 방침 3개 언어를 먼저 고친다). Supabase 프로젝트가 하나라 Development 인스턴스는 두지 않습니다.
+1. https://www.powersync.com 에서 계정을 만들고 프로젝트를 만듭니다. 인스턴스는 **Production 하나만, 지역은 일본(JP)** 으로 합니다(개인정보처리방침에 처리 국가를 일본으로 적었다. 바꾸면 방침 3개 언어를 먼저 고친다). 개발 서버용으로 같은 프로젝트에 **development 인스턴스(JP)** 를 하나 더 두고, 개발 Supabase 에 연결합니다(아래 2~5단계를 개발 값으로 한 번 더).
 2. Supabase **SQL Editor**에서 PowerSync 전용 DB 사용자를 만듭니다. 비밀번호는 직접 정하고(영문·숫자 24자 이상) 비밀번호 관리자에 보관합니다. 실행한 뒤 자동 저장된 쿼리는 지웁니다(비밀번호가 남는다).
    ```sql
    create role powersync_role with replication bypassrls login password '여기에_비밀번호';
@@ -62,23 +63,39 @@
    - 서버 표에 열을 더하면 **마이그레이션 → 이 설정 다시 배포 → 앱 배포** 순서로 합니다. 거꾸로 하면 앱이 올리는 변경이 서버에서 거부돼 대기열이 막힐 수 있습니다.
 6. 인스턴스 URL(`https://xxxx.powersync.journeyapps.com`)을 적어 둡니다.
 
-## 3. 앱에 넣기
+## 3. 앱에 넣기 (개발용 / 운영용)
 
-`flutter_app/cloud.json`을 만듭니다. 이 파일은 `.gitignore`에 있어서 저장소에 올라가지 않습니다.
+`flutter_app/cloud.prod.json`(운영)과 `flutter_app/cloud.dev.json`(개발)을 만듭니다. `.gitignore`에 있어서 저장소에 올라가지 않습니다.
 
 ```json
 {
+  "MB_ENV": "prod",
   "MB_SUPABASE_URL": "https://xxxx.supabase.co",
   "MB_SUPABASE_KEY": "sb_publishable_…",
   "MB_POWERSYNC_URL": "https://xxxx.powersync.journeyapps.com"
 }
 ```
 
-실행·빌드할 때 넣습니다.
+개발용은 `"MB_ENV": "dev"`에 개발 서버 값을 넣습니다. 실행·빌드는 항상 `tool/env.sh`로 합니다.
 
 ```bash
-flutter run --dart-define-from-file=cloud.json
+cd flutter_app
+tool/env.sh dev run -d <기기>             # 개발 서버에 붙는 "머니북 DEV"
+tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 ```
+
+| | 운영 | 개발 |
+|---|---|---|
+| 앱 id | `com.moneybookplus.app` | `com.moneybookplus.app.dev` |
+| 홈 화면 이름 | 머니북 / MoneyBook | 머니북 DEV (iOS 영어·베트남어 설정에서는 MoneyBook) |
+| 기기 안 DB | `moneybook.db` | `moneybook-dev.db` |
+| 로그인 돌아오는 주소 | `com.moneybookplus.app://login-callback` | `com.moneybookplus.app.dev://login-callback` |
+| 화면 | — | 오른쪽 위 DEV 띠 |
+
+- 두 앱은 한 기기에 나란히 깔리고 데이터가 섞이지 않습니다.
+- Android 는 gradle 이 `MB_ENV`를 직접 읽습니다. iOS·macOS 는 `tool/env.sh`가 `Env.xcconfig`(저장소에 안 올림)를 써서 앱 id·이름을 바꾸므로, 스크립트 없이 Xcode·flutter 로 바로 빌드하면 **직전에 고른 환경의 앱 id** 로 빌드됩니다.
+- 서버 반영 순서: **개발 서버에 마이그레이션·설정 → 개발용 앱으로 시험 → 운영 서버 → 운영 앱**. 개발 서버에 반영할 때는 운영 연결(`supabase/.temp`)을 건드리지 않게 `supabase` 폴더를 따로 복사해 `supabase link --project-ref <개발 ref> --workdir <복사본>` 한 뒤 `--workdir`로 `db push`·`config push` 합니다.
+- 개발 Supabase 도 **SMTP를 연결해야** 메일 문구(`config push`)가 들어갑니다. 무료 요금제는 기본 메일 서버로 메일 문구를 바꿀 수 없습니다.
 
 ## 4. 켜기 전에 확인할 것
 

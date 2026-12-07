@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../services/cloud_config.dart';
 import 'app_settings.dart';
 import '../features/account/account_page.dart';
 import '../features/account/login_page.dart';
@@ -24,6 +25,8 @@ class MoneyBookApp extends ConsumerWidget {
       // 것은 형식이 달라 한국어·베트남어에서 날짜 선택기 등이 번역을 못 찾으므로 직접 넣는다.
       localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: AppLocalizations.supportedLocales,
+      // 개발용 앱은 운영 앱과 헷갈리지 않게 모든 화면 모서리에 DEV 띠를 붙인다.
+      builder: CloudConfig.isDev ? (context, child) => Banner(message: 'DEV', location: BannerLocation.topEnd, child: child!) : null,
       home: const SessionGate(),
     );
   }

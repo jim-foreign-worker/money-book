@@ -138,7 +138,7 @@ money-book/
 
 ## 9. 보안 원칙
 
-- 키·URL 하드코딩 금지: Supabase URL/publishable 키·PowerSync URL은 빌드 시 `--dart-define-from-file=cloud.json`으로 주입(공개돼도 되는 값이지만 저장소에 넣지 않는다). service_role 키는 앱에 절대 넣지 않는다.
+- 키·URL 하드코딩 금지: Supabase URL/publishable 키·PowerSync URL은 빌드 시 `tool/env.sh dev|prod`가 `cloud.dev.json`·`cloud.prod.json`에서 주입(공개돼도 되는 값이지만 저장소에 넣지 않는다). service_role 키는 앱에 절대 넣지 않는다.
 - 모든 테이블 RLS 켬. RLS 없는 테이블이 생기면 마이그레이션 테스트가 실패하게 한다.
 - `entitlements`는 클라이언트 쓰기 불가(읽기만, 본인 것).
 - 카드 문자는 스푸핑 가능 → 문자만으로 기존 기록을 지우지 않는다(현 iOS 정책 유지).

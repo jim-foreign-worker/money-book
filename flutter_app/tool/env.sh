@@ -1,0 +1,31 @@
+#!/bin/bash
+# 개발용/운영용 앱을 골라 flutter 명령을 실행한다.
+#
+#   tool/env.sh dev  run -d <기기>              # 개발 서버에 붙는 "머니북 DEV"
+#   tool/env.sh prod build ios --release         # 운영 서버에 붙는 "머니북"
+#
+# - 서버 주소·키는 cloud.<dev|prod>.json 에서 넣는다(저장소에 올리지 않는다, docs/SERVER_SETUP.md).
+# - Android 는 MB_ENV 를 gradle 이 직접 읽어 앱 id·이름을 바꾼다.
+# - iOS·macOS 는 Xcode 가 빌드 값을 못 읽으므로 여기서 Env.xcconfig 를 써서 앱 id·이름을 바꾼다.
+#   이 스크립트 없이 빌드하면 직전에 고른 환경의 Env.xcconfig 가 남아 있을 수 있으니 항상 이것으로 빌드한다.
+set -euo pipefail
+
+env="${1:-}"
+case "$env" in
+  dev|prod) shift ;;
+  *) echo "사용법: tool/env.sh dev|prod <flutter 명령…>" >&2; exit 64 ;;
+esac
+
+cd "$(dirname "$0")/.."
+config="cloud.$env.json"
+[ -f "$config" ] || { echo "$config 이 없습니다(docs/SERVER_SETUP.md)." >&2; exit 66; }
+
+if [ "$env" = dev ]; then
+  printf 'MB_BUNDLE_ID = com.moneybookplus.app.dev\nMB_DISPLAY_NAME = 머니북 DEV\n' > ios/Flutter/Env.xcconfig
+  printf 'PRODUCT_BUNDLE_IDENTIFIER = com.moneybookplus.app.dev\n' > macos/Runner/Configs/Env.xcconfig
+else
+  : > ios/Flutter/Env.xcconfig
+  : > macos/Runner/Configs/Env.xcconfig
+fi
+
+exec flutter "$@" --dart-define-from-file="$config"

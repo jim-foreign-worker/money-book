@@ -1555,6 +1555,10 @@
   "en": "Offline · syncs automatically when connected",
   "vi": "Ngoại tuyến · tự đồng bộ khi có kết nối"
  },
+ "올해": {
+  "en": "This year",
+  "vi": "Năm nay"
+ },
  "완료": {
   "en": "Done",
   "vi": "Xong"
@@ -1758,6 +1762,10 @@
  "이미 받은 승인 취소 문자입니다.": {
   "en": "This cancellation message was already received.",
   "vi": "Tin hủy này đã được nhận trước đó."
+ },
+ "이번 달": {
+  "en": "This month",
+  "vi": "Tháng này"
  },
  "이번 달 것도 지금 기록": {
   "en": "Also record this month's now",

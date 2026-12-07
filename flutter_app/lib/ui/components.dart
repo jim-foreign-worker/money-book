@@ -50,7 +50,9 @@ String monthTitle(BuildContext context, YearMonth month) => DateFormat.yMMMM(loc
 /// "12월".
 String monthShort(BuildContext context, YearMonth month) => DateFormat.MMM(localeOf(context)).format(month.firstDay.startDate);
 
-/// 월 이동 막대(< 2026년 12월 >).
+/// 월 이동 막대(< 2026년 12월 > [이번 달]).
+/// 넓은 화면(Mac·Windows·태블릿)은 오른쪽에 '이번 달' 버튼을 두고, 왼쪽에 같은 폭의 빈칸을 두어 제목이 가운데에 머문다.
+/// 좁은 화면은 자리가 없어 버튼 대신 제목을 누르면 이번 달로 간다(넓은 화면도 같다).
 class MonthPicker extends StatelessWidget {
   const MonthPicker({super.key, required this.month, required this.onChanged});
 
@@ -58,17 +60,21 @@ class MonthPicker extends StatelessWidget {
   final ValueChanged<YearMonth> onChanged;
 
   @override
-  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-        IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => onChanged(month.previous)),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 110),
-          child: Text(monthTitle(context, month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
-        ),
-        IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => onChanged(month.next)),
-      ]);
+  Widget build(BuildContext context) {
+    final current = LocalDay.today().yearMonth;
+    return _PeriodPicker(
+      title: monthTitle(context, month),
+      todayLabel: tr(context, '이번 달'),
+      isCurrent: month == current,
+      onPrevious: () => onChanged(month.previous),
+      onNext: () => onChanged(month.next),
+      onToday: () => onChanged(current),
+      todayKey: const Key('picker.thisMonth'),
+    );
+  }
 }
 
-/// 연도 선택(< 2026 >).
+/// 연도 선택(< 2026 > [올해]).
 class YearPicker extends StatelessWidget {
   const YearPicker({super.key, required this.year, required this.onChanged});
 
@@ -76,11 +82,75 @@ class YearPicker extends StatelessWidget {
   final ValueChanged<int> onChanged;
 
   @override
-  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-        IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => onChanged(year - 1)),
-        Text(DateFormat.y(localeOf(context)).format(DateTime(year)), style: Theme.of(context).textTheme.titleMedium),
-        IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => onChanged(year + 1)),
-      ]);
+  Widget build(BuildContext context) {
+    final current = LocalDay.today().yearMonth.year;
+    return _PeriodPicker(
+      title: DateFormat.y(localeOf(context)).format(DateTime(year)),
+      todayLabel: tr(context, '올해'),
+      isCurrent: year == current,
+      onPrevious: () => onChanged(year - 1),
+      onNext: () => onChanged(year + 1),
+      onToday: () => onChanged(current),
+      todayKey: const Key('picker.thisYear'),
+    );
+  }
+}
+
+class _PeriodPicker extends StatelessWidget {
+  const _PeriodPicker({
+    required this.title,
+    required this.todayLabel,
+    required this.isCurrent,
+    required this.onPrevious,
+    required this.onNext,
+    required this.onToday,
+    required this.todayKey,
+  });
+
+  final String title;
+  final String todayLabel;
+  final bool isCurrent;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+  final VoidCallback onToday;
+  final Key todayKey;
+
+  static const _todayWidth = 76.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    final today = SizedBox(
+      width: _todayWidth,
+      child: TextButton(
+        key: todayKey,
+        style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8), visualDensity: VisualDensity.compact),
+        // 이미 이번 달이면 눌러도 변화가 없으니 흐리게 둔다(자리는 그대로라 제목이 움직이지 않는다).
+        onPressed: isCurrent ? null : onToday,
+        child: Text(todayLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+    );
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      if (wide) const SizedBox(width: _todayWidth),
+      IconButton(icon: const Icon(Icons.chevron_left), onPressed: onPrevious),
+      Tooltip(
+        message: isCurrent ? '' : todayLabel,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(8),
+          onTap: isCurrent ? null : onToday,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 110),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            ),
+          ),
+        ),
+      ),
+      IconButton(icon: const Icon(Icons.chevron_right), onPressed: onNext),
+      if (wide) today,
+    ]);
+  }
 }
 
 /// 통화 이름(기기 언어). intl 에 이름이 없으면 코드만.

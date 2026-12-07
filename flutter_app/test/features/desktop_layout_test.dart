@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_book/app/home_shell.dart' show isDesktop;
+import 'package:money_book/core/local_day.dart';
+import 'package:money_book/ui/components.dart';
 import 'package:money_book/features/accounts/accounts_page.dart';
 import 'package:money_book/features/transactions/ledger_tabs.dart';
 import 'package:money_book/features/transactions/transactions_page.dart';
@@ -30,5 +32,46 @@ void main() {
       expect(find.text('계좌 종류별 지출'), findsOneWidget);
       expect(find.text('예산'), findsOneWidget);
     }
+  });
+
+  testWidgets('넓은 화면의 월 이동에는 이번 달 버튼이 있고, 제목은 가운데에 머문다', (tester) async {
+    tester.view.physicalSize = const Size(900, 300);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final now = LocalDay.today().yearMonth;
+    var month = now.previous.previous;
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('ko'),
+      home: StatefulBuilder(
+        builder: (c, set) => Scaffold(body: Center(child: MonthPicker(month: month, onChanged: (m) => set(() => month = m)))),
+      ),
+    ));
+    final button = find.byKey(const Key('picker.thisMonth'));
+    expect(tester.widget<TextButton>(button).onPressed, isNotNull);
+    final title = find.text(monthTitle(tester.element(button), month));
+    expect(tester.getCenter(title).dx, closeTo(450, 1));
+
+    await tester.tap(button);
+    await tester.pump();
+    expect(month, now);
+    expect(tester.widget<TextButton>(button).onPressed, isNull);
+  });
+
+  testWidgets('좁은 화면은 버튼 없이 제목을 누르면 이번 달로 간다', (tester) async {
+    tester.view.physicalSize = const Size(400, 300);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final now = LocalDay.today().yearMonth;
+    var month = now.next;
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('ko'),
+      home: StatefulBuilder(
+        builder: (c, set) => Scaffold(body: Center(child: MonthPicker(month: month, onChanged: (m) => set(() => month = m)))),
+      ),
+    ));
+    expect(find.byKey(const Key('picker.thisMonth')), findsNothing);
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pump();
+    expect(month, now);
   });
 }

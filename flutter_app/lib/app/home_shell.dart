@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/local_day.dart';
+import '../data/card_bills.dart';
 import '../data/ledger_snapshot.dart';
 import '../data/providers.dart';
 import '../features/accounts/accounts_page.dart';
@@ -60,6 +61,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     try {
       final repo = ref.read(repositoryProvider);
       await generateDueRecurring(repo);
+      await generateCardPayments(repo);
       final prefs = await SharedPreferences.getInstance();
       final today = LocalDay.today().dayNumber;
       if (prefs.getInt('lastRateSyncDay') != today) {
@@ -93,6 +95,9 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     final index = _index.clamp(0, pages.length - 1);
     // 서버가 받지 않은 변경이 있으면 설정 탭에 점을 찍는다(입력한 것이 말없이 사라진 것처럼 보이지 않게).
     final alert = (ref.watch(rejectedUploadsProvider).value?.isNotEmpty ?? false);
+    // 카드 대금보다 결제 계좌 잔액이 적으면 자산 탭에 점을 찍는다.
+    final shortfall = ref.watch(cardShortfallProvider);
+    bool dot(Widget page) => page is SettingsPage ? alert : page is AccountsPage && shortfall;
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final stack = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
     // 자녀 화면에는 부모님이 볼 수 있다는 것을 항상 보여 준다(몰래 보는 기능이 아니라 함께 보는 기능).
@@ -109,7 +114,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
             labelType: NavigationRailLabelType.all,
             destinations: [
               for (final (icon, selected, label, page) in pages)
-                NavigationRailDestination(icon: _badged(icon, alert && page is SettingsPage), selectedIcon: _badged(selected, alert && page is SettingsPage), label: Text(label)),
+                NavigationRailDestination(icon: _badged(icon, dot(page)), selectedIcon: _badged(selected, dot(page)), label: Text(label)),
             ],
           ),
           const VerticalDivider(width: 1),
@@ -124,7 +129,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
           for (final (icon, selected, label, page) in pages)
-            NavigationDestination(icon: _badged(icon, alert && page is SettingsPage), selectedIcon: _badged(selected, alert && page is SettingsPage), label: label),
+            NavigationDestination(icon: _badged(icon, dot(page)), selectedIcon: _badged(selected, dot(page)), label: label),
         ],
       ),
     );

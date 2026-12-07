@@ -404,7 +404,7 @@ void main() {
       await setUpCard(withPayment: false);
       await pumpPage(tester, repo, AccountEditorPage(account: cardAccount(), defaultCurrency: CurrencyCode.krw, hasTransactions: true),
           size: const Size(400, 1400));
-      await tester.tap(find.text('정하지 않음'));
+      await tester.tap(find.text('정하지 않음').first); // 결제 계좌(결제일·마감일 칸도 같은 글자)
       await tester.pumpAndSettle();
       expect(find.text('현금 · KRW'), findsWidgets);
       await tester.tap(find.text('월급통장 · KRW').last);

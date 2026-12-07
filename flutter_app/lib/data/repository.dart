@@ -13,6 +13,9 @@ import 'models.dart';
 
 const _uuid = Uuid();
 String newId() => _uuid.v4();
+
+/// 같은 [key] 면 어느 기기에서나 같은 id. 두 기기가 동기화 전에 같은 자동 기록을 만들어도 한 행이 된다.
+String stableId(String key) => _uuid.v5(Namespace.url.value, 'https://moneybookplus.com/id/$key');
 String _now() => DateTime.now().toUtc().toIso8601String();
 int _b(bool v) => v ? 1 : 0;
 
@@ -294,7 +297,7 @@ class LedgerRepository {
           parameters: [householdId])
       .map((rs) => rs.map(Txn.new).toList());
 
-  Future<String> saveTransaction(TxnDraft d, {String? id, SqliteWriteContext? tx}) async {
+  Future<String> saveTransaction(TxnDraft d, {String? id, String? insertId, SqliteWriteContext? tx}) async {
     final now = _now();
     final kind = d.kind;
     final counter = kind == TransactionKind.transfer ? d.counterAccountId : null;
@@ -305,7 +308,7 @@ class LedgerRepository {
     final rateUnit = hasRate ? d.quotedRateUnit!.code : null;
     final exec = tx?.execute ?? db.execute;
     if (id == null) {
-      final t = newId();
+      final t = insertId ?? newId();
       await exec(
         'INSERT INTO transactions (id, household_id, account_id, counter_account_id, category_id, import_batch_id, day_number, kind, amount, '
         "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, quoted_rate, quoted_rate_unit, "
@@ -417,6 +420,16 @@ class LedgerRepository {
       'UPDATE transactions SET settled_by = NULL, updated_at = ? WHERE settled_by = ?', [_now(), transactionId]);
 
   // ───────── 카드 선결제 ─────────
+
+  /// 카드 결제일·마감일과 결제일 자동 기록. 자동 기록을 새로 켜면 오늘 뒤의 결제일부터 기록한다
+  /// (이미 손으로 적어 온 지난 대금과 겹치지 않게). 이미 켜져 있으면 어디까지 기록했는지 그대로 둔다.
+  Future<void> setCardBilling(String cardId, {int? payDay, int? closeDay, required bool autoPay}) async {
+    final row = await db.getOptional('SELECT auto_pay_after FROM accounts WHERE id = ?', [cardId]);
+    final current = row?['auto_pay_after'] as int?;
+    final after = !autoPay || payDay == null || closeDay == null ? null : current ?? LocalDay.today().dayNumber;
+    await db.execute('UPDATE accounts SET pay_day = ?, close_day = ?, auto_pay_after = ?, updated_at = ? WHERE id = ?',
+        [payDay, closeDay, after, _now(), cardId]);
+  }
 
   /// 카드의 결제 계좌를 정한다(없애려면 null).
   Future<void> setPaymentAccount(String cardId, String? paymentAccountId) => db.execute(

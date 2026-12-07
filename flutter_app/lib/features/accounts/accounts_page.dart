@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/currency_code.dart';
+import '../../core/ledger/card_billing.dart';
 import '../../core/ledger/statistics.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
 import '../../core/records.dart';
+import '../../data/card_bills.dart';
 import '../../data/ledger_snapshot.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
@@ -151,7 +153,8 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
         builder: (context, snap) => asyncView(txns, (all) {
           final balances = snap.balances(all);
           final used = <String>{for (final t in all) t.accountId, ...all.map((t) => t.counterAccountId).whereType<String>()};
-          final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used);
+          final bills = {for (final b in cardBillOutlooks(snap, all, balances, LocalDay.today())) b.card.id: b};
+          final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used, bills);
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: content),
@@ -171,7 +174,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
   }
 
   Widget _list(BuildContext context, LedgerSnapshot snap, List<AccountGroup> groups, Map<String, Decimal> balances,
-      Set<String> used) {
+      Set<String> used, Map<String, CardBillOutlook> bills) {
     final today = LocalDay.today();
     final base = snap.baseCurrency;
     NetWorth worthOf(Iterable<Account> list) => BalanceCalculator.netWorth(
@@ -204,6 +207,8 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
+        for (final b in bills.values)
+          if (b.shortfall != null) _shortfallBanner(context, b),
         Card(
           margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Padding(
@@ -235,7 +240,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           header,
           for (final account in members)
             _row(context, snap, account, balances[account.id] ?? account.openingBalance, used,
-                inCustomGroup: sectionOf(account, groups) is CustomSection),
+                inCustomGroup: sectionOf(account, groups) is CustomSection, bill: bills[account.id]),
         ],
       ],
     );
@@ -274,14 +279,44 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     );
   }
 
+  /// 결제 계좌 잔액이 다가오는 카드 대금보다 적을 때 맨 위에 띄우는 경고.
+  Widget _shortfallBanner(BuildContext context, CardBillOutlook b) {
+    final scheme = Theme.of(context).colorScheme;
+    final payment = b.payment!;
+    return Card(
+      key: ValueKey('accounts.shortfall.${b.card.id}'),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      color: scheme.errorContainer,
+      child: ListTile(
+        leading: Icon(Icons.warning_amber_rounded, color: scheme.onErrorContainer),
+        title: Text(
+          tr(context, '%@ 결제 계좌 잔액 부족', [b.card.name]),
+          style: TextStyle(color: scheme.onErrorContainer, fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(
+          tr(context, '%@ %@ 결제 예정 · %@ 잔액이 %@ 모자랍니다', [
+            dayTitle(context, b.statement.payDate),
+            formatMoney(context, Money(b.amount, b.card.currency)),
+            payment.name,
+            formatMoney(context, Money(b.shortfall!, payment.currency)),
+          ]),
+          style: TextStyle(color: scheme.onErrorContainer),
+        ),
+        onTap: () => _openEditor(b.card, hasTransactions: true),
+      ),
+    );
+  }
+
   Widget _row(BuildContext context, LedgerSnapshot snap, Account account, Decimal balance, Set<String> used,
-      {required bool inCustomGroup}) {
+      {required bool inCustomGroup, CardBillOutlook? bill}) {
     final theme = Theme.of(context);
     final hasTransactions = used.contains(account.id);
     final subtitle = <String>[
       account.currency.code,
       if (inCustomGroup) accountKindTitle(context, account.kind),
       if (account.isHidden) tr(context, '숨김'),
+      if (bill != null)
+        tr(context, '%@ 결제 %@', [dayTitle(context, bill.statement.payDate), formatMoney(context, Money(bill.amount, account.currency))]),
     ].join(' · ');
     return Opacity(
       opacity: account.isHidden ? 0.5 : 1,
@@ -489,6 +524,9 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
   late bool _isPrivate;
   String? _groupId;
   String? _paymentId;
+  int? _payDay;
+  int? _closeDay;
+  bool _autoPay = false;
   bool _saving = false;
 
   /// 화면을 연 뒤 잔액 수정(기록 없이 맞추기)으로 시작 잔액이 바뀌면 입력칸도 따라가게 기억해 둔다.
@@ -521,6 +559,9 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     _isPrivate = a?.isPrivate ?? false;
     _groupId = a?.groupId;
     _paymentId = a?.paymentAccountId;
+    _payDay = a?.payDay;
+    _closeDay = a?.closeDay;
+    _autoPay = a?.autoPayAfter != null;
   }
 
   @override
@@ -596,6 +637,8 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             PaymentAccountField(cardId: account?.id, value: _paymentId, onChanged: (v) => setState(() => _paymentId = v)),
             const SizedBox(height: 6),
             Text(tr(context, '카드 대금이 빠져나가는 계좌입니다. 선결제할 때 이 계좌에서 카드로 이체한 것으로 기록합니다.'), style: note),
+            gap,
+            ..._billingFields(context, note),
             if (account != null && canPrepay(account!.kind) && account!.canEdit(ref.watch(repositoryProvider).userId)) ...[
               gap,
               _prepayTile(context),
@@ -654,6 +697,61 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
         ],
       ),
     );
+  }
+
+  /// 결제일이 그달에 없으면(31일 등) 말일로 본다.
+  String _dayLabel(BuildContext context, int day) => day == 31 ? tr(context, '말일') : tr(context, '%@일', [day]);
+
+  /// 자동 기록을 켤 수 있나: 결제일·마감일·결제 계좌가 있고, 결제 계좌 통화가 카드와 같아야 한다.
+  bool get _canAutoPay {
+    if (_payDay == null || _closeDay == null || _paymentId == null) return false;
+    final payment = ref.read(accountsProvider).value?.where((a) => a.id == _paymentId).firstOrNull;
+    return payment != null && payment.currency == (widget.hasTransactions ? account!.currency : _currency);
+  }
+
+  /// 카드 결제일·이용 기간 마감일·결제일 자동 기록.
+  List<Widget> _billingFields(BuildContext context, TextStyle? note) {
+    DropdownButtonFormField<int?> dayField(String key, String label, int? value, ValueChanged<int?> onChanged) =>
+        DropdownButtonFormField<int?>(
+          key: Key(key),
+          initialValue: value,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: label),
+          items: [
+            DropdownMenuItem(value: null, child: Text(tr(context, '정하지 않음'))),
+            for (var d = 1; d <= 31; d++) DropdownMenuItem(value: d, child: Text(_dayLabel(context, d))),
+          ],
+          onChanged: (v) => setState(() {
+            onChanged(v);
+            if (!_canAutoPay) _autoPay = false;
+          }),
+        );
+    final billing = _payDay == null || _closeDay == null ? null : CardBilling(payDay: _payDay!, closeDay: _closeDay!);
+    final next = billing?.nextStatement(LocalDay.today());
+    return [
+      Row(children: [
+        Expanded(child: dayField('accountEditor.payDay', tr(context, '결제일'), _payDay, (v) => _payDay = v)),
+        const SizedBox(width: 12),
+        Expanded(child: dayField('accountEditor.closeDay', tr(context, '이용 기간 마감일'), _closeDay, (v) => _closeDay = v)),
+      ]),
+      const SizedBox(height: 6),
+      Text(
+        next == null
+            ? tr(context, '카드 명세서의 결제일과 이용 기간 마지막 날을 넣으면 결제 예정액을 보여 줍니다.')
+            : tr(context, '%@~%@ 사용분을 %@에 냅니다.',
+                [dayTitle(context, next.from), dayTitle(context, next.to), dayTitle(context, next.payDate)]),
+        key: const Key('accountEditor.billingExample'),
+        style: note,
+      ),
+      SwitchListTile(
+        key: const Key('accountEditor.autoPay'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(tr(context, '결제일에 자동으로 기록')),
+        subtitle: Text(tr(context, '켠 뒤 돌아오는 결제일부터, 그 기간에 갚지 않은 금액을 결제 계좌에서 카드로 이체한 것으로 기록합니다. 결제 계좌 통화가 카드와 같아야 합니다.')),
+        value: _autoPay && _canAutoPay,
+        onChanged: _canAutoPay ? (v) => setState(() => _autoPay = v) : null,
+      ),
+    ];
   }
 
   /// 카드 선결제 화면 열기.
@@ -766,6 +864,12 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
           );
       final payment = canPrepay(_kind) ? _paymentId : null;
       if (payment != (account == null ? null : _live?.paymentAccountId)) await repo.setPaymentAccount(id, payment);
+      final card = canPrepay(_kind);
+      final payDay = card ? _payDay : null, closeDay = card ? _closeDay : null, autoPay = card && _autoPay && _canAutoPay;
+      final live = account == null ? null : _live;
+      if (payDay != live?.payDay || closeDay != live?.closeDay || autoPay != (live?.autoPayAfter != null)) {
+        await repo.setCardBilling(id, payDay: payDay, closeDay: closeDay, autoPay: autoPay);
+      }
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {

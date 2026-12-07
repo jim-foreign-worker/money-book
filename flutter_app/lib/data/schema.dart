@@ -39,6 +39,9 @@ const schema = Schema([
     Column.integer('is_hidden'),
     Column.integer('sort_order'),
     Column.text('payment_account_id'),
+    Column.integer('pay_day'),
+    Column.integer('close_day'),
+    Column.integer('auto_pay_after'),
     Column.text('created_at'),
     Column.text('updated_at'),
   ], indexes: [

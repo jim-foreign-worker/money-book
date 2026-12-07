@@ -11,6 +11,10 @@
   "en": "Recorded %@ %@ · in %@.",
   "vi": "Đã ghi %@ %@ · vào %@."
  },
+ "%@ %@ 결제 예정 · %@ 잔액이 %@ 모자랍니다": {
+  "en": "%@ payment of %@ due · %@ is short by %@",
+  "vi": "Thanh toán %@ %@ · %@ còn thiếu %@"
+ },
  "%@ %@: 명세서에 거래가 빠졌습니다(잔액 %@ 차이). 은행 문의가 필요합니다.": {
   "en": "%@ %@: Transactions are missing from the statement (balance differs by %@). Contact the bank.",
   "vi": "%@ %@: Sao kê thiếu giao dịch (số dư chênh lệch %@). Cần liên hệ ngân hàng."
@@ -38,6 +42,14 @@
  "%@ ↔ %@ 환불 %@": {
   "en": "%@ ↔ %@ refund %@",
   "vi": "%@ ↔ %@ hoàn tiền %@"
+ },
+ "%@ 결제 %@": {
+  "en": "%@ payment %@",
+  "vi": "Thanh toán %@ %@"
+ },
+ "%@ 결제 계좌 잔액 부족": {
+  "en": "%@: payment account balance too low",
+  "vi": "%@: tài khoản thanh toán không đủ số dư"
  },
  "%@ 계좌가 없어 기록하지 못했습니다.": {
   "en": "Could not record: no %@ account.",
@@ -103,6 +115,10 @@
   "en": "No statement for %@~%@ (balance jumps by %@). Getting the statement for that period will resolve this.",
   "vi": "Không có sao kê cho %@~%@ (số dư nhảy %@). Có sao kê giai đoạn đó sẽ giải quyết được."
  },
+ "%@~%@ 사용분을 %@에 냅니다.": {
+  "en": "Spending from %@ to %@ is paid on %@.",
+  "vi": "Chi tiêu từ %@ đến %@ được thanh toán vào %@."
+ },
  "%@~%@: 명세서 기간 안인데 거래 행이 없습니다(잔액 %@ 점프). 은행 문의가 필요합니다.": {
   "en": "%@~%@: Within the statement period but no transaction rows (balance jumps by %@). Contact the bank.",
   "vi": "%@~%@: Nằm trong kỳ sao kê nhưng không có dòng giao dịch (số dư nhảy %@). Cần liên hệ ngân hàng."
@@ -122,6 +138,10 @@
  "%@에 추가": {
   "en": "Add on %@",
   "vi": "Thêm vào %@"
+ },
+ "%@일": {
+  "en": "Day %@",
+  "vi": "Ngày %@"
  },
  "%lld건": {
   "en": "%lld items",
@@ -442,6 +462,14 @@
  "결제 직후 같은 날 부분 환불 → 순액으로 합침": {
   "en": "Partial refund on the same day right after payment → merged into the net amount",
   "vi": "Hoàn tiền một phần ngay sau thanh toán trong cùng ngày → gộp thành số tiền ròng"
+ },
+ "결제일": {
+  "en": "Payment day",
+  "vi": "Ngày thanh toán"
+ },
+ "결제일에 자동으로 기록": {
+  "en": "Record automatically on the payment day",
+  "vi": "Tự động ghi vào ngày thanh toán"
  },
  "경비 후보": {
   "en": "Expense Candidate",
@@ -1026,6 +1054,10 @@
  "만 14세 이상이에요": {
   "en": "I'm 14 or older",
   "vi": "Tôi từ 14 tuổi trở lên"
+ },
+ "말일": {
+  "en": "Last day",
+  "vi": "Ngày cuối tháng"
  },
  "매월": {
   "en": "Monthly",
@@ -1951,6 +1983,10 @@
   "en": "No spending this month",
   "vi": "Tháng này chưa có chi tiêu"
  },
+ "이용 기간 마감일": {
+  "en": "Statement closing day",
+  "vi": "Ngày chốt sao kê"
+ },
  "이용약관": {
   "en": "Terms",
   "vi": "Điều khoản"
@@ -2443,6 +2479,10 @@
   "en": "The account your card bill is paid from. Early payments are recorded as a transfer from this account to the card.",
   "vi": "Tài khoản dùng để trả hóa đơn thẻ. Khi trả trước, ứng dụng ghi một khoản chuyển từ tài khoản này sang thẻ."
  },
+ "카드 명세서의 결제일과 이용 기간 마지막 날을 넣으면 결제 예정액을 보여 줍니다.": {
+  "en": "Enter the payment day and the last day of the statement period from your card statement to see the upcoming payment.",
+  "vi": "Nhập ngày thanh toán và ngày cuối kỳ sao kê để xem số tiền sắp phải trả."
+ },
  "카드 문자 기록": {
   "en": "Record card message",
   "vi": "Ghi tin nhắn thẻ"
@@ -2474,6 +2514,10 @@
  "커피 4,000원": {
   "en": "Coffee 4,000",
   "vi": "Cà phê 40.000đ"
+ },
+ "켠 뒤 돌아오는 결제일부터, 그 기간에 갚지 않은 금액을 결제 계좌에서 카드로 이체한 것으로 기록합니다. 결제 계좌 통화가 카드와 같아야 합니다.": {
+  "en": "From the next payment day after you turn this on, the unpaid amount for that period is recorded as a transfer from the payment account to the card. The payment account must use the same currency as the card.",
+  "vi": "Từ ngày thanh toán tiếp theo sau khi bật, số tiền chưa trả trong kỳ được ghi là chuyển khoản từ tài khoản thanh toán sang thẻ. Tài khoản thanh toán phải cùng loại tiền với thẻ."
  },
  "코드가 맞지 않거나 시간이 지났습니다": {
   "en": "The code is wrong or has expired",

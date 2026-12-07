@@ -5,6 +5,7 @@ import 'package:powersync/sqlite3_common.dart' show Row;
 
 import '../core/currency_code.dart';
 import '../core/decimal_text.dart';
+import '../core/ledger/card_billing.dart';
 import '../core/local_day.dart';
 import '../core/records.dart';
 
@@ -66,7 +67,10 @@ class Account {
         ownerId = _str(r['owner_id']),
         isHidden = _bool(r['is_hidden']),
         sortOrder = r['sort_order'] as int? ?? 0,
-        paymentAccountId = r['payment_account_id'] as String?;
+        paymentAccountId = r['payment_account_id'] as String?,
+        payDay = r['pay_day'] as int?,
+        closeDay = r['close_day'] as int?,
+        autoPayAfter = r['auto_pay_after'] as int?;
   final String id;
   final String? groupId;
   final String name;
@@ -80,6 +84,15 @@ class Account {
 
   /// 카드 대금이 빠져나가는 계좌(카드만). 선결제 때 이 계좌 → 카드 이체를 만든다.
   final String? paymentAccountId;
+
+  /// 카드 결제일·이용 기간 마감일(1~31, 카드만). 둘 다 있어야 결제 예정액을 계산한다.
+  final int? payDay;
+  final int? closeDay;
+
+  /// 결제일 자동 기록: 이 날(day number) 뒤의 결제일부터 기록한다. null = 꺼짐.
+  final int? autoPayAfter;
+
+  CardBilling? get billing => payDay == null || closeDay == null ? null : CardBilling(payDay: payDay!, closeDay: closeDay!);
 
   AccountRecord get record => AccountRecord(id: id, name: name, currency: currency, openingBalance: openingBalance);
 

@@ -43,6 +43,13 @@ class TestLedger {
   }
 }
 
+Map<String, Object?> _accountRow(Account a) => {
+      'id': a.id, 'group_id': a.groupId, 'name': a.name, 'kind': a.kind.name, 'currency': a.currency.code,
+      'opening_balance': DecimalText.encode(a.openingBalance), 'visibility': a.isPrivate ? 'private' : 'shared',
+      'is_hidden': a.isHidden ? 1 : 0, 'sort_order': a.sortOrder, 'payment_account_id': a.paymentAccountId, 'owner_id': a.ownerId,
+      'pay_day': a.payDay, 'close_day': a.closeDay, 'auto_pay_after': a.autoPayAfter,
+    };
+
 sql.Row _row(Map<String, Object?> m) => sql.ResultSet(m.keys.toList(), null, [m.values.toList()]).first;
 
 /// 위젯 테스트용 메모리 저장소. 화면이 쓰는 메서드만 구현한다.
@@ -155,6 +162,10 @@ class FakeRepo implements LedgerRepository {
       'visibility': isPrivate ? 'private' : 'shared',
       'is_hidden': isHidden ? 1 : 0,
       'sort_order': sortOrder ?? existing?.sortOrder ?? accounts.length,
+      'payment_account_id': existing?.paymentAccountId,
+      'pay_day': existing?.payDay,
+      'close_day': existing?.closeDay,
+      'auto_pay_after': existing?.autoPayAfter,
     }));
     accounts
       ..removeWhere((a) => a.id == account.id)
@@ -200,9 +211,9 @@ class FakeRepo implements LedgerRepository {
   }
 
   @override
-  Future<String> saveTransaction(TxnDraft t, {String? id, dynamic tx}) async {
+  Future<String> saveTransaction(TxnDraft t, {String? id, String? insertId, dynamic tx}) async {
     final txn = Txn(_row({
-      'id': id ?? newId(),
+      'id': id ?? insertId ?? newId(),
       'account_id': t.accountId,
       'counter_account_id': t.counterAccountId,
       'category_id': t.categoryId,
@@ -253,12 +264,7 @@ class FakeRepo implements LedgerRepository {
   /// 다른 사람(예: 자녀)의 개인 계좌로 바꾼다. 나는 보기만 한다.
   void makePrivateOf(String accountId, String owner) {
     final i = accounts.indexWhere((a) => a.id == accountId);
-    final a = accounts[i];
-    accounts[i] = Account(_row({
-      'id': a.id, 'group_id': a.groupId, 'name': a.name, 'kind': a.kind.name, 'currency': a.currency.code,
-      'opening_balance': DecimalText.encode(a.openingBalance), 'visibility': 'private', 'owner_id': owner,
-      'is_hidden': 0, 'sort_order': a.sortOrder, 'payment_account_id': a.paymentAccountId,
-    }));
+    accounts[i] = Account(_row({..._accountRow(accounts[i]), 'visibility': 'private', 'owner_id': owner, 'is_hidden': 0}));
     _changed();
   }
 
@@ -269,12 +275,19 @@ class FakeRepo implements LedgerRepository {
   Future<void> setPaymentAccount(String cardId, String? paymentAccountId) async {
     paymentOf[cardId] = paymentAccountId;
     final i = accounts.indexWhere((a) => a.id == cardId);
+    accounts[i] = Account(_row({..._accountRow(accounts[i]), 'payment_account_id': paymentAccountId}));
+    _changed();
+  }
+
+  /// 결제일 자동 기록을 켜면 [today] 를 "여기까지 했다"로 둔다(실제 저장소와 같은 규칙).
+  LocalDay today = LocalDay.today();
+
+  @override
+  Future<void> setCardBilling(String cardId, {int? payDay, int? closeDay, required bool autoPay}) async {
+    final i = accounts.indexWhere((a) => a.id == cardId);
     final a = accounts[i];
-    accounts[i] = Account(_row({
-      'id': a.id, 'group_id': a.groupId, 'name': a.name, 'kind': a.kind.name, 'currency': a.currency.code,
-      'opening_balance': DecimalText.encode(a.openingBalance), 'visibility': a.isPrivate ? 'private' : 'shared',
-      'is_hidden': a.isHidden ? 1 : 0, 'sort_order': a.sortOrder, 'payment_account_id': paymentAccountId, 'owner_id': a.ownerId,
-    }));
+    final after = !autoPay || payDay == null || closeDay == null ? null : a.autoPayAfter ?? today.dayNumber;
+    accounts[i] = Account(_row({..._accountRow(a), 'pay_day': payDay, 'close_day': closeDay, 'auto_pay_after': after}));
     _changed();
   }
 

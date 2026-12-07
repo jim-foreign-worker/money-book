@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:money_book/core/currency_code.dart';
 import 'package:money_book/core/local_day.dart';
 import 'package:money_book/core/records.dart';
+import 'package:money_book/data/card_bills.dart';
 import 'package:money_book/data/ledger_snapshot.dart';
 import 'package:money_book/data/models.dart';
 import 'package:money_book/data/repository.dart';
@@ -249,6 +250,74 @@ void main() {
       await repo.saveTransaction(transfer(usdBank), id: pay);
       expect((await repo.transaction(a))!.settledBy, isNull);
       expect((await repo.transaction(b))!.settledBy, isNull);
+    });
+  });
+
+  group('카드 결제일 자동 기록', () {
+    late String bank, card;
+    Future<String> charge(int y, int m, int d, String amount, {TransactionKind kind = TransactionKind.expense}) =>
+        repo.saveTransaction(TxnDraft(day: LocalDay.of(y, m, d)!, kind: kind, amount: Decimal.parse(amount), accountId: card));
+
+    setUp(() async {
+      bank = await repo.saveAccount(name: '은행', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: Decimal.parse('1000000'));
+      card = await repo.saveAccount(name: '카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: Decimal.zero);
+      await repo.setPaymentAccount(card, bank);
+    });
+
+    Future<void> enable({required LocalDay since}) async {
+      await repo.setCardBilling(card, payDay: 14, closeDay: 31, autoPay: true);
+      await db.execute('UPDATE accounts SET auto_pay_after = ? WHERE id = ?', [since.dayNumber, card]);
+    }
+
+    test('켠 뒤 결제일마다 그 기간 사용분(지출 − 환불)을 이체로 기록하고 갚음으로 표시한다', () async {
+      final old = await charge(2026, 10, 20, '50000'); // 켜기 전 기간: 건드리지 않는다
+      final a = await charge(2026, 11, 3, '30000');
+      final b = await charge(2026, 11, 30, '20000');
+      await charge(2026, 11, 10, '5000', kind: TransactionKind.income); // 환불
+      final next = await charge(2026, 12, 1, '7000'); // 다음 기간
+      await enable(since: LocalDay.of(2026, 11, 20)!);
+
+      expect(await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!), 1);
+      final pays = (await db.getAll("SELECT * FROM transactions WHERE kind = 'transfer'"));
+      expect(pays, hasLength(1));
+      final pay = pays.single;
+      expect(pay['amount'], '45000');
+      expect(pay['account_id'], bank);
+      expect(pay['counter_account_id'], card);
+      expect(pay['day_number'], LocalDay.of(2026, 12, 14)!.dayNumber);
+      expect(pay['id'], stableId('card:$card:${LocalDay.of(2026, 12, 14)!.dayNumber}'), reason: '기기마다 같은 id');
+      Future<String?> settled(String id) async => (await repo.transaction(id))!.settledBy;
+      expect(await settled(a), pay['id']);
+      expect(await settled(b), pay['id']);
+      expect(await settled(old), isNull);
+      expect(await settled(next), isNull);
+
+      // 두 번 돌려도 같다. 지운 기록은 다시 만들지 않는다.
+      expect(await generateCardPayments(repo, today: LocalDay.of(2026, 12, 20)!), 0);
+      await repo.deleteTransactions([pay['id'] as String]);
+      expect(await generateCardPayments(repo, today: LocalDay.of(2026, 12, 20)!), 0);
+      // 다음 결제일은 기록한다.
+      expect(await generateCardPayments(repo, today: LocalDay.of(2027, 1, 14)!), 1);
+    });
+
+    test('켠 날 이전 결제일, 결제 계좌 통화가 다른 카드는 기록하지 않는다', () async {
+      await charge(2026, 11, 3, '30000');
+      await enable(since: LocalDay.of(2026, 12, 14)!);
+      expect(await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!), 0, reason: '켠 날 결제일은 이미 손으로 적었을 수 있다');
+
+      await charge(2026, 12, 3, '10000');
+      final usd = await repo.saveAccount(name: '달러', kind: AccountKind.bank, currency: CurrencyCode.usd, openingBalance: Decimal.zero);
+      await repo.setPaymentAccount(card, usd);
+      expect(await generateCardPayments(repo, today: LocalDay.of(2027, 1, 14)!), 0);
+    });
+
+    test('자동 기록을 끄면 기준일이 지워지고, 다시 켜면 그날부터', () async {
+      await repo.setCardBilling(card, payDay: 14, closeDay: 31, autoPay: true);
+      final row = await db.get('SELECT * FROM accounts WHERE id = ?', [card]);
+      expect(row['auto_pay_after'], LocalDay.today().dayNumber);
+      expect(row['pay_day'], 14);
+      await repo.setCardBilling(card, payDay: 14, closeDay: 31, autoPay: false);
+      expect((await db.get('SELECT auto_pay_after FROM accounts WHERE id = ?', [card]))['auto_pay_after'], isNull);
     });
   });
 }

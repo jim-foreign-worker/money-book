@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/local_day.dart';
+import '../core/money.dart';
 import '../data/card_bills.dart';
 import '../data/ledger_snapshot.dart';
 import '../data/providers.dart';
@@ -19,6 +20,8 @@ import '../features/transactions/ledger_tabs.dart' show LedgerTab;
 import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
+import '../services/shortfall_notifications.dart';
+import '../ui/components.dart';
 import 'session.dart';
 
 /// 데스크톱(Mac·Windows)에는 엑셀 탭을 따로 둔다. 휴대폰은 설정 안에서 연다(Swift 와 같음).
@@ -36,23 +39,53 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
   int _index = 0;
   bool _running = false;
+  Timer? _alertTimer;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     unawaited(_startupTasks());
+    // 밤에 미뤄 둔 잔액 부족 알림은 아침에 앱이 켜져 있으면 띄운다.
+    _alertTimer = Timer.periodic(const Duration(hours: 1), (_) => _notifyShortfalls());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _notifyShortfalls());
   }
 
   @override
   void dispose() {
+    _alertTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(_startupTasks());
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_startupTasks());
+      _notifyShortfalls();
+    }
+  }
+
+  /// 결제 계좌 잔액 부족을 휴대폰 알림으로(카드·결제일마다 한 번, 9~21시). 채우면 알림을 거둔다.
+  void _notifyShortfalls([List<CardBillOutlook>? bills]) {
+    if (!mounted || !ShortfallNotifications.supported) return;
+    final current = bills ?? ref.read(cardShortfallsProvider);
+    if (current == null) return;
+    final context = this.context;
+    final alerts = [
+      for (final b in current)
+        ShortfallAlert(
+          key: '${b.card.id}:${b.statement.payDate.dayNumber}',
+          title: tr(context, '%@ 결제 계좌 잔액 부족', [b.card.name]),
+          body: tr(context, '%@ %@ 결제 예정 · %@ 잔액이 %@ 모자랍니다', [
+            dayTitle(context, b.statement.payDate),
+            formatMoney(context, Money(b.amount, b.card.currency)),
+            b.payment!.name,
+            formatMoney(context, Money(b.shortfall!, b.payment!.currency)),
+          ]),
+        ),
+    ];
+    unawaited(ShortfallNotifications.instance.sync(alerts, channelName: tr(context, '카드 대금 잔액 부족')));
   }
 
   Future<void> _startupTasks() async {
@@ -97,6 +130,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     final alert = (ref.watch(rejectedUploadsProvider).value?.isNotEmpty ?? false);
     // 카드 대금보다 결제 계좌 잔액이 적으면 자산 탭에 점을 찍는다.
     final shortfall = ref.watch(cardShortfallProvider);
+    ref.listen(cardShortfallsProvider, (_, bills) => _notifyShortfalls(bills));
     bool dot(Widget page) => page is SettingsPage ? alert : page is AccountsPage && shortfall;
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final stack = IndexedStack(index: index, children: [for (final p in pages) p.$4]);

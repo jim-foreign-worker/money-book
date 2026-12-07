@@ -56,6 +56,7 @@ dependencies:
   google_mlkit_text_recognition: ^1.0.3
   supabase_flutter: ^2.18.3
   url_launcher: ^6.3.3
+  flutter_local_notifications: ^23.0.4
 
 dev_dependencies:
   flutter_test:

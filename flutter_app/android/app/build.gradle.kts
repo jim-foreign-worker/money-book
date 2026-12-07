@@ -15,10 +15,13 @@ val mbEnv: String = (project.findProperty("dart-defines") as String?)
 
 android {
     namespace = "com.moneybookplus.app"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications(잔액 부족 알림)가 37 이상을 요구한다. 대상 버전(targetSdk)은 그대로.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // flutter_local_notifications(잔액 부족 알림)가 새 Java 시간 API 를 쓴다.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -62,4 +65,5 @@ flutter {
 dependencies {
     // 영수증 한국어 글자 인식. 플러그인은 이 모델을 compileOnly로만 걸어 두므로 앱이 직접 넣어야 한다.
     implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

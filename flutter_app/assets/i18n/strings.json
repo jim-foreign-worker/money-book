@@ -2475,6 +2475,10 @@
   "en": "Socializing",
   "vi": "Giao lưu"
  },
+ "카드 대금 잔액 부족": {
+  "en": "Card payment shortfall",
+  "vi": "Thiếu tiền thanh toán thẻ"
+ },
  "카드 대금이 빠져나가는 계좌입니다. 선결제할 때 이 계좌에서 카드로 이체한 것으로 기록합니다.": {
   "en": "The account your card bill is paid from. Early payments are recorded as a transfer from this account to the card.",
   "vi": "Tài khoản dùng để trả hóa đơn thẻ. Khi trả trước, ứng dụng ghi một khoản chuyển từ tài khoản này sang thẻ."

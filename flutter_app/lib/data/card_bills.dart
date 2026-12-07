@@ -41,13 +41,17 @@ Decimal unpaidInStatement(Account card, CardStatement s, Iterable<Txn> txns) {
   return total;
 }
 
-/// 결제 계좌 잔액이 다가오는 카드 대금보다 적은 카드가 있나(자산 탭에 점을 찍는다).
-final cardShortfallProvider = Provider<bool>((ref) {
+/// 결제 계좌 잔액이 다가오는 카드 대금보다 적은 대금들(휴대폰 알림). 아직 읽는 중이면 null
+/// (빈 목록과 구별해야 읽는 동안 띄워 둔 알림을 거두지 않는다).
+final cardShortfallsProvider = Provider<List<CardBillOutlook>?>((ref) {
   final snap = ref.watch(snapshotProvider).value;
   final txns = ref.watch(allTransactionsProvider).value;
-  if (snap == null || txns == null) return false;
-  return cardBillOutlooks(snap, txns, snap.balances(txns), LocalDay.today()).any((b) => b.shortfall != null);
+  if (snap == null || txns == null) return null;
+  return [for (final b in cardBillOutlooks(snap, txns, snap.balances(txns), LocalDay.today())) if (b.shortfall != null) b];
 });
+
+/// 결제 계좌 잔액이 다가오는 카드 대금보다 적은 카드가 있나(자산 탭에 점을 찍는다).
+final cardShortfallProvider = Provider<bool>((ref) => ref.watch(cardShortfallsProvider)?.isNotEmpty ?? false);
 
 /// 결제일·마감일을 정한 신용카드마다 다음 대금. 결제일이 가까운 것부터.
 ///

@@ -88,6 +88,11 @@ abstract class CloudService {
 
 bool get _hasDeepLinks => !kIsWeb && (Platform.isIOS || Platform.isAndroid || Platform.isMacOS);
 
+/// 로그인 토큰을 PowerSync 에 넘기기 전에 새로 받아야 하나: 이미 만료됐거나 1분 안에 만료된다.
+/// 만료 시각을 모르면 그대로 쓴다.
+bool tokenNeedsRefresh(DateTime? expiresAt, DateTime now) =>
+    expiresAt != null && expiresAt.isBefore(now.add(const Duration(minutes: 1)));
+
 class SupabaseCloud implements CloudService {
   SupabaseCloud._(this._c);
 
@@ -298,22 +303,41 @@ class _SupabaseConnector extends PowerSyncBackendConnector {
 
   final SupabaseClient _c;
 
+  /// 진행 중인 토큰 갱신. 새 토큰을 달라고 하면 이것이 끝날 때까지 기다린다.
+  Future<void>? _refreshing;
+
+  // 로그인 토큰은 1시간짜리다. PowerSync 는 만료 직전·직후에 새 토큰을 달라고 하는데, 그때 Supabase 가 아직 갱신하지 않은
+  // 옛 토큰을 그대로 주면 받기가 끊긴 채로 남았다(화면은 '연결됨', 실제로는 다른 기기의 변경을 못 받음). 그래서 곧 만료될
+  // 토큰은 직접 갱신한 뒤에 넘긴다.
   @override
   Future<PowerSyncCredentials?> fetchCredentials() async {
-    final session = _c.auth.currentSession;
+    await _refreshing;
+    var session = _c.auth.currentSession;
     if (session == null) return null;
+    if (tokenNeedsRefresh(_expiry(session), DateTime.now())) {
+      await _refresh();
+      session = _c.auth.currentSession;
+      if (session == null) return null;
+    }
     return PowerSyncCredentials(
       endpoint: CloudConfig.powerSyncUrl,
       token: session.accessToken,
       userId: session.user.id,
-      expiresAt: session.expiresAt == null ? null : DateTime.fromMillisecondsSinceEpoch(session.expiresAt! * 1000),
+      expiresAt: _expiry(session),
     );
   }
 
   @override
-  void invalidateCredentials() {
-    unawaited(_c.auth.refreshSession().then((_) {}, onError: (_) {}));
-  }
+  void invalidateCredentials() => unawaited(_refresh());
+
+  static DateTime? _expiry(Session s) => s.expiresAt == null ? null : DateTime.fromMillisecondsSinceEpoch(s.expiresAt! * 1000);
+
+  /// 갱신은 한 번에 하나만. 실패하면(오프라인 등) 조용히 넘어가고, PowerSync 가 잠시 뒤 다시 부른다.
+  Future<void> _refresh() => _refreshing ??= _c.auth
+      .refreshSession()
+      .timeout(const Duration(seconds: 10))
+      .then<void>((_) {}, onError: (Object _) {})
+      .whenComplete(() => _refreshing = null);
 
   @override
   Future<void> uploadData(PowerSyncDatabase database) async {

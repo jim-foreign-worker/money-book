@@ -549,7 +549,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             PaymentAccountField(cardId: account?.id, value: _paymentId, onChanged: (v) => setState(() => _paymentId = v)),
             const SizedBox(height: 6),
             Text(tr(context, '카드 대금이 빠져나가는 계좌입니다. 선결제할 때 이 계좌에서 카드로 이체한 것으로 기록합니다.'), style: note),
-            if (account != null && canPrepay(account!.kind)) ...[
+            if (account != null && canPrepay(account!.kind) && account!.canEdit(ref.watch(repositoryProvider).userId)) ...[
               gap,
               _prepayTile(context),
             ],
@@ -617,12 +617,16 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
           title: Text(tr(context, '선결제')),
           subtitle: Text(tr(context, '사용 내역을 골라 미리 갚은 것으로 기록')),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () {
-            final live = ref.read(accountsProvider).value?.where((a) => a.id == account!.id).firstOrNull ?? account!;
-            CardPrepayPage.show(context, live);
+          onTap: () async {
+            await CardPrepayPage.show(context, _live ?? account!);
+            // 선결제 화면에서 결제 계좌를 바꿨으면 이 화면도 그 값으로(저장할 때 덮어쓰지 않게).
+            if (mounted) setState(() => _paymentId = _live?.paymentAccountId);
           },
         ),
       );
+
+  /// 지금 저장된 이 계좌(화면을 연 뒤 다른 곳에서 바뀐 값 포함).
+  Account? get _live => ref.read(accountsProvider).value?.where((a) => a.id == account?.id).firstOrNull ?? account;
 
   /// 현재 잔액. 누르면 잔액 수정(차액을 지출·수입으로 기록할지 묻는다).
   Widget _balanceTile(BuildContext context) {
@@ -713,7 +717,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             isHidden: _isHidden,
           );
       final payment = canPrepay(_kind) ? _paymentId : null;
-      if (payment != account?.paymentAccountId) await repo.setPaymentAccount(id, payment);
+      if (payment != (account == null ? null : _live?.paymentAccountId)) await repo.setPaymentAccount(id, payment);
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {

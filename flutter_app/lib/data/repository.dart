@@ -312,6 +312,17 @@ class LedgerRepository {
       [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
         d.tags.join(','), now, id],
     );
+    // 선결제 연결이 더는 맞지 않으면 푼다: 이 거래가 선결제 이체였는데 그 카드로 가는 이체가 아니게 됐거나,
+    // 갚음 표시된 카드 내역이었는데 다른 계좌·종류로 바뀐 경우. 안 그러면 되돌릴 곳 없이 "갚음"으로 남는다.
+    await exec(
+      "UPDATE transactions SET settled_by = NULL, updated_at = ? WHERE settled_by = ? AND (? <> 'transfer' OR account_id <> COALESCE(?, ''))",
+      [now, id, kind.name, counter],
+    );
+    await exec(
+      "UPDATE transactions SET settled_by = NULL, updated_at = ? WHERE id = ? AND settled_by IS NOT NULL AND (kind NOT IN ('expense', 'income') "
+      "OR account_id <> COALESCE((SELECT p.counter_account_id FROM transactions p WHERE p.id = transactions.settled_by AND p.kind = 'transfer'), ''))",
+      [now, id],
+    );
     return id;
   }
 
@@ -362,10 +373,17 @@ class LedgerRepository {
       [paymentAccountId == cardId ? null : paymentAccountId, _now(), cardId]);
 
   /// 카드에서 아직 갚지 않은 사용 내역(지출, 그리고 환불·캐시백 같은 수입). 오래된 것부터.
-  Stream<List<Txn>> watchUnsettledCardCharges(String cardId) => db
+  /// [fromDay] 를 주면 그날부터(평소 결제일에 나간 지난 내역까지 다 보이지 않게).
+  Stream<List<Txn>> watchUnsettledCardCharges(String cardId, {int? fromDay}) => db
       .watch("$_txnSelect WHERE t.account_id = ? AND t.kind IN ('expense', 'income') AND t.settled_by IS NULL "
-          'ORDER BY t.day_number, t.created_at', parameters: [cardId])
+          'AND t.day_number >= ? ORDER BY t.day_number, t.created_at', parameters: [cardId, fromDay ?? -1 << 31])
       .map((rs) => rs.map(Txn.new).toList());
+
+  /// [fromDay] 앞에 남은, 아직 갚지 않은 카드 사용 내역 수.
+  Stream<int> watchOlderUnsettledCount(String cardId, int fromDay) => db
+      .watch("SELECT COUNT(*) AS n FROM transactions WHERE account_id = ? AND kind IN ('expense', 'income') "
+          'AND settled_by IS NULL AND day_number < ?', parameters: [cardId, fromDay])
+      .map((rs) => rs.first['n'] as int);
 
   /// 카드로 들어온 최근 결제(이체) 20건과 각 이체로 갚았다고 표시한 내역 수.
   Stream<List<(Txn, int)>> watchCardPrepayments(String cardId) => db

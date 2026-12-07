@@ -80,6 +80,10 @@ class Account {
   final String? paymentAccountId;
 
   AccountRecord get record => AccountRecord(id: id, name: name, currency: currency, openingBalance: openingBalance);
+
+  /// 이 계좌에 기록을 쓸 수 있나(서버 can_edit_account 와 같은 규칙: 공동 계좌이거나 내 계좌).
+  /// 부모가 보는 자녀의 개인 계좌는 보기만 한다.
+  bool canEdit(String userId) => !isPrivate || ownerId.isEmpty || ownerId == userId;
 }
 
 /// 분류. parentId 가 없으면 대분류, 있으면 소분류.

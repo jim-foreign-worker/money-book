@@ -171,5 +171,40 @@ void main() {
       await repo.deleteAccount(spare);
       expect((await repo.watchAccounts().first).firstWhere((x) => x.id == card).paymentAccountId, isNull);
     });
+
+    test('기간을 주면 그날부터만, 그 앞은 수만 센다', () async {
+      final old = await repo.saveTransaction(
+          TxnDraft(day: LocalDay.of(2025, 1, 5)!, kind: TransactionKind.expense, amount: Decimal.one, accountId: card));
+      final recent = await charge('1000');
+      final from = LocalDay.of(2026, 11, 1)!.dayNumber;
+      expect((await repo.watchUnsettledCardCharges(card, fromDay: from).first).map((t) => t.id), [recent]);
+      expect((await repo.watchUnsettledCardCharges(card).first).map((t) => t.id), [old, recent]);
+      expect(await repo.watchOlderUnsettledCount(card, from).first, 1);
+    });
+
+    test('선결제 이체나 갚은 내역을 다른 계좌로 고치면 갚음 표시를 푼다', () async {
+      final a = await charge('1000');
+      final b = await charge('2000');
+      final c = await charge('3000');
+      final pay = await repo.prepayCard(
+          cardId: card, paymentAccountId: bank, day: LocalDay.today(), cardAmount: Decimal.parse('6000'), chargeIds: [a, b, c]);
+
+      // 금액·메모만 고치면 그대로
+      TxnDraft transfer(String to) => TxnDraft(
+          day: LocalDay.today(), kind: TransactionKind.transfer, amount: Decimal.parse('6000'), accountId: bank, counterAccountId: to);
+      await repo.saveTransaction(transfer(card), id: pay);
+      expect((await repo.transaction(a))!.settledBy, pay);
+
+      // 갚은 내역 하나를 다른 계좌로 옮기면 그 내역만 풀린다
+      await repo.saveTransaction(
+          TxnDraft(day: LocalDay.of(2026, 12, 1)!, kind: TransactionKind.expense, amount: Decimal.one, accountId: bank), id: c);
+      expect((await repo.transaction(c))!.settledBy, isNull);
+      expect((await repo.transaction(b))!.settledBy, pay);
+
+      // 이체를 다른 계좌로 보내면 나머지도 풀린다
+      await repo.saveTransaction(transfer(usdBank), id: pay);
+      expect((await repo.transaction(a))!.settledBy, isNull);
+      expect((await repo.transaction(b))!.settledBy, isNull);
+    });
   });
 }

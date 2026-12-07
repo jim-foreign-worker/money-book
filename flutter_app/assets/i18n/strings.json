@@ -759,6 +759,10 @@
   "en": "You can also pay just an amount without picking charges. Picked charges are marked \"paid\" whatever the amount. This only records it in the app; make the actual payment in your card or bank app.",
   "vi": "Bạn có thể chỉ nhập số tiền mà không chọn khoản nào. Các khoản đã chọn sẽ được đánh dấu \"đã trả\" bất kể số tiền. Ứng dụng chỉ ghi lại; hãy thanh toán thật trong ứng dụng thẻ hoặc ngân hàng."
  },
+ "내역을 골라 갚은 선결제는 취소할 수 있습니다. 취소하면 그 결제 기록을 지우고, 갚음으로 표시한 내역은 다시 갚지 않은 내역이 됩니다. 다른 이체는 거래 목록에서 고치거나 지우세요.": {
+  "en": "You can undo an early payment that settled chosen charges. Undoing deletes the payment, and its charges become unpaid again. Edit or delete other transfers in the transaction list.",
+  "vi": "Bạn có thể hủy khoản thanh toán trước đã chọn giao dịch. Khi hủy, khoản thanh toán bị xóa và các giao dịch đó trở lại chưa trả. Hãy sửa hoặc xóa các khoản chuyển khác trong danh sách giao dịch."
+ },
  "내용 (예: 실손보험료)": {
   "en": "Description (e.g. health insurance)",
   "vi": "Nội dung (VD: phí bảo hiểm y tế)"
@@ -1647,10 +1651,6 @@
   "en": "This deletes the payment record and returns %lld charges to unpaid.",
   "vi": "Bản ghi thanh toán sẽ bị xóa và %lld khoản trở lại thành chưa trả."
  },
- "이 결제 기록을 지웁니다.": {
-  "en": "This payment record will be deleted.",
-  "vi": "Bản ghi thanh toán này sẽ bị xóa."
- },
  "이 계좌를 쓰는 고정 지출도 함께 삭제됩니다.": {
   "en": "Recurring items using this account will also be deleted.",
   "vi": "Các khoản định kỳ dùng tài khoản này cũng sẽ bị xóa."
@@ -1754,6 +1754,10 @@
  "이용약관": {
   "en": "Terms",
   "vi": "Điều khoản"
+ },
+ "이전 내역 %lld건 보기": {
+  "en": "Show %lld older",
+  "vi": "Xem %lld mục cũ hơn"
  },
  "이체": {
   "en": "Transfer",
@@ -2123,6 +2127,10 @@
   "en": "Camera",
   "vi": "Chụp"
  },
+ "최근 %lld일 내역만 보여 줍니다.": {
+  "en": "Showing the last %lld days only.",
+  "vi": "Chỉ hiển thị %lld ngày gần đây."
+ },
  "최근 6개월": {
   "en": "Last 6 Months",
   "vi": "6 tháng gần nhất"
@@ -2182,10 +2190,6 @@
  "취소 · %@": {
   "en": "Cancelled · %@",
   "vi": "Đã hủy · %@"
- },
- "취소하면 이 결제 기록을 지우고, 갚음으로 표시한 내역은 다시 갚지 않은 내역이 됩니다.": {
-  "en": "Cancelling deletes this payment record, and the charges it marked as paid become unpaid again.",
-  "vi": "Khi hủy, bản ghi thanh toán này bị xóa và các khoản đã đánh dấu là đã trả sẽ trở lại thành chưa trả."
  },
  "친목": {
   "en": "Socializing",

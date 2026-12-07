@@ -38,7 +38,7 @@ final firstThumbnailsProvider = StreamProvider<Map<String, String>>((ref) {
   final repo = ref.watch(repositoryProvider);
   return repo.db
       .watch('SELECT a.transaction_id, f.thumb_path FROM attachments a JOIN attachment_files f ON f.id = a.id '
-          'WHERE a.household_id = ? ORDER BY a.sort_order DESC, a.created_at DESC', parameters: [repo.householdId])
+          'WHERE a.household_id = ? AND f.thumb_path IS NOT NULL ORDER BY a.sort_order DESC, a.created_at DESC', parameters: [repo.householdId])
       .map((rows) => {for (final r in rows) r['transaction_id'] as String: r['thumb_path'] as String});
 });
 

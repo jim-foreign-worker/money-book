@@ -19,8 +19,13 @@ import 'balance_adjust.dart' show showFormPage;
 bool canPrepay(AccountKind kind) => kind == AccountKind.creditCard;
 
 /// 카드 결제 계좌로 고를 수 있는 계좌: 카드·대출이 아닌, 숨기지 않은 다른 계좌(마이너스 통장은 된다).
-List<Account> paymentAccountChoices(List<Account> accounts, String? cardId) =>
-    accounts.where((a) => a.id != cardId && !a.isHidden && !a.kind.isCard && a.kind != AccountKind.loan).toList();
+/// 보기만 하는 계좌(자녀의 개인 계좌)는 뺀다.
+List<Account> paymentAccountChoices(List<Account> accounts, String? cardId, String userId) => accounts
+    .where((a) => a.id != cardId && !a.isHidden && !a.kind.isCard && a.kind != AccountKind.loan && a.canEdit(userId))
+    .toList();
+
+/// 선결제 목록에 처음부터 보여 주는 기간(일). 그 앞의 안 갚은 내역은 '이전 내역 보기'로 연다.
+const prepayRecentDays = 62;
 
 /// 카드 선결제: 아직 갚지 않은 카드 사용 내역을 골라(또는 금액만 넣어) 결제 계좌 → 카드 이체로 기록한다.
 /// 고른 내역은 "갚음"으로 표시되고, 그 이체를 지우면 다시 안 갚은 내역이 된다. 실제 돈은 옮기지 않는다.
@@ -47,30 +52,49 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
   /// 목록은 화면을 여는 동안 한 번만 구독한다(긴 목록이 다시 그려질 때 다시 구독하지 않게).
   List<Txn>? _charges;
   List<(Txn, int)> _payments = const [];
+  int _olderCount = 0;
+  bool _showOlder = false;
   final _subs = <StreamSubscription<void>>[];
+  StreamSubscription<void>? _chargeSub;
 
   Account get card => widget.card;
+
+  /// 최근 [prepayRecentDays]일부터. 평소 결제일에 이미 나간 오래된 내역이 다 "안 갚음"으로 쌓여 보이지 않게.
+  final int _fromDay = LocalDay.today().addingDays(-prepayRecentDays).dayNumber;
 
   @override
   void initState() {
     super.initState();
     final repo = ref.read(repositoryProvider);
+    _listenCharges();
     _subs
-      ..add(repo.watchUnsettledCardCharges(card.id).listen((rows) {
-        if (!mounted) return;
-        setState(() {
-          _charges = rows;
-          _picked.removeWhere((id) => !rows.any((t) => t.id == id)); // 다른 기기에서 갚았거나 지운 내역
-        });
-      }))
       ..add(repo.watchCardPrepayments(card.id).listen((rows) {
         if (mounted) setState(() => _payments = rows);
+      }))
+      ..add(repo.watchOlderUnsettledCount(card.id, _fromDay).listen((n) {
+        if (mounted) setState(() => _olderCount = n);
       }));
     _paymentId = card.paymentAccountId;
   }
 
+  void _listenCharges() {
+    _chargeSub?.cancel();
+    _chargeSub = ref
+        .read(repositoryProvider)
+        .watchUnsettledCardCharges(card.id, fromDay: _showOlder ? null : _fromDay)
+        .listen((rows) {
+      if (!mounted) return;
+      setState(() {
+        _charges = rows;
+        _picked.removeWhere((id) => !rows.any((t) => t.id == id)); // 다른 기기에서 갚았거나 지운 내역
+        _followTotal(rows);
+      });
+    });
+  }
+
   @override
   void dispose() {
+    _chargeSub?.cancel();
     for (final s in _subs) {
       s.cancel();
     }
@@ -101,7 +125,7 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
   @override
   Widget build(BuildContext context) {
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
-    final choices = paymentAccountChoices(accounts, card.id);
+    final choices = paymentAccountChoices(accounts, card.id, ref.watch(repositoryProvider).userId);
     final payment = choices.where((a) => a.id == _paymentId).firstOrNull;
     final otherCurrency = payment != null && payment.currency != card.currency;
     final amount = DecimalText.parseAmount(_amount.text);
@@ -145,6 +169,18 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
               if (choices.isEmpty)
                 SectionFooter(tr(context, '결제 계좌로 쓸 은행·현금 계좌를 먼저 추가하세요.')),
               SectionHeader(tr(context, '아직 갚지 않은 내역')),
+              if (!_showOlder && _olderCount > 0)
+                ListTile(
+                  key: const Key('cardPrepay.older'),
+                  title: Text(tr(context, '최근 %lld일 내역만 보여 줍니다.', [prepayRecentDays]), style: note),
+                  trailing: TextButton(
+                    onPressed: () {
+                      setState(() => _showOlder = true);
+                      _listenCharges();
+                    },
+                    child: Text(tr(context, '이전 내역 %lld건 보기', [_olderCount])),
+                  ),
+                ),
               if (charges.isEmpty)
                 ListTile(title: Text(tr(context, '갚을 내역이 없습니다.'), style: note))
               else ...[
@@ -235,13 +271,16 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
                   names[t.accountId] ?? tr(context, '알 수 없는 계좌'),
                   if (count > 0) tr(context, '내역 %lld건', [count]),
                 ].join(' · ')),
-                trailing: IconButton(
-                  icon: const Icon(Icons.undo),
-                  tooltip: tr(context, '선결제 취소'),
-                  onPressed: () => _cancel(t, count),
-                ),
+                // 갚음으로 표시한 내역이 있는 선결제만 여기서 취소한다. 평소 대금 이체 같은 다른 이체는 거래 목록에서 고친다.
+                trailing: count > 0
+                    ? IconButton(
+                        icon: const Icon(Icons.undo),
+                        tooltip: tr(context, '선결제 취소'),
+                        onPressed: () => _cancel(t, count),
+                      )
+                    : null,
               ),
-            SectionFooter(tr(context, '취소하면 이 결제 기록을 지우고, 갚음으로 표시한 내역은 다시 갚지 않은 내역이 됩니다.')),
+            SectionFooter(tr(context, '내역을 골라 갚은 선결제는 취소할 수 있습니다. 취소하면 그 결제 기록을 지우고, 갚음으로 표시한 내역은 다시 갚지 않은 내역이 됩니다. 다른 이체는 거래 목록에서 고치거나 지우세요.')),
           ]);
         },
       );
@@ -295,9 +334,7 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
     final ok = await confirmDialog(
       context,
       title: tr(context, '선결제 취소'),
-      message: count > 0
-          ? tr(context, '이 결제 기록을 지우고 내역 %lld건을 다시 갚지 않은 내역으로 돌립니다.', [count])
-          : tr(context, '이 결제 기록을 지웁니다.'),
+      message: tr(context, '이 결제 기록을 지우고 내역 %lld건을 다시 갚지 않은 내역으로 돌립니다.', [count]),
       confirm: tr(context, '선결제 취소'),
       destructive: true,
     );
@@ -320,7 +357,8 @@ class PaymentAccountField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final choices = paymentAccountChoices(ref.watch(accountsProvider).value ?? const <Account>[], cardId);
+    final choices =
+        paymentAccountChoices(ref.watch(accountsProvider).value ?? const <Account>[], cardId, ref.watch(repositoryProvider).userId);
     final current = choices.any((a) => a.id == value) ? value : null;
     return DropdownButtonFormField<String?>(
       key: ValueKey('accountEditor.payment.$current'),

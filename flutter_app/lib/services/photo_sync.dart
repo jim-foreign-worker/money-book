@@ -15,12 +15,15 @@ import 'cloud.dart';
 /// - 정리: 다른 기기에서 지워 사진 행이 사라진 파일은 이 기기에서도 지운다.
 /// 서버의 파일 삭제는 서버가 한다(storage_trash → storage-cleanup).
 class PhotoSync {
-  PhotoSync(this.db, this.cloud, {Future<String> Function()? folder, this.retryEvery = const Duration(minutes: 5)})
-      : _folder = folder ?? _defaultFolder;
+  PhotoSync(this.db, this.cloud,
+      {Future<String> Function()? folder, this.retryEvery = const Duration(minutes: 5), DateTime Function()? clock})
+      : _folder = folder ?? _defaultFolder,
+        _clock = clock ?? DateTime.now;
 
   final PowerSyncDatabase db;
   final CloudService cloud;
   final Future<String> Function() _folder;
+  final DateTime Function() _clock;
   final Duration retryEvery;
 
   StreamSubscription<void>? _changes;
@@ -28,8 +31,15 @@ class PhotoSync {
   Future<void>? _running;
   bool _again = false;
 
-  /// 아직 서버에 없던 사진(올린 기기가 아직 못 올림): 다음 주기에 다시 본다.
-  final _notYet = <String>{};
+  /// 아직 서버에 없던 사진(올린 기기가 아직 못 올렸거나 그 기기에서 파일이 사라짐).
+  /// 못 받을 때마다 다시 묻는 간격을 두 배로 늘린다(5분 → 최대 약 5시간).
+  final _notYet = <String, ({DateTime next, int tries})>{};
+
+  /// 서버가 거부한 사진. 변경마다 다시 올리지 않고 다음 주기에만 다시 해 본다.
+  final _rejected = <String>{};
+
+  /// 원본은 있는데 썸네일이 이만큼 계속 없으면 썸네일 없이 받는다.
+  static const thumbGiveUpAfter = 3;
 
   static Future<String> _defaultFolder() async => p.join((await getApplicationSupportDirectory()).path, 'attachments');
 
@@ -42,7 +52,7 @@ class PhotoSync {
             '(SELECT COUNT(*) FROM ps_crud) AS c')
         .listen((_) => _kick());
     _timer = Timer.periodic(retryEvery, (_) {
-      _notYet.clear();
+      _rejected.clear();
       _kick();
     });
   }
@@ -90,6 +100,7 @@ class PhotoSync {
         "AND NOT EXISTS (SELECT 1 FROM ps_crud c WHERE json_extract(c.data, '\$.id') IN (a.id, a.transaction_id))");
     for (final r in rows) {
       final id = r['id'] as String;
+      if (_rejected.contains(id)) continue;
       final pairs = [
         (r['image_path'] as String?, r['storage_path'] as String?),
         (r['thumb_path'] as String?, r['remote_thumb'] as String?),
@@ -102,7 +113,10 @@ class PhotoSync {
           await cloud.uploadPhoto(remote, await file.readAsBytes());
         }
       } on CloudException catch (e) {
-        if (e.message == CloudService.rejected) continue; // 서버가 이 사진만 거부(예: 사진 행이 거부됨): 다른 사진은 계속
+        if (e.message == CloudService.rejected) {
+          _rejected.add(id); // 서버가 이 사진만 거부(예: 사진 행이 거부됨): 다른 사진은 계속
+          continue;
+        }
         rethrow;
       }
       await db.execute('UPDATE attachment_files SET uploaded = 1 WHERE id = ?', [id]);
@@ -113,16 +127,22 @@ class PhotoSync {
     final rows = await db.getAll('SELECT a.id, a.storage_path, a.thumb_path FROM attachments a '
         'WHERE NOT EXISTS (SELECT 1 FROM attachment_files f WHERE f.id = a.id) ORDER BY a.created_at DESC');
     final dir = await _folder();
+    final now = _clock();
     for (final r in rows) {
       final id = r['id'] as String;
-      if (_notYet.contains(id)) continue;
-      final remoteThumb = r['thumb_path'] as String? ?? '';
-      final thumb = remoteThumb.isEmpty ? null : await cloud.downloadPhoto(remoteThumb);
+      final wait = _notYet[id];
+      if (wait != null && now.isBefore(wait.next)) continue;
       final full = await cloud.downloadPhoto(r['storage_path'] as String);
-      if (full == null) {
-        _notYet.add(id);
+      final remoteThumb = r['thumb_path'] as String? ?? '';
+      final thumb = full == null || remoteThumb.isEmpty ? null : await cloud.downloadPhoto(remoteThumb);
+      // 올리는 기기는 원본 → 썸네일 순서로 올린다. 그 사이에 받으면 썸네일이 아직 없으니 기다린다.
+      final thumbMissing = remoteThumb.isNotEmpty && thumb == null && (wait?.tries ?? 0) < thumbGiveUpAfter;
+      if (full == null || thumbMissing) {
+        final tries = (wait?.tries ?? 0) + 1;
+        _notYet[id] = (next: now.add(retryEvery * (1 << (tries - 1).clamp(0, 6))), tries: tries);
         continue;
       }
+      _notYet.remove(id);
       await Directory(dir).create(recursive: true);
       final imagePath = p.join(dir, '$id.jpg');
       await File(imagePath).writeAsBytes(full, flush: true);

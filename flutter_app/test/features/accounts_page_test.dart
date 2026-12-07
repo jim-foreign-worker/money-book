@@ -276,7 +276,7 @@ void main() {
       card = await repo.saveAccount(name: '신한카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: d('0'));
       if (withPayment) await repo.setPaymentAccount(card, bank);
       Future<String> use(String what, String amount, [TransactionKind kind = TransactionKind.expense]) => repo.saveTransaction(
-          TxnDraft(day: LocalDay.of(2026, 12, 1)!, kind: kind, amount: d(amount), accountId: card, content: what));
+          TxnDraft(day: LocalDay.today().addingDays(-6), kind: kind, amount: d(amount), accountId: card, content: what));
       lunch = await use('점심', '12000');
       coffee = await use('커피', '4500');
       refund = await use('환불', '2000', TransactionKind.income);
@@ -356,6 +356,59 @@ void main() {
       await tester.tap(find.byKey(const Key('accountEditor.prepay')));
       await tester.pumpAndSettle();
       expect(find.text('신한카드 선결제'), findsOneWidget);
+    });
+
+    testWidgets('갚은 내역이 없는 이체는 취소 버튼이 없고, 오래된 내역은 따로 연다', (tester) async {
+      await setUpCard();
+      final old = await repo.saveTransaction(TxnDraft(
+          day: LocalDay.today().addingDays(-(prepayRecentDays + 30)), kind: TransactionKind.expense, amount: d('7000'), accountId: card, content: '작년'));
+      await repo.saveTransaction(TxnDraft(
+          day: LocalDay.today(), kind: TransactionKind.transfer, amount: d('30000'), accountId: bank, counterAccountId: card, content: '대금'));
+      await pumpPage(tester, repo, CardPrepayPage(card: cardAccount()), size: const Size(400, 1400));
+      expect(find.byTooltip('선결제 취소'), findsNothing, reason: '평소 대금 이체는 여기서 지우지 않는다');
+      expect(find.byKey(Key('cardPrepay.charge.$old')), findsNothing);
+
+      await tester.tap(find.text('이전 내역 1건 보기'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(Key('cardPrepay.charge.$old')), findsOneWidget);
+      expect(find.byKey(const Key('cardPrepay.older')), findsNothing);
+    });
+
+    testWidgets('보기만 하는 자녀 계좌: 선결제를 열 수 없고 결제 계좌로도 못 고른다', (tester) async {
+      await setUpCard();
+      final kidBank = await repo.saveAccount(name: '자녀통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'));
+      repo.makePrivateOf(kidBank, 'kid');
+      await pumpPage(tester, repo, CardPrepayPage(card: cardAccount()), size: const Size(400, 1200));
+      await tester.tap(find.text('월급통장 · KRW'));
+      await tester.pumpAndSettle();
+      expect(find.text('자녀통장 · KRW'), findsNothing);
+      await tester.tapAt(Offset.zero);
+      await tester.pumpAndSettle();
+
+      repo.makePrivateOf(card, 'kid');
+      await pumpPage(tester, repo, AccountEditorPage(account: cardAccount(), defaultCurrency: CurrencyCode.krw, hasTransactions: true),
+          size: const Size(400, 1400));
+      expect(find.byKey(const Key('accountEditor.prepay')), findsNothing);
+    });
+
+    testWidgets('선결제 화면에서 바꾼 결제 계좌를 편집 화면 저장이 덮어쓰지 않는다', (tester) async {
+      await setUpCard();
+      final other = await repo.saveAccount(name: '생활비통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'));
+      await pumpPage(tester, repo, AccountEditorPage(account: cardAccount(), defaultCurrency: CurrencyCode.krw, hasTransactions: true),
+          size: const Size(400, 1400));
+      await tester.tap(find.byKey(const Key('accountEditor.prepay')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('월급통장 · KRW'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('생활비통장 · KRW').last);
+      await tester.pumpAndSettle();
+      expect(repo.paymentOf[card], other);
+      await tester.tap(find.byTooltip('닫기'));
+      await tester.pumpAndSettle();
+      expect(find.text('생활비통장 · KRW'), findsOneWidget, reason: '편집 화면도 새 값');
+      await tester.tap(find.text('저장'));
+      await tester.pumpAndSettle();
+      expect(repo.paymentOf[card], other);
     });
 
     testWidgets('은행 계좌 편집 화면에는 결제 계좌가 없다', (tester) async {

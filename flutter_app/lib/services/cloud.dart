@@ -248,7 +248,8 @@ class SupabaseCloud implements CloudService {
     try {
       return await _photos.download(path);
     } on StorageException catch (e) {
-      if (e.statusCode == '404' || e.statusCode == '400' || e.message.contains('not found')) return null;
+      // 저장소는 없는 파일에 400 "Object not found" 를 주기도 한다. 다른 400(인증 만료 등)은 오류로 둔다.
+      if (e.statusCode == '404' || e.message.toLowerCase().contains('not found')) return null;
       throw const CloudException('인터넷 연결을 확인해 주세요');
     } on SocketException {
       throw const CloudException('인터넷 연결을 확인해 주세요');

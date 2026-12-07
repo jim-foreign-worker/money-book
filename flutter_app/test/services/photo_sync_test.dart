@@ -121,6 +121,48 @@ void main() {
     expect(File(row['image_path'] as String).existsSync(), isFalse);
   });
 
+  test('거부된 사진은 다른 변경 때마다 다시 올리지 않는다', () async {
+    await repo.addAttachment(transactionId: txn, imagePath: await photoFile('r.jpg', [9]), thumbPath: await photoFile('r_t.jpg', [9]));
+    await serverAcceptsAll();
+    cloud.failNext = const CloudException(CloudService.rejected);
+    await sync.runOnce();
+    cloud.calls.clear();
+    await sync.runOnce();
+    expect(cloud.calls.where((c) => c.startsWith('upload')), isEmpty);
+  });
+
+  test('썸네일이 아직 없으면 기다렸다 함께 받고, 계속 없으면 원본만 받는다. 다시 묻는 간격은 늘어난다', () async {
+    var now = DateTime(2026, 12, 7, 9);
+    final timed = PhotoSync(db, cloud, folder: () async => '${dir.path}/downloaded', clock: () => now);
+    final id = newId();
+    final base = '${repo.householdId}/$txn/$id';
+    await db.execute(
+        'INSERT INTO attachments (id, household_id, transaction_id, storage_path, thumb_path, is_receipt, sort_order, created_at) '
+        "VALUES (?, ?, ?, ?, ?, 0, 0, '2026-12-07')",
+        [id, repo.householdId, txn, '$base.jpg', '${base}_thumb.jpg']);
+    await serverAcceptsAll();
+    cloud.storage['$base.jpg'] = Uint8List.fromList([5]); // 원본만 올라온 사이
+
+    Future<int> downloadsAfter(Duration wait) async {
+      now = now.add(wait);
+      cloud.calls.clear();
+      await timed.runOnce();
+      return cloud.calls.where((c) => c.startsWith('download')).length;
+    }
+
+    expect(await downloadsAfter(Duration.zero), 2);
+    expect(await db.getAll('SELECT * FROM attachment_files'), isEmpty, reason: '썸네일 없이 저장하지 않는다');
+    expect(await downloadsAfter(const Duration(minutes: 4)), 0, reason: '5분 안에는 다시 묻지 않는다');
+    expect(await downloadsAfter(const Duration(minutes: 2)), 2);
+    expect(await downloadsAfter(const Duration(minutes: 6)), 0, reason: '두 번째부터는 10분');
+    expect(await downloadsAfter(const Duration(minutes: 5)), 2);
+    expect(await db.getAll('SELECT * FROM attachment_files'), isEmpty);
+    expect(await downloadsAfter(const Duration(minutes: 20)), 2, reason: '세 번 기다렸으니 원본만 받는다');
+    final row = await db.get('SELECT * FROM attachment_files WHERE id = ?', [id]);
+    expect(row['thumb_path'], isNull);
+    expect(await File(row['image_path'] as String).readAsBytes(), [5]);
+  });
+
   test('로그인하지 않았으면 아무것도 하지 않는다', () async {
     await repo.addAttachment(transactionId: txn, imagePath: await photoFile('z.jpg', [1]), thumbPath: await photoFile('z_t.jpg', [1]));
     await serverAcceptsAll();

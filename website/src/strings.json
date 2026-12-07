@@ -535,14 +535,9 @@
     "vi": "MoneyBook Plus"
   },
   "account.coupon.title": {
-    "ko": "쿠폰 넣기",
-    "en": "Redeem a coupon",
-    "vi": "Nhập phiếu ưu đãi"
-  },
-  "account.coupon.label": {
-    "ko": "쿠폰 코드",
-    "en": "Coupon code",
-    "vi": "Mã phiếu"
+    "ko": "쿠폰 코드 넣기",
+    "en": "Enter a coupon code",
+    "vi": "Nhập mã phiếu ưu đãi"
   },
   "account.coupon.apply": {
     "ko": "쿠폰 사용",

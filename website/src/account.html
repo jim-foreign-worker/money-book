@@ -57,10 +57,10 @@
       <p class="acc-status" id="acc-status"></p>
       <ul class="acc-grants" id="acc-grants"></ul>
 
-      <h2>{{account.coupon.title}}</h2>
+      <h2 id="acc-coupon-title">{{account.coupon.title}}</h2>
       <form id="acc-coupon-form" novalidate>
-        <label class="acc-field"><span>{{account.coupon.label}}</span>
-          <input id="acc-coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX" required></label>
+        <div class="acc-field">
+          <input id="acc-coupon" type="text" aria-labelledby="acc-coupon-title" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX" required></div>
         <button class="btn primary" type="submit">{{account.coupon.apply}}</button>
       </form>
       <p class="acc-note">{{account.coupon.note}}</p>

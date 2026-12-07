@@ -211,3 +211,4 @@ section { padding: 96px 0; }
 .account .acc-error { color: var(--red); font-weight: 600; min-height: 1.6em; }
 .account [hidden] { display: none !important; }
 .nav-inner .lang.push { margin-left: auto; }
+.account form + .acc-note { margin-top: 16px; }

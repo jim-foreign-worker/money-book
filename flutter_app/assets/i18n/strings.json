@@ -803,6 +803,10 @@
   "en": "Other ways",
   "vi": "Cách khác"
  },
+ "다른 사람의 개인 계좌는 그룹을 바꿀 수 없습니다.": {
+  "en": "You can't change the group of someone else's private account.",
+  "vi": "Không thể đổi nhóm tài khoản cá nhân của người khác."
+ },
  "다른 이메일 쓰기 · 다시 보내기": {
   "en": "Use another email · Resend",
   "vi": "Dùng email khác · Gửi lại"
@@ -1187,9 +1191,9 @@
   "en": "Empty categories have no budget. Spending in other currencies is converted to the base currency (%@) at that day's rate.",
   "vi": "Danh mục để trống không có ngân sách. Chi tiêu bằng tiền tệ khác được quy đổi sang tiền tệ gốc (%@) theo tỷ giá ngày đó."
  },
- "빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 그룹 안에서 순서를 바꾸세요.": {
-  "en": "Tap minus to delete. Drag the handle on the right to reorder within a group.",
-  "vi": "Nhấn dấu trừ để xóa. Kéo tay cầm bên phải để đổi thứ tự trong nhóm."
+ "빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 순서를 바꾸거나 다른 그룹으로 옮기세요.": {
+  "en": "Tap minus to delete. Drag the handle on the right to reorder or move to another group.",
+  "vi": "Nhấn dấu trừ để xóa. Kéo tay cầm bên phải để đổi thứ tự hoặc chuyển sang nhóm khác."
  },
  "사용": {
   "en": "On",

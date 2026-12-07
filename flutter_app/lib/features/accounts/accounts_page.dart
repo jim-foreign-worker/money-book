@@ -326,72 +326,107 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
       }
       accounts.sort((a, b) => rank(a).compareTo(rank(b)));
     }
-    final sections = [
-      for (final section in allSections(groups))
-        (section, accounts.where((a) => sectionOf(a, groups) == section).toList()),
-    ].where((e) => e.$2.isNotEmpty).toList();
+    // 머리글과 계좌를 한 목록으로 잇는다. 계좌를 다른 머리글 아래로 끌어 놓으면 그 그룹으로 옮겨진다.
+    // 비어 있는 그룹도 머리글을 보여 줘야 그리로 끌어 넣을 수 있다.
+    final rows = <Object>[
+      for (final section in allSections(groups)) ...[
+        section,
+        ...accounts.where((a) => sectionOf(a, groups) == section),
+      ],
+    ];
     final theme = Theme.of(context);
+    final userId = ref.read(repositoryProvider).userId;
 
-    void reorder(int sectionIndex, int from, int to) {
-      final members = [...sections[sectionIndex].$2];
-      members.insert(to, members.removeAt(from));
-      final ids = [
-        for (var i = 0; i < sections.length; i++) ...(i == sectionIndex ? members : sections[i].$2).map((a) => a.id),
-      ];
+    Future<void> move(int from, int to) async {
+      final account = rows[from] as Account;
+      final moved = [...rows];
+      moved.insert(to, moved.removeAt(from));
+      if (moved.first is Account) return; // 맨 위 머리글보다 위에는 놓지 않는다
+      final target = moved.sublist(0, moved.indexOf(account)).lastWhere((r) => r is AccountSection) as AccountSection;
+      if (target != sectionOf(account, groups)) {
+        if (!account.canEdit(userId)) {
+          showMessage(context, tr(context, '다른 사람의 개인 계좌는 그룹을 바꿀 수 없습니다.'));
+          return;
+        }
+        await _moveToSection(account, target);
+      }
+      final ids = [for (final r in moved) if (r is Account) r.id];
+      if (!mounted) return;
       setState(() => _order = ids);
-      ref.read(repositoryProvider).reorderAccounts(ids);
+      await ref.read(repositoryProvider).reorderAccounts(ids);
     }
 
-    return ListView(
+    Widget header(AccountSection section, bool empty) => Padding(
+          key: ValueKey(switch (section) {
+            KindSection(:final kind) => 'section.kind.${kind.name}',
+            CustomSection(:final group) => 'section.group.${group.id}',
+          }),
+          padding: EdgeInsets.fromLTRB(16, empty ? 10 : 16, 16, 4),
+          child: Text(
+            switch (section) {
+              KindSection(:final kind) => accountKindTitle(context, kind),
+              CustomSection(:final group) => group.name,
+            },
+            style: theme.textTheme.titleSmall?.copyWith(color: empty ? theme.colorScheme.outline : theme.colorScheme.primary),
+          ),
+        );
+
+    return ReorderableListView(
       padding: const EdgeInsets.only(bottom: 24),
+      buildDefaultDragHandles: false,
+      header: SectionFooter(tr(context, '빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 순서를 바꾸거나 다른 그룹으로 옮기세요.')),
+      onReorderItem: move,
       children: [
-        SectionFooter(tr(context, '빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 그룹 안에서 순서를 바꾸세요.')),
-        for (var si = 0; si < sections.length; si++) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Text(
-              switch (sections[si].$1) {
-                KindSection(:final kind) => accountKindTitle(context, kind),
-                CustomSection(:final group) => group.name,
-              },
-              style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
-            ),
-          ),
-          ReorderableListView(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            buildDefaultDragHandles: false,
-            onReorderItem: (from, to) => reorder(si, from, to),
-            children: [
-              for (final (i, account) in sections[si].$2.indexed)
-                ListTile(
-                  key: ValueKey(account.id),
-                  leading: IconButton(
-                    icon: const Icon(Icons.remove_circle, color: Colors.red),
-                    tooltip: tr(context, '삭제'),
-                    onPressed: () => _deleteAccount(account, hasTransactions: used.contains(account.id)),
-                  ),
-                  title: Text(account.name,
-                      overflow: TextOverflow.ellipsis,
-                      style: account.isHidden ? TextStyle(color: theme.colorScheme.outline) : null),
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    IconButton(
-                      icon: Icon(account.isHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-                      color: theme.colorScheme.outline,
-                      tooltip: account.isHidden ? tr(context, '숨김 해제') : tr(context, '숨기기'),
-                      onPressed: () => _setHidden(account, !account.isHidden),
-                    ),
-                    ReorderableDragStartListener(
-                      index: i,
-                      child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_handle)),
-                    ),
-                  ]),
+        for (final (i, row) in rows.indexed)
+          if (row is AccountSection)
+            header(row, i + 1 >= rows.length || rows[i + 1] is! Account)
+          else if (row is Account)
+            ListTile(
+              key: ValueKey(row.id),
+              leading: IconButton(
+                icon: const Icon(Icons.remove_circle, color: Colors.red),
+                tooltip: tr(context, '삭제'),
+                onPressed: () => _deleteAccount(row, hasTransactions: used.contains(row.id)),
+              ),
+              title: Text(row.name,
+                  overflow: TextOverflow.ellipsis,
+                  style: row.isHidden ? TextStyle(color: theme.colorScheme.outline) : null),
+              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                  icon: Icon(row.isHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                  color: theme.colorScheme.outline,
+                  tooltip: row.isHidden ? tr(context, '숨김 해제') : tr(context, '숨기기'),
+                  onPressed: () => _setHidden(row, !row.isHidden),
                 ),
-            ],
-          ),
-        ],
+                ReorderableDragStartListener(
+                  index: i,
+                  child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_handle)),
+                ),
+              ]),
+            ),
       ],
     );
+  }
+
+  /// 끌어 옮긴 그룹을 계좌에 저장한다. 기본 그룹이면 종류가 바뀌고 내 그룹에서 빠지며, 내 그룹이면 종류는 그대로다.
+  /// 편집기와 같이, 카드가 아닌 종류가 되면 결제 계좌를 지운다.
+  Future<void> _moveToSection(Account a, AccountSection target) async {
+    final (kind, groupId) = switch (target) {
+      KindSection(:final kind) => (kind, null),
+      CustomSection(:final group) => (a.kind, group.id),
+    };
+    final repo = ref.read(repositoryProvider);
+    await repo.saveAccount(
+      id: a.id,
+      name: a.name,
+      kind: kind,
+      currency: a.currency,
+      openingBalance: a.openingBalance,
+      groupId: groupId,
+      isPrivate: a.isPrivate,
+      isHidden: a.isHidden,
+    );
+    if (!canPrepay(kind) && a.paymentAccountId != null) await repo.setPaymentAccount(a.id, null);
   }
 
   Future<void> _setHidden(Account a, bool hidden) => ref.read(repositoryProvider).saveAccount(

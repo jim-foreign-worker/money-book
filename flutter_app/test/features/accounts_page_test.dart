@@ -115,6 +115,72 @@ void main() {
     expect(find.byIcon(Icons.drag_handle), findsNothing);
   });
 
+  testWidgets('편집 모드: 계좌를 다른 그룹 머리글 아래로 끌면 그 그룹으로 옮겨진다', (tester) async {
+    final repo = FakeRepo();
+    final trip = await repo.saveGroup(name: '여행');
+    final tcb = await repo.saveAccount(name: 'TCB 체크', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'));
+    await pumpPage(tester, repo, const AccountsPage(), size: const Size(500, 2400));
+    await tester.tap(find.byKey(const Key('accounts.edit')));
+    await tester.pumpAndSettle();
+
+    // 비어 있는 그룹도 머리글이 보여야 그리로 옮길 수 있다.
+    expect(find.byKey(const ValueKey('section.kind.checkCard')), findsOneWidget);
+    expect(find.byKey(ValueKey('section.group.$trip')), findsOneWidget);
+
+    ReorderableListView list() => tester.widget(find.byType(ReorderableListView));
+    int indexOf(Key key) => rowIndex(tester, key);
+    // 놓을 자리(옮긴 뒤 위치)는 체크카드 머리글 바로 뒤.
+    Future<void> dropAfter(Key header) async {
+      final from = indexOf(ValueKey(tcb));
+      final at = indexOf(header);
+      list().onReorderItem!(from, from < at ? at : at + 1);
+      await tester.pumpAndSettle();
+    }
+
+    await dropAfter(const ValueKey('section.kind.checkCard'));
+    var a = repo.accounts.firstWhere((x) => x.id == tcb);
+    expect(a.kind, AccountKind.checkCard);
+    expect(a.groupId, isNull);
+    expect(indexOf(ValueKey(tcb)), indexOf(const ValueKey('section.kind.checkCard')) + 1);
+
+    // 내 그룹으로 옮기면 종류는 그대로 두고 그룹만 바뀐다.
+    await dropAfter(ValueKey('section.group.$trip'));
+    a = repo.accounts.firstWhere((x) => x.id == tcb);
+    expect(a.groupId, trip);
+    expect(a.kind, AccountKind.checkCard);
+
+    // 기본 그룹으로 돌아오면 내 그룹에서 빠진다.
+    await dropAfter(const ValueKey('section.kind.bank'));
+    a = repo.accounts.firstWhere((x) => x.id == tcb);
+    expect(a.groupId, isNull);
+    expect(a.kind, AccountKind.bank);
+
+    // 같은 그룹 안 순서 바꾸기는 종류를 건드리지 않는다.
+    final cash = repo.accounts.firstWhere((x) => x.name == '현금').id;
+    list().onReorderItem!(indexOf(ValueKey(cash)), indexOf(ValueKey(cash)));
+    await tester.pumpAndSettle();
+    expect(repo.accounts.firstWhere((x) => x.id == cash).kind, AccountKind.cash);
+  });
+
+  testWidgets('편집 모드: 신용카드를 은행으로 옮기면 결제 계좌가 지워진다', (tester) async {
+    final repo = FakeRepo();
+    final bank = await repo.saveAccount(name: '생활비', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'));
+    final card = await repo.saveAccount(name: '신한카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: d('0'));
+    await repo.setPaymentAccount(card, bank);
+    await pumpPage(tester, repo, const AccountsPage(), size: const Size(500, 2400));
+    await tester.tap(find.byKey(const Key('accounts.edit')));
+    await tester.pumpAndSettle();
+
+    final list = tester.widget<ReorderableListView>(find.byType(ReorderableListView));
+    final from = rowIndex(tester, ValueKey(card));
+    final to = rowIndex(tester, const ValueKey('section.kind.bank')) + 1;
+    list.onReorderItem!(from, to);
+    await tester.pumpAndSettle();
+    final a = repo.accounts.firstWhere((x) => x.id == card);
+    expect(a.kind, AccountKind.bank);
+    expect(a.paymentAccountId, isNull);
+  });
+
   testWidgets('계좌를 누르면 상세에서 현재 잔액을 눌러 잔액 수정', (tester) async {
     final repo = FakeRepo();
     final cash = repo.accounts.single;
@@ -418,4 +484,14 @@ void main() {
       expect(find.byKey(const Key('accountEditor.prepay')), findsNothing);
     });
   });
+}
+
+/// 편집 목록(머리글·계좌 한 줄)에서 key 가 몇 번째 줄인지.
+int rowIndex(WidgetTester tester, Key key) {
+  final list = tester.widget<ReorderableListView>(find.byType(ReorderableListView));
+  final context = tester.element(find.byType(ReorderableListView));
+  for (var i = 0; i < list.itemCount; i++) {
+    if (list.itemBuilder(context, i).key == key) return i;
+  }
+  return -1;
 }

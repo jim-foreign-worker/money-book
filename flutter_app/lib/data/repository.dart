@@ -35,6 +35,8 @@ class TxnDraft {
     this.sourceMessage = '',
     this.recurringKey,
     this.importBatchId,
+    this.quotedRate,
+    this.quotedRateUnit,
   });
 
   LocalDay day;
@@ -50,6 +52,10 @@ class TxnDraft {
   String sourceMessage;
   String? recurringKey;
   String? importBatchId;
+
+  /// 은행 고시 환율(이체 전용, 기록용): 1 [quotedRateUnit] = [quotedRate] (상대 통화).
+  Decimal? quotedRate;
+  CurrencyCode? quotedRateUnit;
 }
 
 /// 가계부 데이터 읽기·쓰기. 화면은 watch* 스트림을 구독한다.
@@ -294,24 +300,35 @@ class LedgerRepository {
     final counter = kind == TransactionKind.transfer ? d.counterAccountId : null;
     final incoming = kind == TransactionKind.transfer && d.incomingAmount != null ? DecimalText.encode(d.incomingAmount!) : null;
     final category = kind == TransactionKind.transfer ? null : d.categoryId;
+    final hasRate = kind == TransactionKind.transfer && d.quotedRate != null && d.quotedRateUnit != null;
+    final rate = hasRate ? DecimalText.encode(d.quotedRate!) : null;
+    final rateUnit = hasRate ? d.quotedRateUnit!.code : null;
     final exec = tx?.execute ?? db.execute;
     if (id == null) {
       final t = newId();
       await exec(
         'INSERT INTO transactions (id, household_id, account_id, counter_account_id, category_id, import_batch_id, day_number, kind, amount, '
-        "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, created_by, created_at, updated_at) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?)",
+        "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, quoted_rate, quoted_rate_unit, "
+        'created_by, created_at, updated_at) '
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)",
         [t, householdId, d.accountId, counter, category, d.importBatchId, d.day.dayNumber, kind.name, DecimalText.encode(d.amount),
-          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, userId, now, now],
+          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, rate, rateUnit, userId, now, now],
       );
       return t;
     }
     await exec(
       'UPDATE transactions SET account_id = ?, counter_account_id = ?, category_id = ?, day_number = ?, kind = ?, amount = ?, '
-      'incoming_amount = ?, content = ?, memo = ?, tags = ?, updated_at = ? WHERE id = ?',
+      'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, updated_at = ? WHERE id = ?',
       [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
-        d.tags.join(','), now, id],
+        d.tags.join(','), rate, rateUnit, now, id],
     );
+    // 이체가 아니게 되면 딸린 수수료도 지운다(서버는 이체를 지울 때만 함께 지운다).
+    if (kind != TransactionKind.transfer) {
+      for (final fee in await (tx?.getAll ?? db.getAll)('SELECT id FROM transactions WHERE fee_for = ?', [id])) {
+        await exec('DELETE FROM attachments WHERE transaction_id = ?', [fee['id']]);
+        await exec('DELETE FROM transactions WHERE id = ?', [fee['id']]);
+      }
+    }
     // 선결제 연결이 더는 맞지 않으면 푼다: 이 거래가 선결제 이체였는데 그 카드로 가는 이체가 아니게 됐거나,
     // 갚음 표시된 카드 내역이었는데 다른 계좌·종류로 바뀐 경우. 안 그러면 되돌릴 곳 없이 "갚음"으로 남는다.
     await exec(
@@ -326,11 +343,45 @@ class LedgerRepository {
     return id;
   }
 
-  /// 거래와 첨부 사진(기록과 이 기기의 사진 파일)을 함께 지운다.
+  /// 이체에 딸린 수수료 지출(없으면 null).
+  Future<Txn?> feeOf(String transferId) async {
+    final r = await db.getOptional('$_txnSelect WHERE t.fee_for = ? ORDER BY t.created_at LIMIT 1', [transferId]);
+    return r == null ? null : Txn(r);
+  }
+
+  /// 이체의 수수료를 정한다. [amount] 가 없거나 0이면 지운다. 수수료는 [accountId] 에서 빠진 지출로 남아
+  /// 잔액·통계에 그대로 잡히고, 이체 날짜를 따른다.
+  Future<void> setTransferFee(String transferId,
+      {required Decimal? amount, required String accountId, required LocalDay day, String? categoryId, String content = ''}) async {
+    final existing = await db.getAll('SELECT id FROM transactions WHERE fee_for = ? ORDER BY created_at', [transferId]);
+    final keep = amount != null && amount > Decimal.zero ? (existing.firstOrNull?['id'] as String?) : null;
+    final drop = [for (final r in existing) if (r['id'] != keep) (r['id'] as String)];
+    if (drop.isNotEmpty) await deleteTransactions(drop);
+    if (amount == null || amount <= Decimal.zero) return;
+    final now = _now();
+    if (keep != null) {
+      await db.execute('UPDATE transactions SET account_id = ?, amount = ?, day_number = ?, category_id = ?, content = ?, updated_at = ? '
+          'WHERE id = ?', [accountId, DecimalText.encode(amount), day.dayNumber, categoryId, content, now, keep]);
+      return;
+    }
+    await db.execute(
+      'INSERT INTO transactions (id, household_id, account_id, category_id, day_number, kind, amount, content, memo, tags, '
+      "source_message, pending_cancel_message, fee_for, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'expense', ?, ?, '', '', '', '', ?, ?, ?, ?)",
+      [newId(), householdId, accountId, categoryId, day.dayNumber, DecimalText.encode(amount), content, transferId, userId, now, now],
+    );
+  }
+
+  /// 거래와 첨부 사진(기록과 이 기기의 사진 파일)을 함께 지운다. 이체에 딸린 수수료도 함께 지운다.
   Future<void> deleteTransactions(Iterable<String> ids) async {
     final files = <String>[];
+    final all = {...ids};
+    for (final id in ids) {
+      for (final fee in await db.getAll('SELECT id FROM transactions WHERE fee_for = ?', [id])) {
+        all.add(fee['id'] as String);
+      }
+    }
     await db.writeTransaction((tx) async {
-      for (final id in ids) {
+      for (final id in all) {
         files.addAll(await _deleteAttachmentsOf(tx, id));
         await _unsettleBy(tx, id);
         await tx.execute('DELETE FROM transactions WHERE id = ?', [id]);

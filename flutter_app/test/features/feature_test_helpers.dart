@@ -176,6 +176,9 @@ class FakeRepo implements LedgerRepository {
       'kind': t.kind.name,
       'amount': DecimalText.encode(t.amount),
       'incoming_amount': t.incomingAmount == null ? null : DecimalText.encode(t.incomingAmount!),
+      'quoted_rate': t.kind == TransactionKind.transfer && t.quotedRate != null ? DecimalText.encode(t.quotedRate!) : null,
+      'quoted_rate_unit': t.kind == TransactionKind.transfer ? t.quotedRateUnit?.code : null,
+      'fee_for': feeFor[id],
       'content': t.content,
       'memo': t.memo,
       'tags': t.tags.join(','),
@@ -287,8 +290,34 @@ class FakeRepo implements LedgerRepository {
   }
 
   @override
+  Stream<List<Attachment>> watchAttachments(String transactionId) => Stream.value(const []);
+
+  /// 수수료 지출 id → 딸린 이체 id.
+  final feeFor = <String, String>{};
+
+  @override
+  Future<Txn?> feeOf(String transferId) async =>
+      txns.where((t) => feeFor[t.id] == transferId).firstOrNull;
+
+  @override
+  Future<void> setTransferFee(String transferId,
+      {required Decimal? amount, required String accountId, required LocalDay day, String? categoryId, String content = ''}) async {
+    final old = await feeOf(transferId);
+    if (amount == null || amount <= Decimal.zero) {
+      if (old != null) await deleteTransactions([old.id]);
+      return;
+    }
+    final id = old?.id ?? newId();
+    feeFor[id] = transferId;
+    await saveTransaction(
+        TxnDraft(day: day, kind: TransactionKind.expense, amount: amount, accountId: accountId, categoryId: categoryId, content: content),
+        id: old?.id ?? id);
+  }
+
+  @override
   Future<void> deleteTransactions(Iterable<String> ids) async {
-    final gone = ids.toSet();
+    final gone = {...ids, for (final e in feeFor.entries) if (ids.contains(e.value)) e.key};
+    feeFor.removeWhere((k, v) => gone.contains(k));
     txns.removeWhere((t) => gone.contains(t.id));
     settledBy.removeWhere((_, v) => gone.contains(v));
     _changed();

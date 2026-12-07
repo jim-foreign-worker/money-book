@@ -54,6 +54,50 @@ void main() {
     expect(await repo.watchTransactions(day, day).first, isEmpty);
   });
 
+  test('환전 이체: 고시 환율을 남기고, 수수료는 딸린 지출로 저장·수정·삭제', () async {
+    final cash = (await repo.watchAccounts().first).single;
+    final usd = await repo.saveAccount(name: '달러 통장', kind: AccountKind.bank, currency: CurrencyCode.usd, openingBalance: Decimal.parse('1000'));
+    final day = LocalDay.of(2026, 12, 5)!;
+    final t = await repo.saveTransaction(TxnDraft(
+        day: day, kind: TransactionKind.transfer, amount: Decimal.parse('100'), accountId: usd, counterAccountId: cash.id,
+        incomingAmount: Decimal.parse('137000'), quotedRate: Decimal.parse('1385.5'), quotedRateUnit: CurrencyCode.usd));
+    var saved = (await repo.transaction(t))!;
+    expect(saved.quotedRate, Decimal.parse('1385.5'));
+    expect(saved.quotedRateUnit, CurrencyCode.usd);
+
+    await repo.setTransferFee(t, amount: Decimal.parse('2'), accountId: usd, day: day, content: '환전 수수료');
+    var fee = (await repo.feeOf(t))!;
+    expect(fee.kind, TransactionKind.expense);
+    expect(fee.amount, Decimal.parse('2'));
+    expect(fee.accountId, usd);
+
+    // 수정하면 같은 행을 고친다(두 개가 되지 않는다).
+    await repo.setTransferFee(t, amount: Decimal.parse('1500'), accountId: cash.id, day: day);
+    expect((await repo.watchTransactions(day, day).first).where((x) => x.feeFor == t).length, 1);
+    fee = (await repo.feeOf(t))!;
+    expect((fee.amount, fee.accountId), (Decimal.parse('1500'), cash.id));
+
+    // 0이면 지운다.
+    await repo.setTransferFee(t, amount: Decimal.zero, accountId: cash.id, day: day);
+    expect(await repo.feeOf(t), isNull);
+
+    // 이체를 지우면 수수료도 지워진다.
+    await repo.setTransferFee(t, amount: Decimal.parse('3'), accountId: usd, day: day);
+    await repo.deleteTransactions([t]);
+    expect(await repo.watchTransactions(day, day).first, isEmpty);
+
+    // 이체를 지출로 바꾸면 환율과 수수료가 빠진다.
+    final t2 = await repo.saveTransaction(TxnDraft(
+        day: day, kind: TransactionKind.transfer, amount: Decimal.parse('10'), accountId: usd, counterAccountId: cash.id,
+        incomingAmount: Decimal.parse('13700'), quotedRate: Decimal.parse('1385'), quotedRateUnit: CurrencyCode.usd));
+    await repo.setTransferFee(t2, amount: Decimal.one, accountId: usd, day: day);
+    await repo.saveTransaction(TxnDraft(day: day, kind: TransactionKind.expense, amount: Decimal.parse('10'), accountId: usd,
+        quotedRate: Decimal.parse('1385'), quotedRateUnit: CurrencyCode.usd), id: t2);
+    saved = (await repo.transaction(t2))!;
+    expect(saved.quotedRate, isNull);
+    expect(await repo.feeOf(t2), isNull);
+  });
+
   test('거래를 지우면 첨부 기록과 이 기기의 사진 파일도 지운다', () async {
     final cash = (await repo.watchAccounts().first).single;
     final day = LocalDay.of(2026, 12, 5)!;

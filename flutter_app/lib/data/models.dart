@@ -121,6 +121,9 @@ class Txn {
         sourceMessage = _str(r['source_message']),
         pendingCancelMessage = _str(r['pending_cancel_message']),
         settledBy = r['settled_by'] as String?,
+        quotedRate = _decOrNull(r['quoted_rate']),
+        quotedRateUnit = r['quoted_rate_unit'] == null ? null : CurrencyCode.tryParse(r['quoted_rate_unit'] as String),
+        feeFor = r['fee_for'] as String?,
         createdAt = _str(r['created_at']),
         attachmentCount = r['attachment_count'] as int? ?? 0;
   final String id;
@@ -141,6 +144,13 @@ class Txn {
 
   /// 카드 사용 내역을 미리 갚은 이체 거래 id. 그 이체를 지우면 비워진다.
   final String? settledBy;
+
+  /// 은행 고시 환율(기록용): 1 [quotedRateUnit] = [quotedRate] (상대 통화). 잔액은 amount·incomingAmount 로만 정해진다.
+  final Decimal? quotedRate;
+  final CurrencyCode? quotedRateUnit;
+
+  /// 이 거래가 수수료 지출이면 딸린 이체 id. 그 이체를 지우면 함께 지워진다.
+  final String? feeFor;
   final String createdAt;
 
   /// 목록 쿼리에서만 채운다.

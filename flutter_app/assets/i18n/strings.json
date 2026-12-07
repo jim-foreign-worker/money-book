@@ -515,6 +515,14 @@
   "en": "Pick a group when editing an account to list it under that group on the Assets screen.",
   "vi": "Chọn nhóm khi sửa tài khoản để tài khoản hiện dưới nhóm đó trên màn hình Tài sản."
  },
+ "고시 환율보다 %@ 더 받았습니다": {
+  "en": "Received %@ more than the posted rate",
+  "vi": "Nhận nhiều hơn %@ so với tỷ giá niêm yết"
+ },
+ "고시 환율보다 %@ 적게 받았습니다 (환전 비용)": {
+  "en": "Received %@ less than the posted rate (exchange cost)",
+  "vi": "Nhận ít hơn %@ so với tỷ giá niêm yết (chi phí đổi tiền)"
+ },
  "고시일": {
   "en": "Rate Date",
   "vi": "Ngày niêm yết"
@@ -1363,6 +1371,14 @@
   "en": "Add Subcategory",
   "vi": "Thêm danh mục con"
  },
+ "수수료": {
+  "en": "Fee",
+  "vi": "Phí"
+ },
+ "수수료 (선택)": {
+  "en": "Fee (optional)",
+  "vi": "Phí (tùy chọn)"
+ },
  "수입": {
   "en": "Income",
   "vi": "Thu nhập"
@@ -1446,6 +1462,10 @@
  "실제 잔액": {
   "en": "Actual Balance",
   "vi": "Số dư thực tế"
+ },
+ "실제 적용 환율: 1 %@ = %@ %@": {
+  "en": "Rate actually applied: 1 %@ = %@ %@",
+  "vi": "Tỷ giá thực tế: 1 %@ = %@ %@"
  },
  "아래 입력줄에 \"커피 4,000원\"처럼 적거나 + 버튼을 누르세요.": {
   "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
@@ -1695,6 +1715,10 @@
   "en": "Bank",
   "vi": "Ngân hàng"
  },
+ "은행 고시 환율 (선택)": {
+  "en": "Bank's posted rate (optional)",
+  "vi": "Tỷ giá niêm yết của ngân hàng (tùy chọn)"
+ },
  "은행 기말잔액": {
   "en": "Bank Closing Balance",
   "vi": "Số dư cuối kỳ của ngân hàng"
@@ -1851,6 +1875,10 @@
   "en": "Transfer",
   "vi": "Chuyển khoản"
  },
+ "이체 수수료": {
+  "en": "Transfer fee",
+  "vi": "Phí chuyển khoản"
+ },
  "이체는 상대 계좌가 필요합니다": {
   "en": "A transfer needs a counter account",
   "vi": "Chuyển khoản cần tài khoản đối ứng"
@@ -1898,6 +1926,10 @@
  "입금 계좌를 선택하세요.": {
   "en": "Select the receiving account.",
   "vi": "Hãy chọn tài khoản nhận."
+ },
+ "입금 계좌에서": {
+  "en": "From receiving account",
+  "vi": "Từ tài khoản nhận"
  },
  "입금(상계 후)": {
   "en": "Deposits (after offset)",
@@ -2275,6 +2307,10 @@
   "en": "From account",
   "vi": "Tài khoản chuyển"
  },
+ "출금 계좌에서": {
+  "en": "From sending account",
+  "vi": "Từ tài khoản chuyển"
+ },
  "출금 열에 값이 있으면 지출, 입금 열에 값이 있으면 수입으로 읽습니다(구분 열이 있으면 구분이 우선). 한 열은 한 항목에만 지정되고, 가져오면 이 매핑을 기억합니다.": {
   "en": "A value in the withdrawal column is read as an expense, and a value in the deposit column as income (the Type column takes priority if present). Each column can be assigned to only one field, and this mapping is remembered after importing.",
   "vi": "Giá trị ở cột rút tiền được hiểu là chi tiêu, giá trị ở cột gửi tiền được hiểu là thu nhập (nếu có cột Loại thì cột Loại được ưu tiên). Mỗi cột chỉ gán cho một mục và ánh xạ này sẽ được ghi nhớ sau khi nhập."
@@ -2519,6 +2555,10 @@
   "en": "Exchange rate (1 %@ = ? %@)",
   "vi": "Tỷ giá (1 %@ = ? %@)"
  },
+ "환율 방향 바꾸기": {
+  "en": "Flip rate direction",
+  "vi": "Đổi chiều tỷ giá"
+ },
  "환율 없음": {
   "en": "No Exchange Rate",
   "vi": "Không có tỷ giá"
@@ -2542,6 +2582,10 @@
  "환율이 없어 빠진 통화: %@": {
   "en": "Currencies left out (no rate): %@",
   "vi": "Tiền tệ bị loại (không có tỷ giá): %@"
+ },
+ "환전 수수료": {
+  "en": "Exchange fee",
+  "vi": "Phí đổi tiền"
  },
  "회사 경비 후보 (교통·식대 등)": {
   "en": "Company Expense Candidates (transport, meals, etc.)",

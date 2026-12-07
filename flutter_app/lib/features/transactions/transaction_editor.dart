@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/currency_code.dart';
@@ -99,6 +100,17 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   final contentController = TextEditingController();
   final memoController = TextEditingController();
   final tagsController = TextEditingController();
+
+  /// 이체: 은행 고시 환율(1 [rateUnit] = ? 상대 통화)과 수수료.
+  final rateController = TextEditingController();
+  final feeController = TextEditingController();
+  CurrencyCode? rateUnit;
+
+  /// 수수료가 입금 계좌에서 빠졌는가(아니면 출금 계좌).
+  bool feeFromCounter = false;
+
+  /// 입금액을 환율로 채웠는가(직접 고치면 false: 그 뒤로는 덮어쓰지 않는다).
+  bool incomingFromRate = false;
   String? accountId;
   String? counterAccountId;
   String? categoryId;
@@ -110,7 +122,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   @override
   void dispose() {
-    for (final c in [amountController, incomingController, contentController, memoController, tagsController]) {
+    for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController]) {
       c.dispose();
     }
     super.dispose();
@@ -162,6 +174,19 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     memoController.text = item.memo;
     tagsController.text = item.tags.join(', ');
     sourceMessage = item.sourceMessage;
+    if (item.quotedRate != null) {
+      rateController.text = DecimalText.encode(item.quotedRate!);
+      rateUnit = item.quotedRateUnit;
+    }
+    if (item.kind == TransactionKind.transfer) {
+      ref.read(repositoryProvider).feeOf(item.id).then((fee) {
+        if (fee == null || !mounted) return;
+        setState(() {
+          feeController.text = DecimalText.encode(fee.amount);
+          feeFromCounter = fee.accountId == item.counterAccountId;
+        });
+      });
+    }
     ref.read(repositoryProvider).watchAttachments(item.id).first.then((list) {
       if (mounted) setState(() => photos = [for (final a in list) EditorPhoto(existing: a, isReceipt: a.isReceipt)]);
     });
@@ -169,6 +194,54 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   Decimal? get amount => DecimalText.parseAmount(amountController.text)?.abs();
   Decimal? get incomingAmount => DecimalText.parseAmount(incomingController.text)?.abs();
+  Decimal? get quotedRate {
+    final r = DecimalText.parseAmount(rateController.text)?.abs();
+    return r == null || r == Decimal.zero ? null : r;
+  }
+
+  Decimal? get fee => DecimalText.parseAmount(feeController.text)?.abs();
+
+  /// 환율을 "1 A = r B" 로 적을 때의 A. 한 단위가 더 비싼 통화(1 USD = 1,380 KRW 처럼 1보다 큰 숫자가 되게).
+  CurrencyCode rateUnitFor(LedgerSnapshot snap, Account from, Account to) {
+    final chosen = rateUnit;
+    if (chosen == from.currency || chosen == to.currency) return chosen!;
+    final one = snap.rateTable.convert(Money(Decimal.one, from.currency), to: to.currency, on: day);
+    if (one != null) return one.converted.amount >= Decimal.one ? from.currency : to.currency;
+    final a = amount, b = incomingAmount;
+    if (a != null && b != null && a > Decimal.zero && b > Decimal.zero) return a <= b ? from.currency : to.currency;
+    return from.currency;
+  }
+
+  /// 환율로 입금액을 채운다(직접 고친 입금액은 건드리지 않는다).
+  void fillIncomingFromRate(LedgerSnapshot snap, {bool force = false}) {
+    final from = snap.accountById[accountId], to = snap.accountById[counterAccountId];
+    final a = amount, r = quotedRate;
+    if (from == null || to == null || a == null || r == null || (!force && !incomingFromRate)) return;
+    final unit = rateUnitFor(snap, from, to);
+    final value = unit == from.currency ? a * r : (a / r).toDecimal(scaleOnInfinitePrecision: 12);
+    incomingController.text = DecimalText.encode(value.round(scale: to.currency.minorUnits));
+    incomingFromRate = true;
+  }
+
+  /// 실제로 적용된 환율(1 unit = ? 상대 통화). 두 금액이 다 있어야 한다.
+  Decimal? appliedRate(CurrencyCode unit, Account from) {
+    final a = amount, b = incomingAmount;
+    if (a == null || b == null || a <= Decimal.zero || b <= Decimal.zero) return null;
+    return (unit == from.currency ? b / a : a / b).toDecimal(scaleOnInfinitePrecision: 10);
+  }
+
+  String formatRate(BuildContext context, Decimal rate) =>
+      NumberFormat('#,##0.####', localeOf(context)).format(rate.round(scale: 4).toDouble());
+
+  /// 수수료를 기록할 분류: '수수료'가 있으면 그것, 없으면 '기타'.
+  String? feeCategory(BuildContext context, LedgerSnapshot snap) {
+    final tops = snap.categories.where((c) => c.kind == TransactionKind.expense && c.parentId == null);
+    for (final name in ['수수료', tr(context, '수수료'), '기타', tr(context, '기타')]) {
+      final hit = tops.where((c) => c.name == name).firstOrNull;
+      if (hit != null) return hit.id;
+    }
+    return null;
+  }
 
   bool needsIncomingAmount(LedgerSnapshot snap) {
     final a = snap.accountById[accountId], c = snap.accountById[counterAccountId];
@@ -222,7 +295,11 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     setState(() => saving = true);
     try {
       final isTransfer = kind == TransactionKind.transfer;
+      final cross = isTransfer && needsIncomingAmount(snap);
+      final from = snap.accountById[accountId], to = snap.accountById[counterAccountId];
       final draft = TxnDraft(
+        quotedRate: cross ? quotedRate : null,
+        quotedRateUnit: cross && quotedRate != null && from != null && to != null ? rateUnitFor(snap, from, to) : null,
         day: day,
         kind: kind,
         amount: amount,
@@ -238,6 +315,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         importBatchId: widget.item?.importBatchId,
       );
       final id = await repo.saveTransaction(draft, id: widget.item?.id);
+      if (isTransfer && mounted) {
+        final feeAccount = feeFromCounter ? counterAccountId! : accountId!;
+        await repo.setTransferFee(id,
+            amount: fee,
+            accountId: feeAccount,
+            day: day,
+            categoryId: feeCategory(context, snap),
+            content: tr(context, cross ? '환전 수수료' : '이체 수수료'));
+      }
       await _savePhotos(repo, id);
       if (!mounted) return;
       if (widget.item == null && repeatMonthly && !isTransfer) {
@@ -280,6 +366,91 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     // 첨부 사진 기록·파일도 저장소가 함께 지운다.
     await ref.read(repositoryProvider).deleteTransactions([item.id]);
     if (mounted) Navigator.pop(context, true);
+  }
+
+  /// 환전: 은행 고시 환율. "1 USD = [    ] KRW", 옆 버튼으로 방향을 바꾼다. 넣으면 입금액을 채운다.
+  List<Widget> _rateFields(BuildContext context, LedgerSnapshot snap, Account from, Account to) {
+    final unit = rateUnitFor(snap, from, to);
+    final other = unit == from.currency ? to.currency : from.currency;
+    return [
+      TextField(
+        key: const Key('editor.rate'),
+        controller: rateController,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: InputDecoration(
+          labelText: tr(context, '은행 고시 환율 (선택)'),
+          prefixText: '1 ${unit.code} = ',
+          suffixText: other.code,
+          suffixIcon: IconButton(
+            key: const Key('editor.rateFlip'),
+            tooltip: tr(context, '환율 방향 바꾸기'),
+            icon: const Icon(Icons.swap_horiz),
+            onPressed: () => setState(() {
+              final r = quotedRate;
+              rateUnit = other;
+              if (r != null) {
+                rateController.text = DecimalText.encode((Decimal.one / r).toDecimal(scaleOnInfinitePrecision: 10).round(scale: 6));
+              }
+            }),
+          ),
+        ),
+        onChanged: (_) => setState(() => fillIncomingFromRate(snap, force: true)),
+      ),
+    ];
+  }
+
+  /// 실제 적용 환율, 그리고 고시 환율로 받았을 금액과의 차이(환전 비용).
+  Widget _rateSummary(BuildContext context, LedgerSnapshot snap, Account from, Account to) {
+    final unit = rateUnitFor(snap, from, to);
+    final other = unit == from.currency ? to.currency : from.currency;
+    final applied = appliedRate(unit, from);
+    if (applied == null) return const SizedBox.shrink();
+    final lines = [tr(context, '실제 적용 환율: 1 %@ = %@ %@', [unit.code, formatRate(context, applied), other.code])];
+    final r = quotedRate, a = amount, b = incomingAmount;
+    if (r != null && a != null && b != null) {
+      final expected = unit == from.currency ? a * r : (a / r).toDecimal(scaleOnInfinitePrecision: 12);
+      final gap = (expected - b).round(scale: to.currency.minorUnits);
+      if (gap > Decimal.zero) {
+        lines.add(tr(context, '고시 환율보다 %@ 적게 받았습니다 (환전 비용)', [formatMoney(context, Money(gap, to.currency))]));
+      } else if (gap < Decimal.zero) {
+        lines.add(tr(context, '고시 환율보다 %@ 더 받았습니다', [formatMoney(context, Money(-gap, to.currency))]));
+      }
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(lines.join('\n'), key: const Key('editor.rateSummary'), style: Theme.of(context).textTheme.bodySmall),
+      ),
+    );
+  }
+
+  /// 수수료: 금액과, 어느 계좌에서 빠졌는지. 저장하면 이 이체에 딸린 지출로 남는다.
+  List<Widget> _feeFields(BuildContext context, Account from, Account? to) {
+    final fromCounter = feeFromCounter && to != null;
+    final feeAccount = fromCounter ? to : from;
+    return [
+      TextField(
+        key: const Key('editor.fee'),
+        controller: feeController,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: InputDecoration(labelText: tr(context, '수수료 (선택)'), suffixText: feeAccount.currency.code),
+        onChanged: (_) => setState(() {}),
+      ),
+      if (to != null && (fee ?? Decimal.zero) > Decimal.zero)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: SegmentedButton<bool>(
+            key: const Key('editor.feeFrom'),
+            segments: [
+              ButtonSegment(value: false, label: Text(tr(context, '출금 계좌에서'))),
+              ButtonSegment(value: true, label: Text(tr(context, '입금 계좌에서'))),
+            ],
+            selected: {fromCounter},
+            onSelectionChanged: (v) => setState(() => feeFromCounter = v.first),
+          ),
+        ),
+    ];
   }
 
   Widget _accountField(LedgerSnapshot snap, String label, String? value, ValueChanged<String?> onChanged) {
@@ -354,18 +525,22 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   autofocus: widget.item == null && amountController.text.isEmpty,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(labelText: tr(context, '금액'), suffixText: account?.currency.code),
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) => setState(() => fillIncomingFromRate(snap)),
                 ),
                 _accountField(snap, tr(context, kind == TransactionKind.transfer ? '출금 계좌' : '계좌'), accountId, (v) => accountId = v),
                 if (kind == TransactionKind.transfer) ...[
                   _accountField(snap, tr(context, '입금 계좌'), counterAccountId, (v) => counterAccountId = v),
+                  if (needsIncomingAmount(snap) && counter != null && account != null) ..._rateFields(context, snap, account, counter),
                   if (needsIncomingAmount(snap) && counter != null)
                     TextField(
+                      key: const Key('editor.incoming'),
                       controller: incomingController,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       decoration: InputDecoration(labelText: tr(context, '입금액'), suffixText: counter.currency.code),
-                      onChanged: (_) => setState(() {}),
+                      onChanged: (_) => setState(() => incomingFromRate = false),
                     ),
+                  if (needsIncomingAmount(snap) && counter != null && account != null) _rateSummary(context, snap, account, counter),
+                  if (account != null) ..._feeFields(context, account, counter),
                 ] else
                   DropdownButtonFormField<String?>(
                     key: ValueKey('category$kind$categoryId'),

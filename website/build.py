@@ -162,7 +162,8 @@ def main():
             target.write_text(render(page, strings, lang, f'{name}/'), encoding='utf-8')
     # 계정·쿠폰 페이지
     url, key = cloud_config()
-    shutil.copy(SRC / 'account.js', assets / 'account.js')
+    for js in ('auth.js', 'account.js', 'admin.js'):
+        shutil.copy(SRC / js, assets / js)
     account = (SRC / 'account.html').read_text(encoding='utf-8')
     for lang in LANGS:
         text = {k.split('.', 1)[1]: v[lang] for k, v in strings.items() if k.startswith('accjs.')}
@@ -174,6 +175,13 @@ def main():
         target = OUT / path_for(lang).strip('/') / 'account' / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(account, strings, lang, 'account/', extra), encoding='utf-8')
+    # 쿠폰 관리(관리자 전용, 한국어만). 권한은 서버가 막는다.
+    admin = (SRC / 'admin.html').read_text(encoding='utf-8')
+    target = OUT / 'admin' / 'coupons' / 'index.html'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render(admin, strings, 'ko', 'admin/coupons/', {
+        'supabase_url': html.escape(url), 'supabase_key': html.escape(key), 'supabase_origin': url or "'none'",
+    }), encoding='utf-8')
     if not (url and key):
         print('주의: Supabase 설정이 없어 계정 페이지가 \'준비 중\'으로 나온다')
     missing_biz = [k for k, v in BUSINESS.items() if not v]

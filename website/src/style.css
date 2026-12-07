@@ -212,3 +212,20 @@ section { padding: 96px 0; }
 .account [hidden] { display: none !important; }
 .nav-inner .lang.push { margin-left: auto; }
 .account form + .acc-note { margin-top: 16px; }
+
+/* 쿠폰 관리(관리자) */
+.admin .wrap { width: min(1120px, 100% - 48px); }
+.admin .narrow-card { max-width: 520px; }
+.admin .adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 24px; }
+.admin .adm-form { grid-template-columns: 1fr 1fr; gap: 12px 16px; align-items: end; }
+.admin .adm-form .wide, .admin .adm-form button { grid-column: 1 / -1; }
+.admin .adm-form button { justify-self: start; }
+.admin .adm-codes { background: var(--bg-soft); border-radius: 12px; padding: 14px 16px; font-size: 1.05rem; letter-spacing: .06em; user-select: all; white-space: pre-wrap; margin: 0 0 12px; }
+.admin .adm-table-wrap { overflow-x: auto; }
+.admin .adm-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.admin .adm-table th, .admin .adm-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; color: var(--ink); }
+.admin .adm-table th { color: var(--ink-2); font-weight: 600; }
+.admin .adm-table td:nth-child(6) { white-space: normal; min-width: 140px; }
+.admin .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
+.admin .ok { color: #1a7f37; font-weight: 600; }
+.admin .dim { color: var(--ink-2); }

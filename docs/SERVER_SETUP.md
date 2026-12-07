@@ -79,7 +79,12 @@ flutter run --dart-define-from-file=cloud.json
   - 자녀(만 14세 미만) 처리
   - 탈퇴 동작: 주인 가계부는 다른 어른에게 자동으로 넘어감. 지금 안내문은 "탈퇴 전에 넘기라"고 되어 있습니다.
 - **가족 초대는 Plus 전용입니다.** 서버가 초대 수락 때 주인의 Plus(스토어 구독 또는 쿠폰·지급 기간)를 확인합니다.
-- **Plus 쿠폰·직접 지급**(SQL Editor에서만, 앱·홈페이지에서는 부를 수 없음):
+- **쿠폰 관리 화면**: https://moneybookplus.com/admin/coupons/ (관리자 계정만, 이메일 코드 로그인). 쿠폰 만들기·막기·바로 지급·지급 내역.
+  관리자 추가는 SQL Editor에서만 합니다.
+  ```sql
+  insert into app_admins (user_id) select id from auth.users where email = '관리자 이메일';
+  ```
+- **Plus 쿠폰·직접 지급을 SQL로 할 때**(관리 화면과 같은 일, SQL Editor에서만):
   ```sql
   -- 3개월 쿠폰 10장(1장 1명, 90일 안에 사용). 코드는 XXXX-XXXX-XXXX
   select * from admin_create_coupons(months => 3, how_many => 10, note => '베타 테스터');

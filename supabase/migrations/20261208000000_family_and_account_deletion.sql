@@ -16,7 +16,7 @@ alter table public.household_invites
   add constraint household_invites_child_consent check (role <> 'child' or guardian_consent);
 -- 메시지로 보내기 쉬운 코드(+, / 없음).
 alter table public.household_invites
-  alter column code set default translate(encode(gen_random_bytes(9), 'base64'), '+/', 'KM');
+  alter column code set default translate(encode(extensions.gen_random_bytes(9), 'base64'), '+/', 'KM');
 
 -- 고칠 수 있는 계좌: 가족 멤버 + (공동이거나 내 개인 계좌). 예전 can_see_account 의 뜻.
 create function public.can_edit_account(a uuid) returns boolean

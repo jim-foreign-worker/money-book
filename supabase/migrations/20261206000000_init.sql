@@ -2,7 +2,9 @@
 -- 설계: docs/CROSS_PLATFORM.md
 -- 원칙: 모든 테이블 RLS. 개인(private) 계좌와 그 거래는 소유자만 본다. 권한은 서버가 강제한다.
 
-create extension if not exists pgcrypto;
+-- Supabase 는 확장 함수를 extensions 스키마에 둔다(로컬 테스트도 같게).
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 -- ───────────────────────── 회원·가족 ─────────────────────────
 
@@ -33,7 +35,7 @@ create table public.household_members (
 create index on public.household_members (user_id);
 
 create table public.household_invites (
-  code         text primary key default encode(gen_random_bytes(9), 'base64'),
+  code         text primary key default encode(extensions.gen_random_bytes(9), 'base64'),
   household_id uuid not null references public.households (id) on delete cascade,
   created_by   uuid not null references auth.users (id),
   expires_at   timestamptz not null default now() + interval '7 days',

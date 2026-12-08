@@ -189,10 +189,9 @@
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
     "additional_redirect_urls": [
-      // 앱(iOS·Android·Mac)의 로그인 메일 링크·Google·Apple
+      // 앱(iOS·Android·Mac)의 로그인 메일 링크·Google·Apple.
+      // 개발용 앱 주소(com.moneybookplus.app.dev://login-callback)는 운영에 두지 않는다: tool/supabase-dev.sh 가 개발 서버에 반영할 때만 넣는다.
       "com.moneybookplus.app://login-callback",
-      // 개발용 앱(tool/env.sh dev). 개발 서버에서 쓴다
-      "com.moneybookplus.app.dev://login-callback",
       // 홈페이지 계정 페이지(쿠폰 입력). 언어별 /account/, /en/account/, /vi/account/
       "https://moneybookplus.com/**",
       // 홈페이지를 이 컴퓨터에서 띄워 시험할 때(python3 -m http.server 8417 --directory website/public)

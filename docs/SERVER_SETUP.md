@@ -94,7 +94,7 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 
 - 두 앱은 한 기기에 나란히 깔리고 데이터가 섞이지 않습니다.
 - Android 는 gradle 이 `MB_ENV`를 직접 읽습니다. iOS·macOS 는 `tool/env.sh`가 `Env.xcconfig`(저장소에 안 올림)를 써서 앱 id·이름을 바꾸므로, 스크립트 없이 Xcode·flutter 로 바로 빌드하면 **직전에 고른 환경의 앱 id** 로 빌드됩니다.
-- 서버 반영 순서: **개발 서버에 마이그레이션·설정 → 개발용 앱으로 시험 → 운영 서버 → 운영 앱**. 개발 서버에 반영할 때는 운영 연결(`supabase/.temp`)을 건드리지 않게 `supabase` 폴더를 따로 복사해 `supabase link --project-ref <개발 ref> --workdir <복사본>` 한 뒤 `--workdir`로 `db push`·`config push` 합니다.
+- 서버 반영 순서: **개발 서버에 마이그레이션·설정 → 개발용 앱으로 시험 → 운영 서버 → 운영 앱**. 개발 서버에는 `tool/supabase-dev.sh config push --yes`·`tool/supabase-dev.sh db push` 로 반영합니다. 운영 연결(`supabase/.temp`)은 건드리지 않고, `supabase` 폴더 복사본을 개발 서버(`flutter_app/cloud.dev.json`의 주소)에 연결해 씁니다. 개발용 앱 로그인 주소(`com.moneybookplus.app.dev://login-callback`)는 이 복사본에만 더해져 개발 서버에만 들어갑니다. 운영 `config.jsonc`에 직접 넣지 않습니다.
 - 개발 Supabase 도 **SMTP를 연결해야** 메일 문구(`config push`)가 들어갑니다. 무료 요금제는 기본 메일 서버로 메일 문구를 바꿀 수 없습니다.
 
 ## 4. 켜기 전에 확인할 것

@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false },
   });
-  // magiclink 는 이미 있는 계정만 받는다: 심사용 계정은 미리 한 번 메일 코드로 가입해 둔다.
+  // 심사용 계정이 없으면 이 호출이 만든다(2026-12-10 개발 서버에서 확인). 미리 가입해 두지 않아도 된다.
   const { data, error } = await db.auth.admin.generateLink({ type: 'magiclink', email: reviewEmail });
   const tokenHash = data?.properties?.hashed_token;
   if (error || !tokenHash) {

@@ -101,7 +101,7 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 
 애플·구글 심사관은 우리 메일로 오는 로그인 코드를 받을 수 없습니다. 심사용 계정 하나만 서버 비밀값의 고정 코드로 로그인되게 합니다(`supabase/functions/review-login`).
 
-1. 우리가 받는 메일 주소로 심사용 계정을 만듭니다(앱에서 평소처럼 메일 코드로 가입). 시험 데이터만 넣습니다.
+1. 심사용 메일은 개인 계정과 다른 주소로 합니다(예: Gmail 의 `이름+review@gmail.com`, 메일은 같은 받은편지함으로 온다). 계정은 고정 코드로 처음 로그인할 때 만들어집니다. 시험 데이터만 넣습니다.
 2. 함수 배포: 개발 `tool/supabase-dev.sh functions deploy review-login --use-api --yes`, 운영 `supabase functions deploy review-login --use-api --yes`.
 3. 비밀값은 직접 넣습니다(값은 저장소·앱·대화에 남기지 않습니다). 코드는 **12자리 이상**의 무작위 숫자로 합니다. 짧으면 함수가 꺼진 것으로 봅니다.
    ```bash

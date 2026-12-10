@@ -127,6 +127,18 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
   - 환경 변수(**비밀**): `MB_SUPABASE_URL`, `MB_SUPABASE_KEY`, `MB_POWERSYNC_URL` — 운영 값. 없으면 빌드가 멈춘다.
 - iPad: 지금 iPhone·iPad 둘 다 지원으로 선언돼 있어 App Store Connect 가 13" iPad 스크린샷을 요구한다.
 
+## 3-3. Android 출시 서명 (Google Play 업로드 키)
+
+한 번만 한다. 비밀번호는 직접 입력하고, 대화·저장소·문서에 적지 않는다.
+
+1. `cd flutter_app && tool/android_upload_key.sh` → 비밀번호 두 번 입력.
+   - 키 파일: `~/.money-book/upload-keystore.jks` (저장소 밖)
+   - 연결 파일: `flutter_app/android/key.properties` (.gitignore, 비밀번호가 들어 있다)
+2. 🔴 키 파일과 비밀번호를 비밀번호 관리자 등에 백업한다.
+3. 빌드: `tool/env.sh prod build appbundle --release` → `build/app/outputs/bundle/release/app-release.aab` 를 Play Console 에 올린다.
+   - Play Console 에서 **Play 앱 서명**을 켠다(기본값). 업로드 키를 잃어도 Google 에 재설정을 요청할 수 있다.
+4. key.properties 가 없으면 디버그 키로 서명된다. 이 파일은 스토어에 올라가지 않는다.
+
 ## 4. 켜기 전에 확인할 것
 
 - **개인정보처리방침·계정 삭제 안내 고치기.** 지금 문서는 "계정 없이 쓰는 앱" 기준입니다. 공개 빌드에 로그인을 넣기 전에 아래를 추가해야 합니다.

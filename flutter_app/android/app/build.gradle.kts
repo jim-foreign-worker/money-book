@@ -1,4 +1,5 @@
 import java.util.Base64
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -12,6 +13,14 @@ val mbEnv: String = (project.findProperty("dart-defines") as String?)
     ?.map { String(Base64.getDecoder().decode(it)) }
     ?.firstOrNull { it.startsWith("MB_ENV=") }
     ?.substringAfter("=") ?: "prod"
+
+// 출시 서명(업로드 키): android/key.properties 가 있으면 그 키로 서명한다. 저장소에 올리지 않는다(.gitignore).
+// 만들기: tool/android_upload_key.sh (키 파일은 저장소 밖 ~/.money-book/ 에, 비밀번호는 직접 입력). 없으면 디버그 키로 서명한다(스토어에 못 올림).
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val hasUploadKey = keyProperties.getProperty("storeFile") != null
 
 android {
     namespace = "com.moneybookplus.app"
@@ -43,11 +52,21 @@ android {
         manifestPlaceholders["appLabel"] = if (mbEnv == "dev") "@string/app_name_dev" else "@string/app_name"
     }
 
+    signingConfigs {
+        if (hasUploadKey) {
+            create("upload") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (hasUploadKey) "upload" else "debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }

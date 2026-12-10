@@ -239,7 +239,7 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
             ),
           ],
         ),
-        body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+        body: CenteredListView(maxWidth: 720, bottom: 32, children: [
           SectionHeader(tr(context, '문자')),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

@@ -489,7 +489,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
               ),
             ],
           ),
-          body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+          body: CenteredListView(maxWidth: 640, bottom: 32, children: [
             if (widget.scan != null) ReceiptSection(scan: widget.scan!, accountWarning: _receiptAccountWarning(context, snap)),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -257,4 +259,20 @@ class SectionFooter extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
         child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.outline)),
       );
+}
+
+/// 넓은 화면(iPad·Mac)에서 목록 내용을 가운데 [maxWidth] 폭으로 모은다. 좁으면 그대로 꽉 채운다.
+/// 좌우를 여백으로 비우는 방식이라 스크롤은 화면 끝에서도 된다.
+class CenteredListView extends StatelessWidget {
+  const CenteredListView({super.key, required this.maxWidth, required this.children, this.bottom = 0});
+
+  final double maxWidth;
+  final double bottom;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) {
+        final side = math.max(0.0, (constraints.maxWidth - maxWidth) / 2);
+        return ListView(padding: EdgeInsets.fromLTRB(side, 0, side, bottom), children: children);
+      });
 }

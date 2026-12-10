@@ -423,9 +423,13 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ]),
       ));
     }
-    return ListView(padding: const EdgeInsets.only(bottom: 16), children: children);
+    // 넓은 화면(iPad·Mac): 자산 화면처럼 가운데 일정 폭으로 모은다. 목록은 화면 끝까지 스크롤된다.
+    return CenteredListView(maxWidth: ledgerMaxWidth, bottom: 16, children: children);
   }
 }
+
+/// 넓은 화면에서 거래 화면(탭·합계·목록·입력줄)의 최대 폭. 자산 화면과 같다.
+const ledgerMaxWidth = 760.0;
 
 /// 화면 아래 입력줄: "커피 4,000원" 입력 · 문자 붙여넣기 · 모아서 붙여넣기 · 추가.
 class _QuickEntryBar extends StatelessWidget {
@@ -452,7 +456,11 @@ class _QuickEntryBar extends StatelessWidget {
       color: scheme.surfaceContainer,
       child: SafeArea(
         top: false,
-        child: Padding(
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: ledgerMaxWidth),
+          child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
           child: Row(children: [
             Expanded(
@@ -482,6 +490,8 @@ class _QuickEntryBar extends StatelessWidget {
               onPressed: onAdd,
             ),
           ]),
+          ),
+          ),
         ),
       ),
     );

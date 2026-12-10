@@ -97,6 +97,21 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 - 서버 반영 순서: **개발 서버에 마이그레이션·설정 → 개발용 앱으로 시험 → 운영 서버 → 운영 앱**. 개발 서버에는 `tool/supabase-dev.sh config push --yes`·`tool/supabase-dev.sh db push` 로 반영합니다. 운영 연결(`supabase/.temp`)은 건드리지 않고, `supabase` 폴더 복사본을 개발 서버(`flutter_app/cloud.dev.json`의 주소)에 연결해 씁니다. 개발용 앱 로그인 주소(`com.moneybookplus.app.dev://login-callback`)는 이 복사본에만 더해져 개발 서버에만 들어갑니다. 운영 `config.jsonc`에 직접 넣지 않습니다.
 - 개발 Supabase 도 **SMTP를 연결해야** 메일 문구(`config push`)가 들어갑니다. 무료 요금제는 기본 메일 서버로 메일 문구를 바꿀 수 없습니다.
 
+## 3-1. 앱 심사관 로그인 (고정 코드)
+
+애플·구글 심사관은 우리 메일로 오는 로그인 코드를 받을 수 없습니다. 심사용 계정 하나만 서버 비밀값의 고정 코드로 로그인되게 합니다(`supabase/functions/review-login`).
+
+1. 우리가 받는 메일 주소로 심사용 계정을 만듭니다(앱에서 평소처럼 메일 코드로 가입). 시험 데이터만 넣습니다.
+2. 함수 배포: 개발 `tool/supabase-dev.sh functions deploy review-login --use-api --yes`, 운영 `supabase functions deploy review-login --use-api --yes`.
+3. 비밀값은 직접 넣습니다(값은 저장소·앱·대화에 남기지 않습니다). 코드는 **12자리 이상**의 무작위 숫자로 합니다. 짧으면 함수가 꺼진 것으로 봅니다.
+   ```bash
+   supabase secrets set REVIEW_EMAIL=<심사용 메일> REVIEW_CODE=<12자리 이상 숫자>
+   ```
+4. 심사 제출 때 App Review 정보에 그 메일과 코드를 적고, "메일로 코드 받기를 누른 뒤 이 코드를 넣으면 로그인됩니다"라고 안내합니다.
+5. 끄려면 `supabase secrets unset REVIEW_CODE`.
+
+- 앱은 메일 코드가 틀렸고 넣은 코드가 12자 이상일 때만 이 함수를 부릅니다. 평소 6자리 코드 사용자에게는 영향이 없습니다.
+
 ## 4. 켜기 전에 확인할 것
 
 - **개인정보처리방침·계정 삭제 안내 고치기.** 지금 문서는 "계정 없이 쓰는 앱" 기준입니다. 공개 빌드에 로그인을 넣기 전에 아래를 추가해야 합니다.

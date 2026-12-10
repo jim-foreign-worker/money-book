@@ -188,8 +188,28 @@ class SupabaseCloud implements CloudService {
   }
 
   @override
-  Future<void> verifyEmailCode(String email, String code) =>
-      _guard(() => _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.email));
+  Future<void> verifyEmailCode(String email, String code) => _guard(() async {
+        try {
+          await _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.email);
+        } on AuthException {
+          // 메일 코드가 아니면 앱 심사용 고정 코드인지 서버에 묻는다(supabase/functions/review-login). 아니면 원래 오류.
+          final tokenHash = await _reviewTokenHash(email, code);
+          if (tokenHash == null) rethrow;
+          await _c.auth.verifyOTP(tokenHash: tokenHash, type: OtpType.magiclink);
+        }
+      });
+
+  /// 심사용 계정·고정 코드가 맞으면 로그인 토큰, 아니면(또는 물어보지 못하면) null.
+  Future<String?> _reviewTokenHash(String email, String code) async {
+    if (code.trim().length < 12) return null; // 서버가 받는 고정 코드는 12자 이상: 평소 6자리 코드로는 부르지 않는다.
+    try {
+      final res = await _c.functions.invoke('review-login', body: {'email': email.trim(), 'code': code.trim()});
+      final data = res.data;
+      return data is Map && data['token_hash'] is String ? data['token_hash'] as String : null;
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   Future<void> signInWith(SignInProvider provider) => _guard(() => _c.auth.signInWithOAuth(

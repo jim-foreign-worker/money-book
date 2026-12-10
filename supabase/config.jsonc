@@ -480,6 +480,12 @@
     }
   },
 
+  // 로그인 전이나 서버(pg_cron)가 부르는 함수는 JWT 확인을 끈다. 각 함수 맨 위 설명에 이유가 있다.
+  "functions": {
+    "review-login": { "verify_jwt": false },
+    "storage-cleanup": { "verify_jwt": false }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

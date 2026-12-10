@@ -29,7 +29,7 @@ jobs:
     env:
       MB_ENV: ${{ inputs.env || 'dev' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
@@ -70,7 +70,7 @@ jobs:
       - name: 묶기
         run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "MoneyBook-windows-$env:MB_ENV.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: MoneyBook-windows-${{ env.MB_ENV }}
           path: flutter_app/MoneyBook-windows-${{ env.MB_ENV }}.zip

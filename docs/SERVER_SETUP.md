@@ -112,6 +112,21 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 
 - 앱은 메일 코드가 틀렸고 넣은 코드가 12자 이상일 때만 이 함수를 부릅니다. 평소 6자리 코드 사용자에게는 영향이 없습니다.
 
+## 3-2. 클라우드 빌드 (Xcode Cloud, iOS·Mac 운영 빌드)
+
+애플 개발자 계정이 생긴 뒤 켭니다. 저장소 쪽 준비는 끝나 있습니다.
+
+- 준비 스크립트: `flutter_app/ios/ci_scripts/ci_post_clone.sh`, `flutter_app/macos/ci_scripts/ci_post_clone.sh` → 실제 일은 `flutter_app/tool/xcode_cloud_prepare.sh`.
+  - Flutter 설치(GitHub 빌드와 같은 버전), `pub get`, 서버 값·빌드 번호를 박은 Flutter 설정 생성. Podfile 이 생기면 `pod install`.
+  - 빌드 전에 센다: 운영 앱 id, 개인정보 매니페스트, 암호화 신고 값, 박힌 서버 값, 빌드 번호. 하나라도 어긋나면 멈춘다.
+  - 이 맥에서 시험할 때: `MB_SUPABASE_URL=… MB_SUPABASE_KEY=… MB_POWERSYNC_URL=… CI_BUILD_NUMBER=1 flutter_app/ios/ci_scripts/ci_post_clone.sh` (시험 값으로 돌리면 끝나고 `tool/env.sh prod build ios --config-only --release` 로 되돌린다).
+- App Store Connect → Xcode Cloud 워크플로 (사람이 할 일):
+  - 워크스페이스 `flutter_app/ios/Runner.xcworkspace`(Mac 은 `flutter_app/macos/Runner.xcworkspace`, 워크플로를 따로 만든다), 스킴 `Runner`(공유돼 있음).
+  - 작업: **아카이브 → 배포 준비: App Store Connect**. "빌드"만 있으면 아무것도 올라가지 않는다.
+  - 서명: 클라우드 관리 서명. 시작 조건: 수동(푸시마다 빌드가 돌지 않게).
+  - 환경 변수(**비밀**): `MB_SUPABASE_URL`, `MB_SUPABASE_KEY`, `MB_POWERSYNC_URL` — 운영 값. 없으면 빌드가 멈춘다.
+- iPad: 지금 iPhone·iPad 둘 다 지원으로 선언돼 있어 App Store Connect 가 13" iPad 스크린샷을 요구한다.
+
 ## 4. 켜기 전에 확인할 것
 
 - **개인정보처리방침·계정 삭제 안내 고치기.** 지금 문서는 "계정 없이 쓰는 앱" 기준입니다. 공개 빌드에 로그인을 넣기 전에 아래를 추가해야 합니다.

@@ -35,4 +35,11 @@ Future<void> main() async {
   // 로그인(메일 링크·Google·Apple 포함)·로그아웃을 세션에 알린다.
   cloud?.userChanges.listen((user) => unawaited(container.read(sessionProvider.notifier).authChanged(user)));
   runApp(UncontrolledProviderScope(container: container, child: const MoneyBookApp()));
+  // 개발용 앱: 로그아웃 상태면 공용 테스트 계정으로 저절로 로그인한다(위 알림이 세션을 넘긴다).
+  final devLogin = CloudConfig.devLogin;
+  if (cloud != null && devLogin != null && cloud.currentUser == null) {
+    unawaited(cloud.verifyEmailCode(devLogin.email, devLogin.code).catchError((Object e) {
+      debugPrint('dev auto sign-in failed ${e.runtimeType}');
+    }));
+  }
 }

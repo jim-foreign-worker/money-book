@@ -112,6 +112,12 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 
 - 앱은 메일 코드가 틀렸고 넣은 코드가 12자 이상일 때만 이 함수를 부릅니다. 평소 6자리 코드 사용자에게는 영향이 없습니다.
 
+**공용 테스트 계정 = 심사용 계정.** 개발할 때도 이 계정을 같이 씁니다.
+- 개발용 앱 자동 로그인: `cd flutter_app && sh tool/dev_login_setup.sh` → 개발 서버의 REVIEW_EMAIL·REVIEW_CODE 와 같은 값을 직접 입력.
+  `cloud.dev.json`(.gitignore)에만 들어가고, 개발용 앱은 시작할 때 로그아웃 상태면 이 계정으로 로그인합니다. 끄기: `--off`.
+- 운영 빌드는 값이 있어도 쓰지 않습니다(`CloudConfig.devLogin`, MB_ENV=dev 일 때만).
+- 운영 심사용 계정은 운영 서버에 따로 정합니다(다른 코드).
+
 ## 3-2. 클라우드 빌드 (Xcode Cloud, iOS·Mac 운영 빌드)
 
 애플 개발자 계정이 생긴 뒤 켭니다. 저장소 쪽 준비는 끝나 있습니다.

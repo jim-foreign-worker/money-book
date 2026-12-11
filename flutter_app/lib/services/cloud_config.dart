@@ -17,5 +17,12 @@ class CloudConfig {
   static const isDev = String.fromEnvironment('MB_ENV') == 'dev';
 
   /// 로그인 메일 링크·Google·Apple 로그인이 앱으로 돌아오는 주소(앱 id 와 같다). Supabase 의 Redirect URLs 에도 넣는다.
+  /// 개발용 앱 자동 로그인(공용 테스트 계정). cloud.dev.json 에만 넣는다(tool/dev_login_setup.sh).
+  /// 운영 빌드에서는 값이 있어도 쓰지 않는다. 계정은 서버의 심사용 계정(review-login)과 같다.
+  static const _devLoginEmail = String.fromEnvironment('MB_DEV_LOGIN_EMAIL');
+  static const _devLoginCode = String.fromEnvironment('MB_DEV_LOGIN_CODE');
+  static ({String email, String code})? get devLogin =>
+      isDev && _devLoginEmail.isNotEmpty && _devLoginCode.length >= 12 ? (email: _devLoginEmail, code: _devLoginCode) : null;
+
   static const redirectUrl = isDev ? 'com.moneybookplus.app.dev://login-callback' : 'com.moneybookplus.app://login-callback';
 }

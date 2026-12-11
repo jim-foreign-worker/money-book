@@ -34,6 +34,32 @@ class InviteInfo {
   final bool child;
 }
 
+/// 머니북 Plus 상태(서버 my_plus). until: 끝나는 시각(평생이면 null, lifetime=true).
+/// store: 지금 Plus 가 스토어 구독에서 왔으면 app_store · play_store 등(쿠폰·관리자 지급이면 null).
+class PlusStatus {
+  const PlusStatus({this.premium = false, this.until, this.lifetime = false, this.store, this.noAds = false});
+  final bool premium;
+  final DateTime? until;
+  final bool lifetime;
+  final String? store;
+  final bool noAds;
+
+  static const none = PlusStatus();
+
+  factory PlusStatus.fromJson(Object? json) {
+    if (json is! Map) return none;
+    final raw = json['premium_until'];
+    final lifetime = raw is String && raw == 'infinity';
+    return PlusStatus(
+      premium: json['premium'] == true,
+      until: lifetime || raw is! String ? null : DateTime.tryParse(raw)?.toLocal(),
+      lifetime: lifetime,
+      store: json['premium_store'] is String ? json['premium_store'] as String : null,
+      noAds: json['no_ads'] == true,
+    );
+  }
+}
+
 /// 화면에 보여 줄 오류. message 는 번역 키(한국어 원문).
 class CloudException implements Exception {
   const CloudException(this.message);
@@ -83,6 +109,9 @@ abstract class CloudService {
 
   /// 이 계정이 광고 없음인가(관리자가 켰거나, 나중에 '광고 제거'를 샀거나).
   Future<bool> myNoAds();
+
+  /// 내 머니북 Plus·광고 제거 상태.
+  Future<PlusStatus> myPlus();
 
   PowerSyncBackendConnector connector();
 
@@ -304,6 +333,9 @@ class SupabaseCloud implements CloudService {
 
   @override
   Future<bool> myNoAds() => _guard(() async => await _c.rpc<dynamic>('my_no_ads') == true);
+
+  @override
+  Future<PlusStatus> myPlus() => _guard(() async => PlusStatus.fromJson(await _c.rpc<dynamic>('my_plus')));
 
   @override
   Future<String> displayName() => _guard(() async {

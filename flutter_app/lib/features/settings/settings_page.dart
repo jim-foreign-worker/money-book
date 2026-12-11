@@ -7,9 +7,11 @@ import '../account/account_page.dart';
 import '../account/rejected_uploads_page.dart';
 import '../account/family_page.dart';
 import '../account/login_page.dart';
+import '../account/plus_page.dart';
 import '../../core/week_start.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
+import '../../services/cloud_config.dart';
 import '../../ui/components.dart';
 import '../spreadsheet/import_export_page.dart';
 import 'budget_page.dart';
@@ -88,6 +90,9 @@ class SettingsPage extends ConsumerWidget {
                 onTap: () => push(const LoginPage()),
               ),
             _link(context, Icons.family_restroom, '가족과 함께 쓰기', () => push(const FamilyPage())),
+            // 첫 출시는 앱 안 구매 없이 낸다(2026-12-11): 구독 화면은 개발용 앱에서 시험할 때만 보인다.
+            if (CloudConfig.isDev)
+              _link(context, Icons.workspace_premium_outlined, '머니북 Plus', () => push(const PlusPage())),
             if (ref.watch(sessionProvider).user == null)
               SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 로그인하면 지금까지의 기록을 계정에 올립니다.')),
           ],

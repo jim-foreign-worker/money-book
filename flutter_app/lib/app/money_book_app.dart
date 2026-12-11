@@ -7,6 +7,7 @@ import 'app_settings.dart';
 import '../features/account/account_page.dart';
 import '../features/account/login_page.dart';
 import 'home_shell.dart';
+import 'plus.dart';
 import 'session.dart';
 
 class MoneyBookApp extends ConsumerWidget {
@@ -15,6 +16,7 @@ class MoneyBookApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(emailLanguageSyncProvider);
+    ref.watch(billingAccountSyncProvider);
     final seed = Colors.teal;
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

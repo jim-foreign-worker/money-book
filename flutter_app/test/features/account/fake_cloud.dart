@@ -113,6 +113,9 @@ class FakeCloud implements CloudService {
   bool noAds = false;
   @override
   Future<bool> myNoAds() async => noAds;
+  PlusStatus plus = PlusStatus.none;
+  @override
+  Future<PlusStatus> myPlus() async => plus;
   @override
   Future<String> displayName() async => '나';
   @override

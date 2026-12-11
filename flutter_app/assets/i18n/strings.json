@@ -123,6 +123,10 @@
   "en": "%@~%@: Within the statement period but no transaction rows (balance jumps by %@). Contact the bank.",
   "vi": "%@~%@: Nằm trong kỳ sao kê nhưng không có dòng giao dịch (số dư nhảy %@). Cần liên hệ ngân hàng."
  },
+ "%@까지": {
+  "en": "Until %@",
+  "vi": "Đến %@"
+ },
  "%@까지 확인됨으로 기록": {
   "en": "Mark as reviewed through %@",
   "vi": "Ghi là đã xác nhận đến %@"
@@ -251,6 +255,14 @@
   "en": "1:1 Matching",
   "vi": "Khớp 1:1"
  },
+ "1개월 구독": {
+  "en": "Monthly",
+  "vi": "Gói 1 tháng"
+ },
+ "1년 구독": {
+  "en": "Yearly",
+  "vi": "Gói 1 năm"
+ },
  "Apple로 계속하기": {
   "en": "Continue with Apple",
   "vi": "Tiếp tục với Apple"
@@ -266,6 +278,10 @@
  "Google로 계속하기": {
   "en": "Continue with Google",
   "vi": "Tiếp tục với Google"
+ },
+ "Plus 혜택": {
+  "en": "Plus benefits",
+  "vi": "Quyền lợi Plus"
  },
  "iCloud": {
   "en": "iCloud",
@@ -330,6 +346,10 @@
  "가족 초대는 가계부 주인이 머니북 Plus를 쓸 때 열립니다": {
   "en": "Family sharing opens when the book's owner uses MoneyBook Plus",
   "vi": "Chia sẻ gia đình mở khi chủ sổ dùng MoneyBook Plus"
+ },
+ "가족·연인·자녀를 초대해 한 가계부를 함께 씁니다": {
+  "en": "Invite family, a partner or kids to share one ledger",
+  "vi": "Mời gia đình, người yêu hoặc con cái dùng chung một sổ"
  },
  "가족·연인·친구 초대": {
   "en": "Invite family, partner or friends",
@@ -462,6 +482,10 @@
  "결제 직후 같은 날 부분 환불 → 순액으로 합침": {
   "en": "Partial refund on the same day right after payment → merged into the net amount",
   "vi": "Hoàn tiền một phần ngay sau thanh toán trong cùng ngày → gộp thành số tiền ròng"
+ },
+ "결제가 승인되면 머니북 Plus가 켜집니다": {
+  "en": "MoneyBook Plus turns on once the payment is approved",
+  "vi": "MoneyBook Plus sẽ bật khi thanh toán được duyệt"
  },
  "결제일": {
   "en": "Payment day",
@@ -614,6 +638,34 @@
  "교통/차량": {
   "en": "Transport/Car",
   "vi": "Đi lại/Xe cộ"
+ },
+ "구독": {
+  "en": "Subscription",
+  "vi": "Gói đăng ký"
+ },
+ "구독 관리": {
+  "en": "Manage subscription",
+  "vi": "Quản lý gói đăng ký"
+ },
+ "구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 값으로 자동 갱신되고, 스토어 계정으로 결제됩니다. 스토어 계정 설정에서 언제든 해지할 수 있습니다.": {
+  "en": "Subscriptions renew automatically at the same price unless cancelled at least 24 hours before the period ends, and are charged to your store account. You can cancel any time in your store account settings.",
+  "vi": "Gói đăng ký tự động gia hạn với cùng mức giá nếu không hủy ít nhất 24 giờ trước khi hết kỳ, và được tính phí vào tài khoản cửa hàng. Bạn có thể hủy bất cứ lúc nào trong cài đặt tài khoản cửa hàng."
+ },
+ "구독은 산 곳(%@)에서 관리합니다": {
+  "en": "Manage the subscription where you bought it (%@)",
+  "vi": "Quản lý gói đăng ký tại nơi bạn đã mua (%@)"
+ },
+ "구매 내역을 다시 확인했습니다": {
+  "en": "Checked your purchases again",
+  "vi": "Đã kiểm tra lại các giao dịch mua"
+ },
+ "구매 복원": {
+  "en": "Restore purchases",
+  "vi": "Khôi phục giao dịch mua"
+ },
+ "구매했습니다. 곧 머니북 Plus가 켜집니다": {
+  "en": "Purchase complete. MoneyBook Plus will turn on shortly",
+  "vi": "Đã mua. MoneyBook Plus sẽ sớm được bật"
  },
  "구분": {
   "en": "Type",
@@ -895,6 +947,10 @@
   "en": "Use another email · Resend",
   "vi": "Dùng email khác · Gửi lại"
  },
+ "다시 시도": {
+  "en": "Try again",
+  "vi": "Thử lại"
+ },
  "다시 입력": {
   "en": "Re-enter",
   "vi": "Nhập lại"
@@ -1011,6 +1067,10 @@
   "en": "Please sign in",
   "vi": "Vui lòng đăng nhập"
  },
+ "로그인하면 머니북 Plus를 쓸 수 있습니다": {
+  "en": "Sign in to use MoneyBook Plus",
+  "vi": "Đăng nhập để dùng MoneyBook Plus"
+ },
  "로그인하면 여러 기기에서 같은 가계부를 쓰고, 가족과 함께 쓸 수 있습니다. 처음이면 자동으로 가입됩니다.": {
   "en": "Sign in to use the same book on all your devices and share it with family. First time? Your account is created automatically.",
   "vi": "Đăng nhập để dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình. Lần đầu? Tài khoản sẽ được tạo tự động."
@@ -1087,6 +1147,14 @@
   "en": "MoneyBook",
   "vi": "MoneyBook"
  },
+ "머니북 Plus": {
+  "en": "MoneyBook Plus",
+  "vi": "MoneyBook Plus"
+ },
+ "머니북 Plus를 쓰고 있습니다": {
+  "en": "You have MoneyBook Plus",
+  "vi": "Bạn đang dùng MoneyBook Plus"
+ },
  "머니북 초대 코드: %@": {
   "en": "MoneyBook invite code: %@",
   "vi": "Mã mời MoneyBook: %@"
@@ -1146,6 +1214,10 @@
  "목록을 모두 지울까요?": {
   "en": "Clear the whole list?",
   "vi": "Xóa toàn bộ danh sách?"
+ },
+ "무료로 쓰고 있습니다": {
+  "en": "You're on the free plan",
+  "vi": "Bạn đang dùng bản miễn phí"
  },
  "무시": {
   "en": "Ignore",
@@ -1371,6 +1443,10 @@
   "en": "Bonus",
   "vi": "Thưởng"
  },
+ "상태를 불러오지 못했습니다": {
+  "en": "Couldn't load your status",
+  "vi": "Không tải được trạng thái"
+ },
  "새 그룹 만들기": {
   "en": "New group",
   "vi": "Tạo nhóm mới"
@@ -1522,6 +1598,10 @@
  "숨김 해제": {
   "en": "Unhide",
   "vi": "Bỏ ẩn"
+ },
+ "스토어와 연결하지 못했습니다. 잠시 뒤 다시 해 주세요": {
+  "en": "Couldn't reach the store. Please try again later",
+  "vi": "Không kết nối được cửa hàng. Vui lòng thử lại sau"
  },
  "승인 취소": {
   "en": "Cancelled approval",
@@ -1895,6 +1975,14 @@
   "en": "Automatically recording card text messages on this device will be supported later.",
   "vi": "Tính năng tự động nhận và ghi tin nhắn thẻ trên thiết bị này sẽ được hỗ trợ sau."
  },
+ "이 기기에서는 구독할 수 없습니다. 휴대폰 앱에서 구독해 주세요.": {
+  "en": "You can't subscribe on this device. Please subscribe in the phone app.",
+  "vi": "Không thể đăng ký trên thiết bị này. Vui lòng đăng ký trong ứng dụng điện thoại."
+ },
+ "이 기기에서는 구매할 수 없습니다(구입 제한 설정을 확인해 주세요)": {
+  "en": "Purchases aren't allowed on this device (check purchase restrictions)",
+  "vi": "Thiết bị này không cho phép mua (hãy kiểm tra giới hạn mua hàng)"
+ },
  "이 기기에서는 영수증 글자 인식을 아직 지원하지 않습니다. 사진만 첨부했으니 값을 직접 입력하세요.": {
   "en": "Receipt text recognition isn't supported on this device yet. The photo is attached; enter the values yourself.",
   "vi": "Thiết bị này chưa hỗ trợ nhận dạng chữ trên hóa đơn. Ảnh đã được đính kèm, hãy tự nhập các giá trị."
@@ -1914,6 +2002,10 @@
  "이 분류를 쓰는 거래 %lld건은 지워지지 않고 미분류가 됩니다.": {
   "en": "%lld transactions using this category won't be deleted; they'll become Uncategorized.",
   "vi": "%lld giao dịch dùng danh mục này sẽ không bị xóa mà chuyển thành Chưa phân loại."
+ },
+ "이 스토어 계정의 구매는 다른 머니북 계정에서 쓰고 있습니다": {
+  "en": "This store account's purchase is used by another MoneyBook account",
+  "vi": "Giao dịch của tài khoản cửa hàng này đang được tài khoản MoneyBook khác sử dụng"
  },
  "이 업로드로 들어온 거래 %lld건을 삭제할까요?": {
   "en": "Delete the %lld transactions imported by this upload?",
@@ -1970,6 +2062,10 @@
  "이미 받은 승인 취소 문자입니다.": {
   "en": "This cancellation message was already received.",
   "vi": "Tin hủy này đã được nhận trước đó."
+ },
+ "이미 산 상품입니다. 구매 복원을 눌러 주세요": {
+  "en": "You already own this. Tap Restore purchases",
+  "vi": "Bạn đã mua gói này. Hãy nhấn Khôi phục giao dịch mua"
  },
  "이번 달": {
   "en": "This month",
@@ -2070,6 +2166,10 @@
  "자녀": {
   "en": "Child",
   "vi": "Con"
+ },
+ "자녀 계정에서는 구독할 수 없습니다": {
+  "en": "Child accounts can't subscribe",
+  "vi": "Tài khoản trẻ em không thể đăng ký"
  },
  "자녀 초대": {
   "en": "Invite a child",
@@ -2266,6 +2366,10 @@
  "지금은 Techcombank 명세서(SaoKeTK_*.xlsx)를 읽습니다. 잔액 체인 검증 → 결제·환불 상계 → 가계부 대조 순서로 진행하고, 정리 후 잔액이 은행 기말잔액과 차이 0인지 확인합니다.": {
   "en": "Currently reads Techcombank statements (SaoKeTK_*.xlsx). It verifies the balance chain, offsets payments and refunds, then compares with the ledger, and checks that the cleaned balance differs from the bank closing balance by 0.",
   "vi": "Hiện đọc sao kê Techcombank (SaoKeTK_*.xlsx). Thực hiện theo thứ tự: xác minh chuỗi số dư, bù trừ thanh toán và hoàn tiền, đối chiếu sổ thu chi, rồi kiểm tra số dư sau đối soát chênh lệch 0 so với số dư cuối kỳ của ngân hàng."
+ },
+ "지금은 살 수 있는 상품이 없습니다": {
+  "en": "Nothing is available to buy right now",
+  "vi": "Hiện chưa có gói nào để mua"
  },
  "지금은 이 기기에만 저장됩니다. 가족과 함께 쓰기가 준비되면 로그인한 기기끼리 자동으로 동기화됩니다.": {
   "en": "Data is stored only on this device for now. When family sharing is ready, signed-in devices will sync automatically.",
@@ -2598,6 +2702,14 @@
  "편집": {
   "en": "Edit",
   "vi": "Sửa"
+ },
+ "평생 이용": {
+  "en": "Lifetime",
+  "vi": "Trọn đời"
+ },
+ "평생 이용권": {
+  "en": "Lifetime",
+  "vi": "Gói trọn đời"
  },
  "필수": {
   "en": "Required",

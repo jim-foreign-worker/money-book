@@ -162,10 +162,43 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 
 - Android 는 광고 ID·개인정보 보호 샌드박스 권한을 매니페스트에서 뺐다(가족 정책). 다시 넣지 않는다.
 - EU·영국 사용자에게는 Google 동의 화면(UMP)이 뜬다. AdMob 「개인정보 보호 및 메시지」에서 GDPR 메시지를 만들어 두어야 한다.
-- AdMob 계정이 생기면 홈페이지에 `app-ads.txt` 를 올린다.
+- 홈페이지 `app-ads.txt` 는 `website/build.py` 가 만든다(AdMob 게시자 ID). 스토어 등록 정보의 개발자 웹사이트를 moneybookplus.com 으로 적어야 AdMob 이 찾는다.
 
 **광고 없음(테스트용)**: 관리 페이지(`/admin/coupons/`)의 「광고 없음」에서 이메일로 켜고 끈다(`admin_set_no_ads`).
 앱은 시작할 때와 다시 앞으로 올 때 `my_no_ads()` 로 묻는다. 나중에 '광고 제거' 구독을 붙이면 같은 `no_ads` 권한(entitlements)을 스토어가 넣는다.
+
+## 3-5. 구독 (RevenueCat) — 첫 출시에는 끔
+
+**첫 출시는 앱 안 구매 없이 낸다(2026-12-11 결정).** 운영 설정에 RevenueCat 키를 넣지 않으면 앱 안 결제는 꺼진 채로 나가고,
+「머니북 Plus」 화면은 개발용 앱 설정에만 보인다(시험용). Plus 는 지금처럼 쿠폰·관리자 지급(`premium_grants`)으로만 준다.
+
+구조: 앱(purchases_flutter) → 스토어 결제 → RevenueCat → 웹훅 `revenuecat-webhook` → `rc_apply()` → `entitlements`.
+앱 사용자 ID 는 Supabase user id(로그인한 뒤에만 산다). Plus 인지는 언제나 서버 `my_plus()`·`has_entitlement()` 로 판단한다.
+코드: `lib/services/billing.dart`, `lib/app/plus.dart`, `lib/features/account/plus_page.dart`, `supabase/functions/revenuecat-webhook/`.
+
+켤 때 할 일:
+1. RevenueCat 프로젝트를 만들고 App Store·Google Play 앱을 연결한다(스토어에서 구독 상품을 먼저 만든다).
+2. Entitlement 를 identifier 그대로 `premium`(머니북 Plus), `no_ads`(광고 제거)로 만든다. 다른 이름은 웹훅이 무시한다.
+   Offering 의 **current** 에 보일 패키지(월·연·평생)를 넣는다. 앱은 current offering 만 보여 준다.
+3. 서버 비밀값(개발 서버 먼저: `tool/supabase-dev.sh secrets set --remote …`):
+   - `REVENUECAT_WEBHOOK_AUTH`: 24자 이상 아무 문자열. RevenueCat 웹훅의 Authorization header 값에 똑같이 넣는다.
+   - `REVENUECAT_SECRET_KEY`: RevenueCat 비밀 API 키(`sk_…`, v1). 앱에 넣는 공개 키와 다르다.
+4. 함수 배포: `supabase functions deploy revenuecat-webhook`(개발은 `tool/supabase-dev.sh functions deploy revenuecat-webhook --remote`).
+   RevenueCat → Integrations → Webhooks 에 `https://<프로젝트>.supabase.co/functions/v1/revenuecat-webhook` 를 넣고 「Send test event」로 확인.
+5. 앱 공개 SDK 키를 넣는다:
+
+| 키 | 넣는 곳 | 없으면 |
+|---|---|---|
+| `MB_RC_APPLE_KEY` (`appl_…`) | `cloud.prod.json`, Xcode Cloud 환경변수 | iPhone·Mac 에서 살 수 없음 |
+| `MB_RC_GOOGLE_KEY` (`goog_…`) | `cloud.prod.json` | Android 에서 살 수 없음 |
+| `MB_RC_TEST_KEY` (`test_…`, RevenueCat Test Store) | `cloud.dev.json` 만 | 개발용 앱도 위 키를 쓴다 |
+
+6. 설정 화면의 「머니북 Plus」 항목을 운영에도 보이게 한다(`settings_page.dart` 의 `CloudConfig.isDev` 조건).
+7. 스토어 심사 전: 개인정보처리방침·이용약관에 구독(자동 갱신·해지 방법)을 넣고, App Store Connect 에 구독 상품 설명·스크린샷을 올린다.
+
+- 쿠폰은 홈페이지에서만 넣는다. 앱 안에서는 쿠폰·웹 결제를 안내하지 않는다(스토어 규칙).
+- 관리자가 켠 광고 없음(`store = 'admin'`)은 웹훅이 건드리지 않는다.
+- 테스트: `sh supabase/tests/run.sh`(SQL + `node --test` 로 웹훅 계산 부분).
 
 ## 4. 켜기 전에 확인할 것
 

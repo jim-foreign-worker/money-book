@@ -20,7 +20,9 @@ import '../features/transactions/ledger_tabs.dart' show LedgerTab;
 import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
+import '../services/ads.dart';
 import '../services/shortfall_notifications.dart';
+import '../ui/ad_banner.dart';
 import '../ui/components.dart';
 import 'session.dart';
 
@@ -64,6 +66,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     if (state == AppLifecycleState.resumed) {
       unawaited(_startupTasks());
       _refreshToday();
+      ref.invalidate(noAdsProvider);
     }
   }
 
@@ -145,9 +148,18 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final stack = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
     // 자녀 화면에는 부모님이 볼 수 있다는 것을 항상 보여 준다(몰래 보는 기능이 아니라 함께 보는 기능).
-    final body = ref.watch(myRoleProvider).value == 'child'
-        ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)])
-        : stack;
+    final isChild = ref.watch(myRoleProvider).value == 'child';
+    final body = isChild ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)]) : stack;
+    // 광고: 모든 탭 아래(휴대폰은 하단 탭 바로 위). 자녀 화면·광고 없음 계정·데스크톱에는 없다.
+    final unit = AdsConfig.bannerUnit;
+    final ad = shouldShowAds(
+      platformSupported: AdsConfig.platformSupported,
+      bannerUnit: unit,
+      isChild: isChild,
+      noAds: ref.watch(noAdsProvider).value,
+    )
+        ? AdBanner(unitId: unit!)
+        : null;
 
     if (wide) {
       return Scaffold(
@@ -162,23 +174,25 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
             ],
           ),
           const VerticalDivider(width: 1),
-          Expanded(child: body),
+          Expanded(child: ad == null ? body : Column(children: [Expanded(child: body), SafeArea(top: false, child: ad)])),
         ]),
       );
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: _withAd(ad, NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
           for (final (icon, selected, label, page) in pages)
             NavigationDestination(icon: _badged(icon, dot(page)), selectedIcon: _badged(selected, dot(page)), label: label),
         ],
-      ),
+      )),
     );
   }
 }
+
+Widget _withAd(Widget? ad, Widget nav) => ad == null ? nav : Column(mainAxisSize: MainAxisSize.min, children: [ad, nav]);
 
 Widget _badged(IconData icon, bool alert) => alert ? Badge(child: Icon(icon)) : Icon(icon);
 

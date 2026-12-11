@@ -8,11 +8,15 @@ plugins {
 }
 
 // 빌드할 때 넣은 MB_ENV(cloud.dev.json)가 dev 면 개발용 앱: 운영 앱과 한 기기에 나란히 깔리게 앱 id·이름을 바꾼다.
-val mbEnv: String = (project.findProperty("dart-defines") as String?)
+val dartDefines: List<String> = (project.findProperty("dart-defines") as String?)
     ?.split(",")
-    ?.map { String(Base64.getDecoder().decode(it)) }
-    ?.firstOrNull { it.startsWith("MB_ENV=") }
-    ?.substringAfter("=") ?: "prod"
+    ?.map { String(Base64.getDecoder().decode(it)) } ?: emptyList()
+fun dartDefine(name: String): String? = dartDefines.firstOrNull { it.startsWith("$name=") }?.substringAfter("=")
+val mbEnv: String = dartDefine("MB_ENV") ?: "prod"
+// AdMob 앱 ID(공개 값, cloud.<env>.json 의 MB_ADMOB_ANDROID_APP_ID). 없거나 개발용이면 Google 공개 시험 앱 ID.
+// 광고 SDK 는 이 값이 없으면 앱이 시작하자마자 멈춘다.
+val admobAppId: String = dartDefine("MB_ADMOB_ANDROID_APP_ID")?.takeIf { it.isNotBlank() && mbEnv != "dev" }
+    ?: "ca-app-pub-3940256099942544~3347511713"
 
 // 출시 서명(업로드 키): android/key.properties 가 있으면 그 키로 서명한다. 저장소에 올리지 않는다(.gitignore).
 // 만들기: tool/android_upload_key.sh (키 파일은 저장소 밖 ~/.money-book/ 에, 비밀번호는 직접 입력). 없으면 디버그 키로 서명한다(스토어에 못 올림).
@@ -50,6 +54,7 @@ android {
         versionName = flutter.versionName
         if (mbEnv == "dev") applicationIdSuffix = ".dev"
         manifestPlaceholders["appLabel"] = if (mbEnv == "dev") "@string/app_name_dev" else "@string/app_name"
+        manifestPlaceholders["admobAppId"] = admobAppId
     }
 
     signingConfigs {

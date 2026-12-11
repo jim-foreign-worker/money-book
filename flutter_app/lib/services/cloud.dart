@@ -81,6 +81,9 @@ abstract class CloudService {
   Future<String> displayName();
   Future<void> setDisplayName(String name);
 
+  /// 이 계정이 광고 없음인가(관리자가 켰거나, 나중에 '광고 제거'를 샀거나).
+  Future<bool> myNoAds();
+
   PowerSyncBackendConnector connector();
 
   /// 첨부 사진 파일(저장소 attachments 버킷). 이미 있으면 올린 것으로 친다.
@@ -298,6 +301,9 @@ class SupabaseCloud implements CloudService {
   @override
   Future<void> transferOwnership(String householdId, String userId) =>
       _guard(() => _c.rpc<void>('transfer_household', params: {'h': householdId, 'new_owner': userId}));
+
+  @override
+  Future<bool> myNoAds() => _guard(() async => await _c.rpc<dynamic>('my_no_ads') == true);
 
   @override
   Future<String> displayName() => _guard(() async {

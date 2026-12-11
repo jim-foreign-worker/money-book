@@ -58,12 +58,16 @@ json.dump({
     "MB_SUPABASE_URL": os.environ["MB_SUPABASE_URL"],
     "MB_SUPABASE_KEY": os.environ["MB_SUPABASE_KEY"],
     "MB_POWERSYNC_URL": os.environ["MB_POWERSYNC_URL"],
+    # 광고(선택): 없으면 운영 앱에 광고를 보이지 않는다(lib/services/ads.dart).
+    "MB_ADMOB_IOS_BANNER": os.environ.get("MB_ADMOB_IOS_BANNER", ""),
 }, open(sys.argv[1], "w"))
 PY
 
 # 운영 앱 id·이름: 개발용 덮어쓰기(Env.xcconfig)는 비워 둔다(저장소에 없는 파일이라 없으면 만든다).
 : > ios/Flutter/Env.xcconfig
 : > macos/Runner/Configs/Env.xcconfig
+# 운영 AdMob 앱 ID(선택, 공개 값): 없으면 xcconfig 의 Google 시험 앱 ID 그대로.
+if [ -n "${MB_ADMOB_IOS_APP_ID:-}" ]; then printf 'MB_ADMOB_APP_ID = %s\n' "$MB_ADMOB_IOS_APP_ID" > ios/Flutter/Env.xcconfig; fi
 
 # --- CocoaPods: 플러그인은 Swift Package Manager 로 들어온다. Podfile 이 생겼을 때만 pod install ----
 export LANG=en_US.UTF-8   # CocoaPods 는 UTF-8 로케일이 없으면 죽는다

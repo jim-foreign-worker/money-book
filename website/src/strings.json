@@ -140,9 +140,9 @@
     "vi": "Báo cáo theo danh mục — đồ ăn vặt, sách, trò chơi"
   },
   "kids.point4": {
-    "ko": "광고 없음. 자녀 계정은 부모의 초대로만 만듭니다",
-    "en": "No ads. Kids' accounts are created only by a parent's invitation",
-    "vi": "Không quảng cáo. Tài khoản của con chỉ tạo được qua lời mời của bố mẹ"
+    "ko": "자녀 화면에는 광고 없음. 자녀 계정은 부모의 초대로만 만듭니다",
+    "en": "No ads on kids' screens. Kids' accounts are created only by a parent's invitation",
+    "vi": "Màn hình của trẻ không có quảng cáo. Tài khoản của con chỉ tạo được qua lời mời của bố mẹ"
   },
   "kids.notice.title": {
     "ko": "부모님이 볼 수 있어요",
@@ -300,14 +300,14 @@
     "vi": "Chữ trên hóa đơn được đọc ngay trên điện thoại, máy tính. Ảnh không gửi lên máy chủ để đọc."
   },
   "privacy.p2.title": {
-    "ko": "광고 없음",
-    "en": "No ads",
-    "vi": "Không quảng cáo"
+    "ko": "가계부는 광고에 안 씀",
+    "en": "Your records stay out of ads",
+    "vi": "Không dùng sổ cho quảng cáo"
   },
   "privacy.p2.body": {
-    "ko": "가계부 내용을 광고에 쓰지 않고, 앱에 광고를 넣지 않습니다.",
-    "en": "We don't use your records for ads, and there are no ads in the app.",
-    "vi": "Không dùng dữ liệu của bạn cho quảng cáo, và không có quảng cáo trong ứng dụng."
+    "ko": "무료판에는 광고가 보이지만 맞춤 광고는 쓰지 않습니다. 가계부 내용은 광고 업체에 보내지 않습니다.",
+    "en": "The free version shows ads, but never personalized ones. Your records are never sent to ad companies.",
+    "vi": "Bản miễn phí có quảng cáo, nhưng không cá nhân hóa. Dữ liệu sổ không bao giờ được gửi cho bên quảng cáo."
   },
   "privacy.p3.title": {
     "ko": "보여 줄 사람만",

@@ -110,6 +110,9 @@ class FakeCloud implements CloudService {
     _call('promote:$userId');
     others = [for (final m in others) m.userId == userId ? FamilyMember(userId: m.userId, role: 'member', name: m.name) : m];
   }
+  bool noAds = false;
+  @override
+  Future<bool> myNoAds() async => noAds;
   @override
   Future<String> displayName() async => '나';
   @override

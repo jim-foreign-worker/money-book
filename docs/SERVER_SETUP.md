@@ -139,6 +139,28 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
    - Play Console 에서 **Play 앱 서명**을 켠다(기본값). 업로드 키를 잃어도 Google 에 재설정을 요청할 수 있다.
 4. key.properties 가 없으면 디버그 키로 서명된다. 이 파일은 스토어에 올라가지 않는다.
 
+## 3-4. 광고 (Google AdMob)
+
+무료판 휴대폰 앱(Android·iPhone·iPad)의 모든 탭 아래에 배너 하나. 비맞춤 광고만, 광고 등급 G.
+자녀 화면·데스크톱·'광고 없음' 계정에는 보이지 않는다. 코드: `lib/services/ads.dart`, `lib/ui/ad_banner.dart`.
+
+- 개발용 앱은 언제나 Google 공개 시험 광고를 쓴다(값을 넣지 않아도 된다).
+- 운영용: AdMob 에서 앱(Android·iOS)과 배너 광고 단위를 만들고 아래 값을 넣는다. 모두 공개 값이지만 저장소에는 적지 않는다.
+
+| 키 | 넣는 곳 | 없으면 |
+|---|---|---|
+| `MB_ADMOB_ANDROID_APP_ID` (`ca-app-pub-…~…`) | `cloud.prod.json` | 시험 앱 ID(광고는 안 보임) |
+| `MB_ADMOB_ANDROID_BANNER` (`ca-app-pub-…/…`) | `cloud.prod.json` | 광고 안 보임 |
+| `MB_ADMOB_IOS_APP_ID` | `cloud.prod.json`, Xcode Cloud 환경변수 | 시험 앱 ID |
+| `MB_ADMOB_IOS_BANNER` | `cloud.prod.json`, Xcode Cloud 환경변수 | 광고 안 보임 |
+
+- Android 는 광고 ID·개인정보 보호 샌드박스 권한을 매니페스트에서 뺐다(가족 정책). 다시 넣지 않는다.
+- EU·영국 사용자에게는 Google 동의 화면(UMP)이 뜬다. AdMob 「개인정보 보호 및 메시지」에서 GDPR 메시지를 만들어 두어야 한다.
+- AdMob 계정이 생기면 홈페이지에 `app-ads.txt` 를 올린다.
+
+**광고 없음(테스트용)**: 관리 페이지(`/admin/coupons/`)의 「광고 없음」에서 이메일로 켜고 끈다(`admin_set_no_ads`).
+앱은 시작할 때와 다시 앞으로 올 때 `my_no_ads()` 로 묻는다. 나중에 '광고 제거' 구독을 붙이면 같은 `no_ads` 권한(entitlements)을 스토어가 넣는다.
+
 ## 4. 켜기 전에 확인할 것
 
 - **개인정보처리방침·계정 삭제 안내 고치기.** 지금 문서는 "계정 없이 쓰는 앱" 기준입니다. 공개 빌드에 로그인을 넣기 전에 아래를 추가해야 합니다.

@@ -79,6 +79,23 @@ final emailLanguageSyncProvider = Provider<void>((ref) {
 
 /// 지금 가계부에서 내 역할. 로그인 전이면 null.
 final myRoleProvider = StreamProvider<String?>((ref) => ref.watch(repositoryProvider).watchMyRole());
+
+/// 이 계정이 광고 없음인가. 로그인하지 않았으면 false. 서버에 못 물으면 지난번 답(없으면 false).
+/// 앱이 다시 앞으로 오면 HomeShell 이 다시 묻는다(관리자가 바꾼 것이 반영되게).
+final noAdsProvider = FutureProvider<bool>((ref) async {
+  final cloud = ref.watch(cloudProvider);
+  final userId = ref.watch(sessionProvider.select((s) => s.user?.id));
+  if (cloud == null || userId == null) return false;
+  final prefs = await SharedPreferences.getInstance();
+  final key = 'noAds:$userId';
+  try {
+    final noAds = await cloud.myNoAds();
+    await prefs.setBool(key, noAds);
+    return noAds;
+  } catch (_) {
+    return prefs.getBool(key) ?? false;
+  }
+});
 final householdsProvider = StreamProvider((ref) => ref.watch(repositoryProvider).watchHouseholds());
 
 const _householdKey = 'householdId';

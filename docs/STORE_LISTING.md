@@ -17,9 +17,9 @@
 
 ## 2. 홍보 문구 (App Store, 170자, 심사 없이 바꿀 수 있음)
 
-- ko: 내 돈은 나답게, 우리 돈은 함께. 혼자 쓰는 가계부로 시작하고, 필요할 때 가족·자녀·친구를 초대하세요. 광고 없습니다.
-- en: Your money, your way. Shared money, together. Start with a budget that's just yours, and invite family, kids or friends when you need to. No ads.
-- vi: Tiền riêng theo ý mình, tiền chung cùng nhau. Bắt đầu với sổ của riêng bạn, mời gia đình, con cái hay bạn bè khi cần. Không quảng cáo.
+- ko: 내 돈은 나답게, 우리 돈은 함께. 혼자 쓰는 가계부로 시작하고, 필요할 때 가족·자녀·친구를 초대하세요. 가계부 내용은 광고에 쓰지 않습니다.
+- en: Your money, your way. Shared money, together. Start with a budget that's just yours, and invite family, kids or friends when you need to. Your records never feed ads.
+- vi: Tiền riêng theo ý mình, tiền chung cùng nhau. Bắt đầu với sổ của riêng bạn, mời gia đình, con cái hay bạn bè khi cần. Không dùng dữ liệu của bạn cho quảng cáo.
 
 ## 3. 키워드 (App Store, 100자, 쉼표로, 띄어쓰기 없이, 앱 이름에 든 단어는 빼도 됨)
 
@@ -51,7 +51,7 @@
 · 엑셀로 옮기기: 쓰던 가계부를 엑셀·CSV로 가져오고, 언제든 내보냅니다.
 
 ■ 우리 집 돈 이야기는 우리끼리
-· 광고 없음. 가계부 내용을 광고에 쓰지 않습니다.
+· 맞춤 광고 없음. 가계부 내용을 광고에 쓰지 않고, 자녀 화면에는 광고가 없습니다.
 · 가계부는 초대한 사람만 봅니다. 개인 계좌는 가족에게도 숨길 수 있습니다.
 · 로그인 없이 이 기기에서만 쓸 수도 있습니다.
 
@@ -85,7 +85,7 @@ MoneyBook starts as a budget that is just yours. When you need to, invite family
 · Excel in and out: bring your old records in from Excel or CSV, and export any time.
 
 ■ Your money stays between you
-· No ads. We don't use your records for ads.
+· No personalized ads. Your records are never used for ads, and kids' screens show none.
 · Only people you invite can see a budget. Personal accounts can be hidden even from family.
 · You can also use it on this device only, without signing in.
 
@@ -119,7 +119,7 @@ MoneyBook bắt đầu với sổ chi tiêu của riêng bạn. Khi cần, hãy 
 · Nhập, xuất Excel: nhập sổ cũ từ Excel, CSV và xuất bất cứ lúc nào.
 
 ■ Chuyện tiền nhà mình, chỉ nhà mình biết
-· Không quảng cáo. Không dùng dữ liệu của bạn cho quảng cáo.
+· Không quảng cáo cá nhân hóa. Không dùng dữ liệu của bạn cho quảng cáo, màn hình của trẻ không có quảng cáo.
 · Chỉ người được mời mới xem được sổ. Tài khoản cá nhân có thể ẩn cả với gia đình.
 · Có thể dùng chỉ trên máy này mà không cần đăng nhập.
 
@@ -135,7 +135,9 @@ Chính sách quyền riêng tư: https://moneybookplus.com/vi/privacy/
 
 ## 5. 개인정보 답변
 
-앱에 넣은 PrivacyInfo.xcprivacy 와 같아야 한다. 추적(tracking) 없음, 광고 없음, 분석 SDK 없음.
+앱에 넣은 PrivacyInfo.xcprivacy 와 같아야 한다. 추적(tracking) 없음, 분석 SDK 없음.
+광고: Google AdMob 배너, 비맞춤 광고만(휴대폰, 자녀 화면·데스크톱 제외, 관리자가 끈 계정 제외). 광고 ID 를 읽지 않고(Android AD_ID 권한 제거, iOS 는 ATT 를 묻지 않음) 추적하지 않는다.
+아래 광고 항목은 제출 직전에 Google 의 공개 안내(AdMob 「Apple 개인정보 보호 라벨」, 「Google Play 데이터 보안 섹션」 도움말)와 다시 대조한다.
 
 ### App Store 「앱 개인정보 보호」
 
@@ -145,15 +147,21 @@ Chính sách quyền riêng tư: https://moneybookplus.com/vi/privacy/
 | 식별자 › 사용자 ID | 예 | 예 | 아니요 | 앱 기능 |
 | 금융 정보 › 기타 금융 정보 (거래·계좌 기록) | 예 | 예 | 아니요 | 앱 기능 |
 | 사용자 콘텐츠 › 사진 또는 비디오 (거래에 붙인 사진, 동기화를 켰을 때) | 예 | 예 | 아니요 | 앱 기능 |
+| 위치 › 대략적인 위치 (광고 SDK 가 IP 로) | 예 | 아니요 | 아니요 | 타사 광고 |
+| 식별자 › 기기 ID (광고 SDK, IDFA 아님) | 예 | 아니요 | 아니요 | 타사 광고 |
+| 사용 데이터 › 제품 상호 작용, 광고 데이터 (광고 노출·클릭) | 예 | 아니요 | 아니요 | 타사 광고 |
+| 진단 › 성능 데이터 (광고 SDK) | 예 | 아니요 | 아니요 | 타사 광고 |
 
-그 밖(위치, 연락처, 검색 기록, 진단, 사용 데이터, 구매 내역 등): 수집 안 함.
+그 밖(정확한 위치, 연락처, 검색 기록, 구매 내역 등): 수집 안 함. 「추적」 질문은 모두 아니요(비맞춤 광고, ATT 없음).
 ※ 로그인 없이 쓰면 아무것도 서버로 가지 않는다. 영수증 글자 인식은 기기 안에서 한다.
 
 ### Google Play 「데이터 보안」
 
 - 수집: 개인 정보(이메일 주소, 사용자 ID), 금융 정보(기타 금융 정보), 사진 및 동영상(사진).
-- 공유(제3자에게 넘김): 없음. (Supabase·PowerSync 는 우리를 대신해 처리하는 서비스 제공업체라 '공유'가 아니다.)
-- 목적: 앱 기능, 계정 관리.
+- 광고 SDK(AdMob)가 수집·공유: 대략적인 위치(IP), 앱 활동(앱 상호작용), 앱 정보 및 성능(비정상 종료 로그, 진단), 기기 또는 기타 ID(광고 ID 는 아님, 앱 세트 ID 등). 목적: 광고 또는 마케팅, 사기 방지·보안, 분석.
+- 공유(제3자에게 넘김): 위 광고 데이터를 Google 과. 가계부 데이터는 공유 없음. (Supabase·PowerSync 는 우리를 대신해 처리하는 서비스 제공업체라 '공유'가 아니다.)
+- 목적: 앱 기능, 계정 관리, 광고(광고 SDK 항목만).
+- 「광고 포함」: **예**.
 - 선택 사항인가: 이메일·사용자 ID 는 계정을 만들 때 필수, 로그인 없이 쓰면 수집 안 함. 사진은 선택.
 - 전송 중 암호화: 예.
 - 삭제 요청: 예 — 앱 안 설정 › 계정 삭제, 웹 https://moneybookplus.com/delete-account/
@@ -167,8 +175,10 @@ Chính sách quyền riêng tư: https://moneybookplus.com/vi/privacy/
   제출 전에 확인할 것:
   - [ ] 개인정보 처리방침에 아동 데이터 처리(무엇을, 왜, 부모 동의 방식, 삭제 방법)를 적는다.
   - [ ] 아동 개인정보는 부모 동의 후에만 받는다: 만 14세 미만은 부모가 보낸 자녀 초대 코드로만 가입(지금 구조). 부모 동의 방식으로 충분한지 정책 문구와 대조.
-  - [ ] 쓰는 SDK 가 가족 정책에 맞는지: Supabase·PowerSync(우리 서버 대신 처리), ML Kit 글자 인식(기기 안), 로컬 알림. 광고·분석 SDK 는 없다(넣지 않는다).
-  - [ ] 기기 식별자(광고 ID 등)를 아동에게서 받지 않는다. 광고 ID 권한이 매니페스트에 들어가 있지 않은지 확인.
+  - [ ] 쓰는 SDK 가 가족 정책에 맞는지: Supabase·PowerSync(우리 서버 대신 처리), ML Kit 글자 인식(기기 안), 로컬 알림, **Google AdMob(가족 정책 자체 인증 광고 SDK 목록에 있음, 제출 전 목록 재확인)**. 분석 SDK 는 없다.
+  - [ ] 광고: 비맞춤만, 광고 등급 G(전체), 자녀 계정 화면에는 광고 없음. ⚠️ 로그인하지 않고 쓰는 사람은 나이를 묻지 않으므로 아동일 수 있다 → 이 경우 광고를 그대로 보일지, 아동용 처리(tagForChildDirectedTreatment)를 켤지, 로그인 없이 쓸 때는 광고를 끌지 Play 「광고 및 수익 창출」 정책과 대조해 결정.
+  - [x] 기기 식별자(광고 ID)를 받지 않는다: AndroidManifest 에서 AD_ID 권한을 `tools:node="remove"` 로 뺐다(광고 SDK 가 넣는 것까지).
+  - [ ] AdMob 계정이 생기면 홈페이지에 `app-ads.txt` 를 올린다.
   - [ ] Play Console 「타깃층 및 콘텐츠」 설문, 가족 정책 선언서 작성.
   - App Store 는 따로 고를 칸이 없다. "어린이용(Kids) 카테고리"에는 넣지 않는다(넣으면 별도 규정).
 - 카테고리: 금융(Finance). 보조 카테고리(App Store): 생산성.

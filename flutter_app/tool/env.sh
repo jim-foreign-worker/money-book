@@ -28,6 +28,9 @@ if [ "$env" = dev ]; then
   printf 'PRODUCT_BUNDLE_IDENTIFIER = com.moneybookplus.app.dev\n' > macos/Runner/Configs/Env.xcconfig
 else
   reset_env
+  # 운영 AdMob 앱 ID(있으면). 없으면 xcconfig 의 시험 앱 ID 그대로.
+  admob_ios="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("MB_ADMOB_IOS_APP_ID",""))' "$config")"
+  if [ -n "$admob_ios" ]; then printf 'MB_ADMOB_APP_ID = %s\n' "$admob_ios" > ios/Flutter/Env.xcconfig; fi
 fi
 
 flutter "$@" --dart-define-from-file="$config"

@@ -1,4 +1,4 @@
-// 쿠폰 관리(관리자 전용). 권한은 서버(app_admins)가 정하고, 이 화면은 보여 주기만 한다.
+// 쿠폰·광고 관리(관리자 전용). 권한은 서버(app_admins)가 정하고, 이 화면은 보여 주기만 한다.
 // 화면에는 textContent 로만 쓴다(쿠폰 메모·이메일을 HTML 로 넣지 않는다).
 (() => {
   'use strict';
@@ -66,7 +66,7 @@
     }
     $('adm-who').textContent = s.email + ' (관리자)';
     show('adm-main', true);
-    await Promise.all([loadCoupons(), loadGrants()]);
+    await Promise.all([loadCoupons(), loadGrants(), loadNoAds()]);
   }
 
   function cell(tr, text, cls) {
@@ -124,6 +124,40 @@
         body.append(tr);
       }
       if (!rows.length) { const tr = document.createElement('tr'); cell(tr, '아직 지급 내역이 없습니다.').colSpan = 5; body.append(tr); }
+    } catch (e) { if (e.message !== 'signed out') err(serverError(e)); }
+  }
+
+  async function loadNoAds() {
+    const body = $('adm-noads');
+    try {
+      const rows = await rpc('admin_no_ads_list', { max_rows: 300 });
+      body.replaceChildren();
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        cell(tr, r.email);
+        cell(tr, r.store === 'admin' ? '관리자' : '구독 ' + r.store);
+        cell(tr, day(r.updated_at));
+        const td = cell(tr, '');
+        if (r.store === 'admin') {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'link';
+          b.textContent = '광고 다시 켜기';
+          b.addEventListener('click', () => setNoAds(r.email, false));
+          td.append(b);
+        }
+        body.append(tr);
+      }
+      if (!rows.length) { const tr = document.createElement('tr'); cell(tr, '광고를 끈 계정이 없습니다.').colSpan = 4; body.append(tr); }
+    } catch (e) { if (e.message !== 'signed out') err(serverError(e)); }
+  }
+
+  async function setNoAds(email, on) {
+    if (!on && !confirm(email + ' 의 앱에 광고를 다시 보일까요?')) return;
+    try {
+      const noAds = await rpc('admin_set_no_ads', { email, on_off: on });
+      msg(email + (noAds ? ' → 광고 없음' : ' → 광고 보임'));
+      await loadNoAds();
     } catch (e) { if (e.message !== 'signed out') err(serverError(e)); }
   }
 
@@ -223,6 +257,16 @@
         $('adm-give-note').value = '';
         await loadGrants();
       } catch (ex) { if (ex.message !== 'signed out') err(serverError(ex)); }
+    });
+  });
+
+  $('adm-ads-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = $('adm-ads-email').value.trim();
+    if (!MBAuth.isEmail(email)) { err(TEXT.bad_email); return; }
+    busy(e.target, async () => {
+      await setNoAds(email, true);
+      $('adm-ads-email').value = '';
     });
   });
 

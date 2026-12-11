@@ -58,8 +58,17 @@ update transactions set amount = 1 where content = 'K 과자';
 select pg_temp.expect((select amount from transactions where content = 'K 과자') = 500, '부모는 자녀 거래를 고치지 못한다');
 select pg_temp.expect_fail($$insert into transactions (household_id, account_id, day_number, kind, amount) values ('44444444-0000-0000-0000-000000000000','f0000000-0000-0000-0000-0000000000f1',1,'expense',1)$$, '부모가 자녀 계좌에 거래 추가');
 select pg_temp.expect_fail($$update household_members set role = 'child' where user_id = 'eeeeeeee-0000-0000-0000-000000000000'$$, '어른을 자녀로 바꾸기');
-update household_members set role = 'admin' where user_id = 'ffffffff-0000-0000-0000-000000000000';
-select pg_temp.expect((select role from household_members where user_id = 'ffffffff-0000-0000-0000-000000000000') = 'child', '자녀를 어른으로 바꿀 수 없다');
+-- 자녀 → 어른은 주인만(20261210000000_promote_child). 구성원(Q)은 못 바꾼다.
+select pg_temp.as_user('eeeeeeee-0000-0000-0000-000000000000');
+update household_members set role = 'member' where user_id = 'ffffffff-0000-0000-0000-000000000000';
+select pg_temp.as_user('dddddddd-0000-0000-0000-000000000000');
+select pg_temp.expect((select role from household_members where user_id = 'ffffffff-0000-0000-0000-000000000000') = 'child', '구성원은 자녀를 어른으로 바꿀 수 없다');
+update household_members set role = 'member' where user_id = 'ffffffff-0000-0000-0000-000000000000';
+select pg_temp.expect((select role from household_members where user_id = 'ffffffff-0000-0000-0000-000000000000') = 'member', '주인은 자녀를 어른 구성원으로 바꿀 수 있다');
+-- 아래 탈퇴 시험은 K 가 자녀인 상태를 전제로 하므로 되돌린다.
+reset role;
+update household_members set role = 'child' where user_id = 'ffffffff-0000-0000-0000-000000000000';
+set role authenticated;
 
 -- P 탈퇴: Q가 주인이 되고, P 개인 계좌는 지워지며 공동 계좌 잔액은 그대로
 select pg_temp.as_user('');

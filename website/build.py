@@ -190,6 +190,9 @@ def main():
             raise SystemExit(f'build.py 의 BUSINESS 가 비어 있다: {missing_biz}. 채우기 전에는 배포하지 않는다.')
         print('주의: 약관에 들어갈 사업자 정보가 비어 있다 →', ', '.join(missing_biz))
     (OUT / 'CNAME').write_text('moneybookplus.com\n')  # GitHub Pages 사용자 도메인
+    # 광고 판매처 인증(IAB app-ads.txt). 스토어 등록 정보의 개발자 웹사이트가 moneybookplus.com 이어야 AdMob 이 찾는다.
+    # pub- 번호는 AdMob 게시자 ID(공개 값). f08c47fec0942fa0 은 Google 의 고정 인증 ID.
+    (OUT / 'app-ads.txt').write_text('google.com, pub-5328329108399877, DIRECT, f08c47fec0942fa0\n')
     print('built', ', '.join(str(OUT / path_for(l).strip('/')) for l in LANGS))
 
 

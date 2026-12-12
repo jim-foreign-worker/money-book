@@ -33,6 +33,7 @@ class _PlusPageState extends ConsumerState<PlusPage> {
     final status = ref.watch(plusStatusProvider);
     final billing = ref.watch(billingProvider);
     final isChild = ref.watch(myRoleProvider).value == 'child';
+    final salesOpen = ref.watch(plusSalesOpenProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(tr(context, '머니북 Plus'))),
@@ -69,7 +70,7 @@ class _PlusPageState extends ConsumerState<PlusPage> {
             tr(context, '머니북 Plus 기능(가족과 함께 쓰기 등)은 2027년 6월까지 무료입니다. 그 뒤 일부 기능이 유료 구독으로 바뀌면 미리 안내합니다.'),
           ),
 
-          if (user != null && status.value?.premium == false) ...[
+          if (salesOpen && user != null && status.value?.premium == false) ...[
             SectionHeader(tr(context, '구독')),
             if (isChild)
               SectionFooter(tr(context, '자녀 계정에서는 구독할 수 없습니다'))

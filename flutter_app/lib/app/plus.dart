@@ -14,6 +14,11 @@ final billingProvider = Provider<Billing?>((ref) {
   return key == null ? null : RevenueCatBilling(key);
 });
 
+/// 앱 안에서 Plus 구독을 팔지. 첫 출시는 Plus 기능을 모두 무료로 열어 두므로(2027년 6월까지) 팔지 않는다.
+/// 무료인 동안 구독을 팔면 산 사람이 얻는 것이 없다(스토어 심사에서도 문제가 된다). 유료로 바꿀 때 true 로 바꾼다.
+/// 이미 Plus 인 계정(쿠폰 등)의 상태·구독 관리 표시는 이 값과 상관없이 보인다.
+final plusSalesOpenProvider = Provider<bool>((ref) => false);
+
 /// 로그인한 계정과 스토어 구매를 묶어 둔다(MoneyBookApp 이 지켜본다). 실패해도 앱은 그대로 쓴다.
 final billingAccountSyncProvider = Provider<void>((ref) {
   final billing = ref.watch(billingProvider);

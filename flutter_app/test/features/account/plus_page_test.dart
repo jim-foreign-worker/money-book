@@ -48,7 +48,9 @@ class FakeBilling implements Billing {
 
 const _me = CloudUser(id: '11111111-2222-3333-4444-555555555555', email: 'me@example.com');
 
-Future<void> _pump(WidgetTester tester, FakeCloud cloud, {Billing? billing, CloudUser? user = _me, String? role}) async {
+/// [salesOpen]: 구독 판매가 열린 뒤(유료 전환 후)의 화면을 시험할 때 true(기본). 첫 출시 그대로는 false.
+Future<void> _pump(WidgetTester tester, FakeCloud cloud,
+    {Billing? billing, CloudUser? user = _me, String? role, bool salesOpen = true}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   final db = (await tester.runAsync(() async {
@@ -68,6 +70,7 @@ Future<void> _pump(WidgetTester tester, FakeCloud cloud, {Billing? billing, Clou
       householdsProvider.overrideWithValue(const AsyncValue.data([])),
       myRoleProvider.overrideWithValue(AsyncValue.data(role)),
       billingProvider.overrideWithValue(billing),
+      plusSalesOpenProvider.overrideWithValue(salesOpen),
     ],
     child: const MaterialApp(locale: Locale('ko'), home: PlusPage()),
   ));
@@ -147,6 +150,17 @@ void main() {
     await _pump(tester, cloud, billing: FakeBilling(cloud), user: null);
     expect(find.byKey(const ValueKey('plus.login')), findsOneWidget);
     expect(find.text('1개월 구독'), findsNothing);
+  });
+
+  testWidgets('첫 출시: 구독을 팔지 않는다(무료 기간 안내만)', (tester) async {
+    final cloud = FakeCloud();
+    final billing = FakeBilling(cloud);
+    await _pump(tester, cloud, billing: billing, salesOpen: false);
+    expect(find.byKey(const ValueKey('plus.free')), findsOneWidget);
+    expect(find.byKey(const ValueKey('plus.freeUntil')), findsOneWidget);
+    expect(find.text('구독'), findsNothing);
+    expect(find.text('1개월 구독'), findsNothing);
+    expect(find.byKey(const ValueKey('plus.restore')), findsNothing);
   });
 
   testWidgets('Plus 기능이 2027년 6월까지 무료라고 알린다(로그인 전에도)', (tester) async {

@@ -34,6 +34,33 @@ void main() {
     ];
     expect(broken, isEmpty);
   });
+
+  test('단수형 칸(en#one 등)은 있는 언어에만, 자리표시자가 같다', () {
+    final bad = [
+      for (final e in table.entries)
+        for (final c in e.value.entries)
+          if (c.key.contains('#'))
+            if (c.key.split('#').last != 'one' || !others.contains(c.key.split('#').first) ||
+                !_same(marks(e.key), marks(c.value)))
+              '${c.key}: ${e.key} → ${c.value}'
+    ];
+    expect(bad, isEmpty);
+  });
+
+  test('%lld 가 1이면 단수형, 그 밖에는 기본 칸을 쓴다', () {
+    Tr.setTable({
+      '%lld건': {'en': '%lld items', 'en#one': '%lld item', 'fr': '%lld éléments', 'fr#one': '%lld élément', 'ru': '%lld шт.'},
+      '%@ · %lld건': {'en': '%@ · %lld transactions', 'en#one': '%@ · %lld transaction'},
+    });
+    expect(Tr.translate('en', '%lld건', [1]), '1 item');
+    expect(Tr.translate('en', '%lld건', [0]), '0 items');
+    expect(Tr.translate('en', '%lld건', [2]), '2 items');
+    expect(Tr.translate('fr', '%lld건', [0]), '0 élément');
+    expect(Tr.translate('ru', '%lld건', [1]), '1 шт.');
+    expect(Tr.translate('es', '%lld건', [1]), '1 item'); // 스페인어 칸이 없으면 영어로, 단수형도 영어 것
+    expect(Tr.translate('en', '%@ · %lld건', ['Mar', 1]), 'Mar · 1 transaction');
+    expect(Tr.translate('ko', '%lld건', [1]), '1건');
+  });
 }
 
 /// 번호 없는 %@ 와 번호 있는 %1$@ 는 같은 값으로 본다(어순 때문에 번호를 붙여도 된다).

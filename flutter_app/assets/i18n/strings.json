@@ -114,7 +114,11 @@
   "es": "%@ · %lld movimientos",
   "pt": "%@ · %lld lançamentos",
   "tr": "%@ · %lld işlem",
-  "fr": "%@ · %lld opérations"
+  "fr": "%@ · %lld opérations",
+  "en#one": "%@ · %lld transaction",
+  "es#one": "%@ · %lld movimiento",
+  "pt#one": "%@ · %lld lançamento",
+  "fr#one": "%@ · %lld opération"
  },
  "%@ · 1 %@": {
   "en": "%@ · 1 %@",
@@ -491,7 +495,11 @@
   "es": "%lld elementos",
   "pt": "%lld itens",
   "tr": "%lld öğe",
-  "fr": "%lld éléments"
+  "fr": "%lld éléments",
+  "en#one": "%lld item",
+  "es#one": "%lld elemento",
+  "pt#one": "%lld item",
+  "fr#one": "%lld élément"
  },
  "%lld건 가져오기": {
   "en": "Import %lld items",
@@ -504,7 +512,11 @@
   "es": "Importar %lld elementos",
   "pt": "Importar %lld itens",
   "tr": "%lld öğeyi içe aktar",
-  "fr": "Importer %lld éléments"
+  "fr": "Importer %lld éléments",
+  "en#one": "Import %lld item",
+  "es#one": "Importar %lld elemento",
+  "pt#one": "Importar %lld item",
+  "fr#one": "Importer %lld élément"
  },
  "%lld건 저장": {
   "en": "Save %lld",
@@ -530,7 +542,11 @@
   "es": "Se guardaron %lld movimientos.",
   "pt": "%lld lançamentos salvos.",
   "tr": "%lld işlem kaydedildi.",
-  "fr": "%lld opérations enregistrées."
+  "fr": "%lld opérations enregistrées.",
+  "en#one": "Saved %lld transaction.",
+  "es#one": "Se guardó %lld movimiento.",
+  "pt#one": "%lld lançamento salvo.",
+  "fr#one": "%lld opération enregistrée."
  },
  "%lld일": {
   "en": "Day %lld",
@@ -546,17 +562,17 @@
   "fr": "Le %lld"
  },
  "%lld행": {
-  "en": "%lld rows",
-  "vi": "%lld hàng",
-  "zh": "%lld 行",
-  "ja": "%lld行",
-  "th": "%lld แถว",
-  "id": "%lld baris",
-  "ru": "Строк: %lld",
-  "es": "%lld filas",
-  "pt": "%lld linhas",
-  "tr": "%lld satır",
-  "fr": "%lld lignes"
+  "en": "Row %lld",
+  "vi": "Dòng %lld",
+  "zh": "第 %lld 行",
+  "ja": "%lld行目",
+  "th": "แถว %lld",
+  "id": "Baris %lld",
+  "ru": "Строка %lld",
+  "es": "Fila %lld",
+  "pt": "Linha %lld",
+  "tr": "%lld. satır",
+  "fr": "Ligne %lld"
  },
  "%lld행: %@": {
   "en": "Row %lld: %@",
@@ -959,7 +975,11 @@
   "es": "… y %lld filas más",
   "pt": "… e mais %lld linhas",
   "tr": "… ve %lld satır daha",
-  "fr": "… et %lld lignes de plus"
+  "fr": "… et %lld lignes de plus",
+  "en#one": "… and %lld more row",
+  "es#one": "… y %lld fila más",
+  "pt#one": "… e mais %lld linha",
+  "fr#one": "… et %lld ligne de plus"
  },
  "→ 순 %@": {
   "en": "→ net %@",
@@ -2896,7 +2916,11 @@
   "es": "%lld cargos",
   "pt": "%lld compras",
   "tr": "%lld harcama",
-  "fr": "%lld dépenses"
+  "fr": "%lld dépenses",
+  "en#one": "%lld charge",
+  "es#one": "%lld cargo",
+  "pt#one": "%lld compra",
+  "fr#one": "%lld dépense"
  },
  "내역을 고르지 않고 금액만 갚아도 됩니다. 고른 내역은 금액과 상관없이 \"갚음\"으로 표시됩니다. 앱에 기록만 하며, 실제 결제는 카드사·은행 앱에서 하세요.": {
   "en": "You can also pay just an amount without picking charges. Picked charges are marked \"paid\" whatever the amount. This only records it in the app; make the actual payment in your card or bank app.",
@@ -4651,7 +4675,11 @@
   "es": "Compensaciones (%lld pares)",
   "pt": "Compensações (%lld pares)",
   "tr": "Mahsuplar (%lld çift)",
-  "fr": "Compensations (%lld paires)"
+  "fr": "Compensations (%lld paires)",
+  "en#one": "Offsets (%lld pair)",
+  "es#one": "Compensaciones (%lld par)",
+  "pt#one": "Compensações (%lld par)",
+  "fr#one": "Compensations (%lld paire)"
  },
  "상대 계좌": {
   "en": "Counter Account",
@@ -4729,7 +4757,11 @@
   "es": "Se recibieron %lld tipos de cambio nuevos.",
   "pt": "%lld novas cotações recebidas.",
   "tr": "%lld yeni döviz kuru alındı.",
-  "fr": "%lld nouveaux taux de change reçus."
+  "fr": "%lld nouveaux taux de change reçus.",
+  "en#one": "Received %lld new exchange rate.",
+  "es#one": "Se recibió %lld tipo de cambio nuevo.",
+  "pt#one": "%lld nova cotação recebida.",
+  "fr#one": "%lld nouveau taux de change reçu."
  },
  "새로 만든 계좌와 분류는 남습니다.": {
   "en": "Newly created accounts and categories are kept.",
@@ -6341,7 +6373,11 @@
   "es": "Se eliminará el registro del pago y %lld cargos volverán a estar pendientes.",
   "pt": "Isso apaga o registro do pagamento e devolve %lld compras para em aberto.",
   "tr": "Bu, ödeme kaydını siler ve %lld harcamayı yeniden ödenmemiş yapar.",
-  "fr": "Cela supprime le paiement et remet %lld dépenses en non remboursées."
+  "fr": "Cela supprime le paiement et remet %lld dépenses en non remboursées.",
+  "en#one": "This deletes the payment record and returns %lld charge to unpaid.",
+  "es#one": "Se eliminará el registro del pago y %lld cargo volverá a estar pendiente.",
+  "pt#one": "Isso apaga o registro do pagamento e devolve %lld compra para em aberto.",
+  "fr#one": "Cela supprime le paiement et remet %lld dépense en non remboursée."
  },
  "이 계좌를 쓰는 고정 지출도 함께 삭제됩니다.": {
   "en": "Recurring items using this account will also be deleted.",
@@ -6510,7 +6546,11 @@
   "es": "Los %lld movimientos de esta categoría no se borrarán; pasarán a Sin categoría.",
   "pt": "%lld lançamentos desta categoria não serão excluídos; eles ficam Sem categoria.",
   "tr": "Bu kategoriyi kullanan %lld işlem silinmez; Kategorisiz olur.",
-  "fr": "Les %lld opérations de cette catégorie ne seront pas supprimées ; elles passeront en Sans catégorie."
+  "fr": "Les %lld opérations de cette catégorie ne seront pas supprimées ; elles passeront en Sans catégorie.",
+  "en#one": "%lld transaction using this category won't be deleted; it'll become Uncategorized.",
+  "es#one": "El %lld movimiento de esta categoría no se borrará; pasará a Sin categoría.",
+  "pt#one": "%lld lançamento desta categoria não será excluído; ele fica Sem categoria.",
+  "fr#one": "L'opération de cette catégorie (%lld) ne sera pas supprimée ; elle passera en Sans catégorie."
  },
  "이 스토어 계정의 구매는 다른 머니북 계정에서 쓰고 있습니다": {
   "en": "This store account's purchase is used by another MoneyBook account",
@@ -6536,7 +6576,11 @@
   "es": "¿Eliminar los %lld movimientos importados en esta subida?",
   "pt": "Excluir os %lld lançamentos importados neste envio?",
   "tr": "Bu yüklemeyle içe aktarılan %lld işlem silinsin mi?",
-  "fr": "Supprimer les %lld opérations importées par cet envoi ?"
+  "fr": "Supprimer les %lld opérations importées par cet envoi ?",
+  "en#one": "Delete the %lld transaction imported by this upload?",
+  "es#one": "¿Eliminar el %lld movimiento importado en esta subida?",
+  "pt#one": "Excluir o %lld lançamento importado neste envio?",
+  "fr#one": "Supprimer l'opération importée par cet envoi (%lld) ?"
  },
  "이 이메일로 가입한 계정이 없습니다. 약관에 동의하면 가입 코드를 보내 드립니다.": {
   "en": "There is no account for this email. Agree to the terms and we will send you a sign-up code.",
@@ -6796,7 +6840,11 @@
   "es": "Ver %lld anteriores",
   "pt": "Ver %lld anteriores",
   "tr": "%lld eski kaydı göster",
-  "fr": "Afficher les %lld plus anciennes"
+  "fr": "Afficher les %lld plus anciennes",
+  "en#one": "Show %lld older",
+  "es#one": "Ver %lld anterior",
+  "pt#one": "Ver %lld anterior",
+  "fr#one": "Afficher la %lld plus ancienne"
  },
  "이제 %@ 님의 개인 계좌와 기록은 본인만 봅니다. 공동 계좌는 계속 함께 씁니다. 다시 자녀로 되돌릴 수는 없습니다.": {
   "en": "From now on only %@ can see their private accounts and records. Shared accounts stay shared. This can't be changed back to child.",
@@ -6861,7 +6909,11 @@
   "es": "Texto reconocido (%lld líneas)",
   "pt": "Texto reconhecido (%lld linhas)",
   "tr": "Tanınan metin (%lld satır)",
-  "fr": "Texte reconnu (%lld lignes)"
+  "fr": "Texte reconnu (%lld lignes)",
+  "en#one": "Recognized Text (%lld line)",
+  "es#one": "Texto reconocido (%lld línea)",
+  "pt#one": "Texto reconhecido (%lld linha)",
+  "fr#one": "Texte reconnu (%lld ligne)"
  },
  "인터넷 연결을 확인해 주세요": {
   "en": "Check your internet connection",
@@ -6939,7 +6991,11 @@
   "es": "%lld movimientos leídos",
   "pt": "%lld lançamentos lidos",
   "tr": "%lld işlem okundu",
-  "fr": "%lld opérations lues"
+  "fr": "%lld opérations lues",
+  "en#one": "%lld transaction read",
+  "es#one": "%lld movimiento leído",
+  "pt#one": "%lld lançamento lido",
+  "fr#one": "%lld opération lue"
  },
  "읽은 거래가 없습니다": {
   "en": "No transactions found",
@@ -8148,7 +8204,11 @@
   "es": "Solo se muestran los últimos %lld días.",
   "pt": "Mostrando só os últimos %lld dias.",
   "tr": "Yalnızca son %lld gün gösteriliyor.",
-  "fr": "Seuls les %lld derniers jours sont affichés."
+  "fr": "Seuls les %lld derniers jours sont affichés.",
+  "en#one": "Showing the last %lld day only.",
+  "es#one": "Solo se muestra el último %lld día.",
+  "pt#one": "Mostrando só o último %lld dia.",
+  "fr#one": "Seul le dernier %lld jour est affiché."
  },
  "최근 6개월": {
   "en": "Last 6 Months",
@@ -9032,7 +9092,11 @@
   "es": "%lld anulaciones por revisar",
   "pt": "%lld cancelamentos a conferir",
   "tr": "İncelenecek %lld iptal",
-  "fr": "%lld annulations à vérifier"
+  "fr": "%lld annulations à vérifier",
+  "en#one": "%lld cancellation to review",
+  "es#one": "%lld anulación por revisar",
+  "pt#one": "%lld cancelamento a conferir",
+  "fr#one": "%lld annulation à vérifier"
  },
  "확인할 승인 취소가 없습니다": {
   "en": "No cancellations to review",
@@ -9201,7 +9265,11 @@
   "es": "%lld movimientos sin tipo de cambio quedaron fuera del total",
   "pt": "%lld lançamentos sem cotação ficaram fora do total",
   "tr": "Kuru olmayan %lld işlem toplama dahil edilmedi",
-  "fr": "%lld opérations sans taux de change ont été exclues du total"
+  "fr": "%lld opérations sans taux de change ont été exclues du total",
+  "en#one": "%lld transaction without an exchange rate was left out of the total",
+  "es#one": "%lld movimiento sin tipo de cambio quedó fuera del total",
+  "pt#one": "%lld lançamento sem cotação ficou fora do total",
+  "fr#one": "%lld opération sans taux de change a été exclue du total"
  },
  "환율이 없어 빠진 거래": {
   "en": "Transactions Left Out (No Rate)",

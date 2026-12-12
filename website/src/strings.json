@@ -1050,18 +1050,18 @@
     "fr": "Est-ce gratuit ?"
   },
   "faq.a2": {
-    "ko": "지금은 가족과 함께 쓰기를 포함한 모든 기능을 무료로 쓸 수 있습니다. 나중에 일부 기능은 유료 구독(머니북 Plus)으로 바뀔 수 있으며, 그때는 미리 안내합니다.",
-    "en": "Right now every feature is free, including sharing with your family. Some features may move to a paid subscription (MoneyBook Plus) later, and we will let you know in advance.",
-    "vi": "Hiện tại mọi tính năng đều miễn phí, kể cả dùng chung với gia đình. Sau này một số tính năng có thể chuyển sang gói trả phí (MoneyBook Plus), và chúng tôi sẽ thông báo trước.",
-    "zh": "目前所有功能都免费，包括与家人共用。今后部分功能可能改为付费订阅（MoneyBook Plus），届时会提前通知。",
-    "ja": "現在は家族との共有を含め、すべての機能を無料でお使いいただけます。今後、一部の機能が有料サブスクリプション（MoneyBook Plus）に変わる場合は、事前にお知らせします。",
-    "th": "ตอนนี้ทุกฟีเจอร์ใช้ได้ฟรี รวมถึงการใช้ร่วมกับครอบครัว ในอนาคตบางฟีเจอร์อาจเปลี่ยนเป็นแบบสมัครสมาชิกแบบเสียเงิน (MoneyBook Plus) และเราจะแจ้งให้ทราบล่วงหน้า",
-    "id": "Saat ini semua fitur gratis, termasuk berbagi dengan keluarga. Nantinya beberapa fitur mungkin menjadi langganan berbayar (MoneyBook Plus), dan kami akan memberi tahu lebih dulu.",
-    "ru": "Сейчас все функции бесплатны, включая совместное ведение с семьёй. Позже часть функций может перейти в платную подписку (MoneyBook Plus) — мы сообщим об этом заранее.",
-    "es": "Ahora mismo todas las funciones son gratis, incluido compartir con tu familia. Más adelante algunas funciones podrían pasar a una suscripción de pago (MoneyBook Plus), y te avisaremos con antelación.",
-    "pt": "No momento, todos os recursos são gratuitos, inclusive o uso compartilhado com a família. Mais tarde, alguns recursos podem passar para uma assinatura paga (MoneyBook Plus), e avisaremos com antecedência.",
-    "tr": "Şu anda aileyle paylaşım dahil tüm özellikler ücretsiz. İleride bazı özellikler ücretli aboneliğe (MoneyBook Plus) geçebilir; bunu önceden duyuracağız.",
-    "fr": "Pour l'instant, toutes les fonctionnalités sont gratuites, y compris le partage en famille. Certaines pourront plus tard passer à un abonnement payant (MoneyBook Plus) ; nous vous préviendrons à l'avance."
+    "ko": "머니북 Plus 기능(가족과 함께 쓰기 등)은 2027년 6월까지 무료입니다. 그 뒤 일부 기능이 유료 구독으로 바뀌면 미리 안내합니다.",
+    "en": "MoneyBook Plus features, such as sharing with your family, are free until June 2027. If some of them move to a paid subscription after that, we will let you know in advance.",
+    "vi": "Các tính năng MoneyBook Plus (như dùng chung với gia đình) miễn phí đến hết tháng 6/2027. Sau đó, nếu một số tính năng chuyển sang gói trả phí, chúng tôi sẽ thông báo trước.",
+    "zh": "MoneyBook Plus 功能（如与家人共用）在 2027 年 6 月前免费。之后若部分功能改为付费订阅，会提前通知。",
+    "ja": "MoneyBook Plusの機能（家族との共有など）は2027年6月まで無料です。その後、一部の機能が有料サブスクリプションに変わる場合は、事前にお知らせします。",
+    "th": "ฟีเจอร์ MoneyBook Plus (เช่น การใช้ร่วมกับครอบครัว) ใช้ได้ฟรีถึงเดือนมิถุนายน 2027 หลังจากนั้นถ้าบางฟีเจอร์เปลี่ยนเป็นแบบเสียเงิน เราจะแจ้งให้ทราบล่วงหน้า",
+    "id": "Fitur MoneyBook Plus, seperti berbagi dengan keluarga, gratis hingga Juni 2027. Jika setelah itu beberapa fitur menjadi langganan berbayar, kami akan memberi tahu lebih dulu.",
+    "ru": "Функции MoneyBook Plus, например совместное ведение с семьёй, бесплатны до июня 2027 года. Если потом часть из них станет платной, мы сообщим об этом заранее.",
+    "es": "Las funciones de MoneyBook Plus, como compartir con tu familia, son gratis hasta junio de 2027. Si después algunas pasan a una suscripción de pago, te avisaremos con antelación.",
+    "pt": "Os recursos do MoneyBook Plus, como o uso compartilhado com a família, são gratuitos até junho de 2027. Se depois alguns passarem para uma assinatura paga, avisaremos com antecedência.",
+    "tr": "Aileyle paylaşım gibi MoneyBook Plus özellikleri Haziran 2027'ye kadar ücretsiz. Sonrasında bazıları ücretli aboneliğe geçerse bunu önceden duyuracağız.",
+    "fr": "Les fonctionnalités MoneyBook Plus, comme le partage en famille, sont gratuites jusqu'en juin 2027. Si certaines passent ensuite à un abonnement payant, nous vous préviendrons à l'avance."
   },
   "faq.q3": {
     "ko": "영수증 사진이 서버로 가나요?",

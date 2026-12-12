@@ -14,7 +14,13 @@ enum AppLanguage {
   vi,
   zh,
   ja,
-  th;
+  th,
+  id,
+  ru,
+  es,
+  pt,
+  tr,
+  fr;
 
   static const storageKey = 'appLanguage';
 
@@ -27,6 +33,12 @@ enum AppLanguage {
         zh => '简体中文',
         ja => '日本語',
         th => 'ไทย',
+        id => 'Bahasa Indonesia',
+        ru => 'Русский',
+        es => 'Español',
+        pt => 'Português',
+        tr => 'Türkçe',
+        fr => 'Français',
       };
 
   Locale? get locale => this == system ? null : Locale(name);

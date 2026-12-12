@@ -423,9 +423,9 @@ class QuickEntryResult {
 /// 빠른 입력: "커피 4,000원", "점심 12000", "택시 59.000đ", "4,500 김밥". 금액 하나 + 나머지는 내용.
 abstract final class QuickEntryParser {
   static final _pattern = RegExp(
-      r'(?<pre>[₩$€฿]|US\$)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*'
+      r'(?<pre>[₩$€฿₽₺]|US\$|R\$|Rp\.?)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*'
       // 화면 언어마다 입력 예시가 그 나라 돈이다(円·元·บาท). 韩元·ウォン·วอน 은 원화.
-      r'(?<unit>원|만원|천원|đ|VND|vnd|달러|원정|円|韩元|元|块|ウォン|บาท|วอน)?');
+      r'(?<unit>(?:원|만원|천원|đ|VND|vnd|달러|원정|円|韩元|元|块|ウォン|บาท|วอน|€|₽|руб\.?|рублей|рубля|рубль|₺|TL|TRY|BRL|reais|real|rupiah|ribu)(?![A-Za-zА-Яа-я]))?');  // 단위 뒤에 글자가 이어지면(realmente) 단위가 아니다
 
   static QuickEntryResult? parse(String text) {
     final trimmed = _trimAll(text);
@@ -442,6 +442,10 @@ abstract final class QuickEntryParser {
       'đ' || 'VND' || 'vnd' => CurrencyCode.vnd,
       '달러' || r'$' || r'US$' => CurrencyCode.usd,
       '€' => CurrencyCode.eur,
+      '₽' || 'руб' || 'руб.' || 'рублей' || 'рубля' || 'рубль' => CurrencyCode.tryParse('RUB'),
+      '₺' || 'TL' || 'TRY' => CurrencyCode.tryParse('TRY'),
+      r'R$' || 'BRL' || 'reais' || 'real' => CurrencyCode.tryParse('BRL'),
+      'Rp' || 'Rp.' || 'rupiah' || 'ribu' => CurrencyCode.tryParse('IDR'),
       '韩元' || 'ウォン' || 'วอน' => CurrencyCode.krw,
       '円' => CurrencyCode.jpy,
       '元' || '块' => CurrencyCode.tryParse('CNY'),
@@ -457,7 +461,7 @@ abstract final class QuickEntryParser {
     var amount = _decimal(number);
     if (amount == null || amount <= Decimal.zero) return null;
     if (unit == '만원') amount *= Decimal.fromInt(10000);
-    if (unit == '천원') amount *= Decimal.fromInt(1000);
+    if (unit == '천원' || unit == 'ribu') amount *= Decimal.fromInt(1000);  // ribu: 인도네시아어 '천'(kopi 25 ribu)
     final removed = trimmed.substring(0, match.start) + trimmed.substring(match.end);
     final content = removed.split(RegExp(r'\s+', unicode: true)).where((w) => w.isNotEmpty).join(' ');
     return QuickEntryResult(content: content, amount: amount, currency: currency);

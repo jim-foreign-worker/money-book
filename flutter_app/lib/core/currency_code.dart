@@ -28,7 +28,7 @@ class CurrencyCode implements Comparable<CurrencyCode> {
   /// 통화 선택 화면의 기본 목록.
   static final common = [
     'KRW', 'USD', 'EUR', 'JPY', 'CNY', 'VND', 'GBP', 'AUD', 'CAD', 'SGD',
-    'HKD', 'THB', 'TWD', 'PHP', 'IDR', 'MYR', 'CHF', 'NZD',
+    'HKD', 'THB', 'TWD', 'PHP', 'IDR', 'MYR', 'CHF', 'NZD', 'RUB', 'TRY', 'BRL', 'MXN', 'KZT', 'UZS',
   ].map((c) => CurrencyCode._(c)).toList(growable: false);
 
   @override

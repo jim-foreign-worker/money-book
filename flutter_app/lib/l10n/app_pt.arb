@@ -1,0 +1,19 @@
+{
+  "@@locale": "pt",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "Lançamentos",
+  "tabCalendar": "Calendário",
+  "tabAccounts": "Patrimônio",
+  "tabStatistics": "Estatísticas",
+  "tabSettings": "Ajustes",
+  "addTransaction": "Adicionar lançamento",
+  "comingSoon": "Em breve",
+  "emptyTransactions": "Nenhum lançamento ainda",
+  "settingsFamily": "Finanças da família",
+  "settingsFamilyHint": "Convide a família e separe as contas compartilhadas das pessoais",
+  "settingsLanguage": "Idioma",
+  "settingsAbout": "Sobre o app",
+  "income": "Receitas",
+  "expense": "Despesas",
+  "total": "Total"
+}

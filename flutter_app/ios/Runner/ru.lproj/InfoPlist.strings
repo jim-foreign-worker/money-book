@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "MoneyBook";
+"NSCameraUsageDescription" = "Фотографируйте чеки и покупки, чтобы прикрепить их к операциям.";
+"NSPhotoLibraryUsageDescription" = "Выберите фото чеков и покупок, чтобы прикрепить их к операциям.";

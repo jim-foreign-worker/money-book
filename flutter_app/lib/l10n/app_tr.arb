@@ -1,0 +1,19 @@
+{
+  "@@locale": "tr",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "İşlemler",
+  "tabCalendar": "Takvim",
+  "tabAccounts": "Varlıklar",
+  "tabStatistics": "İstatistik",
+  "tabSettings": "Ayarlar",
+  "addTransaction": "İşlem ekle",
+  "comingSoon": "Çok yakında",
+  "emptyTransactions": "Henüz işlem yok",
+  "settingsFamily": "Aile bütçesi",
+  "settingsFamilyHint": "Aileni davet et, ortak hesapları kişisel hesaplardan ayır",
+  "settingsLanguage": "Dil",
+  "settingsAbout": "Uygulama hakkında",
+  "income": "Gelir",
+  "expense": "Gider",
+  "total": "Toplam"
+}

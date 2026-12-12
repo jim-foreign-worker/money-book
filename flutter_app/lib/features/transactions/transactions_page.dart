@@ -343,7 +343,11 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
         child: SegmentedButton<LedgerTab>(
           showSelectedIcon: false,
-          segments: [for (final t in widget.tabs) ButtonSegment(value: t, label: Text(tr(context, t.titleKey)))],
+          // 긴 언어(러시아어 «Календарь» 등)에서 단어 중간이 잘리지 않게 한 줄로 두고 칸에 맞춰 줄인다
+          segments: [
+            for (final t in widget.tabs)
+              ButtonSegment(value: t, label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr(context, t.titleKey), maxLines: 1, softWrap: false))),
+          ],
           selected: {tab},
           onSelectionChanged: (s) => _setTab(s.first),
         ),

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "MoneyBook";
+"NSCameraUsageDescription" = "Prenez en photo vos tickets et achats pour les joindre aux opérations.";
+"NSPhotoLibraryUsageDescription" = "Choisissez des photos de tickets et d'achats à joindre aux opérations.";

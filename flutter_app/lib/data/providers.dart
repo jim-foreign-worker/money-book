@@ -42,9 +42,12 @@ CurrencyCode localeCurrency() {
   const byCountry = {
     'KR': 'KRW', 'VN': 'VND', 'US': 'USD', 'JP': 'JPY', 'CN': 'CNY', 'GB': 'GBP', 'AU': 'AUD', 'CA': 'CAD',
     'SG': 'SGD', 'HK': 'HKD', 'TH': 'THB', 'TW': 'TWD', 'PH': 'PHP', 'ID': 'IDR', 'MY': 'MYR', 'CH': 'CHF', 'NZ': 'NZD',
-    'DE': 'EUR', 'FR': 'EUR', 'IT': 'EUR', 'ES': 'EUR', 'NL': 'EUR',
+    'DE': 'EUR', 'FR': 'EUR', 'IT': 'EUR', 'ES': 'EUR', 'NL': 'EUR', 'PT': 'EUR',
+    'BR': 'BRL', 'MX': 'MXN', 'AR': 'ARS', 'CO': 'COP', 'CL': 'CLP', 'PE': 'PEN', 'TR': 'TRY', 'RU': 'RUB',
+    'KZ': 'KZT', 'UZ': 'UZS', 'KG': 'KGS', 'MN': 'MNT', 'IN': 'INR', 'KH': 'KHR',
+    'BE': 'EUR', 'LU': 'EUR', 'AT': 'EUR', 'IE': 'EUR', 'FI': 'EUR', 'GR': 'EUR', 'SN': 'XOF', 'CI': 'XOF', 'MA': 'MAD',
   };
-  final byLanguage = {'ko': 'KRW', 'vi': 'VND', 'ja': 'JPY', 'zh': 'CNY', 'th': 'THB'};
+  final byLanguage = {'ko': 'KRW', 'vi': 'VND', 'ja': 'JPY', 'zh': 'CNY', 'th': 'THB', 'id': 'IDR', 'ru': 'RUB', 'tr': 'TRY', 'pt': 'BRL', 'fr': 'EUR'};
   final code = byCountry[locale.countryCode] ?? byLanguage[locale.languageCode] ?? 'KRW';
   return CurrencyCode.tryParse(code)!;
 }

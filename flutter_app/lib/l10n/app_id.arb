@@ -1,0 +1,19 @@
+{
+  "@@locale": "id",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "Transaksi",
+  "tabCalendar": "Kalender",
+  "tabAccounts": "Aset",
+  "tabStatistics": "Statistik",
+  "tabSettings": "Pengaturan",
+  "addTransaction": "Tambah transaksi",
+  "comingSoon": "Segera hadir",
+  "emptyTransactions": "Belum ada transaksi",
+  "settingsFamily": "Buku keuangan keluarga",
+  "settingsFamilyHint": "Undang keluarga dan pisahkan dompet bersama dari dompet pribadi",
+  "settingsLanguage": "Bahasa",
+  "settingsAbout": "Tentang aplikasi",
+  "income": "Pemasukan",
+  "expense": "Pengeluaran",
+  "total": "Total"
+}

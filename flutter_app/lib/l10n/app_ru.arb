@@ -1,0 +1,19 @@
+{
+  "@@locale": "ru",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "Операции",
+  "tabCalendar": "Календарь",
+  "tabAccounts": "Активы",
+  "tabStatistics": "Статистика",
+  "tabSettings": "Настройки",
+  "addTransaction": "Добавить операцию",
+  "comingSoon": "Скоро",
+  "emptyTransactions": "Операций пока нет",
+  "settingsFamily": "Семейный бюджет",
+  "settingsFamilyHint": "Пригласите семью и разделите общие и личные счета",
+  "settingsLanguage": "Язык",
+  "settingsAbout": "О приложении",
+  "income": "Доходы",
+  "expense": "Расходы",
+  "total": "Итого"
+}

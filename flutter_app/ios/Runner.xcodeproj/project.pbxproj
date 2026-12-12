@@ -53,6 +53,12 @@
 		A55EAA9CB49BCEC186221D9D /* zh-Hans */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = zh-Hans.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A6D0354209AFDED4DF821BFD /* ja */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		11E12F48DF00FD0459BD7C4E /* th */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E80428DA15118E0631F6C19F /* id */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C6192537C1DE6BDACE8AF405 /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CA48A7139AC61BFD557DB258 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		58C50B4940F4143FD7EBE95A /* pt-BR */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = pt-BR.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B2B0904460BA84CB9B4F7C75 /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0D1D2FEF4EE2070513257521 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		516ADDFBCB4ABE6162564EFE /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -214,6 +220,12 @@
 				"zh-Hans",
 				ja,
 				th,
+				id,
+				ru,
+				es,
+				"pt-BR",
+				tr,
+				fr,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
@@ -341,6 +353,12 @@
 				A55EAA9CB49BCEC186221D9D /* zh-Hans */,
 				A6D0354209AFDED4DF821BFD /* ja */,
 				11E12F48DF00FD0459BD7C4E /* th */,
+				E80428DA15118E0631F6C19F /* id */,
+				C6192537C1DE6BDACE8AF405 /* ru */,
+				CA48A7139AC61BFD557DB258 /* es */,
+				58C50B4940F4143FD7EBE95A /* pt-BR */,
+				B2B0904460BA84CB9B4F7C75 /* tr */,
+				0D1D2FEF4EE2070513257521 /* fr */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

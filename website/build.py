@@ -1,6 +1,6 @@
 """머니북 홈페이지(moneybookplus.com) 빌드.
 
-    python3 website/build.py      → website/public/ (ko: /, en: /en/, vi: /vi/, zh: /zh/, ja: /ja/, th: /th/)
+    python3 website/build.py      → website/public/ (ko: /, 나머지: /<언어>/ — LANGS 참고)
 
 src/index.html 의 {{키}} 를 src/strings.json 의 언어별 문구로 바꾼다. 아이콘은 앱 아이콘 원본에서 만든다(Pillow 필요).
 다운로드 주소가 정해지면 아래 DOWNLOADS 의 url 을 채운다(None 이면 '출시 예정').
@@ -16,7 +16,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 SITE = 'https://moneybookplus.com'
-LANGS = {'ko': '한국어', 'en': 'English', 'vi': 'Tiếng Việt', 'zh': '简体中文', 'ja': '日本語', 'th': 'ไทย'}
+LANGS = {'ko': '한국어', 'en': 'English', 'vi': 'Tiếng Việt', 'zh': '简体中文', 'ja': '日本語', 'th': 'ไทย',
+         'id': 'Bahasa Indonesia', 'ru': 'Русский', 'es': 'Español', 'pt': 'Português', 'tr': 'Türkçe', 'fr': 'Français'}
 # 약관·방침은 이 언어들만 있다. 나머지 언어 페이지는 영어판으로 잇는다(번역은 검토를 거쳐 따로 넣는다).
 LEGAL_LANGS = ['ko', 'en', 'vi']
 ROOT = Path(__file__).parent

@@ -5,7 +5,13 @@
     "vi": "MoneyBook",
     "zh": "MoneyBook",
     "ja": "MoneyBook",
-    "th": "MoneyBook"
+    "th": "MoneyBook",
+    "id": "MoneyBook",
+    "ru": "MoneyBook",
+    "es": "MoneyBook",
+    "pt": "MoneyBook",
+    "tr": "MoneyBook",
+    "fr": "MoneyBook"
   },
   "meta.title": {
     "ko": "머니북 — 혼자 써도, 함께 써도 좋은 가계부",
@@ -13,7 +19,13 @@
     "vi": "MoneyBook — sổ chi tiêu dùng riêng cũng được, dùng chung cũng hay",
     "zh": "MoneyBook — 一个人用、一家人用都好用的记账本",
     "ja": "MoneyBook — ひとりでも、みんなでも使える家計簿",
-    "th": "MoneyBook — บัญชีรายรับรายจ่ายที่ใช้คนเดียวก็ได้ ใช้ร่วมกันก็ดี"
+    "th": "MoneyBook — บัญชีรายรับรายจ่ายที่ใช้คนเดียวก็ได้ ใช้ร่วมกันก็ดี",
+    "id": "MoneyBook — buku keuangan untuk sendiri atau bersama",
+    "ru": "MoneyBook — книга учёта для себя или для всей семьи",
+    "es": "MoneyBook — un libro de cuentas para ti solo o para toda la familia",
+    "pt": "MoneyBook — controle de gastos só seu ou de toda a família",
+    "tr": "MoneyBook — yalnızca senin ya da hepinizin bütçe uygulaması",
+    "fr": "MoneyBook — le carnet de comptes, seul ou à plusieurs"
   },
   "meta.description": {
     "ko": "내 가계부는 나만 보게, 우리 집·아이·여행 가계부는 함께. Android·iPhone·Mac·Windows에서 쓰는 가계부 머니북.",
@@ -21,7 +33,13 @@
     "vi": "Sổ của mình chỉ mình xem, sổ gia đình, sổ của con, quỹ du lịch thì dùng chung. MoneyBook trên Android, iPhone, Mac và Windows.",
     "zh": "自己的账本只有自己看，家庭、孩子、旅行的账本一起记。MoneyBook 记账，支持 Android、iPhone、Mac、Windows。",
     "ja": "自分の家計簿は自分だけに、わが家・子ども・旅行の家計簿はみんなで。Android・iPhone・Mac・Windowsで使える家計簿アプリ MoneyBook。",
-    "th": "บัญชีของฉันเห็นแค่ฉัน ส่วนบัญชีของบ้าน ของลูก และทริปเที่ยวใช้ร่วมกัน MoneyBook ใช้ได้บน Android, iPhone, Mac และ Windows"
+    "th": "บัญชีของฉันเห็นแค่ฉัน ส่วนบัญชีของบ้าน ของลูก และทริปเที่ยวใช้ร่วมกัน MoneyBook ใช้ได้บน Android, iPhone, Mac และ Windows",
+    "id": "Buku keuangan pribadi hanya untuk Anda, buku keuangan rumah, anak, dan liburan untuk bersama. MoneyBook untuk Android, iPhone, Mac, dan Windows.",
+    "ru": "Ведите личную книгу учёта только для себя, а общую — для дома, детей и поездок. MoneyBook для Android, iPhone, Mac и Windows.",
+    "es": "Tu libro de cuentas, solo para ti; el de casa, los niños y los viajes, compartido. MoneyBook para Android, iPhone, Mac y Windows.",
+    "pt": "Guarde seu livro-caixa só para você e compartilhe os da casa, das crianças e das viagens. MoneyBook para Android, iPhone, Mac e Windows.",
+    "tr": "Kendi bütçeni kendine sakla; ev, çocuklar ve tatil bütçelerini paylaş. MoneyBook Android, iPhone, Mac ve Windows'ta.",
+    "fr": "Gardez votre carnet de comptes privé, et partagez ceux de la maison, des enfants et des voyages. MoneyBook sur Android, iPhone, Mac et Windows."
   },
   "nav.together": {
     "ko": "혼자·함께",
@@ -29,7 +47,13 @@
     "vi": "Riêng & chung",
     "zh": "独享·共用",
     "ja": "ひとりで・みんなで",
-    "th": "คนเดียว·ร่วมกัน"
+    "th": "คนเดียว·ร่วมกัน",
+    "id": "Sendiri & bersama",
+    "ru": "Лично и вместе",
+    "es": "Solo o en compañía",
+    "pt": "Sozinho ou junto",
+    "tr": "Tek başına ve birlikte",
+    "fr": "Seul ou à plusieurs"
   },
   "nav.features": {
     "ko": "기능",
@@ -37,7 +61,13 @@
     "vi": "Tính năng",
     "zh": "功能",
     "ja": "機能",
-    "th": "ฟีเจอร์"
+    "th": "ฟีเจอร์",
+    "id": "Fitur",
+    "ru": "Возможности",
+    "es": "Funciones",
+    "pt": "Recursos",
+    "tr": "Özellikler",
+    "fr": "Fonctionnalités"
   },
   "nav.download": {
     "ko": "다운로드",
@@ -45,7 +75,13 @@
     "vi": "Tải về",
     "zh": "下载",
     "ja": "ダウンロード",
-    "th": "ดาวน์โหลด"
+    "th": "ดาวน์โหลด",
+    "id": "Unduh",
+    "ru": "Скачать",
+    "es": "Descargar",
+    "pt": "Baixar",
+    "tr": "İndir",
+    "fr": "Télécharger"
   },
   "nav.faq": {
     "ko": "자주 묻는 질문",
@@ -53,7 +89,13 @@
     "vi": "Câu hỏi",
     "zh": "常见问题",
     "ja": "よくある質問",
-    "th": "คำถามที่พบบ่อย"
+    "th": "คำถามที่พบบ่อย",
+    "id": "FAQ",
+    "ru": "Вопросы",
+    "es": "Preguntas frecuentes",
+    "pt": "Dúvidas",
+    "tr": "SSS",
+    "fr": "FAQ"
   },
   "hero.eyebrow": {
     "ko": "혼자 써도, 함께 써도",
@@ -61,7 +103,13 @@
     "vi": "Dùng riêng hay dùng chung",
     "zh": "一个人用，一家人用",
     "ja": "ひとりでも、みんなでも",
-    "th": "ใช้คนเดียวก็ได้ ใช้ร่วมกันก็ดี"
+    "th": "ใช้คนเดียวก็ได้ ใช้ร่วมกันก็ดี",
+    "id": "Untuk sendiri atau bersama",
+    "ru": "Для себя или для всех",
+    "es": "Para ti solo o para todos",
+    "pt": "Só você ou todo mundo",
+    "tr": "Yalnızca sen ya da hepiniz",
+    "fr": "Seul ou à plusieurs"
   },
   "hero.title": {
     "ko": "내 돈은 나답게,<br>우리 돈은 함께",
@@ -69,7 +117,13 @@
     "vi": "Tiền riêng theo ý mình,<br>tiền chung cùng nhau",
     "zh": "我的钱，我做主；<br>我们的钱，一起管",
     "ja": "自分のお金は自分らしく、<br>みんなのお金はみんなで",
-    "th": "เงินของฉัน ในแบบของฉัน<br>เงินของเรา ดูแลด้วยกัน"
+    "th": "เงินของฉัน ในแบบของฉัน<br>เงินของเรา ดูแลด้วยกัน",
+    "id": "Uangku, caraku.<br>Uang kita, bersama.",
+    "ru": "Свои деньги — по-своему,<br>общие — вместе",
+    "es": "Tu dinero, a tu manera.<br>El dinero común, juntos.",
+    "pt": "Seu dinheiro, do seu jeito.<br>O dinheiro de todos, juntos.",
+    "tr": "Kendi paran, kendi tarzınla.<br>Ortak para, hep birlikte.",
+    "fr": "Votre argent, à votre façon.<br>L'argent commun, ensemble."
   },
   "hero.lead": {
     "ko": "혼자 쓰는 내 가계부로 시작하세요. 필요할 때 가족·연인·자녀를 초대해 함께 쓰는 가계부를 따로 만들고, 내 개인 계좌는 나만 볼 수 있게 둡니다.",
@@ -77,7 +131,13 @@
     "vi": "Bắt đầu với sổ của riêng bạn. Khi cần, mời gia đình, người thương hay con cái vào một sổ dùng chung riêng — tài khoản cá nhân vẫn chỉ mình bạn thấy.",
     "zh": "先从只属于你的账本开始。需要时，邀请家人、伴侣或孩子，另建一个共用账本；你的个人账户依然只有你能看到。",
     "ja": "まずは自分だけの家計簿から始めましょう。必要なときに家族・パートナー・子どもを招待して共有の家計簿を別に作れます。個人口座は自分だけが見られるようにしておけます。",
-    "th": "เริ่มจากบัญชีรายรับรายจ่ายของคุณเอง เมื่อต้องการ ค่อยเชิญครอบครัว คู่รัก หรือลูกมาใช้บัญชีร่วมกันแยกต่างหาก ส่วนกระเป๋าเงินส่วนตัวยังเห็นแค่คุณคนเดียว"
+    "th": "เริ่มจากบัญชีรายรับรายจ่ายของคุณเอง เมื่อต้องการ ค่อยเชิญครอบครัว คู่รัก หรือลูกมาใช้บัญชีร่วมกันแยกต่างหาก ส่วนกระเป๋าเงินส่วนตัวยังเห็นแค่คุณคนเดียว",
+    "id": "Mulai dengan buku keuangan milik Anda sendiri. Saat perlu, undang keluarga, pasangan, atau anak ke buku keuangan bersama yang terpisah — dompet pribadi Anda tetap hanya terlihat oleh Anda.",
+    "ru": "Начните с книги учёта только для себя. Когда нужно, пригласите семью, партнёра или детей в отдельную общую книгу — а личные счета останутся видны только вам.",
+    "es": "Empieza con un libro de cuentas solo tuyo. Cuando lo necesites, invita a tu familia, tu pareja o tus hijos a un libro compartido aparte; tus cuentas personales siguen siendo visibles solo para ti.",
+    "pt": "Comece com um livro-caixa só seu. Quando precisar, convide sua família, parceiro(a) ou filhos para um livro-caixa compartilhado à parte — suas contas pessoais continuam visíveis só para você.",
+    "tr": "Yalnızca sana ait bir bütçe defteriyle başla. Gerektiğinde aileni, partnerini veya çocuklarını ayrı bir ortak deftere davet et — kişisel hesaplarını yalnızca sen görürsün.",
+    "fr": "Commencez avec un carnet de comptes rien qu'à vous. Au besoin, invitez votre famille, votre partenaire ou vos enfants dans un carnet partagé distinct — vos comptes personnels restent visibles par vous seul."
   },
   "hero.cta": {
     "ko": "다운로드",
@@ -85,7 +145,13 @@
     "vi": "Tải về",
     "zh": "下载",
     "ja": "ダウンロード",
-    "th": "ดาวน์โหลด"
+    "th": "ดาวน์โหลด",
+    "id": "Unduh",
+    "ru": "Скачать",
+    "es": "Descargar",
+    "pt": "Baixar",
+    "tr": "İndir",
+    "fr": "Télécharger"
   },
   "hero.cta2": {
     "ko": "쓰는 방법 보기",
@@ -93,7 +159,13 @@
     "vi": "Xem cách dùng",
     "zh": "看看怎么用",
     "ja": "使い方を見る",
-    "th": "ดูวิธีใช้"
+    "th": "ดูวิธีใช้",
+    "id": "Lihat cara kerjanya",
+    "ru": "Как это работает",
+    "es": "Ver cómo funciona",
+    "pt": "Veja como funciona",
+    "tr": "Nasıl çalıştığını gör",
+    "fr": "Voir comment ça marche"
   },
   "hero.platforms": {
     "ko": "Android · iPhone · Mac · Windows",
@@ -101,7 +173,13 @@
     "vi": "Android · iPhone · Mac · Windows",
     "zh": "Android · iPhone · Mac · Windows",
     "ja": "Android · iPhone · Mac · Windows",
-    "th": "Android · iPhone · Mac · Windows"
+    "th": "Android · iPhone · Mac · Windows",
+    "id": "Android · iPhone · Mac · Windows",
+    "ru": "Android · iPhone · Mac · Windows",
+    "es": "Android · iPhone · Mac · Windows",
+    "pt": "Android · iPhone · Mac · Windows",
+    "tr": "Android · iPhone · Mac · Windows",
+    "fr": "Android · iPhone · Mac · Windows"
   },
   "together.title": {
     "ko": "혼자서도, 함께라도",
@@ -109,7 +187,13 @@
     "vi": "Một mình hay cùng nhau",
     "zh": "一个人也行，一起也行",
     "ja": "ひとりでも、みんなでも",
-    "th": "คนเดียวก็ได้ ด้วยกันก็ดี"
+    "th": "คนเดียวก็ได้ ด้วยกันก็ดี",
+    "id": "Sendiri atau bersama",
+    "ru": "Самостоятельно или вместе",
+    "es": "Por tu cuenta o en compañía",
+    "pt": "Sozinho ou junto",
+    "tr": "Tek başına ya da birlikte",
+    "fr": "Seul ou ensemble"
   },
   "together.lead": {
     "ko": "내 가계부는 나만 봅니다. 함께 쓸 가계부는 따로 만들어 초대한 사람과만 나누고, 어떤 계좌를 보여 줄지도 내가 정합니다. 한 사람이 여러 가계부를 오가며 씁니다.",
@@ -117,7 +201,13 @@
     "vi": "Sổ của bạn chỉ bạn xem. Sổ dùng chung được tạo riêng, chỉ người được mời mới thấy, và bạn tự chọn tài khoản nào được chia sẻ. Chuyển qua lại giữa nhiều sổ dễ dàng.",
     "zh": "你的账本只有你能看。共用账本单独建立，只和你邀请的人共享，哪些账户给谁看也由你决定。一个人可以在多个账本之间切换。",
     "ja": "自分の家計簿は自分だけが見られます。共有する家計簿は別に作って招待した人とだけ共有し、どの口座を見せるかも自分で決められます。ひとりで複数の家計簿を切り替えて使えます。",
-    "th": "บัญชีของคุณเห็นแค่คุณ บัญชีที่ใช้ร่วมกันสร้างแยกไว้และแบ่งให้เฉพาะคนที่เชิญ คุณเลือกเองว่าจะให้เห็นกระเป๋าเงินไหน และสลับใช้หลายบัญชีได้ตามต้องการ"
+    "th": "บัญชีของคุณเห็นแค่คุณ บัญชีที่ใช้ร่วมกันสร้างแยกไว้และแบ่งให้เฉพาะคนที่เชิญ คุณเลือกเองว่าจะให้เห็นกระเป๋าเงินไหน และสลับใช้หลายบัญชีได้ตามต้องการ",
+    "id": "Buku keuangan Anda hanya untuk Anda. Buku keuangan bersama dibuat terpisah dan hanya dibagikan ke orang yang Anda undang, dan Anda yang menentukan dompet mana yang terlihat. Satu orang bisa berpindah di antara beberapa buku keuangan.",
+    "ru": "Личную книгу видите только вы. Общие книги — отдельные: их видят только приглашённые, а какие счета показывать, решаете вы. Можно вести несколько книг и переключаться между ними.",
+    "es": "Tu libro de cuentas es solo para ti. Los libros compartidos van aparte, solo para las personas que invitas, y tú decides qué cuentas ven. Pasa de un libro a otro cuando quieras.",
+    "pt": "Seu livro-caixa é só seu. Os compartilhados ficam à parte, abertos apenas para quem você convidar, e você decide quais contas eles veem. Alterne entre quantos livros-caixa precisar.",
+    "tr": "Kendi bütçe defterini yalnızca sen görürsün. Ortak defterler ayrıdır, yalnızca davet ettiğin kişilere açıktır ve hangi hesapları göreceklerine sen karar verirsin. İstediğin kadar defter arasında geçiş yap.",
+    "fr": "Votre carnet personnel n'est visible que par vous. Les carnets partagés sont distincts, ouverts uniquement aux personnes que vous invitez, et vous choisissez les comptes qu'elles voient. Une même personne peut passer d'un carnet à l'autre."
   },
   "together.kids.tag": {
     "ko": "가장 많이 쓰는 방법",
@@ -125,7 +215,13 @@
     "vi": "Được dùng nhiều nhất",
     "zh": "最受欢迎",
     "ja": "いちばん人気の使い方",
-    "th": "ใช้กันมากที่สุด"
+    "th": "ใช้กันมากที่สุด",
+    "id": "Paling banyak dipakai",
+    "ru": "Популярно",
+    "es": "El más usado",
+    "pt": "O mais usado",
+    "tr": "En sevilen",
+    "fr": "Le plus courant"
   },
   "together.kids.title": {
     "ko": "자녀와 함께",
@@ -133,7 +229,13 @@
     "vi": "Cùng con cái",
     "zh": "和孩子一起",
     "ja": "子どもと一緒に",
-    "th": "ใช้กับลูก"
+    "th": "ใช้กับลูก",
+    "id": "Bersama anak",
+    "ru": "С детьми",
+    "es": "Con tus hijos",
+    "pt": "Com as crianças",
+    "tr": "Çocuklarınla",
+    "fr": "Avec vos enfants"
   },
   "together.kids.body": {
     "ko": "아이가 직접 용돈을 기록하고, 부모는 아이의 소비 습관을 함께 봅니다. 잔소리 대신 같은 화면을 보며 이야기합니다.",
@@ -141,7 +243,13 @@
     "vi": "Con tự ghi tiền tiêu vặt, bố mẹ cùng theo dõi thói quen chi tiêu. Cùng nhìn một màn hình để trò chuyện thay vì cằn nhằn.",
     "zh": "孩子自己记零花钱，父母一起看孩子的消费习惯。不用唠叨，看着同一个画面聊一聊就好。",
     "ja": "子どもが自分でお小遣いを記録し、親も子どものお金の使い方を一緒に見られます。小言の代わりに、同じ画面を見ながら話し合えます。",
-    "th": "ลูกจดเงินค่าขนมเอง พ่อแม่ก็เห็นนิสัยการใช้เงินของลูกด้วย คุยกันโดยดูหน้าจอเดียวกัน แทนการบ่น"
+    "th": "ลูกจดเงินค่าขนมเอง พ่อแม่ก็เห็นนิสัยการใช้เงินของลูกด้วย คุยกันโดยดูหน้าจอเดียวกัน แทนการบ่น",
+    "id": "Anak mencatat uang sakunya sendiri, dan orang tua ikut melihat kebiasaan belanjanya. Daripada mengomel, ngobrol sambil melihat layar yang sama.",
+    "ru": "Дети сами записывают карманные деньги, а родители видят, как они их тратят. Вместо нотаций — разговор, глядя в один экран.",
+    "es": "Los niños anotan su propio dinero de bolsillo y los padres también ven sus hábitos de gasto. En vez de regañar, lo hablan mirando la misma pantalla.",
+    "pt": "As crianças registram a própria mesada, e os pais também acompanham os hábitos de consumo delas. Conversem olhando a mesma tela, sem bronca.",
+    "tr": "Çocuklar harçlıklarını kendileri kaydeder, ebeveynler de harcama alışkanlıklarını görür. Söylenmek yerine aynı ekrana bakarak konuşun.",
+    "fr": "Les enfants notent eux-mêmes leur argent de poche, et les parents voient aussi leurs habitudes de dépense. Parlez-en ensemble devant le même écran, plutôt que de faire la morale."
   },
   "together.family.title": {
     "ko": "가족과 함께",
@@ -149,7 +257,13 @@
     "vi": "Cùng gia đình",
     "zh": "和家人一起",
     "ja": "家族と一緒に",
-    "th": "ใช้กับครอบครัว"
+    "th": "ใช้กับครอบครัว",
+    "id": "Bersama keluarga",
+    "ru": "С семьёй",
+    "es": "En familia",
+    "pt": "Com a família",
+    "tr": "Ailenle",
+    "fr": "En famille"
   },
   "together.family.body": {
     "ko": "부부가 각자 쓴 카드와 현금이 한 가계부에 모입니다. 공동 재산과 예산을 함께 관리합니다.",
@@ -157,7 +271,13 @@
     "vi": "Thẻ và tiền mặt của cả hai vợ chồng về chung một sổ. Cùng quản lý tài sản và ngân sách chung.",
     "zh": "夫妻各自刷的卡、花的现金都汇总到一个账本里，一起管理共同财产和预算。",
     "ja": "夫婦それぞれのカードと現金が、ひとつの家計簿にまとまります。共有の資産と予算を一緒に管理できます。",
-    "th": "บัตรและเงินสดที่สามีภรรยาต่างคนต่างใช้ มารวมอยู่ในบัญชีเดียว ดูแลทรัพย์สินร่วมกันและงบประมาณด้วยกัน"
+    "th": "บัตรและเงินสดที่สามีภรรยาต่างคนต่างใช้ มารวมอยู่ในบัญชีเดียว ดูแลทรัพย์สินร่วมกันและงบประมาณด้วยกัน",
+    "id": "Kartu dan uang tunai yang dipakai suami dan istri terkumpul di satu buku keuangan. Kelola tabungan dan anggaran bersama.",
+    "ru": "Карты и наличные обоих супругов собираются в одной книге. Общие накопления и бюджеты — вместе.",
+    "es": "Las tarjetas y el efectivo de los dos se suman en un mismo libro de cuentas. Gestionen juntos los ahorros y presupuestos comunes.",
+    "pt": "Os cartões e o dinheiro do casal se somam em um só livro-caixa. Cuidem juntos da poupança e do orçamento da casa.",
+    "tr": "İki eşin kartları ve nakdi tek bir defterde toplanır. Ortak birikimleri ve bütçeleri birlikte yönetin.",
+    "fr": "Les cartes et les espèces des deux conjoints s'additionnent dans un seul carnet. Gérez ensemble le patrimoine et les budgets communs."
   },
   "together.trip.title": {
     "ko": "연인·친구와 여행 통장",
@@ -165,7 +285,13 @@
     "vi": "Quỹ du lịch với bạn bè, người thương",
     "zh": "和伴侣、朋友的旅行账本",
     "ja": "パートナー・友だちと旅行の財布",
-    "th": "กระเป๋าเงินทริปกับคู่รักและเพื่อน"
+    "th": "กระเป๋าเงินทริปกับคู่รักและเพื่อน",
+    "id": "Kas liburan bersama pasangan dan teman",
+    "ru": "Деньги на поездку с партнёром и друзьями",
+    "es": "Bote de viaje con pareja y amigos",
+    "pt": "Viagem com parceiro(a) e amigos",
+    "tr": "Partnerinle ve arkadaşlarınla tatil bütçesi",
+    "fr": "Budget voyage, en couple ou entre amis"
   },
   "together.trip.body": {
     "ko": "여행 경비를 같이 기록하고, 여러 나라 돈도 그날 환율로 바로 합칩니다.",
@@ -173,7 +299,13 @@
     "vi": "Cùng ghi chi phí chuyến đi, tiền nhiều nước được cộng ngay theo tỷ giá của ngày hôm đó.",
     "zh": "一起记录旅行花费，不同国家的货币也按当天汇率直接合计。",
     "ja": "旅行の費用を一緒に記録し、いろいろな国の通貨もその日のレートですぐに合計します。",
-    "th": "จดค่าใช้จ่ายทริปด้วยกัน เงินหลายสกุลก็รวมให้ทันทีด้วยอัตราแลกเปลี่ยนของวันนั้น"
+    "th": "จดค่าใช้จ่ายทริปด้วยกัน เงินหลายสกุลก็รวมให้ทันทีด้วยอัตราแลกเปลี่ยนของวันนั้น",
+    "id": "Catat biaya liburan bersama, dan uang dari berbagai negara langsung dijumlahkan dengan kurs hari itu.",
+    "ru": "Записывайте траты в поездке вместе, а деньги в разных валютах сложатся по курсу того дня.",
+    "es": "Anoten juntos los gastos del viaje; el dinero en distintas monedas se suma al cambio de ese día.",
+    "pt": "Registrem juntos os gastos da viagem; valores em moedas diferentes são somados pela cotação do dia.",
+    "tr": "Tatil harcamalarını birlikte kaydedin; farklı para birimleri o günün kuruyla toplanır.",
+    "fr": "Notez ensemble les dépenses du voyage : les montants en devises différentes sont additionnés au taux du jour."
   },
   "kids.eyebrow": {
     "ko": "자녀 가계부",
@@ -181,7 +313,13 @@
     "vi": "Sổ của con",
     "zh": "孩子的账本",
     "ja": "子どもの家計簿",
-    "th": "บัญชีของลูก"
+    "th": "บัญชีของลูก",
+    "id": "Buku keuangan anak",
+    "ru": "Книга ребёнка",
+    "es": "Libro de cuentas infantil",
+    "pt": "Livro-caixa das crianças",
+    "tr": "Çocuk bütçesi",
+    "fr": "Carnet des enfants"
   },
   "kids.title": {
     "ko": "몰래 보는 게 아니라,<br>함께 보는 가계부",
@@ -189,7 +327,13 @@
     "vi": "Không phải xem lén,<br>mà là cùng nhau xem",
     "zh": "不是偷偷看，<br>而是一起看的账本",
     "ja": "こっそり見るのではなく、<br>一緒に見る家計簿",
-    "th": "ไม่ใช่แอบดู<br>แต่ดูไปด้วยกัน"
+    "th": "ไม่ใช่แอบดู<br>แต่ดูไปด้วยกัน",
+    "id": "Bukan diawasi diam-diam,<br>tapi dilihat bersama",
+    "ru": "Не тайком следить,<br>а смотреть вместе",
+    "es": "No es vigilar a escondidas,<br>es mirarlo juntos",
+    "pt": "Não é para vigiar escondido —<br>é para olhar junto",
+    "tr": "Gizlice izlemek değil —<br>birlikte bakmak",
+    "fr": "Pas en cachette —<br>on regarde ensemble"
   },
   "kids.lead": {
     "ko": "부모는 아이의 계좌와 거래를 볼 수 있고, 아이 화면에는 그 사실이 항상 표시됩니다. 아이는 부모의 개인 계좌를 볼 수 없습니다.",
@@ -197,7 +341,13 @@
     "vi": "Bố mẹ xem được tài khoản và giao dịch của con, và màn hình của con luôn hiển thị điều đó. Con không xem được tài khoản riêng của bố mẹ.",
     "zh": "父母可以查看孩子的账户和交易，孩子的界面上也会一直显示这一点。孩子看不到父母的个人账户。",
     "ja": "親は子どもの口座と取引を見られ、子どもの画面にはそのことが常に表示されます。子どもは親の個人口座を見ることはできません。",
-    "th": "พ่อแม่เห็นกระเป๋าเงินและรายการของลูกได้ และหน้าจอของลูกจะบอกเรื่องนี้เสมอ ลูกไม่เห็นกระเป๋าเงินส่วนตัวของพ่อแม่"
+    "th": "พ่อแม่เห็นกระเป๋าเงินและรายการของลูกได้ และหน้าจอของลูกจะบอกเรื่องนี้เสมอ ลูกไม่เห็นกระเป๋าเงินส่วนตัวของพ่อแม่",
+    "id": "Orang tua bisa melihat dompet dan transaksi anak, dan layar anak selalu menunjukkan hal itu. Anak tidak bisa melihat dompet pribadi orang tua.",
+    "ru": "Родители видят счета и траты ребёнка, и на экране ребёнка это всегда написано. Личные счета родителей ребёнок не видит.",
+    "es": "Los padres pueden ver las cuentas y movimientos de sus hijos, y la pantalla del niño siempre lo indica. Los niños no pueden ver las cuentas personales de sus padres.",
+    "pt": "Os pais veem as contas e os gastos da criança, e a tela da criança sempre avisa isso. As crianças não veem as contas pessoais dos pais.",
+    "tr": "Ebeveynler çocuğun hesaplarını ve harcamalarını görebilir; çocuğun ekranında da bu her zaman yazar. Çocuklar ebeveynlerin kişisel hesaplarını göremez.",
+    "fr": "Les parents voient les comptes et les dépenses de leur enfant, et l'écran de l'enfant l'indique toujours. Les enfants ne voient pas les comptes personnels de leurs parents."
   },
   "kids.point1": {
     "ko": "매달 용돈을 자동으로 기록",
@@ -205,7 +355,13 @@
     "vi": "Tự động ghi tiền tiêu vặt hằng tháng",
     "zh": "每月零花钱自动记账",
     "ja": "毎月のお小遣いを自動で記録",
-    "th": "บันทึกเงินค่าขนมรายเดือนให้อัตโนมัติ"
+    "th": "บันทึกเงินค่าขนมรายเดือนให้อัตโนมัติ",
+    "id": "Uang saku bulanan tercatat otomatis",
+    "ru": "Карманные деньги записываются автоматически каждый месяц",
+    "es": "Dinero de bolsillo mensual registrado automáticamente",
+    "pt": "Mesada registrada automaticamente todo mês",
+    "tr": "Aylık harçlık otomatik kaydedilir",
+    "fr": "Argent de poche mensuel enregistré automatiquement"
   },
   "kids.point2": {
     "ko": "아이별 예산과, 넘었을 때 부모에게 알림",
@@ -213,7 +369,13 @@
     "vi": "Ngân sách cho từng con, báo cho bố mẹ khi vượt mức",
     "zh": "每个孩子单独设预算，超出时提醒父母",
     "ja": "子どもごとの予算と、超えたときの親への通知",
-    "th": "งบประมาณแยกของลูกแต่ละคน และแจ้งพ่อแม่เมื่อใช้เกิน"
+    "th": "งบประมาณแยกของลูกแต่ละคน และแจ้งพ่อแม่เมื่อใช้เกิน",
+    "id": "Anggaran untuk tiap anak, dan orang tua diberi tahu jika anggaran terlampaui",
+    "ru": "Бюджет для каждого ребёнка и уведомление родителям при превышении",
+    "es": "Un presupuesto para cada niño, con aviso a los padres si se supera",
+    "pt": "Orçamento para cada criança, com aviso aos pais quando passar do limite",
+    "tr": "Her çocuğa ayrı bütçe; aşılınca ebeveynlere haber verilir",
+    "fr": "Un budget par enfant, avec une alerte aux parents en cas de dépassement"
   },
   "kids.point3": {
     "ko": "간식·책·게임처럼 어디에 썼는지 분류별 리포트",
@@ -221,7 +383,13 @@
     "vi": "Báo cáo theo danh mục — đồ ăn vặt, sách, trò chơi",
     "zh": "零食、书本、游戏……按分类看钱花在哪儿",
     "ja": "おやつ・本・ゲームなど、何に使ったかがわかるカテゴリ別レポート",
-    "th": "รายงานตามหมวดหมู่ว่าใช้ไปกับอะไร เช่น ขนม หนังสือ เกม"
+    "th": "รายงานตามหมวดหมู่ว่าใช้ไปกับอะไร เช่น ขนม หนังสือ เกม",
+    "id": "Laporan per kategori: jajan, buku, game",
+    "ru": "Отчёты по категориям: перекусы, книги, игры",
+    "es": "Informes por categoría: meriendas, libros, juegos",
+    "pt": "Relatórios por categoria — lanches, livros, jogos",
+    "tr": "Kategoriye göre raporlar — atıştırmalık, kitap, oyun",
+    "fr": "Bilans par catégorie — goûters, livres, jeux"
   },
   "kids.point4": {
     "ko": "자녀 화면에는 광고 없음. 자녀 계정은 부모의 초대로만 만듭니다",
@@ -229,7 +397,13 @@
     "vi": "Màn hình của trẻ không có quảng cáo. Tài khoản của con chỉ tạo được qua lời mời của bố mẹ",
     "zh": "孩子的界面没有广告。孩子账号只能通过父母邀请创建",
     "ja": "子どもの画面には広告なし。子どものアカウントは親の招待でのみ作成できます",
-    "th": "หน้าจอของลูกไม่มีโฆษณา บัญชีผู้ใช้ของลูกสร้างได้จากคำเชิญของพ่อแม่เท่านั้น"
+    "th": "หน้าจอของลูกไม่มีโฆษณา บัญชีผู้ใช้ของลูกสร้างได้จากคำเชิญของพ่อแม่เท่านั้น",
+    "id": "Tanpa iklan di layar anak. Akun anak hanya bisa dibuat lewat undangan orang tua",
+    "ru": "На экранах детей нет рекламы. Детский аккаунт создаётся только по приглашению родителей",
+    "es": "Sin anuncios en las pantallas de los niños. Las cuentas infantiles solo se crean por invitación de un padre o una madre",
+    "pt": "Sem anúncios nas telas das crianças. Contas de criança só são criadas por convite dos pais",
+    "tr": "Çocuk ekranlarında reklam yok. Çocuk hesapları yalnızca ebeveyn davetiyle açılır",
+    "fr": "Aucune publicité sur les écrans des enfants. Les comptes enfant sont créés uniquement sur invitation d'un parent"
   },
   "kids.notice.title": {
     "ko": "부모님이 볼 수 있어요",
@@ -237,7 +411,13 @@
     "vi": "Bố mẹ có thể xem",
     "zh": "爸爸妈妈可以看到哦",
     "ja": "おうちの人が見られます",
-    "th": "พ่อแม่ดูได้นะ"
+    "th": "พ่อแม่ดูได้นะ",
+    "id": "Orang tuamu bisa melihat ini",
+    "ru": "Родители видят эту книгу",
+    "es": "Tus padres pueden verlo",
+    "pt": "Seus pais podem ver isto",
+    "tr": "Annen baban bunu görebilir",
+    "fr": "Tes parents peuvent voir ce carnet"
   },
   "kids.notice.body": {
     "ko": "이 가계부는 엄마·아빠와 함께 봐요",
@@ -245,7 +425,13 @@
     "vi": "Sổ này con dùng chung với bố mẹ",
     "zh": "这个账本是和爸爸妈妈一起看的",
     "ja": "この家計簿は、お母さん・お父さんと一緒に見ます",
-    "th": "บัญชีนี้หนูดูด้วยกันกับพ่อแม่"
+    "th": "บัญชีนี้หนูดูด้วยกันกับพ่อแม่",
+    "id": "Buku keuangan ini dilihat bersama Ayah dan Ibu",
+    "ru": "Вы ведёте эту книгу вместе с мамой и папой",
+    "es": "Este libro lo compartes con mamá y papá",
+    "pt": "Você compartilha este livro-caixa com a mamãe e o papai",
+    "tr": "Bu bütçe defterini annen ve babanla paylaşıyorsun",
+    "fr": "Tu partages ce carnet avec papa et maman"
   },
   "kids.budget.snack": {
     "ko": "간식",
@@ -253,7 +439,13 @@
     "vi": "Đồ ăn vặt",
     "zh": "零食",
     "ja": "おやつ",
-    "th": "ขนม"
+    "th": "ขนม",
+    "id": "Jajan",
+    "ru": "Перекусы",
+    "es": "Meriendas",
+    "pt": "Lanches",
+    "tr": "Atıştırmalık",
+    "fr": "Goûters"
   },
   "kids.budget.books": {
     "ko": "책·학용품",
@@ -261,7 +453,13 @@
     "vi": "Sách & đồ dùng học tập",
     "zh": "书本·文具",
     "ja": "本・学用品",
-    "th": "หนังสือ·อุปกรณ์การเรียน"
+    "th": "หนังสือ·อุปกรณ์การเรียน",
+    "id": "Buku & sekolah",
+    "ru": "Книги и школа",
+    "es": "Libros y material escolar",
+    "pt": "Livros e escola",
+    "tr": "Kitap ve okul",
+    "fr": "Livres et école"
   },
   "kids.budget.games": {
     "ko": "게임",
@@ -269,7 +467,13 @@
     "vi": "Trò chơi",
     "zh": "游戏",
     "ja": "ゲーム",
-    "th": "เกม"
+    "th": "เกม",
+    "id": "Game",
+    "ru": "Игры",
+    "es": "Juegos",
+    "pt": "Jogos",
+    "tr": "Oyunlar",
+    "fr": "Jeux"
   },
   "features.title": {
     "ko": "기록은 빠르게, 정리는 저절로",
@@ -277,7 +481,13 @@
     "vi": "Ghi nhanh, tự sắp xếp",
     "zh": "记账快，整理自动",
     "ja": "記録はすばやく、整理は自動で",
-    "th": "จดเร็ว จัดระเบียบให้เอง"
+    "th": "จดเร็ว จัดระเบียบให้เอง",
+    "id": "Cepat dicatat, rapi dengan sendirinya",
+    "ru": "Записывать быстро, порядок — сам собой",
+    "es": "Anota rápido, se organiza solo",
+    "pt": "Rápido de registrar, organizado para você",
+    "tr": "Hızlı kaydet, düzeni sana bırak",
+    "fr": "Saisie rapide, classement automatique"
   },
   "features.lead": {
     "ko": "가계부가 귀찮아서 그만두지 않도록 만들었습니다.",
@@ -285,7 +495,13 @@
     "vi": "Được làm ra để bạn không bỏ cuộc vì thấy ghi chép phiền phức.",
     "zh": "让你不会因为记账太麻烦而放弃。",
     "ja": "面倒で家計簿をやめてしまわないように作りました。",
-    "th": "ออกแบบมาเพื่อไม่ให้คุณเลิกจดบัญชีเพราะรู้สึกยุ่งยาก"
+    "th": "ออกแบบมาเพื่อไม่ให้คุณเลิกจดบัญชีเพราะรู้สึกยุ่งยาก",
+    "id": "Dibuat supaya Anda tidak berhenti mencatat karena merasa repot.",
+    "ru": "Сделано так, чтобы учёт не надоел через неделю.",
+    "es": "Hecho para que no lo dejes porque llevar cuentas da pereza.",
+    "pt": "Feito para você não desistir porque controlar gastos dá trabalho.",
+    "tr": "Bütçe tutmak angarya gibi gelip bırakmayasın diye tasarlandı.",
+    "fr": "Conçu pour que vous n'abandonniez pas parce que tenir ses comptes est une corvée."
   },
   "f.quick.title": {
     "ko": "한 줄로 입력",
@@ -293,7 +509,13 @@
     "vi": "Nhập một dòng",
     "zh": "一行就能记",
     "ja": "1行で入力",
-    "th": "กรอกบรรทัดเดียว"
+    "th": "กรอกบรรทัดเดียว",
+    "id": "Input satu baris",
+    "ru": "Ввод одной строкой",
+    "es": "Una sola línea",
+    "pt": "Registro em uma linha",
+    "tr": "Tek satırda giriş",
+    "fr": "Saisie en une ligne"
   },
   "f.quick.body": {
     "ko": "\"커피 4,000원\"처럼 적기만 하면 금액과 내용이 채워집니다.",
@@ -301,7 +523,13 @@
     "vi": "Chỉ cần gõ \"cà phê 50.000đ\", số tiền và nội dung được điền sẵn.",
     "zh": "只要输入“咖啡 25元”，金额和内容就自动填好。",
     "ja": "「コーヒー 500円」のように書くだけで、金額と内容が入力されます。",
-    "th": "แค่พิมพ์ \"กาแฟ 60 บาท\" ก็กรอกจำนวนเงินและรายละเอียดให้"
+    "th": "แค่พิมพ์ \"กาแฟ 60 บาท\" ก็กรอกจำนวนเงินและรายละเอียดให้",
+    "id": "Cukup ketik \"kopi Rp25.000\", jumlah dan keterangannya langsung terisi.",
+    "ru": "Просто напишите \"кофе 300 ₽\" — сумма и описание заполнятся сами.",
+    "es": "Escribe \"café 3 €\" y el importe y la descripción se rellenan solos.",
+    "pt": "É só digitar \"café R$ 8\" e o valor e a descrição são preenchidos.",
+    "tr": "\"kahve 60 TL\" yazman yeterli; tutar ve açıklama kendiliğinden dolar.",
+    "fr": "Tapez simplement « café 3 € » : le montant et le libellé sont remplis."
   },
   "f.sms.title": {
     "ko": "카드·은행 문자 붙여넣기",
@@ -309,7 +537,13 @@
     "vi": "Dán tin nhắn thẻ, ngân hàng",
     "zh": "粘贴刷卡和银行短信",
     "ja": "カード・銀行のSMSを貼り付け",
-    "th": "วางข้อความจากบัตรและธนาคาร"
+    "th": "วางข้อความจากบัตรและธนาคาร",
+    "id": "Tempel SMS kartu dan bank",
+    "ru": "Вставка SMS от карт и банков",
+    "es": "Pega SMS de tarjeta y banco",
+    "pt": "Cole SMS do cartão e do banco",
+    "tr": "Kart ve banka SMS'lerini yapıştır",
+    "fr": "Collez vos SMS de carte et de banque"
   },
   "f.sms.body": {
     "ko": "승인·취소·입출금 문자를 여러 건 한꺼번에 붙여 넣으면 계좌를 찾아 기록하고 중복은 뺍니다.",
@@ -317,7 +551,13 @@
     "vi": "Dán nhiều tin nhắn giao dịch cùng lúc — tự tìm tài khoản và bỏ qua giao dịch trùng.",
     "zh": "把多条消费、撤销、收支短信一次粘贴进来，自动匹配账户记账，并去掉重复。",
     "ja": "承認・取消・入出金のSMSを複数まとめて貼り付けると、口座を見つけて記録し、重複は除外します。",
-    "th": "วางข้อความอนุมัติ ยกเลิก และเงินเข้า-ออกหลายข้อความพร้อมกัน ระบบจะหากระเป๋าเงินให้ บันทึก และตัดรายการซ้ำออก"
+    "th": "วางข้อความอนุมัติ ยกเลิก และเงินเข้า-ออกหลายข้อความพร้อมกัน ระบบจะหากระเป๋าเงินให้ บันทึก และตัดรายการซ้ำออก",
+    "id": "Tempel banyak SMS persetujuan, pembatalan, atau mutasi sekaligus — dompetnya dicocokkan dan duplikatnya dilewati. (hanya format SMS Korea dan Vietnam)",
+    "ru": "Вставьте сразу много SMS о покупках, отменах и переводах — счета подберутся, а дубли пропустятся. Поддерживаются SMS корейских и вьетнамских банков.",
+    "es": "Pega a la vez varios SMS de aprobación, anulación o movimientos bancarios (formatos de Corea y Vietnam): se asigna la cuenta y se omiten los duplicados.",
+    "pt": "Cole várias mensagens de compra, cancelamento ou transferência de uma vez — as contas são identificadas e duplicados ignorados.",
+    "tr": "Onay, iptal veya transfer SMS'lerini toplu yapıştır — hesaplar eşleştirilir, tekrarlar atlanır. (Yalnızca Kore ve Vietnam kart/banka SMS formatları okunur.)",
+    "fr": "Collez d'un coup plusieurs SMS d'autorisation, d'annulation ou de mouvement bancaire (formats coréens et vietnamiens) : les comptes sont reconnus et les doublons ignorés."
   },
   "f.receipt.title": {
     "ko": "영수증 사진으로 입력",
@@ -325,7 +565,13 @@
     "vi": "Chụp hóa đơn",
     "zh": "拍小票记账",
     "ja": "レシートの写真で入力",
-    "th": "กรอกด้วยรูปใบเสร็จ"
+    "th": "กรอกด้วยรูปใบเสร็จ",
+    "id": "Foto struk",
+    "ru": "Сканирование чеков",
+    "es": "Escanea recibos",
+    "pt": "Escaneie recibos",
+    "tr": "Fiş tara",
+    "fr": "Scanner les tickets"
   },
   "f.receipt.body": {
     "ko": "사진을 찍으면 날짜·금액·가게를 읽어 채웁니다. 글자는 기기 안에서 읽습니다.",
@@ -333,7 +579,13 @@
     "vi": "Chụp ảnh là ngày, tổng tiền và cửa hàng được điền sẵn. Chữ được đọc ngay trên máy.",
     "zh": "拍张照片，就能识别日期、金额和商家并自动填入。文字识别在设备上完成。",
     "ja": "写真を撮ると、日付・金額・お店を読み取って入力します。文字は端末内で読み取ります。",
-    "th": "ถ่ายรูปแล้วระบบจะอ่านวันที่ ยอดเงิน และร้านค้าให้ ตัวอักษรอ่านภายในอุปกรณ์ของคุณ"
+    "th": "ถ่ายรูปแล้วระบบจะอ่านวันที่ ยอดเงิน และร้านค้าให้ ตัวอักษรอ่านภายในอุปกรณ์ของคุณ",
+    "id": "Foto struk, lalu tanggal, total, dan nama toko langsung terisi. Teks dibaca di perangkat Anda.",
+    "ru": "Сфотографируйте чек — дата, сумма и магазин заполнятся сами. Текст распознаётся на устройстве.",
+    "es": "Haz una foto y se rellenan la fecha, el total y la tienda. El texto se lee en tu dispositivo.",
+    "pt": "Tire uma foto e a data, o total e a loja são preenchidos. O texto é lido no seu dispositivo.",
+    "tr": "Fotoğrafını çek; tarih, toplam ve mağaza dolsun. Metin cihazında okunur.",
+    "fr": "Prenez une photo : la date, le total et le magasin sont remplis. Le texte est lu sur votre appareil."
   },
   "f.currency.title": {
     "ko": "여러 통화, 그날 환율",
@@ -341,7 +593,13 @@
     "vi": "Nhiều loại tiền, tỷ giá đúng ngày",
     "zh": "多币种，按当天汇率",
     "ja": "複数の通貨、その日のレート",
-    "th": "หลายสกุลเงิน ใช้อัตราของวันนั้น"
+    "th": "หลายสกุลเงิน ใช้อัตราของวันนั้น",
+    "id": "Banyak mata uang, kurs hari itu",
+    "ru": "Много валют, курс того дня",
+    "es": "Varias monedas, al cambio del día",
+    "pt": "Várias moedas, cotação do dia",
+    "tr": "Çok sayıda para birimi, o günün kuru",
+    "fr": "Plusieurs devises, au taux du jour"
   },
   "f.currency.body": {
     "ko": "원화·달러·동 등 계좌마다 통화를 두고, 통계는 거래한 날의 환율로 합칩니다.",
@@ -349,7 +607,13 @@
     "vi": "Mỗi tài khoản một loại tiền — won, đô, đồng — và thống kê dùng tỷ giá của ngày giao dịch.",
     "zh": "韩元、美元、越南盾……每个账户可设不同币种，统计时按交易当天的汇率合计。",
     "ja": "ウォン・ドル・ドンなど口座ごとに通貨を設定でき、統計は取引した日のレートで合計します。",
-    "th": "ตั้งสกุลเงินให้แต่ละกระเป๋าเงิน เช่น วอน ดอลลาร์ ดอง และสถิติจะรวมด้วยอัตราของวันที่ใช้จ่าย"
+    "th": "ตั้งสกุลเงินให้แต่ละกระเป๋าเงิน เช่น วอน ดอลลาร์ ดอง และสถิติจะรวมด้วยอัตราของวันที่ใช้จ่าย",
+    "id": "Atur mata uang untuk tiap dompet — rupiah, won, dolar, dong — dan total dihitung dengan kurs pada hari transaksi.",
+    "ru": "У каждого счёта своя валюта — воны, доллары, донги, — а итоги считаются по курсу дня операции.",
+    "es": "Cada cuenta con su moneda (wones, dólares, dongs…) y los totales usan el cambio del día del gasto.",
+    "pt": "Dê a cada conta a sua moeda — real, dólar, won — e os totais usam a cotação do dia do gasto.",
+    "tr": "Her hesaba kendi para birimini ver — lira, dolar, won, dong — toplamlar harcadığın günün kuruyla hesaplanır.",
+    "fr": "Donnez à chaque compte sa devise — euro, dollar, won, dong — et les totaux utilisent le taux du jour de la dépense."
   },
   "f.stats.title": {
     "ko": "예산과 통계",
@@ -357,7 +621,13 @@
     "vi": "Ngân sách và thống kê",
     "zh": "预算与统计",
     "ja": "予算と統計",
-    "th": "งบประมาณและสถิติ"
+    "th": "งบประมาณและสถิติ",
+    "id": "Anggaran dan laporan",
+    "ru": "Бюджеты и отчёты",
+    "es": "Presupuestos e informes",
+    "pt": "Orçamentos e relatórios",
+    "tr": "Bütçeler ve raporlar",
+    "fr": "Budgets et bilans"
   },
   "f.stats.body": {
     "ko": "분류별 예산을 넘으면 알려 주고, 월간·연간 리포트로 어디에 썼는지 보여 줍니다.",
@@ -365,7 +635,13 @@
     "vi": "Cảnh báo khi vượt ngân sách theo danh mục, báo cáo tháng và năm cho biết tiền đi đâu.",
     "zh": "分类预算超出时提醒你，月度、年度报表让你看清钱花在哪儿。",
     "ja": "カテゴリ別の予算を超えるとお知らせし、月間・年間レポートで何に使ったかを表示します。",
-    "th": "เตือนเมื่อใช้เกินงบตามหมวดหมู่ และมีรายงานรายเดือนและรายปีให้เห็นว่าใช้ไปกับอะไร"
+    "th": "เตือนเมื่อใช้เกินงบตามหมวดหมู่ และมีรายงานรายเดือนและรายปีให้เห็นว่าใช้ไปกับอะไร",
+    "id": "Dapat peringatan saat kategori melebihi anggaran, dan lihat ke mana uang pergi lewat laporan bulanan dan tahunan.",
+    "ru": "Предупреждение, когда категория выходит за бюджет, и месячные и годовые отчёты о том, куда ушли деньги.",
+    "es": "Te avisa cuando una categoría supera su presupuesto y te muestra en qué se fue el dinero con informes mensuales y anuales.",
+    "pt": "Receba um aviso quando uma categoria passar do orçamento e veja para onde foi o dinheiro nos relatórios mensais e anuais.",
+    "tr": "Bir kategori bütçeyi aşınca uyarı al; paranın nereye gittiğini aylık ve yıllık raporlarda gör.",
+    "fr": "Soyez averti quand une catégorie dépasse son budget, et voyez où est passé l'argent dans les bilans mensuels et annuels."
   },
   "f.recurring.title": {
     "ko": "고정 지출 자동 기록",
@@ -373,7 +649,13 @@
     "vi": "Tự ghi chi phí cố định",
     "zh": "固定收支自动记录",
     "ja": "固定費を自動で記録",
-    "th": "บันทึกรายการประจำอัตโนมัติ"
+    "th": "บันทึกรายการประจำอัตโนมัติ",
+    "id": "Transaksi rutin tercatat otomatis",
+    "ru": "Регулярные платежи записываются сами",
+    "es": "Movimientos recurrentes automáticos",
+    "pt": "Contas fixas registradas para você",
+    "tr": "Düzenli ödemeler, senin yerine kaydedilir",
+    "fr": "Opérations récurrentes enregistrées pour vous"
   },
   "f.recurring.body": {
     "ko": "보험료·월세·용돈처럼 매달 나가는 돈은 한 번만 등록하세요.",
@@ -381,7 +663,13 @@
     "vi": "Bảo hiểm, tiền nhà, tiền tiêu vặt — chỉ cần cài một lần.",
     "zh": "保险费、房租、零花钱这类每月固定的钱，只需设置一次。",
     "ja": "保険料・家賃・お小遣いなど、毎月出ていくお金は一度登録するだけ。",
-    "th": "เงินที่จ่ายทุกเดือน เช่น ค่าประกัน ค่าเช่า ค่าขนมลูก ตั้งไว้ครั้งเดียวพอ"
+    "th": "เงินที่จ่ายทุกเดือน เช่น ค่าประกัน ค่าเช่า ค่าขนมลูก ตั้งไว้ครั้งเดียวพอ",
+    "id": "Asuransi, sewa, uang saku — uang yang keluar tiap bulan cukup didaftarkan sekali.",
+    "ru": "Страховка, аренда, карманные деньги — ежемесячные суммы настраиваются один раз.",
+    "es": "Seguro, alquiler, dinero de bolsillo: registra una sola vez lo que sale cada mes.",
+    "pt": "Seguro, aluguel, mesada — cadastre o dinheiro de todo mês uma vez só.",
+    "tr": "Sigorta, kira, harçlık — her ay çıkan parayı bir kez ayarla.",
+    "fr": "Assurance, loyer, argent de poche : enregistrez une seule fois ce qui revient chaque mois."
   },
   "f.photos.title": {
     "ko": "사진 첨부",
@@ -389,7 +677,13 @@
     "vi": "Đính kèm ảnh",
     "zh": "添加照片",
     "ja": "写真を添付",
-    "th": "แนบรูป"
+    "th": "แนบรูป",
+    "id": "Lampirkan foto",
+    "ru": "Фото к каждой записи",
+    "es": "Fotos en cada movimiento",
+    "pt": "Fotos em cada lançamento",
+    "tr": "Her işleme fotoğraf",
+    "fr": "Des photos pour chaque opération"
   },
   "f.photos.body": {
     "ko": "영수증뿐 아니라 맛있게 먹은 음식 사진도 거래마다 10장까지 남깁니다.",
@@ -397,7 +691,13 @@
     "vi": "Lưu đến 10 ảnh mỗi giao dịch — hóa đơn, hay bữa ăn ngon.",
     "zh": "不只是小票，好吃的美食照片也能留下，每笔交易最多 10 张。",
     "ja": "レシートだけでなく、おいしかった料理の写真も取引ごとに10枚まで残せます。",
-    "th": "เก็บรูปได้สูงสุด 10 รูปต่อรายการ ไม่ใช่แค่ใบเสร็จ แต่รวมถึงรูปอาหารอร่อย ๆ ด้วย"
+    "th": "เก็บรูปได้สูงสุด 10 รูปต่อรายการ ไม่ใช่แค่ใบเสร็จ แต่รวมถึงรูปอาหารอร่อย ๆ ด้วย",
+    "id": "Simpan hingga 10 foto per transaksi — struk, atau foto makanan enak yang Anda nikmati.",
+    "ru": "До 10 фото к каждой операции — чеки или тот самый ужин.",
+    "es": "Guarda hasta 10 fotos por movimiento: recibos o esa cena tan rica.",
+    "pt": "Guarde até 10 fotos por lançamento — recibos ou aquele jantar especial.",
+    "tr": "İşlem başına 10 fotoğrafa kadar sakla — fişler ya da o güzel akşam yemeği.",
+    "fr": "Jusqu'à 10 photos par opération — tickets, ou ce dîner mémorable."
   },
   "f.excel.title": {
     "ko": "엑셀로 옮기기",
@@ -405,7 +705,13 @@
     "vi": "Nhập, xuất Excel",
     "zh": "用 Excel 导入导出",
     "ja": "Excelで移行",
-    "th": "ย้ายข้อมูลด้วย Excel"
+    "th": "ย้ายข้อมูลด้วย Excel",
+    "id": "Pindah lewat Excel",
+    "ru": "Импорт и экспорт Excel",
+    "es": "Excel de ida y vuelta",
+    "pt": "Excel de ida e volta",
+    "tr": "Excel ile içe ve dışa aktar",
+    "fr": "Import et export Excel"
   },
   "f.excel.body": {
     "ko": "쓰던 가계부를 엑셀·CSV로 가져오고, 언제든 내보낼 수 있습니다.",
@@ -413,7 +719,13 @@
     "vi": "Nhập sổ cũ từ Excel, CSV và xuất ra bất cứ lúc nào.",
     "zh": "以前的账本可以用 Excel、CSV 导入，也能随时导出。",
     "ja": "これまでの家計簿をExcel・CSVで取り込み、いつでも書き出せます。",
-    "th": "นำเข้าบัญชีเดิมจาก Excel หรือ CSV และส่งออกได้ทุกเมื่อ"
+    "th": "นำเข้าบัญชีเดิมจาก Excel หรือ CSV และส่งออกได้ทุกเมื่อ",
+    "id": "Bawa catatan lama Anda dari Excel atau CSV, dan ekspor kapan saja.",
+    "ru": "Перенесите старые записи из Excel или CSV и экспортируйте в любой момент.",
+    "es": "Trae tus registros anteriores desde Excel o CSV y exporta cuando quieras.",
+    "pt": "Traga seus registros antigos do Excel ou CSV e exporte quando quiser.",
+    "tr": "Eski kayıtlarını Excel veya CSV'den getir, istediğin zaman dışa aktar.",
+    "fr": "Importez vos anciennes données depuis Excel ou CSV, et exportez à tout moment."
   },
   "shot.daily": {
     "ko": "날짜별 거래",
@@ -421,7 +733,13 @@
     "vi": "Giao dịch theo ngày",
     "zh": "按日期查看交易",
     "ja": "日付別の取引",
-    "th": "รายการตามวัน"
+    "th": "รายการตามวัน",
+    "id": "Transaksi harian",
+    "ru": "Операции по дням",
+    "es": "Movimientos por día",
+    "pt": "Lançamentos do dia",
+    "tr": "Günlük işlemler",
+    "fr": "Au jour le jour"
   },
   "shot.calendar": {
     "ko": "달력",
@@ -429,7 +747,13 @@
     "vi": "Lịch",
     "zh": "日历",
     "ja": "カレンダー",
-    "th": "ปฏิทิน"
+    "th": "ปฏิทิน",
+    "id": "Kalender",
+    "ru": "Календарь",
+    "es": "Calendario",
+    "pt": "Calendário",
+    "tr": "Takvim",
+    "fr": "Calendrier"
   },
   "shot.stats": {
     "ko": "통계",
@@ -437,7 +761,13 @@
     "vi": "Thống kê",
     "zh": "统计",
     "ja": "統計",
-    "th": "สถิติ"
+    "th": "สถิติ",
+    "id": "Statistik",
+    "ru": "Статистика",
+    "es": "Estadísticas",
+    "pt": "Estatísticas",
+    "tr": "İstatistik",
+    "fr": "Statistiques"
   },
   "shot.receipt": {
     "ko": "영수증 인식",
@@ -445,7 +775,13 @@
     "vi": "Đọc hóa đơn",
     "zh": "小票识别",
     "ja": "レシート読み取り",
-    "th": "อ่านใบเสร็จ"
+    "th": "อ่านใบเสร็จ",
+    "id": "Baca struk",
+    "ru": "Скан чека",
+    "es": "Escaneo de recibos",
+    "pt": "Leitura de recibo",
+    "tr": "Fiş tarama",
+    "fr": "Scan de ticket"
   },
   "shot.assets": {
     "ko": "자산",
@@ -453,7 +789,13 @@
     "vi": "Tài sản",
     "zh": "资产",
     "ja": "資産",
-    "th": "สินทรัพย์"
+    "th": "สินทรัพย์",
+    "id": "Aset",
+    "ru": "Активы",
+    "es": "Activos",
+    "pt": "Patrimônio",
+    "tr": "Varlıklar",
+    "fr": "Patrimoine"
   },
   "privacy.title": {
     "ko": "우리 집 돈 이야기는 우리끼리",
@@ -461,15 +803,27 @@
     "vi": "Chuyện tiền nhà mình, chỉ nhà mình biết",
     "zh": "家里的钱，只在家里说",
     "ja": "わが家のお金の話は、わが家だけで",
-    "th": "เรื่องเงินในบ้าน รู้กันแค่ในบ้าน"
+    "th": "เรื่องเงินในบ้าน รู้กันแค่ในบ้าน",
+    "id": "Urusan uang keluarga tetap di keluarga",
+    "ru": "Ваши деньги — только между вами",
+    "es": "El dinero de tu casa queda en casa",
+    "pt": "Seu dinheiro fica entre vocês",
+    "tr": "Paranız sizin aranızda kalır",
+    "fr": "Votre argent reste entre vous"
   },
   "privacy.p1.title": {
     "ko": "사진은 기기 안에서",
-    "en": "Photos stay on your device",
+    "en": "Photos are read on your device",
     "vi": "Ảnh xử lý trên máy",
-    "zh": "照片留在设备上",
+    "zh": "照片在设备上识别",
     "ja": "写真は端末の中で",
-    "th": "รูปอยู่ในอุปกรณ์"
+    "th": "อ่านรูปในอุปกรณ์",
+    "id": "Foto dibaca di perangkat",
+    "ru": "Чеки распознаются на устройстве",
+    "es": "Las fotos se leen en tu dispositivo",
+    "pt": "As fotos são lidas no seu dispositivo",
+    "tr": "Fotoğraflar cihazında okunur",
+    "fr": "Tickets lus sur votre appareil"
   },
   "privacy.p1.body": {
     "ko": "영수증 글자는 휴대폰과 컴퓨터 안에서 읽습니다. 글자를 읽으려고 사진을 서버로 보내지 않습니다.",
@@ -477,7 +831,13 @@
     "vi": "Chữ trên hóa đơn được đọc ngay trên điện thoại, máy tính. Ảnh không gửi lên máy chủ để đọc.",
     "zh": "小票上的文字在手机或电脑上识别，不会为了识别文字把照片发送到服务器。",
     "ja": "レシートの文字はスマートフォンやパソコンの中で読み取ります。文字を読むために写真をサーバーへ送ることはありません。",
-    "th": "ตัวอักษรในใบเสร็จอ่านภายในโทรศัพท์หรือคอมพิวเตอร์ของคุณ เราไม่ส่งรูปไปเซิร์ฟเวอร์เพื่ออ่านตัวอักษร"
+    "th": "ตัวอักษรในใบเสร็จอ่านภายในโทรศัพท์หรือคอมพิวเตอร์ของคุณ เราไม่ส่งรูปไปเซิร์ฟเวอร์เพื่ออ่านตัวอักษร",
+    "id": "Teks struk dibaca di ponsel atau komputer Anda. Foto tidak pernah dikirim ke server untuk dibaca.",
+    "ru": "Текст чека распознаётся на вашем телефоне или компьютере. Фото не отправляются на сервер для распознавания.",
+    "es": "El texto de los recibos se lee en tu teléfono u ordenador. Nunca enviamos fotos a un servidor para leerlas.",
+    "pt": "O texto do recibo é lido no seu celular ou computador. As fotos nunca são enviadas a um servidor para leitura.",
+    "tr": "Fiş metni telefonunda veya bilgisayarında okunur. Fotoğraflar okunmak için asla bir sunucuya gönderilmez.",
+    "fr": "Le texte des tickets est lu sur votre téléphone ou votre ordinateur. Les photos ne sont jamais envoyées à un serveur pour être lues."
   },
   "privacy.p2.title": {
     "ko": "가계부는 광고에 안 씀",
@@ -485,7 +845,13 @@
     "vi": "Không dùng sổ cho quảng cáo",
     "zh": "账本不用于广告",
     "ja": "家計簿は広告に使いません",
-    "th": "ไม่นำบัญชีไปใช้กับโฆษณา"
+    "th": "ไม่นำบัญชีไปใช้กับโฆษณา",
+    "id": "Catatan Anda tidak dipakai untuk iklan",
+    "ru": "Ваши записи не идут в рекламу",
+    "es": "Tus registros no se usan para anuncios",
+    "pt": "Seus registros ficam fora dos anúncios",
+    "tr": "Kayıtların reklamlara karışmaz",
+    "fr": "Vos données ne servent pas à la publicité"
   },
   "privacy.p2.body": {
     "ko": "무료판에는 광고가 보이지만 맞춤 광고는 쓰지 않습니다. 가계부 내용은 광고 업체에 보내지 않습니다.",
@@ -493,7 +859,13 @@
     "vi": "Bản miễn phí có quảng cáo, nhưng không cá nhân hóa. Dữ liệu sổ không bao giờ được gửi cho bên quảng cáo.",
     "zh": "免费版会显示广告，但不使用个性化广告。账本内容不会发送给广告公司。",
     "ja": "無料版には広告が表示されますが、パーソナライズ広告は使いません。家計簿の内容を広告会社に送ることはありません。",
-    "th": "รุ่นฟรีมีโฆษณา แต่ไม่ใช้โฆษณาแบบปรับตามบุคคล และไม่ส่งข้อมูลบัญชีรายรับรายจ่ายให้บริษัทโฆษณา"
+    "th": "รุ่นฟรีมีโฆษณา แต่ไม่ใช้โฆษณาแบบปรับตามบุคคล และไม่ส่งข้อมูลบัญชีรายรับรายจ่ายให้บริษัทโฆษณา",
+    "id": "Versi gratis menampilkan iklan, tetapi tidak pernah iklan yang dipersonalisasi. Catatan Anda tidak pernah dikirim ke perusahaan iklan.",
+    "ru": "В бесплатной версии есть реклама, но не персонализированная. Ваши записи никогда не передаются рекламным компаниям.",
+    "es": "La versión gratuita muestra anuncios, pero nunca personalizados. Tus registros nunca se envían a empresas de publicidad.",
+    "pt": "A versão gratuita mostra anúncios, mas nunca personalizados. Seus registros nunca são enviados a empresas de anúncios.",
+    "tr": "Ücretsiz sürüm reklam gösterir ama asla kişiselleştirilmiş reklam göstermez. Kayıtların hiçbir zaman reklam şirketlerine gönderilmez.",
+    "fr": "La version gratuite affiche des publicités, mais jamais personnalisées. Vos données ne sont jamais transmises à des régies publicitaires."
   },
   "privacy.p3.title": {
     "ko": "보여 줄 사람만",
@@ -501,7 +873,13 @@
     "vi": "Chỉ người bạn chọn",
     "zh": "只给想给的人看",
     "ja": "見せたい人にだけ",
-    "th": "เฉพาะคนที่คุณเลือก"
+    "th": "เฉพาะคนที่คุณเลือก",
+    "id": "Hanya untuk yang Anda pilih",
+    "ru": "Только те, кого вы выбрали",
+    "es": "Solo quien tú elijas",
+    "pt": "Só as pessoas que você escolher",
+    "tr": "Yalnızca seçtiğin kişiler",
+    "fr": "Seulement les personnes que vous choisissez"
   },
   "privacy.p3.body": {
     "ko": "가계부는 초대한 사람만 볼 수 있습니다. 개인 계좌는 가족에게도 숨길 수 있습니다.",
@@ -509,7 +887,13 @@
     "vi": "Chỉ người được mời mới xem được sổ. Tài khoản riêng có thể ẩn kể cả với gia đình.",
     "zh": "只有你邀请的人才能看到账本。个人账户甚至可以对家人隐藏。",
     "ja": "家計簿は招待した人だけが見られます。個人口座は家族にも非表示にできます。",
-    "th": "เฉพาะคนที่คุณเชิญเท่านั้นที่เห็นบัญชีรายรับรายจ่าย กระเป๋าเงินส่วนตัวซ่อนได้แม้แต่จากครอบครัว"
+    "th": "เฉพาะคนที่คุณเชิญเท่านั้นที่เห็นบัญชีรายรับรายจ่าย กระเป๋าเงินส่วนตัวซ่อนได้แม้แต่จากครอบครัว",
+    "id": "Hanya orang yang Anda undang yang bisa melihat buku keuangan. Dompet pribadi bisa disembunyikan, bahkan dari keluarga.",
+    "ru": "Книгу видят только приглашённые вами люди. Личные счета можно скрыть даже от семьи.",
+    "es": "Solo las personas que invitas pueden ver un libro de cuentas. Las cuentas personales se pueden ocultar incluso a la familia.",
+    "pt": "Só quem você convidar vê um livro-caixa. As contas pessoais podem ficar ocultas até da família.",
+    "tr": "Bir bütçe defterini yalnızca davet ettiğin kişiler görebilir. Kişisel hesaplar aileden bile gizlenebilir.",
+    "fr": "Seules les personnes que vous invitez voient un carnet. Les comptes personnels peuvent être cachés même à la famille."
   },
   "download.title": {
     "ko": "어디서나 같은 가계부",
@@ -517,7 +901,13 @@
     "vi": "Cùng một sổ ở mọi nơi",
     "zh": "随时随地，同一个账本",
     "ja": "どこでも同じ家計簿",
-    "th": "บัญชีเดียวกันในทุกที่"
+    "th": "บัญชีเดียวกันในทุกที่",
+    "id": "Buku keuangan yang sama di mana saja",
+    "ru": "Одна книга везде",
+    "es": "El mismo libro de cuentas en todas partes",
+    "pt": "O mesmo livro-caixa em todo lugar",
+    "tr": "Her yerde aynı bütçe defteri",
+    "fr": "Le même carnet partout"
   },
   "download.lead": {
     "ko": "휴대폰에서 적고, 컴퓨터에서 크게 정리하세요.",
@@ -525,7 +915,13 @@
     "vi": "Ghi trên điện thoại, sắp xếp trên màn hình lớn.",
     "zh": "在手机上随手记，在电脑上大屏整理。",
     "ja": "スマートフォンで記録して、パソコンの大きな画面で整理しましょう。",
-    "th": "จดบนโทรศัพท์ แล้วจัดระเบียบบนจอใหญ่ของคอมพิวเตอร์"
+    "th": "จดบนโทรศัพท์ แล้วจัดระเบียบบนจอใหญ่ของคอมพิวเตอร์",
+    "id": "Catat di ponsel, rapikan di layar besar.",
+    "ru": "Записывайте на телефоне, разбирайтесь на большом экране.",
+    "es": "Anótalo en el teléfono y ordénalo en la pantalla grande.",
+    "pt": "Anote no celular, organize na tela grande.",
+    "tr": "Telefonda hızlıca not al, büyük ekranda düzenle.",
+    "fr": "Notez sur votre téléphone, faites le point sur grand écran."
   },
   "download.soon": {
     "ko": "출시 예정",
@@ -533,7 +929,13 @@
     "vi": "Sắp ra mắt",
     "zh": "即将上线",
     "ja": "近日公開",
-    "th": "เร็ว ๆ นี้"
+    "th": "เร็ว ๆ นี้",
+    "id": "Segera hadir",
+    "ru": "Скоро",
+    "es": "Próximamente",
+    "pt": "Em breve",
+    "tr": "Yakında",
+    "fr": "Bientôt disponible"
   },
   "download.android": {
     "ko": "Google Play",
@@ -541,7 +943,13 @@
     "vi": "Google Play",
     "zh": "Google Play",
     "ja": "Google Play",
-    "th": "Google Play"
+    "th": "Google Play",
+    "id": "Google Play",
+    "ru": "Google Play",
+    "es": "Google Play",
+    "pt": "Google Play",
+    "tr": "Google Play",
+    "fr": "Google Play"
   },
   "download.ios": {
     "ko": "App Store",
@@ -549,7 +957,13 @@
     "vi": "App Store",
     "zh": "App Store",
     "ja": "App Store",
-    "th": "App Store"
+    "th": "App Store",
+    "id": "App Store",
+    "ru": "App Store",
+    "es": "App Store",
+    "pt": "App Store",
+    "tr": "App Store",
+    "fr": "App Store"
   },
   "download.mac": {
     "ko": "Mac 다운로드",
@@ -557,7 +971,13 @@
     "vi": "Tải cho Mac",
     "zh": "下载 Mac 版",
     "ja": "Mac版をダウンロード",
-    "th": "ดาวน์โหลดสำหรับ Mac"
+    "th": "ดาวน์โหลดสำหรับ Mac",
+    "id": "Unduh untuk Mac",
+    "ru": "Скачать для Mac",
+    "es": "Descargar para Mac",
+    "pt": "Baixar para Mac",
+    "tr": "Mac için indir",
+    "fr": "Télécharger pour Mac"
   },
   "download.windows": {
     "ko": "Windows 다운로드",
@@ -565,7 +985,13 @@
     "vi": "Tải cho Windows",
     "zh": "下载 Windows 版",
     "ja": "Windows版をダウンロード",
-    "th": "ดาวน์โหลดสำหรับ Windows"
+    "th": "ดาวน์โหลดสำหรับ Windows",
+    "id": "Unduh untuk Windows",
+    "ru": "Скачать для Windows",
+    "es": "Descargar para Windows",
+    "pt": "Baixar para Windows",
+    "tr": "Windows için indir",
+    "fr": "Télécharger pour Windows"
   },
   "faq.title": {
     "ko": "자주 묻는 질문",
@@ -573,7 +999,13 @@
     "vi": "Câu hỏi thường gặp",
     "zh": "常见问题",
     "ja": "よくある質問",
-    "th": "คำถามที่พบบ่อย"
+    "th": "คำถามที่พบบ่อย",
+    "id": "Pertanyaan yang sering diajukan",
+    "ru": "Частые вопросы",
+    "es": "Preguntas frecuentes",
+    "pt": "Perguntas frequentes",
+    "tr": "Sık sorulan sorular",
+    "fr": "Questions fréquentes"
   },
   "faq.q1": {
     "ko": "어떤 기기에서 쓸 수 있나요?",
@@ -581,7 +1013,13 @@
     "vi": "Dùng được trên thiết bị nào?",
     "zh": "可以在哪些设备上使用？",
     "ja": "どの端末で使えますか?",
-    "th": "ใช้กับอุปกรณ์อะไรได้บ้าง"
+    "th": "ใช้กับอุปกรณ์อะไรได้บ้าง",
+    "id": "Bisa dipakai di perangkat apa saja?",
+    "ru": "На каких устройствах работает?",
+    "es": "¿En qué dispositivos funciona?",
+    "pt": "Em quais dispositivos funciona?",
+    "tr": "Hangi cihazlarda çalışır?",
+    "fr": "Sur quels appareils fonctionne-t-il ?"
   },
   "faq.a1": {
     "ko": "Android 휴대폰, iPhone·iPad, Mac, Windows PC에서 씁니다. 한 계정으로 로그인하면 어느 기기에서나 같은 가계부가 보입니다.",
@@ -589,7 +1027,13 @@
     "vi": "Điện thoại Android, iPhone, iPad, Mac và máy tính Windows. Đăng nhập một tài khoản là thấy cùng một sổ trên mọi thiết bị.",
     "zh": "支持 Android 手机、iPhone 和 iPad、Mac、Windows 电脑。用同一个账号登录，在任何设备上都能看到同一个账本。",
     "ja": "Androidスマートフォン、iPhone・iPad、Mac、Windows PCで使えます。ひとつのアカウントでログインすれば、どの端末でも同じ家計簿が表示されます。",
-    "th": "ใช้ได้บนโทรศัพท์ Android, iPhone และ iPad, Mac และ PC Windows เข้าสู่ระบบด้วยบัญชีผู้ใช้เดียว แล้วจะเห็นบัญชีรายรับรายจ่ายเดียวกันทุกอุปกรณ์"
+    "th": "ใช้ได้บนโทรศัพท์ Android, iPhone และ iPad, Mac และ PC Windows เข้าสู่ระบบด้วยบัญชีผู้ใช้เดียว แล้วจะเห็นบัญชีรายรับรายจ่ายเดียวกันทุกอุปกรณ์",
+    "id": "Ponsel Android, iPhone dan iPad, Mac, serta PC Windows. Masuk dengan satu akun untuk melihat buku keuangan yang sama di semua perangkat.",
+    "ru": "На телефонах Android, iPhone и iPad, на компьютерах Mac и Windows. Войдите в один аккаунт — и на всех устройствах будет одна и та же книга.",
+    "es": "En teléfonos Android, iPhone y iPad, Mac y PC con Windows. Inicia sesión con una cuenta y verás el mismo libro de cuentas en todos tus dispositivos.",
+    "pt": "Celulares Android, iPhone e iPad, Mac e PCs com Windows. Entre com uma conta e veja o mesmo livro-caixa em todos os dispositivos.",
+    "tr": "Android telefonlar, iPhone ve iPad, Mac ve Windows bilgisayarlar. Tek bir kullanıcı hesabıyla giriş yap, her cihazda aynı bütçe defterini gör.",
+    "fr": "Téléphones Android, iPhone et iPad, Mac et PC Windows. Connectez-vous avec un seul compte et retrouvez le même carnet sur tous vos appareils."
   },
   "faq.q2": {
     "ko": "무료인가요?",
@@ -597,7 +1041,13 @@
     "vi": "Có miễn phí không?",
     "zh": "免费吗？",
     "ja": "無料ですか?",
-    "th": "ใช้ฟรีไหม"
+    "th": "ใช้ฟรีไหม",
+    "id": "Apakah gratis?",
+    "ru": "Это бесплатно?",
+    "es": "¿Es gratis?",
+    "pt": "É grátis?",
+    "tr": "Ücretsiz mi?",
+    "fr": "Est-ce gratuit ?"
   },
   "faq.a2": {
     "ko": "혼자 쓰는 기본 기능은 무료입니다. 여럿이 함께 쓰는 기능은 유료 구독(머니북 Plus)으로 제공할 예정이며, 가격은 출시할 때 안내합니다.",
@@ -605,7 +1055,13 @@
     "vi": "Các tính năng cơ bản cho một người là miễn phí. Dùng chung sẽ thuộc gói trả phí (MoneyBook Plus); giá sẽ được công bố khi ra mắt.",
     "zh": "一个人使用的基本功能免费。多人共用功能将通过付费订阅（MoneyBook Plus）提供，价格将在上线时公布。",
     "ja": "ひとりで使う基本機能は無料です。複数人で一緒に使う機能は有料のサブスクリプション(MoneyBook Plus)で提供する予定で、価格はリリース時にお知らせします。",
-    "th": "ฟีเจอร์พื้นฐานสำหรับใช้คนเดียวใช้ฟรี ฟีเจอร์ใช้ร่วมกันหลายคนจะเป็นการสมัครสมาชิกแบบเสียเงิน (MoneyBook Plus) และจะแจ้งราคาตอนเปิดตัว"
+    "th": "ฟีเจอร์พื้นฐานสำหรับใช้คนเดียวใช้ฟรี ฟีเจอร์ใช้ร่วมกันหลายคนจะเป็นการสมัครสมาชิกแบบเสียเงิน (MoneyBook Plus) และจะแจ้งราคาตอนเปิดตัว",
+    "id": "Fitur dasar untuk satu orang gratis. Fitur berbagi dengan orang lain akan menjadi bagian dari langganan berbayar (MoneyBook Plus); harganya diumumkan saat rilis.",
+    "ru": "Основные функции для одного человека бесплатны. Совместное ведение книги будет в платной подписке (MoneyBook Plus); цены объявим при запуске.",
+    "es": "Las funciones básicas para una persona son gratis. Compartir con otros formará parte de una suscripción de pago (MoneyBook Plus); el precio se anunciará en el lanzamiento.",
+    "pt": "O básico para uma pessoa é grátis. O uso compartilhado fará parte de uma assinatura paga (MoneyBook Plus); os preços serão divulgados no lançamento.",
+    "tr": "Tek kişilik temel özellikler ücretsiz. Başkalarıyla paylaşım ücretli abonelikte (MoneyBook Plus) yer alacak; fiyatlar çıkışta duyurulacak.",
+    "fr": "Les fonctions de base pour une personne sont gratuites. Le partage avec d'autres fera partie d'un abonnement payant (MoneyBook Plus) ; le prix sera annoncé au lancement."
   },
   "faq.q3": {
     "ko": "영수증 사진이 서버로 가나요?",
@@ -613,7 +1069,13 @@
     "vi": "Ảnh hóa đơn có bị gửi lên máy chủ không?",
     "zh": "小票照片会上传到服务器吗？",
     "ja": "レシートの写真はサーバーに送られますか?",
-    "th": "รูปใบเสร็จถูกส่งไปเซิร์ฟเวอร์ไหม"
+    "th": "รูปใบเสร็จถูกส่งไปเซิร์ฟเวอร์ไหม",
+    "id": "Apakah foto struk dikirim ke server?",
+    "ru": "Мои фото чеков отправляются на сервер?",
+    "es": "¿Mis fotos de recibos se envían a un servidor?",
+    "pt": "As fotos dos meus recibos vão para um servidor?",
+    "tr": "Fiş fotoğraflarım bir sunucuya gönderiliyor mu?",
+    "fr": "Mes photos de tickets sont-elles envoyées à un serveur ?"
   },
   "faq.a3": {
     "ko": "글자를 읽을 때는 보내지 않습니다. 기기 안에서 읽습니다. 사진을 여러 기기에서 보려고 동기화를 켜면 그때만 내 계정 저장공간에 올라갑니다.",
@@ -621,7 +1083,13 @@
     "vi": "Không gửi để đọc chữ — việc đó làm ngay trên máy. Ảnh chỉ tải lên kho lưu trữ của tài khoản khi bạn bật đồng bộ để xem trên thiết bị khác.",
     "zh": "识别文字时不会上传，识别在设备上完成。只有当你为了在多台设备上查看照片而开启同步时，照片才会上传到你账号的存储空间。",
     "ja": "文字を読み取るときは送りません。端末の中で読み取ります。複数の端末で写真を見るために同期をオンにした場合にのみ、自分のアカウントのストレージにアップロードされます。",
-    "th": "ไม่ส่งไปเพื่ออ่านตัวอักษร เพราะอ่านภายในอุปกรณ์ รูปจะอัปโหลดไปยังพื้นที่เก็บข้อมูลของบัญชีผู้ใช้ก็ต่อเมื่อคุณเปิดซิงค์เพื่อดูรูปในหลายอุปกรณ์เท่านั้น"
+    "th": "ไม่ส่งไปเพื่ออ่านตัวอักษร เพราะอ่านภายในอุปกรณ์ รูปจะอัปโหลดไปยังพื้นที่เก็บข้อมูลของบัญชีผู้ใช้ก็ต่อเมื่อคุณเปิดซิงค์เพื่อดูรูปในหลายอุปกรณ์เท่านั้น",
+    "id": "Tidak untuk dibaca — itu dilakukan di perangkat Anda. Foto hanya diunggah ke penyimpanan akun Anda jika Anda menyalakan sinkronisasi untuk melihatnya di perangkat lain.",
+    "ru": "Не для распознавания — оно происходит на вашем устройстве. Фото загружаются в хранилище аккаунта, только если вы синхронизируете их, чтобы видеть на других устройствах.",
+    "es": "No para leerlas: eso ocurre en tu dispositivo. Las fotos solo se suben al almacenamiento de tu cuenta si activas la sincronización para verlas en otros dispositivos.",
+    "pt": "Não para leitura — isso acontece no seu dispositivo. As fotos só são enviadas ao armazenamento da sua conta se você sincronizá-las para vê-las em outros dispositivos.",
+    "tr": "Okumak için gönderilmez — okuma cihazında yapılır. Fotoğraflar yalnızca başka cihazlarda da görmek için eşitlersen kullanıcı hesabının depolama alanına yüklenir.",
+    "fr": "Pas pour les lire : la lecture se fait sur votre appareil. Les photos ne sont envoyées vers l'espace de votre compte que si vous les synchronisez pour les voir sur d'autres appareils."
   },
   "faq.q4": {
     "ko": "어떤 언어를 지원하나요?",
@@ -629,15 +1097,27 @@
     "vi": "Hỗ trợ những ngôn ngữ nào?",
     "zh": "支持哪些语言？",
     "ja": "どの言語に対応していますか?",
-    "th": "รองรับภาษาอะไรบ้าง"
+    "th": "รองรับภาษาอะไรบ้าง",
+    "id": "Bahasa apa saja yang didukung?",
+    "ru": "Какие языки поддерживаются?",
+    "es": "¿Qué idiomas admite?",
+    "pt": "Quais idiomas são suportados?",
+    "tr": "Hangi diller destekleniyor?",
+    "fr": "Quelles langues sont prises en charge ?"
   },
   "faq.a4": {
-    "ko": "한국어, 영어, 베트남어, 중국어(간체), 일본어, 태국어를 지원합니다. 카드·은행 문자는 한국과 베트남 형식을 읽습니다.",
-    "en": "Korean, English, Vietnamese, Simplified Chinese, Japanese and Thai. Card and bank texts in Korean and Vietnamese formats are understood.",
-    "vi": "Tiếng Hàn, tiếng Anh, tiếng Việt, tiếng Trung giản thể, tiếng Nhật và tiếng Thái. Tin nhắn thẻ và ngân hàng định dạng Hàn Quốc, Việt Nam đọc được.",
-    "zh": "支持韩语、英语、越南语、简体中文、日语和泰语。银行卡和银行短信可识别韩国和越南的格式。",
-    "ja": "韓国語・英語・ベトナム語・中国語（簡体字）・日本語・タイ語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式を読み取ります。",
-    "th": "รองรับภาษาเกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) ญี่ปุ่น และไทย ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม"
+    "ko": "한국어, 영어, 베트남어, 중국어(간체), 일본어, 태국어, 인도네시아어, 러시아어, 스페인어, 포르투갈어, 튀르키예어, 프랑스어를 지원합니다. 카드·은행 문자는 한국과 베트남 형식만 읽습니다.",
+    "en": "Korean, English, Vietnamese, Simplified Chinese, Japanese, Thai, Indonesian, Russian, Spanish, Portuguese, Turkish and French. Card and bank texts are read only in Korean and Vietnamese formats.",
+    "vi": "Tiếng Hàn, Anh, Việt, Trung giản thể, Nhật, Thái, Indonesia, Nga, Tây Ban Nha, Bồ Đào Nha, Thổ Nhĩ Kỳ và Pháp. Tin nhắn thẻ và ngân hàng chỉ đọc được định dạng Hàn Quốc, Việt Nam.",
+    "zh": "支持韩语、英语、越南语、简体中文、日语、泰语、印尼语、俄语、西班牙语、葡萄牙语、土耳其语和法语。银行卡和银行短信仅识别韩国和越南的格式。",
+    "ja": "韓国語・英語・ベトナム語・中国語（簡体字）・日本語・タイ語・インドネシア語・ロシア語・スペイン語・ポルトガル語・トルコ語・フランス語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式のみ読み取ります。",
+    "th": "รองรับภาษาเกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) ญี่ปุ่น ไทย อินโดนีเซีย รัสเซีย สเปน โปรตุเกส ตุรกี และฝรั่งเศส ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม",
+    "id": "Bahasa Korea, Inggris, Vietnam, Tionghoa Sederhana, Jepang, Thai, Indonesia, Rusia, Spanyol, Portugis, Turki, dan Prancis. SMS kartu dan bank yang bisa dibaca hanya format Korea dan Vietnam.",
+    "ru": "Корейский, английский, вьетнамский, китайский (упрощённый), японский, тайский, индонезийский, русский, испанский, португальский, турецкий и французский. SMS от карт и банков распознаются только в корейском и вьетнамском форматах.",
+    "es": "Coreano, inglés, vietnamita, chino simplificado, japonés, tailandés, indonesio, ruso, español, portugués, turco y francés. Los SMS de tarjetas y bancos solo se leen en los formatos de Corea y Vietnam.",
+    "pt": "Coreano, inglês, vietnamita, chinês simplificado, japonês, tailandês, indonésio, russo, espanhol, português, turco e francês. O app lê SMS de cartão e banco apenas nos formatos da Coreia e do Vietnã.",
+    "tr": "Korece, İngilizce, Vietnamca, Basitleştirilmiş Çince, Japonca, Tayca, Endonezce, Rusça, İspanyolca, Portekizce, Türkçe ve Fransızca. Kart ve banka SMS'lerinde yalnızca Kore ve Vietnam formatları okunur.",
+    "fr": "Coréen, anglais, vietnamien, chinois simplifié, japonais, thaï, indonésien, russe, espagnol, portugais, turc et français. Seuls les SMS de carte et de banque aux formats coréen et vietnamien sont lus."
   },
   "faq.q5": {
     "ko": "쓰던 가계부를 옮길 수 있나요?",
@@ -645,7 +1125,13 @@
     "vi": "Có chuyển được sổ cũ sang không?",
     "zh": "以前的账本可以迁移过来吗？",
     "ja": "今まで使っていた家計簿を移行できますか?",
-    "th": "ย้ายบัญชีเดิมมาได้ไหม"
+    "th": "ย้ายบัญชีเดิมมาได้ไหม",
+    "id": "Bisakah memindahkan catatan lama saya?",
+    "ru": "Можно перенести старые записи?",
+    "es": "¿Puedo traer mis registros anteriores?",
+    "pt": "Posso trazer meus registros antigos?",
+    "tr": "Eski kayıtlarımı taşıyabilir miyim?",
+    "fr": "Puis-je transférer mes anciennes données ?"
   },
   "faq.a5": {
     "ko": "엑셀(.xlsx)이나 CSV로 내보낸 파일을 가져올 수 있습니다. 열 이름이 달라도 화면에서 맞춰 줄 수 있습니다.",
@@ -653,7 +1139,13 @@
     "vi": "Được — nhập tệp Excel (.xlsx) hoặc CSV. Nếu tên cột khác, bạn có thể ghép lại trên màn hình.",
     "zh": "可以导入从 Excel（.xlsx）或 CSV 导出的文件。即使列名不同，也可以在界面上手动对应。",
     "ja": "Excel(.xlsx)やCSVで書き出したファイルを取り込めます。列名が違っても、画面上で対応付けできます。",
-    "th": "นำเข้าไฟล์ที่ส่งออกเป็น Excel (.xlsx) หรือ CSV ได้ ถ้าชื่อคอลัมน์ไม่ตรงกัน ก็จับคู่บนหน้าจอได้"
+    "th": "นำเข้าไฟล์ที่ส่งออกเป็น Excel (.xlsx) หรือ CSV ได้ ถ้าชื่อคอลัมน์ไม่ตรงกัน ก็จับคู่บนหน้าจอได้",
+    "id": "Bisa — impor file ekspor Excel (.xlsx) atau CSV. Jika nama kolomnya berbeda, Anda bisa mencocokkannya di layar.",
+    "ru": "Да — импортируйте файл Excel (.xlsx) или CSV. Если названия столбцов отличаются, их можно сопоставить на экране.",
+    "es": "Sí: importa un archivo exportado en Excel (.xlsx) o CSV. Si los nombres de las columnas son distintos, puedes emparejarlos en pantalla.",
+    "pt": "Sim — importe um arquivo Excel (.xlsx) ou CSV. Se os nomes das colunas forem diferentes, você pode associá-los na tela.",
+    "tr": "Evet — Excel (.xlsx) veya CSV dosyasını içe aktar. Sütun adları farklıysa ekranda eşleştirebilirsin.",
+    "fr": "Oui : importez un export Excel (.xlsx) ou CSV. Si les noms de colonnes diffèrent, vous pouvez les faire correspondre à l'écran."
   },
   "together.solo.title": {
     "ko": "나만의 가계부",
@@ -661,7 +1153,13 @@
     "vi": "Sổ của riêng bạn",
     "zh": "只属于自己的账本",
     "ja": "自分だけの家計簿",
-    "th": "บัญชีของฉันคนเดียว"
+    "th": "บัญชีของฉันคนเดียว",
+    "id": "Hanya untuk Anda",
+    "ru": "Только для вас",
+    "es": "Solo para ti",
+    "pt": "Só para você",
+    "tr": "Yalnızca senin için",
+    "fr": "Rien que pour vous"
   },
   "together.solo.body": {
     "ko": "내 분류, 내 예산, 내 통화로 꾸밉니다. 혼자 쓰는 기본 기능은 무료이고, 아무와도 나누지 않습니다.",
@@ -669,7 +1167,13 @@
     "vi": "Danh mục, ngân sách, tiền tệ theo ý bạn. Dùng một mình miễn phí, không chia sẻ gì nếu bạn không muốn.",
     "zh": "用自己的分类、自己的预算、自己的币种。一个人使用的基本功能免费，不会和任何人共享。",
     "ja": "自分のカテゴリ、自分の予算、自分の通貨で使えます。ひとりで使う基本機能は無料で、誰とも共有しません。",
-    "th": "ปรับหมวดหมู่ งบประมาณ และสกุลเงินในแบบของคุณ ฟีเจอร์พื้นฐานสำหรับใช้คนเดียวใช้ฟรี และไม่แชร์กับใคร"
+    "th": "ปรับหมวดหมู่ งบประมาณ และสกุลเงินในแบบของคุณ ฟีเจอร์พื้นฐานสำหรับใช้คนเดียวใช้ฟรี และไม่แชร์กับใคร",
+    "id": "Kategori, anggaran, dan mata uang Anda sendiri. Fitur dasar untuk satu orang gratis, dan tidak ada yang dibagikan kecuali Anda memilihnya.",
+    "ru": "Ваши категории, ваши бюджеты, ваша валюта. Основные функции для одного человека бесплатны, и ничего не становится общим без вашего решения.",
+    "es": "Tus categorías, tus presupuestos, tu moneda. Las funciones básicas son gratis para una persona y no se comparte nada salvo que tú quieras.",
+    "pt": "Suas categorias, seus orçamentos, sua moeda. O básico é grátis para uma pessoa, e nada é compartilhado se você não quiser.",
+    "tr": "Senin kategorilerin, senin bütçelerin, senin para birimin. Tek kişilik temel özellikler ücretsiz ve sen seçmedikçe hiçbir şey paylaşılmaz.",
+    "fr": "Vos catégories, vos budgets, votre devise. Les fonctions de base sont gratuites pour une personne, et rien n'est partagé sans votre accord."
   },
   "legal.terms.title": {
     "ko": "이용약관",
@@ -677,7 +1181,13 @@
     "vi": "Điều khoản sử dụng",
     "zh": "用户协议",
     "ja": "利用規約",
-    "th": "ข้อกำหนดการใช้งาน"
+    "th": "ข้อกำหนดการใช้งาน",
+    "id": "Ketentuan Layanan",
+    "ru": "Условия использования",
+    "es": "Términos del servicio",
+    "pt": "Termos de Uso",
+    "tr": "Kullanım Koşulları",
+    "fr": "Conditions d'utilisation"
   },
   "legal.privacy.title": {
     "ko": "개인정보처리방침",
@@ -685,7 +1195,13 @@
     "vi": "Chính sách quyền riêng tư",
     "zh": "隐私政策",
     "ja": "プライバシーポリシー",
-    "th": "นโยบายความเป็นส่วนตัว"
+    "th": "นโยบายความเป็นส่วนตัว",
+    "id": "Kebijakan Privasi",
+    "ru": "Политика конфиденциальности",
+    "es": "Política de privacidad",
+    "pt": "Política de Privacidade",
+    "tr": "Gizlilik Politikası",
+    "fr": "Politique de confidentialité"
   },
   "legal.delete_account.title": {
     "ko": "계정 및 데이터 삭제",
@@ -693,7 +1209,13 @@
     "vi": "Xóa tài khoản và dữ liệu",
     "zh": "删除账号和数据",
     "ja": "アカウントとデータの削除",
-    "th": "ลบบัญชีผู้ใช้และข้อมูล"
+    "th": "ลบบัญชีผู้ใช้และข้อมูล",
+    "id": "Hapus akun dan data",
+    "ru": "Удаление аккаунта и данных",
+    "es": "Eliminar cuenta y datos",
+    "pt": "Excluir conta e dados",
+    "tr": "Kullanıcı hesabını ve verileri sil",
+    "fr": "Supprimer le compte et les données"
   },
   "legal.effective": {
     "ko": "시행일",
@@ -701,7 +1223,13 @@
     "vi": "Ngày hiệu lực",
     "zh": "生效日期",
     "ja": "施行日",
-    "th": "วันที่มีผล"
+    "th": "วันที่มีผล",
+    "id": "Berlaku sejak",
+    "ru": "Действует с",
+    "es": "Vigente desde",
+    "pt": "Vigência",
+    "tr": "Yürürlük tarihi",
+    "fr": "En vigueur le"
   },
   "legal.missing": {
     "ko": "미정",
@@ -709,7 +1237,13 @@
     "vi": "Chưa có",
     "zh": "待定",
     "ja": "未定",
-    "th": "ยังไม่กำหนด"
+    "th": "ยังไม่กำหนด",
+    "id": "Belum ditentukan",
+    "ru": "Будет определено",
+    "es": "Por definir",
+    "pt": "A definir",
+    "tr": "Belirlenecek",
+    "fr": "À venir"
   },
   "footer.biz.name": {
     "ko": "상호",
@@ -717,7 +1251,13 @@
     "vi": "Đơn vị",
     "zh": "公司名称",
     "ja": "商号",
-    "th": "ชื่อกิจการ"
+    "th": "ชื่อกิจการ",
+    "id": "Nama usaha",
+    "ru": "Компания",
+    "es": "Empresa",
+    "pt": "Empresa",
+    "tr": "İşletme",
+    "fr": "Entreprise"
   },
   "footer.biz.owner": {
     "ko": "대표",
@@ -725,7 +1265,13 @@
     "vi": "Đại diện",
     "zh": "负责人",
     "ja": "代表者",
-    "th": "ผู้แทน"
+    "th": "ผู้แทน",
+    "id": "Pemilik",
+    "ru": "Руководитель",
+    "es": "Representante",
+    "pt": "Responsável",
+    "tr": "Temsilci",
+    "fr": "Représentant"
   },
   "footer.biz.reg_no": {
     "ko": "사업자등록번호",
@@ -733,7 +1279,13 @@
     "vi": "Số ĐKKD",
     "zh": "营业执照号",
     "ja": "事業者登録番号",
-    "th": "เลขทะเบียนผู้ประกอบการ"
+    "th": "เลขทะเบียนผู้ประกอบการ",
+    "id": "No. registrasi usaha",
+    "ru": "Рег. номер компании",
+    "es": "N.º de registro mercantil",
+    "pt": "Nº de registro da empresa",
+    "tr": "İşletme kayıt no.",
+    "fr": "N° d'immatriculation"
   },
   "account.title": {
     "ko": "내 계정 · 쿠폰",
@@ -741,7 +1293,13 @@
     "vi": "Tài khoản · Phiếu ưu đãi",
     "zh": "我的账号 · 优惠券",
     "ja": "マイアカウント · クーポン",
-    "th": "บัญชีผู้ใช้ของฉัน · คูปอง"
+    "th": "บัญชีผู้ใช้ของฉัน · คูปอง",
+    "id": "Akun saya · Kupon",
+    "ru": "Мой аккаунт · Купоны",
+    "es": "Mi cuenta · Cupones",
+    "pt": "Minha conta · Cupons",
+    "tr": "Kullanıcı hesabım · Kuponlar",
+    "fr": "Mon compte · Coupons"
   },
   "account.lead": {
     "ko": "머니북 계정으로 로그인해 머니북 Plus 기간을 확인하고 쿠폰을 넣을 수 있습니다.",
@@ -749,7 +1307,13 @@
     "vi": "Đăng nhập tài khoản MoneyBook để xem thời hạn MoneyBook Plus và nhập phiếu ưu đãi.",
     "zh": "用 MoneyBook 账号登录，查看 MoneyBook Plus 的有效期并兑换优惠券。",
     "ja": "MoneyBookアカウントでログインすると、MoneyBook Plusの期間を確認し、クーポンを入力できます。",
-    "th": "เข้าสู่ระบบด้วยบัญชี MoneyBook เพื่อดูระยะเวลา MoneyBook Plus และใช้คูปอง"
+    "th": "เข้าสู่ระบบด้วยบัญชี MoneyBook เพื่อดูระยะเวลา MoneyBook Plus และใช้คูปอง",
+    "id": "Masuk dengan akun MoneyBook untuk melihat masa aktif MoneyBook Plus dan memakai kupon.",
+    "ru": "Войдите в аккаунт MoneyBook, чтобы увидеть срок MoneyBook Plus и активировать купон.",
+    "es": "Inicia sesión con tu cuenta de MoneyBook para ver tu periodo de MoneyBook Plus y canjear un cupón.",
+    "pt": "Entre com sua conta MoneyBook para ver o período do MoneyBook Plus e resgatar um cupom.",
+    "tr": "MoneyBook Plus süreni görmek ve kupon kullanmak için MoneyBook kullanıcı hesabınla giriş yap.",
+    "fr": "Connectez-vous avec votre compte MoneyBook pour voir votre période MoneyBook Plus et utiliser un coupon."
   },
   "account.noscript": {
     "ko": "이 페이지는 JavaScript가 켜져 있어야 합니다.",
@@ -757,7 +1321,13 @@
     "vi": "Trang này cần bật JavaScript.",
     "zh": "此页面需要开启 JavaScript。",
     "ja": "このページを使うにはJavaScriptを有効にしてください。",
-    "th": "หน้านี้ต้องเปิด JavaScript"
+    "th": "หน้านี้ต้องเปิด JavaScript",
+    "id": "Halaman ini memerlukan JavaScript.",
+    "ru": "Для этой страницы нужен JavaScript.",
+    "es": "Esta página necesita JavaScript.",
+    "pt": "Esta página precisa de JavaScript.",
+    "tr": "Bu sayfa için JavaScript gerekiyor.",
+    "fr": "Cette page nécessite JavaScript."
   },
   "account.off": {
     "ko": "계정 기능을 준비하고 있습니다. 잠시 뒤에 다시 와 주세요.",
@@ -765,7 +1335,13 @@
     "vi": "Tính năng tài khoản sắp ra mắt. Vui lòng quay lại sau.",
     "zh": "账号功能正在准备中，请稍后再来。",
     "ja": "アカウント機能を準備中です。しばらくしてからもう一度お越しください。",
-    "th": "กำลังเตรียมฟีเจอร์บัญชีผู้ใช้ กรุณากลับมาใหม่ภายหลัง"
+    "th": "กำลังเตรียมฟีเจอร์บัญชีผู้ใช้ กรุณากลับมาใหม่ภายหลัง",
+    "id": "Fitur akun sedang disiapkan. Silakan kembali lagi nanti.",
+    "ru": "Аккаунты скоро появятся. Загляните позже.",
+    "es": "Estamos preparando las funciones de cuenta. Vuelve a visitarnos más tarde.",
+    "pt": "As contas estarão disponíveis em breve. Volte mais tarde.",
+    "tr": "Kullanıcı hesapları yakında geliyor. Lütfen daha sonra tekrar bak.",
+    "fr": "Les comptes arrivent bientôt. Revenez plus tard."
   },
   "account.login.title": {
     "ko": "로그인",
@@ -773,7 +1349,13 @@
     "vi": "Đăng nhập",
     "zh": "登录",
     "ja": "ログイン",
-    "th": "เข้าสู่ระบบ"
+    "th": "เข้าสู่ระบบ",
+    "id": "Masuk",
+    "ru": "Вход",
+    "es": "Iniciar sesión",
+    "pt": "Entrar",
+    "tr": "Giriş yap",
+    "fr": "Se connecter"
   },
   "account.login.help": {
     "ko": "앱에서 쓰는 이메일을 넣으면 6자리 로그인 코드를 보내 드립니다. 처음이면 자동으로 가입됩니다.",
@@ -781,7 +1363,13 @@
     "vi": "Nhập email bạn dùng trong ứng dụng, chúng tôi sẽ gửi mã đăng nhập 6 chữ số. Nếu là lần đầu, tài khoản sẽ được tạo tự động.",
     "zh": "输入你在 App 中使用的邮箱，我们会发送 6 位登录验证码。首次使用会自动注册。",
     "ja": "アプリで使っているメールアドレスを入力すると、6桁のログインコードをお送りします。初めての場合は自動で登録されます。",
-    "th": "กรอกอีเมลที่ใช้ในแอป แล้วเราจะส่งรหัสเข้าสู่ระบบ 6 หลักให้ ถ้าเป็นครั้งแรกจะสมัครให้อัตโนมัติ"
+    "th": "กรอกอีเมลที่ใช้ในแอป แล้วเราจะส่งรหัสเข้าสู่ระบบ 6 หลักให้ ถ้าเป็นครั้งแรกจะสมัครให้อัตโนมัติ",
+    "id": "Masukkan email yang Anda pakai di aplikasi, dan kami akan mengirim kode masuk 6 digit. Jika Anda baru, akun dibuat otomatis.",
+    "ru": "Введите email, который используете в приложении, и мы пришлём 6-значный код для входа. Если вы впервые, аккаунт создастся автоматически.",
+    "es": "Introduce el correo que usas en la app y te enviaremos un código de inicio de sesión de 6 dígitos. Si es tu primera vez, se crea una cuenta automáticamente.",
+    "pt": "Digite o e-mail que você usa no app e enviaremos um código de acesso de 6 dígitos. Se você é novo, uma conta é criada para você.",
+    "tr": "Uygulamada kullandığın e-postayı gir, sana 6 haneli bir giriş kodu gönderelim. Yeniysen kullanıcı hesabın otomatik oluşturulur.",
+    "fr": "Saisissez l'adresse e-mail que vous utilisez dans l'app : nous vous enverrons un code de connexion à 6 chiffres. Si vous êtes nouveau, un compte est créé pour vous."
   },
   "account.email": {
     "ko": "이메일",
@@ -789,7 +1377,13 @@
     "vi": "Email",
     "zh": "邮箱",
     "ja": "メールアドレス",
-    "th": "อีเมล"
+    "th": "อีเมล",
+    "id": "Email",
+    "ru": "Email",
+    "es": "Correo electrónico",
+    "pt": "E-mail",
+    "tr": "E-posta",
+    "fr": "E-mail"
   },
   "account.agree": {
     "ko": "만 14세 이상이며, 다음에 동의합니다:",
@@ -797,7 +1391,13 @@
     "vi": "Tôi từ 14 tuổi trở lên và đồng ý với",
     "zh": "我已年满 14 周岁，并同意以下内容：",
     "ja": "14歳以上で、以下に同意します:",
-    "th": "ฉันอายุ 14 ปีขึ้นไป และยอมรับ:"
+    "th": "ฉันอายุ 14 ปีขึ้นไป และยอมรับ:",
+    "id": "Saya berusia 14 tahun ke atas dan menyetujui:",
+    "ru": "Мне есть 14 лет, и я принимаю",
+    "es": "Tengo 14 años o más y acepto:",
+    "pt": "Tenho 14 anos ou mais e concordo com:",
+    "tr": "14 yaşında veya daha büyüğüm ve şunları kabul ediyorum:",
+    "fr": "J'ai 14 ans ou plus et j'accepte les documents suivants :"
   },
   "account.kids": {
     "ko": "만 14세 미만은 앱에서 부모님이 보낸 자녀 초대 코드로 가입해 주세요.",
@@ -805,7 +1405,13 @@
     "vi": "Dưới 14 tuổi? Hãy đăng ký trong ứng dụng bằng mã mời dành cho con do bố mẹ gửi.",
     "zh": "未满 14 周岁的孩子，请在 App 中使用父母发来的孩子邀请码注册。",
     "ja": "14歳未満の方は、アプリでおうちの人から届いた子ども用招待コードを使って登録してください。",
-    "th": "อายุต่ำกว่า 14 ปี กรุณาสมัครในแอปด้วยรหัสเชิญลูกที่พ่อแม่ส่งให้"
+    "th": "อายุต่ำกว่า 14 ปี กรุณาสมัครในแอปด้วยรหัสเชิญลูกที่พ่อแม่ส่งให้",
+    "id": "Di bawah 14 tahun? Daftar di aplikasi dengan kode undangan anak dari orang tuamu.",
+    "ru": "Вам меньше 14 лет? Зарегистрируйтесь в приложении по детскому коду приглашения от родителей.",
+    "es": "¿Menos de 14 años? Regístrate en la app con el código de invitación para niños que te enviaron tus padres.",
+    "pt": "Menos de 14 anos? Cadastre-se pelo app com o código de convite para crianças que seus pais enviaram.",
+    "tr": "14 yaşından küçük müsün? Lütfen annenden veya babandan aldığın çocuk davet koduyla uygulamada kaydol.",
+    "fr": "Moins de 14 ans ? Inscris-toi dans l'app avec le code d'invitation enfant envoyé par tes parents."
   },
   "account.send": {
     "ko": "로그인 코드 받기",
@@ -813,7 +1419,13 @@
     "vi": "Gửi mã đăng nhập",
     "zh": "获取登录验证码",
     "ja": "ログインコードを受け取る",
-    "th": "รับรหัสเข้าสู่ระบบ"
+    "th": "รับรหัสเข้าสู่ระบบ",
+    "id": "Kirim kode masuk",
+    "ru": "Получить код для входа",
+    "es": "Recibir código de inicio de sesión",
+    "pt": "Enviar código de acesso",
+    "tr": "Giriş kodu gönder",
+    "fr": "Envoyer le code de connexion"
   },
   "account.code": {
     "ko": "6자리 코드",
@@ -821,7 +1433,13 @@
     "vi": "Mã 6 chữ số",
     "zh": "6 位验证码",
     "ja": "6桁のコード",
-    "th": "รหัส 6 หลัก"
+    "th": "รหัส 6 หลัก",
+    "id": "Kode 6 digit",
+    "ru": "6-значный код",
+    "es": "Código de 6 dígitos",
+    "pt": "Código de 6 dígitos",
+    "tr": "6 haneli kod",
+    "fr": "Code à 6 chiffres"
   },
   "account.verify": {
     "ko": "로그인",
@@ -829,7 +1447,13 @@
     "vi": "Đăng nhập",
     "zh": "登录",
     "ja": "ログイン",
-    "th": "เข้าสู่ระบบ"
+    "th": "เข้าสู่ระบบ",
+    "id": "Masuk",
+    "ru": "Войти",
+    "es": "Iniciar sesión",
+    "pt": "Entrar",
+    "tr": "Giriş yap",
+    "fr": "Se connecter"
   },
   "account.other_email": {
     "ko": "다른 이메일 · 다시 보내기",
@@ -837,7 +1461,13 @@
     "vi": "Email khác · Gửi lại",
     "zh": "使用其他邮箱 · 重新发送",
     "ja": "別のメールを使う · 再送信",
-    "th": "ใช้อีเมลอื่น · ส่งอีกครั้ง"
+    "th": "ใช้อีเมลอื่น · ส่งอีกครั้ง",
+    "id": "Pakai email lain · Kirim ulang",
+    "ru": "Другой email · Отправить снова",
+    "es": "Usar otro correo · Reenviar",
+    "pt": "Usar outro e-mail · Reenviar",
+    "tr": "Başka e-posta kullan · Yeniden gönder",
+    "fr": "Utiliser une autre adresse · Renvoyer"
   },
   "account.signout": {
     "ko": "로그아웃",
@@ -845,7 +1475,13 @@
     "vi": "Đăng xuất",
     "zh": "退出登录",
     "ja": "ログアウト",
-    "th": "ออกจากระบบ"
+    "th": "ออกจากระบบ",
+    "id": "Keluar akun",
+    "ru": "Выйти",
+    "es": "Cerrar sesión",
+    "pt": "Sair",
+    "tr": "Çıkış yap",
+    "fr": "Se déconnecter"
   },
   "account.plus.title": {
     "ko": "머니북 Plus",
@@ -853,7 +1489,13 @@
     "vi": "MoneyBook Plus",
     "zh": "MoneyBook Plus",
     "ja": "MoneyBook Plus",
-    "th": "MoneyBook Plus"
+    "th": "MoneyBook Plus",
+    "id": "MoneyBook Plus",
+    "ru": "MoneyBook Plus",
+    "es": "MoneyBook Plus",
+    "pt": "MoneyBook Plus",
+    "tr": "MoneyBook Plus",
+    "fr": "MoneyBook Plus"
   },
   "account.coupon.title": {
     "ko": "쿠폰 코드 넣기",
@@ -861,7 +1503,13 @@
     "vi": "Nhập mã phiếu ưu đãi",
     "zh": "输入优惠券代码",
     "ja": "クーポンコードを入力",
-    "th": "กรอกรหัสคูปอง"
+    "th": "กรอกรหัสคูปอง",
+    "id": "Masukkan kode kupon",
+    "ru": "Введите код купона",
+    "es": "Introducir código de cupón",
+    "pt": "Digite um código de cupom",
+    "tr": "Kupon kodu gir",
+    "fr": "Saisir un code coupon"
   },
   "account.coupon.apply": {
     "ko": "쿠폰 사용",
@@ -869,7 +1517,13 @@
     "vi": "Sử dụng",
     "zh": "兑换",
     "ja": "クーポンを使う",
-    "th": "ใช้คูปอง"
+    "th": "ใช้คูปอง",
+    "id": "Pakai kupon",
+    "ru": "Активировать",
+    "es": "Canjear",
+    "pt": "Resgatar",
+    "tr": "Kullan",
+    "fr": "Utiliser"
   },
   "account.coupon.note": {
     "ko": "쿠폰 기간은 지금 남은 Plus 기간이 끝난 뒤에 이어집니다. 앱에서는 다시 로그인하거나 잠시 뒤에 반영됩니다.",
@@ -877,7 +1531,13 @@
     "vi": "Thời gian của phiếu được cộng nối sau khi thời hạn Plus hiện tại kết thúc. Ứng dụng sẽ cập nhật sau ít phút hoặc khi đăng nhập lại.",
     "zh": "优惠券的时长会在当前 Plus 有效期结束后接着计算。App 中需要重新登录或稍等片刻才会显示。",
     "ja": "クーポンの期間は、現在残っているPlusの期間が終わった後に追加されます。アプリには再ログインするか、しばらくすると反映されます。",
-    "th": "ระยะเวลาจากคูปองจะต่อจากระยะเวลา Plus ที่เหลืออยู่ ในแอปจะแสดงผลหลังเข้าสู่ระบบใหม่หรือรอสักครู่"
+    "th": "ระยะเวลาจากคูปองจะต่อจากระยะเวลา Plus ที่เหลืออยู่ ในแอปจะแสดงผลหลังเข้าสู่ระบบใหม่หรือรอสักครู่",
+    "id": "Masa kupon ditambahkan setelah masa Plus Anda saat ini berakhir. Di aplikasi, perubahan muncul sebentar lagi atau saat Anda masuk lagi.",
+    "ru": "Срок по купону добавляется после окончания текущего периода Plus. Приложение увидит его чуть позже или при следующем входе.",
+    "es": "El tiempo del cupón se suma al terminar tu periodo actual de Plus. La app lo refleja al cabo de un momento o al volver a iniciar sesión.",
+    "pt": "O tempo do cupom é somado depois que o período atual do Plus terminar. O app reconhece em instantes ou no próximo login.",
+    "tr": "Kupon süresi, mevcut Plus süren bittikten sonra eklenir. Uygulama bunu kısa süre içinde ya da bir sonraki girişte algılar.",
+    "fr": "La durée du coupon s'ajoute après la fin de votre période Plus actuelle. L'app la prend en compte au bout d'un moment ou à la prochaine connexion."
   },
   "footer.account": {
     "ko": "내 계정 · 쿠폰",
@@ -885,7 +1545,13 @@
     "vi": "Tài khoản · Phiếu ưu đãi",
     "zh": "我的账号 · 优惠券",
     "ja": "マイアカウント · クーポン",
-    "th": "บัญชีผู้ใช้ของฉัน · คูปอง"
+    "th": "บัญชีผู้ใช้ของฉัน · คูปอง",
+    "id": "Akun saya · Kupon",
+    "ru": "Мой аккаунт · Купоны",
+    "es": "Mi cuenta · Cupones",
+    "pt": "Minha conta · Cupons",
+    "tr": "Kullanıcı hesabım · Kuponlar",
+    "fr": "Mon compte · Coupons"
   },
   "accjs.loading": {
     "ko": "확인하는 중…",
@@ -893,7 +1559,13 @@
     "vi": "Đang kiểm tra…",
     "zh": "正在确认…",
     "ja": "確認中…",
-    "th": "กำลังตรวจสอบ…"
+    "th": "กำลังตรวจสอบ…",
+    "id": "Mengecek…",
+    "ru": "Проверяем…",
+    "es": "Comprobando…",
+    "pt": "Verificando…",
+    "tr": "Kontrol ediliyor…",
+    "fr": "Vérification…"
   },
   "accjs.sending": {
     "ko": "보내는 중…",
@@ -901,7 +1573,13 @@
     "vi": "Đang gửi…",
     "zh": "正在发送…",
     "ja": "送信中…",
-    "th": "กำลังส่ง…"
+    "th": "กำลังส่ง…",
+    "id": "Mengirim…",
+    "ru": "Отправляем…",
+    "es": "Enviando…",
+    "pt": "Enviando…",
+    "tr": "Gönderiliyor…",
+    "fr": "Envoi…"
   },
   "accjs.sent_to": {
     "ko": "%s 로 6자리 코드를 보냈습니다. 메일의 링크를 눌러도 됩니다.",
@@ -909,7 +1587,13 @@
     "vi": "Đã gửi mã 6 chữ số tới %s. Bạn cũng có thể bấm vào liên kết trong email.",
     "zh": "已向 %s 发送 6 位验证码。也可以直接点邮件中的链接。",
     "ja": "%s に6桁のコードを送りました。メール内のリンクをタップしてもログインできます。",
-    "th": "ส่งรหัส 6 หลักไปที่ %s แล้ว แตะลิงก์ในอีเมลก็ได้"
+    "th": "ส่งรหัส 6 หลักไปที่ %s แล้ว แตะลิงก์ในอีเมลก็ได้",
+    "id": "Kode 6 digit sudah dikirim ke %s. Anda juga bisa mengetuk tautan di email.",
+    "ru": "Мы отправили 6-значный код на %s. Можно также нажать ссылку в письме.",
+    "es": "Enviamos un código de 6 dígitos a %s. También puedes tocar el enlace del correo.",
+    "pt": "Enviamos um código de 6 dígitos para %s. Você também pode tocar no link do e-mail.",
+    "tr": "6 haneli kodu gönderdik: %s. E-postadaki bağlantıya da dokunabilirsin.",
+    "fr": "Nous avons envoyé un code à 6 chiffres à %s. Vous pouvez aussi toucher le lien dans l'e-mail."
   },
   "accjs.bad_email": {
     "ko": "이메일 주소를 확인해 주세요.",
@@ -917,7 +1601,13 @@
     "vi": "Vui lòng kiểm tra địa chỉ email.",
     "zh": "请检查邮箱地址。",
     "ja": "メールアドレスを確認してください。",
-    "th": "กรุณาตรวจสอบที่อยู่อีเมล"
+    "th": "กรุณาตรวจสอบที่อยู่อีเมล",
+    "id": "Cek alamat email Anda.",
+    "ru": "Проверьте адрес email.",
+    "es": "Revisa la dirección de correo.",
+    "pt": "Confira o endereço de e-mail.",
+    "tr": "Lütfen e-posta adresini kontrol et.",
+    "fr": "Vérifiez l'adresse e-mail."
   },
   "accjs.bad_code": {
     "ko": "코드가 맞지 않거나 시간이 지났습니다.",
@@ -925,7 +1615,13 @@
     "vi": "Mã không đúng hoặc đã hết hạn.",
     "zh": "验证码错误或已过期。",
     "ja": "コードが正しくないか、有効期限が切れています。",
-    "th": "รหัสไม่ถูกต้องหรือหมดเวลาแล้ว"
+    "th": "รหัสไม่ถูกต้องหรือหมดเวลาแล้ว",
+    "id": "Kode salah atau sudah kedaluwarsa.",
+    "ru": "Неверный или просроченный код.",
+    "es": "El código no es válido o ha caducado.",
+    "pt": "Código incorreto ou expirado.",
+    "tr": "Kod yanlış veya süresi dolmuş.",
+    "fr": "Le code est incorrect ou a expiré."
   },
   "accjs.rate": {
     "ko": "잠시 뒤에 다시 시도해 주세요.",
@@ -933,7 +1629,13 @@
     "vi": "Vui lòng thử lại sau ít phút.",
     "zh": "请稍后再试。",
     "ja": "しばらくしてからもう一度お試しください。",
-    "th": "กรุณาลองใหม่อีกสักครู่"
+    "th": "กรุณาลองใหม่อีกสักครู่",
+    "id": "Coba lagi sebentar lagi.",
+    "ru": "Попробуйте ещё раз чуть позже.",
+    "es": "Inténtalo de nuevo en un momento.",
+    "pt": "Tente de novo daqui a pouco.",
+    "tr": "Lütfen biraz sonra tekrar dene.",
+    "fr": "Réessayez dans un instant."
   },
   "accjs.network": {
     "ko": "인터넷 연결을 확인해 주세요.",
@@ -941,7 +1643,13 @@
     "vi": "Vui lòng kiểm tra kết nối Internet.",
     "zh": "请检查网络连接。",
     "ja": "インターネット接続を確認してください。",
-    "th": "กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต"
+    "th": "กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต",
+    "id": "Cek koneksi internet Anda.",
+    "ru": "Проверьте подключение к интернету.",
+    "es": "Revisa tu conexión a internet.",
+    "pt": "Confira sua conexão com a internet.",
+    "tr": "Lütfen internet bağlantını kontrol et.",
+    "fr": "Vérifiez votre connexion Internet."
   },
   "accjs.generic": {
     "ko": "처리하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.",
@@ -949,7 +1657,13 @@
     "vi": "Đã có lỗi. Vui lòng thử lại sau.",
     "zh": "处理失败，请稍后再试。",
     "ja": "処理できませんでした。しばらくしてからもう一度お試しください。",
-    "th": "ดำเนินการไม่สำเร็จ กรุณาลองใหม่อีกสักครู่"
+    "th": "ดำเนินการไม่สำเร็จ กรุณาลองใหม่อีกสักครู่",
+    "id": "Terjadi kesalahan. Coba lagi nanti.",
+    "ru": "Что-то пошло не так. Попробуйте позже.",
+    "es": "Algo salió mal. Inténtalo de nuevo más tarde.",
+    "pt": "Algo deu errado. Tente de novo mais tarde.",
+    "tr": "Bir sorun oluştu. Lütfen daha sonra tekrar dene.",
+    "fr": "Une erreur s'est produite. Réessayez plus tard."
   },
   "accjs.link_failed": {
     "ko": "메일의 링크가 맞지 않거나 시간이 지났습니다. 코드로 로그인해 주세요.",
@@ -957,7 +1671,13 @@
     "vi": "Liên kết trong email không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập bằng mã.",
     "zh": "邮件中的链接无效或已过期，请使用验证码登录。",
     "ja": "メールのリンクが正しくないか、有効期限が切れています。コードでログインしてください。",
-    "th": "ลิงก์ในอีเมลไม่ถูกต้องหรือหมดเวลาแล้ว กรุณาเข้าสู่ระบบด้วยรหัส"
+    "th": "ลิงก์ในอีเมลไม่ถูกต้องหรือหมดเวลาแล้ว กรุณาเข้าสู่ระบบด้วยรหัส",
+    "id": "Tautan di email tidak valid atau sudah kedaluwarsa. Silakan masuk dengan kode.",
+    "ru": "Ссылка из письма недействительна или устарела. Войдите с помощью кода.",
+    "es": "El enlace del correo no es válido o ha caducado. Inicia sesión con el código.",
+    "pt": "O link do e-mail é inválido ou expirou. Entre com o código.",
+    "tr": "E-postadaki bağlantı geçersiz veya süresi dolmuş. Lütfen kodla giriş yap.",
+    "fr": "Le lien de l'e-mail est invalide ou a expiré. Connectez-vous avec le code."
   },
   "accjs.signed_in_as": {
     "ko": "%s 로 로그인했습니다.",
@@ -965,7 +1685,13 @@
     "vi": "Đã đăng nhập: %s.",
     "zh": "已用 %s 登录。",
     "ja": "%s でログインしました。",
-    "th": "เข้าสู่ระบบเป็น %s แล้ว"
+    "th": "เข้าสู่ระบบเป็น %s แล้ว",
+    "id": "Masuk sebagai %s.",
+    "ru": "Вы вошли как %s.",
+    "es": "Sesión iniciada como %s.",
+    "pt": "Conectado como %s.",
+    "tr": "Giriş yapılan kullanıcı hesabı: %s.",
+    "fr": "Connecté en tant que %s."
   },
   "accjs.signed_out": {
     "ko": "로그아웃했습니다.",
@@ -973,7 +1699,13 @@
     "vi": "Đã đăng xuất.",
     "zh": "已退出登录。",
     "ja": "ログアウトしました。",
-    "th": "ออกจากระบบแล้ว"
+    "th": "ออกจากระบบแล้ว",
+    "id": "Anda sudah keluar akun.",
+    "ru": "Вы вышли из аккаунта.",
+    "es": "Sesión cerrada.",
+    "pt": "Você saiu.",
+    "tr": "Çıkış yapıldı.",
+    "fr": "Déconnecté."
   },
   "accjs.plus_none": {
     "ko": "지금은 Plus를 쓰고 있지 않습니다.",
@@ -981,7 +1713,13 @@
     "vi": "Hiện bạn chưa dùng Plus.",
     "zh": "你目前没有使用 Plus。",
     "ja": "現在Plusは利用していません。",
-    "th": "ตอนนี้คุณไม่ได้ใช้ Plus"
+    "th": "ตอนนี้คุณไม่ได้ใช้ Plus",
+    "id": "Anda belum memakai Plus saat ini.",
+    "ru": "Сейчас у вас нет Plus.",
+    "es": "Ahora mismo no tienes Plus.",
+    "pt": "Você não tem o Plus no momento.",
+    "tr": "Şu an Plus kullanmıyorsun.",
+    "fr": "Vous n'avez pas Plus pour le moment."
   },
   "accjs.plus_until": {
     "ko": "%s까지 Plus를 쓸 수 있습니다.",
@@ -989,7 +1727,13 @@
     "vi": "Plus có hiệu lực đến %s.",
     "zh": "Plus 有效期至 %s。",
     "ja": "%sまでPlusを利用できます。",
-    "th": "ใช้ Plus ได้ถึง %s"
+    "th": "ใช้ Plus ได้ถึง %s",
+    "id": "Plus aktif sampai %s.",
+    "ru": "Plus действует до %s.",
+    "es": "Plus está activo hasta el %s.",
+    "pt": "Plus ativo até %s.",
+    "tr": "Plus şu tarihe kadar etkin: %s.",
+    "fr": "Plus est actif jusqu'au %s."
   },
   "accjs.plus_life": {
     "ko": "Plus를 기간 없이 쓸 수 있습니다.",
@@ -997,7 +1741,13 @@
     "vi": "Plus có hiệu lực không thời hạn.",
     "zh": "Plus 永久有效。",
     "ja": "Plusを期限なしで利用できます。",
-    "th": "ใช้ Plus ได้แบบไม่มีวันหมดอายุ"
+    "th": "ใช้ Plus ได้แบบไม่มีวันหมดอายุ",
+    "id": "Plus aktif tanpa batas waktu.",
+    "ru": "Plus действует бессрочно.",
+    "es": "Plus está activo sin fecha de fin.",
+    "pt": "Plus ativo sem data de término.",
+    "tr": "Plus süresiz olarak etkin.",
+    "fr": "Plus est actif sans date de fin."
   },
   "accjs.until": {
     "ko": "%s까지",
@@ -1005,7 +1755,13 @@
     "vi": "đến %s",
     "zh": "至 %s",
     "ja": "%sまで",
-    "th": "ถึง %s"
+    "th": "ถึง %s",
+    "id": "sampai %s",
+    "ru": "до %s",
+    "es": "hasta el %s",
+    "pt": "até %s",
+    "tr": "bitiş: %s",
+    "fr": "jusqu'au %s"
   },
   "accjs.src_store": {
     "ko": "스토어 구독",
@@ -1013,7 +1769,13 @@
     "vi": "Gói đăng ký qua cửa hàng",
     "zh": "商店订阅",
     "ja": "ストアのサブスクリプション",
-    "th": "สมัครสมาชิกผ่านสโตร์"
+    "th": "สมัครสมาชิกผ่านสโตร์",
+    "id": "Langganan toko aplikasi",
+    "ru": "Подписка в магазине приложений",
+    "es": "Suscripción de la tienda",
+    "pt": "Assinatura pela loja",
+    "tr": "Mağaza aboneliği",
+    "fr": "Abonnement via la boutique"
   },
   "accjs.src_coupon": {
     "ko": "쿠폰 %s개월",
@@ -1021,7 +1783,13 @@
     "vi": "Phiếu %s tháng",
     "zh": "优惠券 %s 个月",
     "ja": "クーポン %sか月",
-    "th": "คูปอง %s เดือน"
+    "th": "คูปอง %s เดือน",
+    "id": "Kupon %s bulan",
+    "ru": "Купон, мес.: %s",
+    "es": "Cupón, %s meses",
+    "pt": "Cupom, %s meses",
+    "tr": "Kupon, %s ay",
+    "fr": "Coupon, %s mois"
   },
   "accjs.src_admin": {
     "ko": "머니북 제공 %s개월",
@@ -1029,7 +1797,13 @@
     "vi": "MoneyBook tặng %s tháng",
     "zh": "MoneyBook 赠送 %s 个月",
     "ja": "MoneyBook提供 %sか月",
-    "th": "MoneyBook มอบให้ %s เดือน"
+    "th": "MoneyBook มอบให้ %s เดือน",
+    "id": "Dari MoneyBook, %s bulan",
+    "ru": "От MoneyBook, мес.: %s",
+    "es": "De MoneyBook, %s meses",
+    "pt": "Cortesia do MoneyBook, %s meses",
+    "tr": "MoneyBook'tan, %s ay",
+    "fr": "Offert par MoneyBook, %s mois"
   },
   "accjs.coupon_ok": {
     "ko": "쿠폰을 넣었습니다. %s까지 Plus를 쓸 수 있습니다.",
@@ -1037,7 +1811,13 @@
     "vi": "Đã dùng phiếu. Plus có hiệu lực đến %s.",
     "zh": "优惠券兑换成功。Plus 有效期至 %s。",
     "ja": "クーポンを登録しました。%sまでPlusを利用できます。",
-    "th": "ใช้คูปองแล้ว ใช้ Plus ได้ถึง %s"
+    "th": "ใช้คูปองแล้ว ใช้ Plus ได้ถึง %s",
+    "id": "Kupon berhasil dipakai. Plus aktif sampai %s.",
+    "ru": "Купон активирован. Plus действует до %s.",
+    "es": "Cupón canjeado. Plus está activo hasta el %s.",
+    "pt": "Cupom resgatado. Plus ativo até %s.",
+    "tr": "Kupon kullanıldı. Plus şu tarihe kadar etkin: %s.",
+    "fr": "Coupon utilisé. Plus est actif jusqu'au %s."
   },
   "accjs.coupon_bad": {
     "ko": "쿠폰 코드가 맞지 않거나 기간이 지났습니다.",
@@ -1045,7 +1825,13 @@
     "vi": "Mã phiếu không đúng hoặc đã hết hạn.",
     "zh": "优惠券代码无效或已过期。",
     "ja": "クーポンコードが正しくないか、有効期限が切れています。",
-    "th": "รหัสคูปองไม่ถูกต้องหรือหมดอายุแล้ว"
+    "th": "รหัสคูปองไม่ถูกต้องหรือหมดอายุแล้ว",
+    "id": "Kode kupon tidak valid atau sudah kedaluwarsa.",
+    "ru": "Код купона недействителен или устарел.",
+    "es": "El código de cupón no es válido o ha caducado.",
+    "pt": "Código de cupom inválido ou expirado.",
+    "tr": "Kupon kodu geçersiz veya süresi dolmuş.",
+    "fr": "Le code coupon est invalide ou a expiré."
   },
   "accjs.coupon_used": {
     "ko": "이미 쓴 쿠폰입니다.",
@@ -1053,6 +1839,12 @@
     "vi": "Bạn đã dùng phiếu này rồi.",
     "zh": "这张优惠券已经用过了。",
     "ja": "すでに使用したクーポンです。",
-    "th": "คุณใช้คูปองนี้ไปแล้ว"
+    "th": "คุณใช้คูปองนี้ไปแล้ว",
+    "id": "Kupon ini sudah pernah dipakai.",
+    "ru": "Вы уже использовали этот купон.",
+    "es": "Ya usaste este cupón.",
+    "pt": "Você já usou este cupom.",
+    "tr": "Bu kuponu zaten kullandın.",
+    "fr": "Vous avez déjà utilisé ce coupon."
   }
 }

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "MoneyBook";
+"NSCameraUsageDescription" = "Toma fotos de recibos y compras para adjuntarlas a los movimientos.";
+"NSPhotoLibraryUsageDescription" = "Elige fotos de recibos y compras para adjuntarlas a los movimientos.";

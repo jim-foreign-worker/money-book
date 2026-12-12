@@ -58,7 +58,7 @@
 ■ 어디서나 같은 가계부
 Android, iPhone·iPad, Mac, Windows에서 한 계정으로 같은 가계부를 씁니다. 휴대폰에서 적고, 컴퓨터에서 크게 정리하세요.
 
-한국어·영어·베트남어·중국어(간체)·일본어·태국어를 지원하며, 카드·은행 문자는 한국과 베트남 형식을 읽습니다.
+한국어·영어·베트남어·중국어(간체)·일본어·태국어·인도네시아어·러시아어·스페인어·포르투갈어·튀르키예어·프랑스어를 지원하며, 카드·은행 문자는 한국과 베트남 형식만 읽습니다.
 
 개인정보 처리방침: https://moneybookplus.com/privacy/
 이용약관: https://moneybookplus.com/terms/
@@ -92,7 +92,7 @@ MoneyBook starts as a budget that is just yours. When you need to, invite family
 ■ The same budget everywhere
 Android, iPhone and iPad, Mac and Windows — one account, the same budget. Jot it down on your phone, sort it out on the big screen.
 
-Available in Korean, English, Vietnamese, Simplified Chinese, Japanese and Thai. Card and bank texts in Korean and Vietnamese formats are understood.
+Available in Korean, English, Vietnamese, Simplified Chinese, Japanese, Thai, Indonesian, Russian, Spanish, Portuguese, Turkish and French. Card and bank texts are read only in Korean and Vietnamese formats.
 
 Privacy policy: https://moneybookplus.com/en/privacy/
 Terms: https://moneybookplus.com/en/terms/
@@ -126,7 +126,7 @@ MoneyBook bắt đầu với sổ chi tiêu của riêng bạn. Khi cần, hãy 
 ■ Cùng một sổ ở mọi nơi
 Android, iPhone và iPad, Mac, Windows — một tài khoản, cùng một sổ. Ghi trên điện thoại, sắp xếp trên màn hình lớn.
 
-Hỗ trợ tiếng Hàn, tiếng Anh, tiếng Việt, tiếng Trung giản thể, tiếng Nhật và tiếng Thái. Đọc được tin nhắn thẻ, ngân hàng định dạng Hàn Quốc và Việt Nam.
+Hỗ trợ tiếng Hàn, Anh, Việt, Trung giản thể, Nhật, Thái, Indonesia, Nga, Tây Ban Nha, Bồ Đào Nha, Thổ Nhĩ Kỳ và Pháp. Chỉ đọc được tin nhắn thẻ, ngân hàng định dạng Hàn Quốc và Việt Nam.
 
 Chính sách quyền riêng tư: https://moneybookplus.com/vi/privacy/
 Điều khoản: https://moneybookplus.com/vi/terms/
@@ -190,7 +190,7 @@ MoneyBook 从只属于你的账本开始。需要时，邀请家人、伴侣或�
 ■ 随时随地，同一个账本
 Android、iPhone 和 iPad、Mac、Windows，一个账号，同一个账本。在手机上随手记，在电脑上大屏整理。
 
-支持简体中文、韩语、英语、越南语、日语和泰语。银行卡和银行短信可识别韩国和越南的格式。
+支持简体中文、韩语、英语、越南语、日语、泰语、印尼语、俄语、西班牙语、葡萄牙语、土耳其语和法语。银行卡和银行短信仅识别韩国和越南的格式。
 
 隐私政策（英文）：https://moneybookplus.com/en/privacy/
 用户协议（英文）：https://moneybookplus.com/en/terms/
@@ -248,7 +248,7 @@ MoneyBookは、自分だけの家計簿から始まります。必要なとき�
 ■ どこでも同じ家計簿
 Android、iPhone・iPad、Mac、Windowsで、ひとつのアカウントで同じ家計簿を使えます。スマートフォンで記録して、パソコンの大きな画面で整理しましょう。
 
-日本語・韓国語・英語・ベトナム語・中国語（簡体字）・タイ語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式を読み取ります。
+日本語・韓国語・英語・ベトナム語・中国語（簡体字）・タイ語・インドネシア語・ロシア語・スペイン語・ポルトガル語・トルコ語・フランス語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式のみ読み取ります。
 
 プライバシーポリシー(英語):https://moneybookplus.com/en/privacy/
 利用規約(英語):https://moneybookplus.com/en/terms/
@@ -302,12 +302,418 @@ MoneyBook เริ่มจากบัญชีรายรับรายจ�
 ■ บัญชีเดียวกันในทุกที่
 ใช้บัญชีรายรับรายจ่ายเดียวกันบน Android, iPhone และ iPad, Mac และ Windows ด้วยบัญชีผู้ใช้เดียว จดบนโทรศัพท์ แล้วจัดระเบียบบนจอใหญ่
 
-รองรับภาษาไทย เกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) และญี่ปุ่น ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม
+รองรับภาษาไทย เกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) ญี่ปุ่น อินโดนีเซีย รัสเซีย สเปน โปรตุเกส ตุรกี และฝรั่งเศส ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม
 
 นโยบายความเป็นส่วนตัว: https://moneybookplus.com/en/privacy/
 ข้อกำหนดการใช้งาน: https://moneybookplus.com/en/terms/
 
 ---
+
+## 4-2. 인도네시아어·러시아어·스페인어·포르투갈어·튀르키예어·프랑스어 (2026-12-12 추가)
+
+번역 초안 뒤 언어별 검토를 한 번 거쳤습니다. 출시 전 원어민 확인을 권합니다. 개인정보·약관 링크는 영어 페이지(/en/)를 씁니다.
+
+### 인도네시아어 (id)
+
+Panjang dihitung dengan Python `len()`.
+
+#### Name
+(29/30)
+
+MoneyBook - Keuangan Keluarga
+
+#### Subtitle
+(26/30)
+
+Untuk sendiri atau bersama
+
+#### Short description
+(72/80)
+
+Buku keuangan pribadi, plus buku bersama untuk rumah, anak, dan liburan.
+
+#### Promo text
+(169/170)
+
+Uangku, caraku. Uang kita, bersama. Mulai dengan buku keuangan pribadi, lalu undang keluarga, anak, atau teman saat perlu. Catatan Anda tidak pernah dipakai untuk iklan.
+
+#### Keywords
+(97/100)
+
+pengeluaran,anggaran,budget,catatan keuangan,uang saku,pemasukan,tabungan,struk,kurs,dompet,utang
+
+#### Description
+(2460/4000)
+
+Uangku, caraku. Uang kita, bersama.
+
+MoneyBook dimulai sebagai buku keuangan milik Anda sendiri. Saat perlu, undang keluarga, pasangan, atau anak ke buku keuangan bersama yang terpisah — dompet pribadi Anda tetap hanya terlihat oleh Anda. Satu orang bisa berpindah di antara beberapa buku keuangan.
+
+■ Sendiri atau bersama
+· Bersama anak: anak mencatat uang sakunya sendiri, dan orang tua ikut melihat kebiasaan belanjanya. Layar anak selalu menunjukkan bahwa orang tua bisa melihatnya.
+· Bersama keluarga: kartu dan uang tunai suami dan istri terkumpul di satu buku keuangan.
+· Kas liburan: catat biaya liburan bersama, dan pengeluaran dalam berbagai mata uang dijumlahkan dengan kurs hari itu.
+
+■ Cepat dicatat, rapi dengan sendirinya
+· Input satu baris: cukup ketik "kopi Rp25.000", jumlah dan keterangannya langsung terisi.
+· Tempel SMS kartu dan bank: tempel banyak SMS persetujuan, pembatalan, atau mutasi sekaligus — dompetnya dicocokkan dan duplikatnya dilewati. Saat ini hanya format SMS bank dan kartu Korea dan Vietnam yang bisa dibaca; SMS bank Indonesia belum didukung.
+· Foto struk: tanggal, total, dan nama toko langsung terisi. Teks dibaca di perangkat Anda.
+· Banyak mata uang: atur mata uang untuk tiap dompet, dan total dihitung dengan kurs pada hari transaksi.
+· Anggaran dan laporan: dapat peringatan saat kategori melebihi anggaran, dan lihat ke mana uang pergi lewat laporan bulanan dan tahunan.
+· Transaksi rutin: daftarkan sekali saja uang yang keluar tiap bulan, seperti asuransi, sewa, atau uang saku.
+· Foto: simpan hingga 10 foto per transaksi.
+· Pindah lewat Excel: bawa catatan lama dari Excel atau CSV, dan ekspor kapan saja.
+
+■ Urusan uang keluarga tetap di keluarga
+· Tanpa iklan yang dipersonalisasi. Catatan Anda tidak pernah dipakai untuk iklan, dan layar anak tanpa iklan.
+· Hanya orang yang Anda undang yang bisa melihat buku keuangan. Dompet pribadi bisa disembunyikan, bahkan dari keluarga.
+· Anda juga bisa memakainya di perangkat ini saja, tanpa masuk akun.
+
+■ Buku keuangan yang sama di mana saja
+Android, iPhone dan iPad, Mac, dan Windows — satu akun, buku keuangan yang sama. Catat di ponsel, rapikan di layar besar.
+
+Tersedia dalam bahasa Korea, Inggris, Vietnam, Tionghoa Sederhana, Jepang, Thai, Indonesia, Rusia, Spanyol, Portugis, Turki, dan Prancis. SMS kartu dan bank yang bisa dibaca hanya format Korea dan Vietnam.
+
+Kebijakan privasi: https://moneybookplus.com/en/privacy/
+Ketentuan: https://moneybookplus.com/en/terms/
+
+### 러시아어 (ru)
+
+Длина посчитана через python len(). Ссылки на политику и условия пока ведут на английскую версию (/en/).
+
+#### Name
+27/30
+
+MoneyBook - семейный бюджет
+
+#### Subtitle
+27/30 (App Store)
+
+Для себя или для всей семьи
+
+#### Short description
+77/80 (Google Play)
+
+Учёт расходов для себя и семьи: общие книги, карманные деньги детей, скан чеков
+
+#### Promo text
+162/170 (App Store)
+
+Свои деньги — по-своему, общие — вместе. Начните с личной книги учёта и приглашайте семью, детей или друзей, когда нужно. Ваши записи не используются для рекламы.
+
+#### Keywords
+96/100 (App Store)
+
+расходы,доходы,учет,финансы,деньги,дети,карманные,чек,валюта,траты,кошелек,копилка,бухгалтерия
+
+#### Description
+2321/4000
+
+Свои деньги — по-своему, общие — вместе.
+
+MoneyBook начинается с книги учёта только для вас. Когда нужно, пригласите семью, партнёра или детей в отдельную общую книгу — а личные счета останутся видны только вам. Один человек может вести несколько книг и переключаться между ними.
+
+■ Самостоятельно или вместе
+· С детьми: дети сами записывают карманные деньги, а родители видят, как они их тратят. На экране ребёнка всегда написано, что родители это видят.
+· С семьёй: карты и наличные обоих супругов собираются в одной книге.
+· Деньги на поездку: записывайте траты вместе, а деньги в разных валютах сложатся по курсу того дня.
+
+■ Записывать быстро, порядок — сам собой
+· Ввод одной строкой: напишите "кофе 300 ₽" — сумма и описание заполнятся сами.
+· Вставка SMS от карт и банков: вставьте сразу много SMS о покупках, отменах и переводах — счета подберутся, а дубли пропустятся. Важно: распознаются только SMS корейских и вьетнамских банков и карт; SMS российских и других банков СНГ не поддерживаются.
+· Сканирование чеков: дата, сумма и магазин заполнятся сами. Текст распознаётся на устройстве.
+· Много валют: у каждого счёта своя валюта, а итоги считаются по курсу дня операции.
+· Бюджеты и отчёты: предупреждение, когда категория выходит за бюджет, и месячные и годовые отчёты о том, куда ушли деньги.
+· Регулярные платежи: страховку, аренду или карманные деньги достаточно настроить один раз.
+· Фото: до 10 фото к каждой операции.
+· Импорт и экспорт Excel: перенесите старые записи из Excel или CSV и экспортируйте в любой момент.
+
+■ Ваши деньги — только между вами
+· В бесплатной версии есть реклама, но не персонализированная. Ваши записи не используются для рекламы, а на экранах детей рекламы нет.
+· Книгу видят только приглашённые вами люди. Личные счета можно скрыть даже от семьи.
+· Можно пользоваться и без входа — только на этом устройстве.
+
+■ Одна книга везде
+Android, iPhone и iPad, Mac и Windows — один аккаунт, одна книга. Записывайте на телефоне, разбирайтесь на большом экране.
+
+Языки: корейский, английский, вьетнамский, китайский (упрощённый), японский, тайский, индонезийский, русский, испанский, португальский, турецкий и французский. SMS от карт и банков распознаются только в корейском и вьетнамском форматах.
+
+Политика конфиденциальности: https://moneybookplus.com/en/privacy/
+Условия использования: https://moneybookplus.com/en/terms/
+
+### 스페인어 (es)
+
+Character counts measured with Python `len()`.
+
+#### Name
+
+(App Store · Google Play, ≤30) — 30 chars
+
+MoneyBook - Cuentas en familia
+
+#### Subtitle
+
+(App Store, ≤30) — 25 chars
+
+Para ti solo o para todos
+
+#### Short description
+
+(Google Play, ≤80) — 79 chars
+
+Tu libro de cuentas en privado; el de casa, los niños y los viajes, compartido.
+
+#### Promo text
+
+(App Store, ≤170) — 169 chars
+
+Tu dinero, a tu manera. El dinero común, juntos. Empieza con un libro solo tuyo e invita a familia, hijos o amigos cuando quieras. Tus datos nunca se usan para anuncios.
+
+#### Keywords
+
+(App Store, ≤100) — 99 chars
+
+presupuesto,gastos,ahorro,finanzas,hijos,paga,mesada,pareja,hogar,pagos,recibos,divisas,viaje,dinero
+
+#### Description
+
+(≤4000) — 2498 chars
+
+Tu dinero, a tu manera. El dinero común, juntos.
+
+MoneyBook empieza como un libro de cuentas solo tuyo. Cuando lo necesites, invita a tu familia, tu pareja o tus hijos a un libro compartido aparte, y deja tus cuentas personales solo para ti. Una misma persona puede pasar de un libro a otro.
+
+■ Por tu cuenta o en compañía
+· Con tus hijos: los niños anotan su propio dinero de bolsillo y los padres también ven sus hábitos de gasto. La pantalla del niño siempre indica que sus padres pueden verla.
+· En familia: las tarjetas y el efectivo de los dos se suman en un mismo libro de cuentas.
+· Bote de viaje: anoten juntos los gastos del viaje; el dinero en distintas monedas se suma al cambio de ese día.
+
+■ Anota rápido, se organiza solo
+· Una sola línea: escribe "café 3 €" y el importe y la descripción se rellenan solos.
+· Pega SMS de tarjeta y banco: pega a la vez varios SMS de aprobación, anulación o movimientos bancarios; se asigna la cuenta y se omiten los duplicados. Solo se leen SMS de bancos y tarjetas de Corea y Vietnam.
+· Escanea recibos: se rellenan la fecha, el total y la tienda. El texto se lee en tu dispositivo.
+· Varias monedas: cada cuenta con su propia moneda, y los totales usan el cambio del día del gasto.
+· Presupuestos e informes: te avisa cuando una categoría supera su presupuesto y te muestra en qué se fue el dinero con informes mensuales y anuales.
+· Movimientos recurrentes: registra una sola vez lo que sale cada mes, como el seguro, el alquiler o el dinero de bolsillo.
+· Fotos: guarda hasta 10 fotos por movimiento.
+· Excel de ida y vuelta: trae tus registros anteriores desde Excel o CSV y exporta cuando quieras.
+
+■ El dinero de tu casa queda en casa
+· Sin anuncios personalizados. Tus registros nunca se usan para publicidad y las pantallas de los niños no muestran anuncios.
+· Solo las personas que invitas pueden ver un libro de cuentas. Las cuentas personales se pueden ocultar incluso a la familia.
+· También puedes usarlo solo en este dispositivo, sin iniciar sesión.
+
+■ El mismo libro de cuentas en todas partes
+Android, iPhone y iPad, Mac y Windows: una cuenta, el mismo libro. Anótalo en el teléfono y ordénalo en la pantalla grande.
+
+Disponible en coreano, inglés, vietnamita, chino simplificado, japonés, tailandés, indonesio, ruso, español, portugués, turco y francés. Los SMS de tarjetas y bancos solo se leen en los formatos de Corea y Vietnam.
+
+Política de privacidad: https://moneybookplus.com/en/privacy/
+Términos: https://moneybookplus.com/en/terms/
+
+### 포르투갈어(브라질) (pt)
+
+Lengths counted with python len().
+
+#### Name
+
+(30 / 30)
+
+MoneyBook: Finanças da família
+
+#### Subtitle
+
+(27 / 30)
+
+Só seu ou de toda a família
+
+#### Short description
+
+(75 / 80)
+
+Um livro-caixa só seu e outros em conjunto: da casa, dos filhos, da viagem.
+
+#### Promo text
+
+(169 / 170)
+
+Seu dinheiro, do seu jeito. O de todos, juntos. Comece com um livro-caixa só seu e convide família, filhos ou amigos quando precisar. Seus registros nunca viram anúncio.
+
+#### Keywords
+
+(98 / 100)
+
+orçamento,gastos,despesas,controle,mesada,filhos,casal,planilha,recibo,câmbio,viagem,poupança
+
+#### Description
+
+(2489 / 4000)
+
+Seu dinheiro, do seu jeito. O dinheiro de todos, juntos.
+
+O MoneyBook começa como um livro-caixa só seu. Quando precisar, convide sua família, parceiro(a) ou filhos para um livro-caixa compartilhado à parte — e deixe suas contas pessoais visíveis só para você. Uma pessoa pode alternar entre vários livros-caixa.
+
+■ Sozinho ou junto
+· Com as crianças: as crianças registram a própria mesada, e os pais também acompanham os hábitos de consumo delas. A tela da criança sempre mostra que os pais podem ver.
+· Com a família: os cartões e o dinheiro do casal se somam em um só livro-caixa.
+· Dinheiro da viagem: registrem juntos os gastos da viagem; valores em moedas diferentes são somados pela cotação do dia.
+
+■ Rápido de registrar, organizado para você
+· Registro em uma linha: digite "café R$ 8" e o valor e a descrição são preenchidos.
+· Cole SMS do cartão e do banco: cole várias mensagens de compra, cancelamento ou transferência de uma vez — as contas são identificadas e duplicados ignorados. (Somente mensagens de bancos e cartões da Coreia e do Vietnã; SMS de bancos brasileiros ainda não são lidos.)
+· Escaneie recibos: a data, o total e a loja são preenchidos. O texto é lido no seu dispositivo.
+· Várias moedas: dê a cada conta a sua moeda, e os totais usam a cotação do dia do gasto.
+· Orçamentos e relatórios: receba um aviso quando uma categoria passar do orçamento e veja para onde foi o dinheiro nos relatórios mensais e anuais.
+· Lançamentos recorrentes: cadastre uma vez só o dinheiro de todo mês, como seguro, aluguel ou mesada.
+· Fotos: guarde até 10 fotos por lançamento.
+· Excel de ida e volta: traga seus registros antigos do Excel ou CSV e exporte quando quiser.
+
+■ Seu dinheiro fica entre vocês
+· Sem anúncios personalizados. Seus registros nunca são usados para anúncios, e as telas das crianças não têm anúncios.
+· Só quem você convidar vê um livro-caixa. As contas pessoais podem ficar ocultas até da família.
+· Você também pode usar só neste dispositivo, sem entrar em uma conta.
+
+■ O mesmo livro-caixa em todo lugar
+Android, iPhone e iPad, Mac e Windows — uma conta, o mesmo livro-caixa. Anote no celular, organize na tela grande.
+
+Disponível em coreano, inglês, vietnamita, chinês simplificado, japonês, tailandês, indonésio, russo, espanhol, português, turco e francês. O app lê SMS de cartão e banco apenas nos formatos da Coreia e do Vietnã.
+
+Política de privacidade: https://moneybookplus.com/en/privacy/
+Termos de uso: https://moneybookplus.com/en/terms/
+
+### 튀르키예어 (tr)
+
+Karakter sayıları python len() ile sayıldı.
+
+#### Name
+(24/30)
+
+MoneyBook - Aile Bütçesi
+
+#### Subtitle
+(29/30)
+
+Tek başına ya da hep birlikte
+
+#### Short description
+(78/80)
+
+Kişisel bütçen sana özel; ev, çocuk ve tatil bütçesi ortak. Fişle hızlı kayıt.
+
+#### Promo text
+(169/170)
+
+Kendi paran, kendi tarzınla; ortak para, hep birlikte. Kendi defterinle başla, gerekince aileni, çocuklarını ya da arkadaşlarını davet et. Kayıtlar reklamda kullanılmaz.
+
+#### Keywords
+(100/100)
+
+harcama,gider,gelir,harçlık,çocuk,ortak,fiş,döviz,kur,tatil,birikim,tasarruf,ev,cüzdan,defter,masraf
+
+#### Description
+(2402/4000)
+
+Kendi paran, kendi tarzınla. Ortak para, hep birlikte.
+
+MoneyBook, yalnızca sana ait bir bütçe defteriyle başlar. Gerektiğinde aileni, partnerini veya çocuklarını ayrı bir ortak deftere davet et — kişisel hesaplarını ise yalnızca sen görürsün. Bir kişi birden çok bütçe defteri arasında geçiş yapabilir.
+
+■ Tek başına ya da birlikte
+· Çocuklarınla: Çocuklar harçlıklarını kendileri kaydeder, ebeveynler de harcama alışkanlıklarını görür. Çocuğun ekranında ebeveynlerin görebildiği her zaman yazar.
+· Ailenle: İki eşin kartları ve nakdi tek bir defterde toplanır.
+· Tatil bütçesi: Tatil harcamalarını birlikte kaydedin; farklı para birimleri o günün kuruyla toplanır.
+
+■ Hızlı kaydet, düzeni sana bırak
+· Tek satırda giriş: "kahve 60 TL" yaz; tutar ve açıklama kendiliğinden dolar.
+· Kart ve banka SMS'lerini yapıştır: Onay, iptal veya transfer SMS'lerini toplu yapıştır — hesaplar eşleştirilir, tekrarlar atlanır. (Şu an yalnızca Kore ve Vietnam kart/banka SMS formatları okunur; Türk bankalarının SMS'leri desteklenmez.)
+· Fiş tara: Tarih, toplam ve mağaza dolar. Metin cihazında okunur.
+· Çok sayıda para birimi: Her hesaba kendi para birimini ver — lira, dolar, euro — toplamlar harcadığın günün kuruyla hesaplanır.
+· Bütçeler ve raporlar: Bir kategori bütçeyi aşınca uyarı al; paranın nereye gittiğini aylık ve yıllık raporlarda gör.
+· Düzenli ödemeler: Sigorta, kira, harçlık gibi her ay çıkan parayı bir kez ayarla.
+· Fotoğraflar: İşlem başına 10 fotoğrafa kadar sakla.
+· Excel ile içe ve dışa aktar: Eski kayıtlarını Excel veya CSV'den getir, istediğin zaman dışa aktar.
+
+■ Paranız sizin aranızda kalır
+· Kişiselleştirilmiş reklam yok. Kayıtların asla reklam için kullanılmaz ve çocuk ekranlarında reklam gösterilmez.
+· Bir bütçe defterini yalnızca davet ettiğin kişiler görebilir. Kişisel hesaplar aileden bile gizlenebilir.
+· Giriş yapmadan yalnızca bu cihazda da kullanabilirsin.
+
+■ Her yerde aynı bütçe defteri
+Android, iPhone ve iPad, Mac ve Windows — tek kullanıcı hesabı, aynı bütçe defteri. Telefonda hızlıca not al, büyük ekranda düzenle.
+
+Desteklenen diller: Korece, İngilizce, Vietnamca, Basitleştirilmiş Çince, Japonca, Tayca, Endonezce, Rusça, İspanyolca, Portekizce, Türkçe ve Fransızca. Kart ve banka SMS'lerinde yalnızca Kore ve Vietnam formatları okunur.
+
+Gizlilik Politikası (İngilizce): https://moneybookplus.com/en/privacy/
+Kullanım Koşulları (İngilizce): https://moneybookplus.com/en/terms/
+
+### 프랑스어 (fr)
+
+Longueurs comptées avec python len().
+
+#### Name
+
+(27/30)
+
+MoneyBook - Budget familial
+
+#### Subtitle
+
+(19/30)
+
+Seul ou à plusieurs
+
+#### Short description
+
+(78/80)
+
+Votre carnet de comptes privé, et ceux de la maison, des enfants, des voyages.
+
+#### Promo text
+
+(166/170)
+
+Votre argent, à votre façon. L'argent commun, ensemble. Commencez seul, puis invitez famille, enfants ou amis au besoin. Vos données ne servent jamais à la publicité.
+
+#### Keywords
+
+(94/100)
+
+dépenses,comptes,argent de poche,enfants,couple,partage,ticket,devises,voyage,épargne,finances
+
+#### Description
+
+(2714/4000)
+
+Votre argent, à votre façon. L'argent commun, ensemble.
+
+MoneyBook commence comme un carnet de comptes rien qu'à vous. Au besoin, invitez votre famille, votre partenaire ou vos enfants dans un carnet partagé distinct, tout en gardant vos comptes personnels pour vous seul. Une même personne peut passer d'un carnet à l'autre.
+
+■ Seul ou ensemble
+· Avec vos enfants : les enfants notent eux-mêmes leur argent de poche, et les parents voient aussi leurs habitudes de dépense. L'écran de l'enfant indique toujours que ses parents peuvent le voir.
+· En famille : les cartes et les espèces des deux conjoints s'additionnent dans un seul carnet.
+· Voyages : notez ensemble les dépenses du voyage ; les montants en devises différentes sont additionnés au taux du jour.
+
+■ Saisie rapide, classement automatique
+· Saisie en une ligne : tapez « café 3 € » et le montant et le libellé sont remplis.
+· SMS de carte et de banque : collez d'un coup plusieurs SMS d'autorisation, d'annulation ou de mouvement bancaire ; les comptes sont reconnus et les doublons ignorés. Seuls les SMS de banques et de cartes coréennes et vietnamiennes sont lus pour l'instant (les SMS des banques françaises ou d'autres pays ne sont pas pris en charge).
+· Scan de tickets : la date, le total et le magasin sont remplis. Le texte est lu sur votre appareil.
+· Plusieurs devises : donnez à chaque compte sa devise ; les totaux utilisent le taux du jour de la dépense.
+· Budgets et bilans : soyez averti quand une catégorie dépasse son budget, et voyez où est passé l'argent dans les bilans mensuels et annuels.
+· Opérations récurrentes : enregistrez une seule fois les dépenses mensuelles, comme l'assurance, le loyer ou l'argent de poche.
+· Photos : jusqu'à 10 photos par opération.
+· Import et export Excel : importez vos anciennes données depuis Excel ou CSV, et exportez à tout moment.
+
+■ Votre argent reste entre vous
+· Pas de publicité personnalisée. Vos données ne servent jamais à la publicité, et les écrans des enfants n'en affichent aucune.
+· Seules les personnes que vous invitez voient un carnet. Les comptes personnels peuvent être cachés même à la famille.
+· Vous pouvez aussi l'utiliser sur un seul appareil, sans vous connecter.
+
+■ Le même carnet partout
+Android, iPhone et iPad, Mac et Windows : un seul compte, le même carnet. Notez sur votre téléphone, faites le point sur grand écran.
+
+Disponible en coréen, anglais, vietnamien, chinois simplifié, japonais, thaï, indonésien, russe, espagnol, portugais, turc et français. Seuls les SMS de carte et de banque aux formats coréen et vietnamien sont lus.
+
+Politique de confidentialité : https://moneybookplus.com/en/privacy/
+Conditions d'utilisation : https://moneybookplus.com/en/terms/
 
 ## 5. 개인정보 답변
 

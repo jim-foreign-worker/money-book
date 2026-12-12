@@ -1,0 +1,19 @@
+{
+  "@@locale": "es",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "Movimientos",
+  "tabCalendar": "Calendario",
+  "tabAccounts": "Activos",
+  "tabStatistics": "Estadísticas",
+  "tabSettings": "Ajustes",
+  "addTransaction": "Añadir movimiento",
+  "comingSoon": "Próximamente",
+  "emptyTransactions": "Aún no hay movimientos",
+  "settingsFamily": "Finanzas en familia",
+  "settingsFamilyHint": "Invita a tu familia y separa las cuentas compartidas de las personales",
+  "settingsLanguage": "Idioma",
+  "settingsAbout": "Acerca de la app",
+  "income": "Ingresos",
+  "expense": "Gastos",
+  "total": "Total"
+}

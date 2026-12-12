@@ -13,7 +13,7 @@ class Tr {
   Tr._();
 
   /// 앱 화면 언어(ko 는 원문). strings.json 의 칸과 같다.
-  static const languages = {'ko', 'en', 'vi', 'zh', 'ja', 'th'};
+  static const languages = {'ko', 'en', 'vi', 'zh', 'ja', 'th', 'id', 'ru', 'es', 'pt', 'tr', 'fr'};
 
   static Map<String, Map<String, String>> _table = const {};
 

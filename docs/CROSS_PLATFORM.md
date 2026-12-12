@@ -117,6 +117,7 @@ money-book/
   - 무료: 가계부 1개, 혼자 사용, 기기 동기화, 사진 월 n장
   - 유료(Premium): 가족 초대, 사진 무제한, 엑셀 내보내기/가져오기, 다중 통화 자동 환율
   - **가족 초대 가능 여부는 서버가 판단**: `accept_invite`가 가계부 owner의 유효 권한을 확인. 앱 UI만으로 막지 않는다.
+  - **2026-12-12 결정: 첫 출시는 위 유료 기능을 모두 무료로 연다(Plus 기능은 2027년 6월까지 무료라고 홈페이지에 안내).** 지금 `accept_invite`는 Plus 를 확인하지 않는다(`20261212000001_family_free.sql`). 사용자가 많아지면 일부를 유료로 바꾼다.
 - Windows: Microsoft Store 결제는 RevenueCat 미지원 가능성 → 웹 결제(Stripe, RevenueCat Web Billing)로 같은 entitlement를 사는 방식으로 대비. (2단계에서 확인)
 
 ## 7. 플랫폼별 차이

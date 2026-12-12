@@ -145,6 +145,12 @@ A호텔 사용
       ('café R\$ 8', 'café', '8', 'BRL'),
       ('kahve 60 TL', 'kahve', '60', 'TRY'),
       ('kahve ₺60', 'kahve', '60', 'TRY'),
+      // 소수점 쉼표(유럽·남미·러시아 등)
+      ('café 3,50 €', 'café', '3.5', 'EUR'),
+      ('café R\$ 8,50', 'café', '8.5', 'BRL'),
+      ('кофе 1.234,56 ₽', 'кофе', '1234.56', 'RUB'),
+      ('lunch \$1,234.56', 'lunch', '1234.56', 'USD'),
+      ('kahve 12,5 TL', 'kahve', '12.5', 'TRY'),
     ];
     for (final (input, content, amount, currency) in cases) {
       test('parses "$input"', () {

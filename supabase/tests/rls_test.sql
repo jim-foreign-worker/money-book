@@ -72,11 +72,12 @@ select pg_temp.expect((select count(*) from transactions) = 4, 'A는 자기 거�
 -- 고정 지출 중복 방지
 insert into transactions (household_id, account_id, day_number, kind, amount, recurring_key) values ('11111111-0000-0000-0000-000000000000','a0000000-0000-0000-0000-00000000000a',20003,'expense',1,'r1:20003');
 select pg_temp.expect_fail($$insert into transactions (household_id, account_id, day_number, kind, amount, recurring_key) values ('11111111-0000-0000-0000-000000000000','a0000000-0000-0000-0000-00000000000a',20003,'expense',1,'r1:20003')$$, '같은 고정 지출 두 번 생성');
--- 무료 owner는 초대 불가
+-- 무료 owner 가계부에도 초대로 들어올 수 있다(첫 출시는 가족 공유 무료, 20261212000001_family_free).
 select pg_temp.as_user('cccccccc-0000-0000-0000-000000000000');
 insert into household_invites (code, household_id, created_by) values ('CJOIN','33333333-0000-0000-0000-000000000000','cccccccc-0000-0000-0000-000000000000');
 select pg_temp.as_user('bbbbbbbb-0000-0000-0000-000000000000');
-select pg_temp.expect_fail($$select accept_invite('CJOIN')$$, '무료 owner 가계부 초대 수락');
+select pg_temp.expect(accept_invite('CJOIN') = '33333333-0000-0000-0000-000000000000', '무료 owner 가계부 초대 수락');
+select pg_temp.expect(exists (select 1 from household_members where household_id = '33333333-0000-0000-0000-000000000000' and user_id = auth.uid()), '초대로 들어온 구성원이 생김');
 -- 로그인 안 함
 select pg_temp.as_user('');
 select pg_temp.expect((select count(*) from transactions) = 0, '로그인 안 하면 아무것도 안 보인다');

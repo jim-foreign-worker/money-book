@@ -36,20 +36,31 @@ Future<LedgerRepository> openRepository({String? directory}) async {
   return LedgerRepository(db, household);
 }
 
-/// 첫 실행 기준 통화: 기기 지역으로 추정(한국 KRW, 베트남 VND, 미국 USD …). 모르면 KRW.
+/// 첫 실행 기준 통화: 기기 지역으로 추정(한국 KRW, 베트남 VND, 미국 USD …).
 CurrencyCode localeCurrency() {
   final locale = ui.PlatformDispatcher.instance.locale;
+  return CurrencyCode.tryParse(currencyForLocale(locale.countryCode, locale.languageCode))!;
+}
+
+/// 나라 → 언어 순으로 고른다. 둘 다 모르면 USD(한국어 기기는 언어에서 KRW 가 먼저 잡힌다).
+String currencyForLocale(String? countryCode, String languageCode) {
   const byCountry = {
     'KR': 'KRW', 'VN': 'VND', 'US': 'USD', 'JP': 'JPY', 'CN': 'CNY', 'GB': 'GBP', 'AU': 'AUD', 'CA': 'CAD',
     'SG': 'SGD', 'HK': 'HKD', 'TH': 'THB', 'TW': 'TWD', 'PH': 'PHP', 'ID': 'IDR', 'MY': 'MYR', 'CH': 'CHF', 'NZ': 'NZD',
     'DE': 'EUR', 'FR': 'EUR', 'IT': 'EUR', 'ES': 'EUR', 'NL': 'EUR', 'PT': 'EUR',
-    'BR': 'BRL', 'MX': 'MXN', 'AR': 'ARS', 'CO': 'COP', 'CL': 'CLP', 'PE': 'PEN', 'TR': 'TRY', 'RU': 'RUB',
-    'KZ': 'KZT', 'UZ': 'UZS', 'KG': 'KGS', 'MN': 'MNT', 'IN': 'INR', 'KH': 'KHR',
-    'BE': 'EUR', 'LU': 'EUR', 'AT': 'EUR', 'IE': 'EUR', 'FI': 'EUR', 'GR': 'EUR', 'SN': 'XOF', 'CI': 'XOF', 'MA': 'MAD',
+    'BE': 'EUR', 'LU': 'EUR', 'AT': 'EUR', 'IE': 'EUR', 'FI': 'EUR', 'GR': 'EUR',
+    'EE': 'EUR', 'LV': 'EUR', 'LT': 'EUR', 'SK': 'EUR', 'SI': 'EUR', 'HR': 'EUR', 'MT': 'EUR', 'CY': 'EUR',
+    'BR': 'BRL', 'MX': 'MXN', 'AR': 'ARS', 'CO': 'COP', 'CL': 'CLP', 'PE': 'PEN', 'UY': 'UYU', 'PY': 'PYG',
+    'BO': 'BOB', 'VE': 'VES', 'GT': 'GTQ', 'HN': 'HNL', 'NI': 'NIO', 'CR': 'CRC', 'DO': 'DOP', 'CU': 'CUP',
+    'EC': 'USD', 'SV': 'USD', 'PA': 'USD', 'PR': 'USD',
+    'TR': 'TRY', 'RU': 'RUB', 'KZ': 'KZT', 'UZ': 'UZS', 'KG': 'KGS', 'MN': 'MNT', 'IN': 'INR', 'KH': 'KHR',
+    'SN': 'XOF', 'CI': 'XOF', 'MA': 'MAD',
   };
-  final byLanguage = {'ko': 'KRW', 'vi': 'VND', 'ja': 'JPY', 'zh': 'CNY', 'th': 'THB', 'id': 'IDR', 'ru': 'RUB', 'tr': 'TRY', 'pt': 'BRL', 'fr': 'EUR'};
-  final code = byCountry[locale.countryCode] ?? byLanguage[locale.languageCode] ?? 'KRW';
-  return CurrencyCode.tryParse(code)!;
+  const byLanguage = {
+    'ko': 'KRW', 'vi': 'VND', 'ja': 'JPY', 'zh': 'CNY', 'th': 'THB', 'id': 'IDR', 'ru': 'RUB', 'tr': 'TRY',
+    'pt': 'BRL', 'fr': 'EUR',
+  };
+  return byCountry[countryCode] ?? byLanguage[languageCode] ?? 'USD';
 }
 
 final householdProvider = StreamProvider<Household>((ref) => ref.watch(repositoryProvider).watchHousehold());

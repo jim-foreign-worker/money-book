@@ -173,6 +173,7 @@ class SupabaseCloud implements CloudService {
     } on PostgrestException catch (e) {
       debugPrint('server error ${e.code}');
       final message = e.message;
+      // 지금은 가족 초대가 무료라 서버가 이 오류를 내지 않는다. 나중에 Plus 전용으로 되돌릴 때를 위해 남겨 둔다.
       if (message.contains('requires premium')) throw const CloudException('가족 초대는 가계부 주인이 머니북 Plus를 쓸 때 열립니다');
       if (message.contains('invalid or expired')) throw const CloudException('초대 코드가 맞지 않거나 기간이 지났습니다');
       throw const CloudException('서버에서 처리하지 못했습니다');

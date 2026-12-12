@@ -145,6 +145,9 @@ def icons(assets):
 def main():
     template = (SRC / 'index.html').read_text(encoding='utf-8')
     strings = json.loads((SRC / 'strings.json').read_text(encoding='utf-8'))
+    auth_js = (SRC / 'auth.js').read_text(encoding='utf-8')
+    if any(f"'{code}'" not in auth_js.split('MAIL_LANGS = [', 1)[1].split(']', 1)[0] for code in LANGS):
+        raise SystemExit('auth.js 의 MAIL_LANGS 에 LANGS 언어가 다 있지 않다(가입 메일 언어)')
     missing = [k for k, v in strings.items() if set(v) != set(LANGS)]
     if missing:
         raise SystemExit(f'모든 언어가 다 있지 않은 문구: {missing}')

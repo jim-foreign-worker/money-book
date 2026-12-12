@@ -423,7 +423,7 @@ class QuickEntryResult {
 /// 빠른 입력: "커피 4,000원", "점심 12000", "택시 59.000đ", "4,500 김밥". 금액 하나 + 나머지는 내용.
 abstract final class QuickEntryParser {
   static final _pattern = RegExp(
-      r'(?<pre>[₩$€฿₽₺]|US\$|R\$|Rp\.?)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*'
+      r'(?<pre>[₩$€฿₽₺]|US\$|R\$|Rp\.?)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*'
       // 화면 언어마다 입력 예시가 그 나라 돈이다(円·元·บาท). 韩元·ウォン·วอน 은 원화.
       r'(?<unit>(?:원|만원|천원|đ|VND|vnd|달러|원정|円|韩元|元|块|ウォン|บาท|วอน|€|₽|руб\.?|рублей|рубля|рубль|₺|TL|TRY|BRL|reais|real|rupiah|ribu)(?![A-Za-zА-Яа-я]))?');  // 단위 뒤에 글자가 이어지면(realmente) 단위가 아니다
 
@@ -452,11 +452,14 @@ abstract final class QuickEntryParser {
       'บาท' || '฿' => CurrencyCode.tryParse('THB'),
       _ => null,
     };
-    // 1,000 / 1.000(VND 관례) 천 단위 구분 처리. 소수점 둘째 자리까지는 소수로 본다.
+    // 1,000 / 1.000(VND 관례)은 천 단위 구분. 끝의 한두 자리는 소수: 12.50 · 3,50(유럽·남미 관례) · 1.234,56 · 1,234.56.
     if (RegExp(r'^\d{1,3}([.,]\d{3})+$').hasMatch(number)) {
       number = number.replaceAll(',', '').replaceAll('.', '');
     } else {
-      number = number.replaceAll(',', '');
+      final cents = RegExp(r'[.,](\d{1,2})$').firstMatch(number);
+      number = cents == null
+          ? number.replaceAll(RegExp(r'[.,]'), '')
+          : '${number.substring(0, cents.start).replaceAll(RegExp(r'[.,]'), '')}.${cents.group(1)}';
     }
     var amount = _decimal(number);
     if (amount == null || amount <= Decimal.zero) return null;

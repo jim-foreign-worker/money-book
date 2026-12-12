@@ -13,7 +13,7 @@ import 'cloud_config.dart';
 ///   개발용 앱은 MB_RC_TEST_KEY(RevenueCat Test Store, test_…)가 있으면 그것을 먼저 쓴다(스토어 없이 시험 구매).
 ///   운영용은 시험 키를 절대 쓰지 않는다. 키가 없거나 Windows 면 구독 화면은 '이 기기에서는 살 수 없음'만 보인다.
 /// - 앱 사용자 ID 는 Supabase user id 다(로그인한 뒤에만 산다). 산 결과는 RevenueCat 웹훅이 서버 entitlements 에 적고,
-///   Plus 인지는 언제나 서버(my_plus)로 판단한다. 가족 초대도 서버가 막는다.
+///   Plus 인지는 언제나 서버(my_plus)로 판단한다. 첫 출시에는 가족 초대가 무료라 서버가 막지 않는다(유료로 바꿀 때 accept_invite 에서 막는다).
 class BillingConfig {
   static const _appleKey = String.fromEnvironment('MB_RC_APPLE_KEY');
   static const _googleKey = String.fromEnvironment('MB_RC_GOOGLE_KEY');
@@ -78,6 +78,15 @@ class RevenueCatBilling implements Billing {
 
   Future<void> _ready() => _configured ??= Purchases.configure(PurchasesConfiguration(_apiKey));
 
+  /// 계정 묶기·풀기는 부른 순서대로 하나씩 한다. 로그아웃 뒤 바로 로그인하면 두 호출이 겹쳐
+  /// 로그아웃이 나중에 끝나고 익명 상태로 남을 수 있다(그때 산 것은 웹훅이 계정을 못 찾는다).
+  Future<void> _accountQueue = Future.value();
+  Future<void> _inOrder(Future<void> Function() run) {
+    final next = _accountQueue.then((_) => run());
+    _accountQueue = next.catchError((Object _) {});
+    return next;
+  }
+
   static Future<T> _guard<T>(Future<T> Function() run) async {
     try {
       return await run();
@@ -95,16 +104,16 @@ class RevenueCatBilling implements Billing {
   }
 
   @override
-  Future<void> logIn(String userId) => _guard(() async {
+  Future<void> logIn(String userId) => _inOrder(() => _guard(() async {
         await _ready();
         await Purchases.logIn(userId);
-      });
+      }));
 
   @override
-  Future<void> logOut() => _guard(() async {
+  Future<void> logOut() => _inOrder(() => _guard(() async {
         await _ready();
         if (!await Purchases.isAnonymous) await Purchases.logOut();
-      });
+      }));
 
   @override
   Future<List<PlanOption>> plans() => _guard(() async {

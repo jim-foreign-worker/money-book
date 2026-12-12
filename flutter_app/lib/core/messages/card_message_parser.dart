@@ -423,7 +423,9 @@ class QuickEntryResult {
 /// 빠른 입력: "커피 4,000원", "점심 12000", "택시 59.000đ", "4,500 김밥". 금액 하나 + 나머지는 내용.
 abstract final class QuickEntryParser {
   static final _pattern = RegExp(
-      r'(?<pre>[₩$€]|US\$)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*(?<unit>원|만원|천원|đ|VND|vnd|달러|원정)?');
+      r'(?<pre>[₩$€฿]|US\$)?\s*(?<num>\d{1,3}(?:[,.]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*'
+      // 화면 언어마다 입력 예시가 그 나라 돈이다(円·元·บาท). 韩元·ウォン·วอน 은 원화.
+      r'(?<unit>원|만원|천원|đ|VND|vnd|달러|원정|円|韩元|元|块|ウォン|บาท|วอน)?');
 
   static QuickEntryResult? parse(String text) {
     final trimmed = _trimAll(text);
@@ -440,6 +442,10 @@ abstract final class QuickEntryParser {
       'đ' || 'VND' || 'vnd' => CurrencyCode.vnd,
       '달러' || r'$' || r'US$' => CurrencyCode.usd,
       '€' => CurrencyCode.eur,
+      '韩元' || 'ウォン' || 'วอน' => CurrencyCode.krw,
+      '円' => CurrencyCode.jpy,
+      '元' || '块' => CurrencyCode.tryParse('CNY'),
+      'บาท' || '฿' => CurrencyCode.tryParse('THB'),
       _ => null,
     };
     // 1,000 / 1.000(VND 관례) 천 단위 구분 처리. 소수점 둘째 자리까지는 소수로 본다.

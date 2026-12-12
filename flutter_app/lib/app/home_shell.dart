@@ -166,14 +166,19 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     final body = isChild ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)]) : stack;
     // 광고: 모든 탭 아래(휴대폰은 하단 탭 바로 위). 자녀 화면·광고 없음 계정·데스크톱에는 없다.
     final unit = AdsConfig.bannerUnit;
+    final noAds = ref.watch(noAdsProvider).value;
     final ad = shouldShowAds(
       platformSupported: AdsConfig.platformSupported,
       bannerUnit: unit,
       isChild: isChild,
-      noAds: ref.watch(noAdsProvider).value,
+      noAds: noAds,
     )
         ? AdBanner(unitId: unit!)
-        : null;
+        // 광고 없음 여부·역할을 아직 모르면 자리만 먼저 잡는다(뒤늦게 광고가 끼어들어 입력줄이 밀리지 않게).
+        // 알고 보니 광고가 없는 계정이면 자리가 사라질 뿐(아래로 내려가는 쪽이라 광고를 잘못 누를 일은 없다).
+        : (noAds == null || !role.hasValue) && AdsConfig.platformSupported && unit != null && !isChild
+            ? AdBanner.placeholder(context)
+            : null;
 
     if (wide) {
       return Scaffold(

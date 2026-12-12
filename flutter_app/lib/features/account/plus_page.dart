@@ -63,6 +63,11 @@ class _PlusPageState extends ConsumerState<PlusPage> {
             title: Text(tr(context, '가족과 함께 쓰기')),
             subtitle: Text(tr(context, '가족·연인·자녀를 초대해 한 가계부를 함께 씁니다')),
           ),
+          // 첫 출시는 Plus 기능을 모두 무료로 연다(홈페이지 FAQ 와 같은 문장). 유료로 바꿀 때 이 안내도 바꾼다.
+          SectionFooter(
+            key: const ValueKey('plus.freeUntil'),
+            tr(context, '머니북 Plus 기능(가족과 함께 쓰기 등)은 2027년 6월까지 무료입니다. 그 뒤 일부 기능이 유료 구독으로 바뀌면 미리 안내합니다.'),
+          ),
 
           if (user != null && status.value?.premium == false) ...[
             SectionHeader(tr(context, '구독')),

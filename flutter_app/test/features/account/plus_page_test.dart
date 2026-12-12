@@ -149,6 +149,12 @@ void main() {
     expect(find.text('1개월 구독'), findsNothing);
   });
 
+  testWidgets('Plus 기능이 2027년 6월까지 무료라고 알린다(로그인 전에도)', (tester) async {
+    final cloud = FakeCloud();
+    await _pump(tester, cloud, billing: FakeBilling(cloud), user: null);
+    expect(find.byKey(const ValueKey('plus.freeUntil')), findsOneWidget);
+  });
+
   group('키 고르기', () {
     String? key({bool android = false, bool dev = false, String apple = '', String google = '', String test = ''}) =>
         BillingConfig.keyFor(isAndroid: android, isDev: dev, apple: apple, google: google, test: test);

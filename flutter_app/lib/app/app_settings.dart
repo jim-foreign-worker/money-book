@@ -64,9 +64,11 @@ class LanguageNotifier extends Notifier<AppLanguage> {
 final languageProvider = NotifierProvider<LanguageNotifier, AppLanguage>(LanguageNotifier.new);
 
 /// 서버가 보내는 메일의 언어: 앱 언어, 시스템 설정이면 기기 언어. 앱이 지원하지 않는 언어면 영어.
+/// 메일 문구는 supabase/templates/*.html·config.jsonc 제목에 12개 언어가 있다(tool/email_langs.py).
+/// 서버 템플릿에 없는 언어가 오면 서버는 한국어·영어·베트남어를 함께 보낸다.
 String emailLanguageOf(AppLanguage app, Locale device) {
   final code = app.locale?.languageCode ?? device.languageCode;
-  return const {'ko', 'en', 'vi'}.contains(code) ? code : 'en';
+  return {for (final l in AppLanguage.values) if (l != AppLanguage.system) l.name}.contains(code) ? code : 'en';
 }
 
 Future<AppLanguage> loadLanguage() async {

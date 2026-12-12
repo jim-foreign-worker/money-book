@@ -2976,18 +2976,18 @@
   "tr": "Devret",
   "fr": "Transférer"
  },
- "넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 새 주인이 머니북 Plus를 쓰지 않으면 새 가족 초대는 막힙니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.": {
-  "en": "You'll become an admin and can then leave this book. Shared accounts and records stay in the book. If the new owner doesn't use MoneyBook Plus, new family invites are blocked. To undo, the new owner has to transfer it back.",
-  "vi": "Bạn sẽ thành quản trị viên và sau đó có thể rời sổ này. Tài khoản và ghi chép chung vẫn ở lại trong sổ. Nếu chủ mới không dùng MoneyBook Plus, lời mời gia đình mới sẽ bị chặn. Muốn hoàn tác, chủ mới phải chuyển lại.",
-  "zh": "转让后你将成为管理员，之后可以退出此账本。共同账户和记录会保留在账本中。如果新所有者不使用 MoneyBook Plus，将无法再邀请新家人。如需撤回，需要新所有者再转让回来。",
-  "ja": "譲ると自分は管理者になり、その後この家計簿から退出できます。共有口座と記録は家計簿にそのまま残ります。新しいオーナーがMoneyBook Plusを使っていない場合、新しい家族の招待はできなくなります。元に戻すには、新しいオーナーにもう一度譲ってもらう必要があります。",
-  "th": "คุณจะเป็นผู้ดูแล แล้วจึงออกจากบัญชีรายรับรายจ่ายนี้ได้ กระเป๋าเงินส่วนรวมและข้อมูลยังอยู่ในบัญชีเหมือนเดิม ถ้าเจ้าของใหม่ไม่ได้ใช้ MoneyBook Plus จะเชิญครอบครัวใหม่ไม่ได้ ถ้าจะย้อนกลับ เจ้าของใหม่ต้องโอนคืนให้",
-  "id": "Anda akan menjadi admin, lalu bisa keluar dari buku keuangan ini. Dompet bersama dan catatannya tetap ada. Jika pemilik baru tidak memakai MoneyBook Plus, undangan keluarga baru diblokir. Untuk membatalkan, pemilik baru harus menyerahkannya kembali.",
-  "ru": "Вы станете администратором и затем сможете выйти из книги. Общие счета и записи останутся в книге. Если у нового владельца нет MoneyBook Plus, новые приглашения будут недоступны. Чтобы отменить, новый владелец должен передать книгу обратно.",
-  "es": "Pasarás a ser administrador y luego podrás salir de este libro. Las cuentas compartidas y los registros se quedan en el libro. Si el nuevo propietario no usa MoneyBook Plus, se bloquearán las nuevas invitaciones familiares. Para deshacerlo, el nuevo propietario tendrá que devolvértelo.",
-  "pt": "Você passa a ser admin e depois pode sair deste livro-caixa. As contas e registros compartilhados continuam no livro-caixa. Se o novo dono não usar o MoneyBook Plus, novos convites para a família ficam bloqueados. Para desfazer, o novo dono precisa transferir de volta.",
-  "tr": "Yönetici olursun ve ardından bu defterden ayrılabilirsin. Ortak hesaplar ve kayıtlar defterde kalır. Yeni sahip MoneyBook Plus kullanmıyorsa yeni aile davetleri engellenir. Geri almak için yeni sahibin sahipliği sana geri devretmesi gerekir.",
-  "fr": "Vous deviendrez administrateur et pourrez ensuite quitter ce carnet. Les comptes communs et les données restent dans le carnet. Si le nouveau propriétaire n'utilise pas MoneyBook Plus, les nouvelles invitations familiales sont bloquées. Pour revenir en arrière, le nouveau propriétaire devra vous rendre la propriété."
+ "넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.": {
+  "en": "You'll become an admin and can then leave this book. Shared accounts and records stay in the book. To undo, the new owner has to transfer it back.",
+  "vi": "Bạn sẽ thành quản trị viên và sau đó có thể rời sổ này. Tài khoản và ghi chép chung vẫn ở lại trong sổ. Muốn hoàn tác, chủ mới phải chuyển lại.",
+  "zh": "转让后你将成为管理员，之后可以退出此账本。共同账户和记录会保留在账本中。如需撤回，需要新所有者再转让回来。",
+  "ja": "譲ると自分は管理者になり、その後この家計簿から退出できます。共有口座と記録は家計簿にそのまま残ります。元に戻すには、新しいオーナーにもう一度譲ってもらう必要があります。",
+  "th": "คุณจะเป็นผู้ดูแล แล้วจึงออกจากบัญชีรายรับรายจ่ายนี้ได้ กระเป๋าเงินส่วนรวมและข้อมูลยังอยู่ในบัญชีเหมือนเดิม ถ้าจะย้อนกลับ เจ้าของใหม่ต้องโอนคืนให้",
+  "id": "Anda akan menjadi admin, lalu bisa keluar dari buku keuangan ini. Dompet bersama dan catatannya tetap ada. Untuk membatalkan, pemilik baru harus menyerahkannya kembali.",
+  "ru": "Вы станете администратором и затем сможете выйти из книги. Общие счета и записи останутся в книге. Чтобы отменить, новый владелец должен передать книгу обратно.",
+  "es": "Pasarás a ser administrador y luego podrás salir de este libro. Las cuentas compartidas y los registros se quedan en el libro. Para deshacerlo, el nuevo propietario tendrá que devolvértelo.",
+  "pt": "Você passa a ser admin e depois pode sair deste livro-caixa. As contas e registros compartilhados continuam no livro-caixa. Para desfazer, o novo dono precisa transferir de volta.",
+  "tr": "Yönetici olursun ve ardından bu defterden ayrılabilirsin. Ortak hesaplar ve kayıtlar defterde kalır. Geri almak için yeni sahibin sahipliği sana geri devretmesi gerekir.",
+  "fr": "Vous deviendrez administrateur et pourrez ensuite quitter ce carnet. Les comptes communs et les données restent dans le carnet. Pour revenir en arrière, le nouveau propriétaire devra vous rendre la propriété."
  },
  "눌러서 매월 예산과 이 달만 다른 예산을 정합니다. 이 달 예산을 비우면 매월 예산을 씁니다.": {
   "en": "Tap to set a monthly budget and a different budget for this month only. Leave this month's budget empty to use the monthly budget.",
@@ -8097,19 +8097,6 @@
   "pt": "Entrar com código de convite",
   "tr": "Davet koduyla katıl",
   "fr": "Rejoindre avec un code d'invitation"
- },
- "초대받은 사람이 들어오려면 가계부 주인이 머니북 Plus를 써야 합니다.": {
-  "en": "To let invited people join, the book's owner needs MoneyBook Plus.",
-  "vi": "Để người được mời tham gia, chủ sổ cần dùng MoneyBook Plus.",
-  "zh": "受邀者要加入，账本所有者需要使用 MoneyBook Plus。",
-  "ja": "招待された人が参加するには、家計簿のオーナーがMoneyBook Plusを使っている必要があります。",
-  "th": "ผู้ที่ได้รับเชิญจะเข้าร่วมได้ เมื่อเจ้าของบัญชีรายรับรายจ่ายใช้ MoneyBook Plus",
-  "id": "Agar orang yang diundang bisa bergabung, pemilik buku keuangan perlu MoneyBook Plus.",
-  "ru": "Чтобы приглашённые могли присоединиться, у владельца книги должен быть MoneyBook Plus.",
-  "es": "Para que las personas invitadas puedan unirse, el propietario del libro necesita MoneyBook Plus.",
-  "pt": "Para que os convidados possam entrar, o dono do livro-caixa precisa ter o MoneyBook Plus.",
-  "tr": "Davet edilenlerin katılabilmesi için bütçe defterinin sahibinin MoneyBook Plus kullanması gerekir.",
-  "fr": "Pour que les invités puissent rejoindre le carnet, son propriétaire doit avoir MoneyBook Plus."
  },
  "초대받은 사람이 로그인한 뒤 설정 → 가족과 함께 쓰기에서 이 코드를 넣습니다. 7일 동안, 한 번 쓸 수 있습니다.": {
   "en": "After signing in, the invited person enters this code in Settings → Share with family. It works once, for 7 days.",

@@ -172,7 +172,7 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
     final ok = await confirmDialog(context,
         title: tr(context, '%@ 님에게 가계부 주인을 넘길까요?', [m.name]),
         message: tr(context,
-            '넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 새 주인이 머니북 Plus를 쓰지 않으면 새 가족 초대는 막힙니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.'),
+            '넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.'),
         confirm: tr(context, '넘기기'),
         destructive: true);
     if (!ok) return;
@@ -263,7 +263,6 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
               enabled: !_busy,
               onTap: () => _invite(child: true),
             ),
-            SectionFooter(tr(context, '초대받은 사람이 들어오려면 가계부 주인이 머니북 Plus를 써야 합니다.')),
           ],
 
           SectionHeader(tr(context, '초대 코드로 참여')),

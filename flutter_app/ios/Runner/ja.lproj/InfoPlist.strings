@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "MoneyBook";
+"NSCameraUsageDescription" = "レシートや購入した物の写真を撮って取引に添付します。";
+"NSPhotoLibraryUsageDescription" = "レシートや購入した物の写真を選んで取引に添付します。";

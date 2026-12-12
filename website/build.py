@@ -1,6 +1,6 @@
 """머니북 홈페이지(moneybookplus.com) 빌드.
 
-    python3 website/build.py      → website/public/ (ko: /, en: /en/, vi: /vi/)
+    python3 website/build.py      → website/public/ (ko: /, en: /en/, vi: /vi/, zh: /zh/, ja: /ja/, th: /th/)
 
 src/index.html 의 {{키}} 를 src/strings.json 의 언어별 문구로 바꾼다. 아이콘은 앱 아이콘 원본에서 만든다(Pillow 필요).
 다운로드 주소가 정해지면 아래 DOWNLOADS 의 url 을 채운다(None 이면 '출시 예정').
@@ -16,7 +16,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 SITE = 'https://moneybookplus.com'
-LANGS = {'ko': '한국어', 'en': 'English', 'vi': 'Tiếng Việt'}
+LANGS = {'ko': '한국어', 'en': 'English', 'vi': 'Tiếng Việt', 'zh': '简体中文', 'ja': '日本語', 'th': 'ไทย'}
+# 약관·방침은 이 언어들만 있다. 나머지 언어 페이지는 영어판으로 잇는다(번역은 검토를 거쳐 따로 넣는다).
+LEGAL_LANGS = ['ko', 'en', 'vi']
 ROOT = Path(__file__).parent
 SRC, OUT = ROOT / 'src', ROOT / 'public'
 ICON = ROOT.parent / 'flutter_app' / 'tool' / 'app_icon' / 'icon_full.png'
@@ -64,8 +66,9 @@ def path_for(lang):
     return '/' if lang == 'ko' else f'/{lang}/'
 
 
-def render(template, strings, lang, page='', extra=None):
-    """page: '' 면 첫 화면, 'terms/' 처럼 주면 그 하위 페이지."""
+def render(template, strings, lang, page='', extra=None, langs=None):
+    """page: '' 면 첫 화면, 'terms/' 처럼 주면 그 하위 페이지. langs: 이 페이지가 있는 언어(언어 메뉴·hreflang)."""
+    langs = langs or list(LANGS)
     here = path_for(lang) + page
     root = '../' * here.strip('/').count('/') + ('../' if here.strip('/') else '')
     home = root + path_for(lang).lstrip('/') or './'
@@ -77,13 +80,13 @@ def render(template, strings, lang, page='', extra=None):
     items = ''.join(
         f'<a href="{root}{(path_for(code) + page).lstrip("/")}" hreflang="{code}" lang="{code}"'
         f'{current if code == lang else ""}>{name}</a>'
-        for code, name in LANGS.items())
+        for code, name in LANGS.items() if code in langs)
     globe = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
              'stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9'
              'c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
     lang_links = f'<summary>{globe}<span>Language</span></summary><div class="lang-menu">{items}</div>'
     hreflang = '\n'.join(
-        [f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_for(code)}{page}">' for code in LANGS]
+        [f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_for(code)}{page}">' for code in langs]
         + [f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/{page}">',
            f'<link rel="canonical" href="{SITE}{here}">'])
     cards = []
@@ -96,6 +99,8 @@ def render(template, strings, lang, page='', extra=None):
         cards.append(f'<div class="dl" data-os="{d["key"]}"{url_attr}><span class="os">{d["os"]}</span><p class="req">{d["req"]}</p>{button}</div>')
     special = {
         'lang': lang, 'root': root, 'self': home, 'langswitch': lang_links,
+        'legal': home if lang in LEGAL_LANGS else root + 'en/',
+        'shots': lang if (SRC / 'screens' / lang).is_dir() else 'en',
         'hreflang': hreflang, 'downloads': '\n        '.join(cards), 'effective': LEGAL_EFFECTIVE,
         'year': '2010',
         **(extra or {}),
@@ -141,7 +146,7 @@ def main():
     strings = json.loads((SRC / 'strings.json').read_text(encoding='utf-8'))
     missing = [k for k, v in strings.items() if set(v) != set(LANGS)]
     if missing:
-        raise SystemExit(f'세 언어가 다 있지 않은 문구: {missing}')
+        raise SystemExit(f'모든 언어가 다 있지 않은 문구: {missing}')
     assets = OUT / 'assets'
     assets.mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / 'style.css', assets / 'style.css')
@@ -154,12 +159,12 @@ def main():
         target.write_text(render(template, strings, lang), encoding='utf-8')
     legal = (SRC / 'legal.html').read_text(encoding='utf-8')
     for name in LEGAL_PAGES:
-        for lang in LANGS:
+        for lang in LEGAL_LANGS:
             body = (SRC / 'legal' / lang / f'{name}.html').read_text(encoding='utf-8')
             page = legal.replace('{{content}}', body).replace('{{page}}', name.replace('-', '_'))
             target = OUT / path_for(lang).strip('/') / name / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(page, strings, lang, f'{name}/'), encoding='utf-8')
+            target.write_text(render(page, strings, lang, f'{name}/', langs=LEGAL_LANGS), encoding='utf-8')
     # 계정·쿠폰 페이지
     url, key = cloud_config()
     for js in ('auth.js', 'account.js', 'admin.js'):

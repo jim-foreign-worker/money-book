@@ -1,0 +1,19 @@
+{
+  "@@locale": "zh",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "交易",
+  "tabCalendar": "日历",
+  "tabAccounts": "资产",
+  "tabStatistics": "统计",
+  "tabSettings": "设置",
+  "addTransaction": "添加交易",
+  "comingSoon": "即将推出",
+  "emptyTransactions": "还没有交易",
+  "settingsFamily": "家庭账本",
+  "settingsFamilyHint": "邀请家人，并将共用账户与个人账户分开",
+  "settingsLanguage": "语言",
+  "settingsAbout": "应用信息",
+  "income": "收入",
+  "expense": "支出",
+  "total": "合计"
+}

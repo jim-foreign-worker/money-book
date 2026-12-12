@@ -219,7 +219,8 @@ class _PlusPageState extends ConsumerState<PlusPage> {
 
   void _openLegal(String page) {
     final lang = Localizations.localeOf(context).languageCode;
-    final prefix = switch (lang) { 'en' => '/en', 'vi' => '/vi', _ => '' };
+    // 중국어·일본어·태국어 약관은 아직 영어판.
+    final prefix = switch (lang) { 'ko' => '', 'vi' => '/vi', _ => '/en' };
     launchUrl(Uri.parse('https://moneybookplus.com$prefix/$page/'), mode: LaunchMode.externalApplication);
   }
 }

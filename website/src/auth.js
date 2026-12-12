@@ -3,6 +3,8 @@
 (() => {
   'use strict';
   const STORE = 'mb.session';
+  // 인증 메일 템플릿은 한·영·베만 있다. 다른 언어 페이지에서 가입하면 영어 메일.
+  const mailLang = () => ['ko', 'en', 'vi'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 
   class ApiError extends Error {
     constructor(status, body) {
@@ -74,9 +76,9 @@
       }
     }
 
-    // data.lang: 처음 가입할 때 메일 언어로 적힌다(페이지 언어). 이미 있는 계정은 앱이 적어 둔 언어를 쓴다.
+    // data.lang: 처음 가입할 때 메일 언어로 적힌다(페이지 언어, 메일이 없는 언어면 영어). 이미 있는 계정은 앱이 적어 둔 언어를 쓴다.
     const sendCode = (email, createUser) => call('/auth/v1/otp', {
-      method: 'POST', query: { redirect_to: location.origin + location.pathname }, body: { email, create_user: createUser, data: { lang: document.documentElement.lang } },
+      method: 'POST', query: { redirect_to: location.origin + location.pathname }, body: { email, create_user: createUser, data: { lang: mailLang() } },
     });
 
     async function verifyCode(email, token) {

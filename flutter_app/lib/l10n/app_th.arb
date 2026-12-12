@@ -1,0 +1,19 @@
+{
+  "@@locale": "th",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "รายการ",
+  "tabCalendar": "ปฏิทิน",
+  "tabAccounts": "สินทรัพย์",
+  "tabStatistics": "สถิติ",
+  "tabSettings": "ตั้งค่า",
+  "addTransaction": "เพิ่มรายการ",
+  "comingSoon": "เร็ว ๆ นี้",
+  "emptyTransactions": "ยังไม่มีรายการ",
+  "settingsFamily": "บัญชีครอบครัว",
+  "settingsFamilyHint": "เชิญครอบครัวและแยกบัญชีร่วมออกจากบัญชีส่วนตัว",
+  "settingsLanguage": "ภาษา",
+  "settingsAbout": "ข้อมูลแอป",
+  "income": "รายรับ",
+  "expense": "รายจ่าย",
+  "total": "รวม"
+}

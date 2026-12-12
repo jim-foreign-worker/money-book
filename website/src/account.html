@@ -37,7 +37,7 @@
         <label class="acc-field"><span>{{account.email}}</span>
           <input id="acc-email" type="email" autocomplete="email" inputmode="email" required></label>
         <label class="acc-check"><input id="acc-agree" type="checkbox">
-          <span>{{account.agree}} <a href="{{self}}terms/" target="_blank" rel="noopener">{{legal.terms.title}}</a> · <a href="{{self}}privacy/" target="_blank" rel="noopener">{{legal.privacy.title}}</a></span></label>
+          <span>{{account.agree}} <a href="{{legal}}terms/" target="_blank" rel="noopener">{{legal.terms.title}}</a> · <a href="{{legal}}privacy/" target="_blank" rel="noopener">{{legal.privacy.title}}</a></span></label>
         <p class="acc-note">{{account.kids}}</p>
         <button class="btn primary" id="acc-send" type="submit" disabled>{{account.send}}</button>
       </form>

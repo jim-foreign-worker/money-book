@@ -1,2866 +1,5014 @@
 {
  "${message}를 거래로 기록": {
   "en": "Record ${message} as a transaction",
-  "vi": "Ghi ${message} thành giao dịch"
+  "vi": "Ghi ${message} thành giao dịch",
+  "zh": "将 ${message} 记为交易",
+  "ja": "${message}を取引として記録",
+  "th": "บันทึก ${message} เป็นรายการ"
  },
  "%@ %@": {
   "en": "%@ %@",
-  "vi": "%@ %@"
+  "vi": "%@ %@",
+  "zh": "%@ %@",
+  "ja": "%@ %@",
+  "th": "%@ %@"
  },
  "%@ %@ · %@에 기록했습니다.": {
   "en": "Recorded %@ %@ · in %@.",
-  "vi": "Đã ghi %@ %@ · vào %@."
+  "vi": "Đã ghi %@ %@ · vào %@.",
+  "zh": "%@ %@ · 已记入 %@。",
+  "ja": "%@ %@ · %@に記録しました。",
+  "th": "บันทึก %@ %@ · ลงใน %@ แล้ว"
  },
  "%@ %@ 결제 예정 · %@ 잔액이 %@ 모자랍니다": {
   "en": "%@ payment of %@ due · %@ is short by %@",
-  "vi": "Thanh toán %@ %@ · %@ còn thiếu %@"
+  "vi": "Thanh toán %@ %@ · %@ còn thiếu %@",
+  "zh": "%@ %@ 待还款 · %@ 余额还差 %@",
+  "ja": "%@ %@ 引き落とし予定 · %@の残高が%@不足しています",
+  "th": "ครบกำหนดชำระ %@ %@ · %@ ยอดเงินไม่พอ ขาดอีก %@"
  },
  "%@ %@: 명세서에 거래가 빠졌습니다(잔액 %@ 차이). 은행 문의가 필요합니다.": {
   "en": "%@ %@: Transactions are missing from the statement (balance differs by %@). Contact the bank.",
-  "vi": "%@ %@: Sao kê thiếu giao dịch (số dư chênh lệch %@). Cần liên hệ ngân hàng."
+  "vi": "%@ %@: Sao kê thiếu giao dịch (số dư chênh lệch %@). Cần liên hệ ngân hàng.",
+  "zh": "%@ %@：对账单中缺少交易（余额相差 %@）。请联系银行。",
+  "ja": "%@ %@: 明細に取引が抜けています(残高の差 %@)。銀行への問い合わせが必要です。",
+  "th": "%@ %@: รายการในใบแจ้งยอดหายไป (ยอดคงเหลือต่างกัน %@) กรุณาติดต่อธนาคาร"
  },
  "%@ (%@)": {
   "en": "%@ (%@)",
-  "vi": "%@ (%@)"
+  "vi": "%@ (%@)",
+  "zh": "%@ (%@)",
+  "ja": "%@ (%@)",
+  "th": "%@ (%@)"
  },
  "%@ (나)": {
   "en": "%@ (me)",
-  "vi": "%@ (tôi)"
+  "vi": "%@ (tôi)",
+  "zh": "%@（我）",
+  "ja": "%@ (自分)",
+  "th": "%@ (ฉัน)"
  },
  "%@ · %@": {
   "en": "%@ · %@",
-  "vi": "%@ · %@"
+  "vi": "%@ · %@",
+  "zh": "%@ · %@",
+  "ja": "%@ · %@",
+  "th": "%@ · %@"
  },
  "%@ · %lld건": {
   "en": "%@ · %lld transactions",
-  "vi": "%@ · %lld giao dịch"
+  "vi": "%@ · %lld giao dịch",
+  "zh": "%@ · %lld 笔",
+  "ja": "%@ · %lld件",
+  "th": "%@ · %lld รายการ"
  },
  "%@ · 1 %@": {
   "en": "%@ · 1 %@",
-  "vi": "%@ · 1 %@"
+  "vi": "%@ · 1 %@",
+  "zh": "%@ · 1 %@",
+  "ja": "%@ · 1 %@",
+  "th": "%@ · 1 %@"
  },
  "%@ ↔ %@ 환불 %@": {
   "en": "%@ ↔ %@ refund %@",
-  "vi": "%@ ↔ %@ hoàn tiền %@"
+  "vi": "%@ ↔ %@ hoàn tiền %@",
+  "zh": "%@ ↔ %@ 退款 %@",
+  "ja": "%@ ↔ %@ 返金 %@",
+  "th": "%@ ↔ %@ คืนเงิน %@"
  },
  "%@ 결제 %@": {
   "en": "%@ payment %@",
-  "vi": "Thanh toán %@ %@"
+  "vi": "Thanh toán %@ %@",
+  "zh": "%@ 还款 %@",
+  "ja": "%@ 支払い %@",
+  "th": "%@ ชำระ %@"
  },
  "%@ 결제 계좌 잔액 부족": {
   "en": "%@: payment account balance too low",
-  "vi": "%@: tài khoản thanh toán không đủ số dư"
+  "vi": "%@: tài khoản thanh toán không đủ số dư",
+  "zh": "%@：还款账户余额不足",
+  "ja": "%@ 引き落とし口座の残高不足",
+  "th": "%@: ยอดเงินในกระเป๋าเงินที่ใช้ชำระไม่พอ"
  },
  "%@ 계좌가 없어 기록하지 못했습니다.": {
   "en": "Could not record: no %@ account.",
-  "vi": "Không ghi được: chưa có tài khoản %@."
+  "vi": "Không ghi được: chưa có tài khoản %@.",
+  "zh": "没有 %@ 账户，无法记录。",
+  "ja": "%@の口座がないため記録できませんでした。",
+  "th": "บันทึกไม่ได้: ไม่มีกระเป๋าเงิน %@"
  },
  "%@ 고시": {
   "en": "Published %@",
-  "vi": "Công bố %@"
+  "vi": "Công bố %@",
+  "zh": "%@ 公布",
+  "ja": "%@ 公示",
+  "th": "ประกาศ %@"
  },
  "%@ 남음": {
   "en": "%@ left",
-  "vi": "Còn %@"
+  "vi": "Còn %@",
+  "zh": "剩余 %@",
+  "ja": "残り %@",
+  "th": "เหลือ %@"
  },
  "%@ 님에게 가계부 주인을 넘길까요?": {
   "en": "Make %@ the owner of this household book?",
-  "vi": "Chuyển quyền chủ sổ cho %@?"
+  "vi": "Chuyển quyền chủ sổ cho %@?",
+  "zh": "要将账本所有权转给 %@ 吗？",
+  "ja": "%@さんに家計簿のオーナーを譲りますか?",
+  "th": "โอนความเป็นเจ้าของบัญชีรายรับรายจ่ายนี้ให้ %@ ไหม"
  },
  "%@ 님을 내보낼까요?": {
   "en": "Remove %@?",
-  "vi": "Mời %@ ra khỏi sổ?"
+  "vi": "Mời %@ ra khỏi sổ?",
+  "zh": "要将 %@ 移出吗？",
+  "ja": "%@さんを家計簿から外しますか?",
+  "th": "นำ %@ ออกไหม"
  },
  "%@ 님을 어른 구성원으로 바꿀까요?": {
   "en": "Change %@ to an adult member?",
-  "vi": "Chuyển %@ thành thành viên người lớn?"
+  "vi": "Chuyển %@ thành thành viên người lớn?",
+  "zh": "要将 %@ 改为成人成员吗？",
+  "ja": "%@さんを大人のメンバーに変更しますか?",
+  "th": "เปลี่ยน %@ เป็นสมาชิกผู้ใหญ่ไหม"
  },
  "%@ 님이 이제 가계부 주인입니다": {
   "en": "%@ is now the owner",
-  "vi": "%@ giờ là chủ sổ"
+  "vi": "%@ giờ là chủ sổ",
+  "zh": "%@ 现在是账本所有者",
+  "ja": "%@さんが家計簿のオーナーになりました",
+  "th": "ตอนนี้ %@ เป็นเจ้าของแล้ว"
  },
  "%@ 분류 추가": {
   "en": "Add %@ Category",
-  "vi": "Thêm danh mục %@"
+  "vi": "Thêm danh mục %@",
+  "zh": "添加%@分类",
+  "ja": "%@カテゴリを追加",
+  "th": "เพิ่มหมวดหมู่%@"
  },
  "%@ 선결제": {
   "en": "%@ early payment",
-  "vi": "Trả trước %@"
+  "vi": "Trả trước %@",
+  "zh": "%@ 提前还款",
+  "ja": "%@ 繰り上げ返済",
+  "th": "ชำระล่วงหน้า %@"
  },
  "%@ 선결제를 기록했습니다.": {
   "en": "Recorded an early payment of %@.",
-  "vi": "Đã ghi khoản trả trước %@."
+  "vi": "Đã ghi khoản trả trước %@.",
+  "zh": "已记录 %@ 的提前还款。",
+  "ja": "%@の繰り上げ返済を記録しました。",
+  "th": "บันทึกการชำระล่วงหน้า %@ แล้ว"
  },
  "%@ 잔액 수정": {
   "en": "Edit %@ Balance",
-  "vi": "Sửa số dư %@"
+  "vi": "Sửa số dư %@",
+  "zh": "修改 %@ 余额",
+  "ja": "%@の残高を修正",
+  "th": "แก้ไขยอดคงเหลือ %@"
  },
  "%@ 초과": {
   "en": "%@ over",
-  "vi": "Vượt %@"
+  "vi": "Vượt %@",
+  "zh": "超出 %@",
+  "ja": "%@ 超過",
+  "th": "เกิน %@"
  },
  "%@: 예산 %@ 중 %@ 사용 (%@ 초과)": {
   "en": "%@: %3$@ spent of %2$@ budget (%4$@ over)",
-  "vi": "%@: đã dùng %3$@ trên ngân sách %2$@ (vượt %4$@)"
+  "vi": "%@: đã dùng %3$@ trên ngân sách %2$@ (vượt %4$@)",
+  "zh": "%@：预算 %2$@，已用 %3$@（超出 %4$@）",
+  "ja": "%@: 予算 %@ のうち %@ 使用(%@ 超過)",
+  "th": "%@: ใช้ไป %3$@ จากงบประมาณ %2$@ (เกิน %4$@)"
  },
  "%@: 이미 확인한 거래뿐입니다(새 거래 0건).": {
   "en": "%@: Only transactions already reviewed (0 new transactions).",
-  "vi": "%@: Chỉ có các giao dịch đã xác nhận (0 giao dịch mới)."
+  "vi": "%@: Chỉ có các giao dịch đã xác nhận (0 giao dịch mới).",
+  "zh": "%@：都是已核对过的交易（新交易 0 笔）。",
+  "ja": "%@: 確認済みの取引のみです(新しい取引 0件)。",
+  "th": "%@: มีแต่รายการที่ตรวจแล้ว (รายการใหม่ 0 รายการ)"
  },
  "%@: 지원하는 명세서 형식이 아닙니다(Techcombank SaoKeTK_*.xlsx).": {
   "en": "%@: Not a supported statement format (Techcombank SaoKeTK_*.xlsx).",
-  "vi": "%@: Không phải định dạng sao kê được hỗ trợ (Techcombank SaoKeTK_*.xlsx)."
+  "vi": "%@: Không phải định dạng sao kê được hỗ trợ (Techcombank SaoKeTK_*.xlsx).",
+  "zh": "%@：不支持的对账单格式（Techcombank SaoKeTK_*.xlsx）。",
+  "ja": "%@: 対応していない明細形式です(Techcombank SaoKeTK_*.xlsx)。",
+  "th": "%@: ไม่ใช่รูปแบบใบแจ้งยอดที่รองรับ (Techcombank SaoKeTK_*.xlsx)"
  },
  "%@~%@ 명세서가 없습니다(잔액 %@ 점프). 그 기간 명세서를 받으면 해결됩니다.": {
   "en": "No statement for %@~%@ (balance jumps by %@). Getting the statement for that period will resolve this.",
-  "vi": "Không có sao kê cho %@~%@ (số dư nhảy %@). Có sao kê giai đoạn đó sẽ giải quyết được."
+  "vi": "Không có sao kê cho %@~%@ (số dư nhảy %@). Có sao kê giai đoạn đó sẽ giải quyết được.",
+  "zh": "缺少 %@~%@ 的对账单（余额跳变 %@）。获取该期间的对账单即可解决。",
+  "ja": "%@~%@の明細がありません(残高が%@ずれています)。その期間の明細を入手すれば解決します。",
+  "th": "ไม่มีใบแจ้งยอดช่วง %@~%@ (ยอดคงเหลือกระโดด %@) ได้ใบแจ้งยอดช่วงนั้นมาก็จะแก้ได้"
  },
  "%@~%@ 사용분을 %@에 냅니다.": {
   "en": "Spending from %@ to %@ is paid on %@.",
-  "vi": "Chi tiêu từ %@ đến %@ được thanh toán vào %@."
+  "vi": "Chi tiêu từ %@ đến %@ được thanh toán vào %@.",
+  "zh": "%@~%@ 的消费将在 %@ 还款。",
+  "ja": "%@~%@の利用分を%@に支払います。",
+  "th": "ยอดใช้จ่ายช่วง %@~%@ ชำระในวันที่ %@"
  },
  "%@~%@: 명세서 기간 안인데 거래 행이 없습니다(잔액 %@ 점프). 은행 문의가 필요합니다.": {
   "en": "%@~%@: Within the statement period but no transaction rows (balance jumps by %@). Contact the bank.",
-  "vi": "%@~%@: Nằm trong kỳ sao kê nhưng không có dòng giao dịch (số dư nhảy %@). Cần liên hệ ngân hàng."
+  "vi": "%@~%@: Nằm trong kỳ sao kê nhưng không có dòng giao dịch (số dư nhảy %@). Cần liên hệ ngân hàng.",
+  "zh": "%@~%@：在对账单期间内，但没有交易行（余额跳变 %@）。请联系银行。",
+  "ja": "%@~%@: 明細の期間内なのに取引行がありません(残高が%@ずれています)。銀行への問い合わせが必要です。",
+  "th": "%@~%@: อยู่ในช่วงใบแจ้งยอดแต่ไม่มีแถวรายการ (ยอดคงเหลือกระโดด %@) กรุณาติดต่อธนาคาร"
  },
  "%@까지": {
   "en": "Until %@",
-  "vi": "Đến %@"
+  "vi": "Đến %@",
+  "zh": "截至 %@",
+  "ja": "%@まで",
+  "th": "ถึง %@"
  },
  "%@까지 확인됨으로 기록": {
   "en": "Mark as reviewed through %@",
-  "vi": "Ghi là đã xác nhận đến %@"
+  "vi": "Ghi là đã xác nhận đến %@",
+  "zh": "标记为已核对至 %@",
+  "ja": "%@まで確認済みとして記録",
+  "th": "ทำเครื่องหมายว่าตรวจแล้วถึง %@"
  },
  "%@는 출처가 고시하지 않아 직접 입력해야 합니다.": {
   "en": "%@ is not published by the sources and must be entered manually.",
-  "vi": "%@ không được nguồn công bố, cần nhập thủ công."
+  "vi": "%@ không được nguồn công bố, cần nhập thủ công.",
+  "zh": "%@ 没有来源公布的汇率，需要手动输入。",
+  "ja": "%@は公示元が公表していないため、手入力が必要です。",
+  "th": "แหล่งข้อมูลไม่ได้ประกาศ %@ ต้องกรอกเอง"
  },
  "%@만": {
   "en": "%@ only",
-  "vi": "Chỉ %@"
+  "vi": "Chỉ %@",
+  "zh": "仅 %@",
+  "ja": "%@のみ",
+  "th": "เฉพาะ %@"
  },
  "%@에 추가": {
   "en": "Add on %@",
-  "vi": "Thêm vào %@"
+  "vi": "Thêm vào %@",
+  "zh": "在 %@ 添加",
+  "ja": "%@に追加",
+  "th": "เพิ่มในวันที่ %@"
  },
  "%@일": {
   "en": "Day %@",
-  "vi": "Ngày %@"
+  "vi": "Ngày %@",
+  "zh": "%@ 日",
+  "ja": "%@日",
+  "th": "วันที่ %@"
  },
  "%lld건": {
   "en": "%lld items",
-  "vi": "%lld mục"
+  "vi": "%lld mục",
+  "zh": "%lld 笔",
+  "ja": "%lld件",
+  "th": "%lld รายการ"
  },
  "%lld건 가져오기": {
   "en": "Import %lld items",
-  "vi": "Nhập %lld mục"
+  "vi": "Nhập %lld mục",
+  "zh": "导入 %lld 笔",
+  "ja": "%lld件を取り込む",
+  "th": "นำเข้า %lld รายการ"
  },
  "%lld건 저장": {
   "en": "Save %lld",
-  "vi": "Lưu %lld"
+  "vi": "Lưu %lld",
+  "zh": "保存 %lld 笔",
+  "ja": "%lld件を保存",
+  "th": "บันทึก %lld รายการ"
  },
  "%lld건을 저장했습니다.": {
   "en": "Saved %lld transactions.",
-  "vi": "Đã lưu %lld giao dịch."
+  "vi": "Đã lưu %lld giao dịch.",
+  "zh": "已保存 %lld 笔交易。",
+  "ja": "%lld件を保存しました。",
+  "th": "บันทึกแล้ว %lld รายการ"
  },
  "%lld일": {
   "en": "Day %lld",
-  "vi": "Ngày %lld"
+  "vi": "Ngày %lld",
+  "zh": "%lld 日",
+  "ja": "%lld日",
+  "th": "วันที่ %lld"
  },
  "%lld행": {
   "en": "%lld rows",
-  "vi": "%lld hàng"
+  "vi": "%lld hàng",
+  "zh": "%lld 行",
+  "ja": "%lld行",
+  "th": "%lld แถว"
  },
  "%lld행: %@": {
   "en": "Row %lld: %@",
-  "vi": "Hàng %lld: %@"
+  "vi": "Hàng %lld: %@",
+  "zh": "第 %lld 行：%@",
+  "ja": "%lld行目: %@",
+  "th": "แถว %lld: %@"
  },
  "'%@' 계좌는 %@ 계좌인데 통화가 %@로 적혀 있습니다": {
   "en": "Account '%@' is in %@, but the currency is written as %@",
-  "vi": "Tài khoản '%@' dùng %@ nhưng tiền tệ ghi là %@"
+  "vi": "Tài khoản '%@' dùng %@ nhưng tiền tệ ghi là %@",
+  "zh": "账户“%@”是 %@ 账户，但币种写的是 %@",
+  "ja": "口座「%@」は%@の口座ですが、通貨が%@になっています",
+  "th": "กระเป๋าเงิน '%@' ใช้สกุล %@ แต่สกุลเงินเขียนไว้เป็น %@"
  },
  "'%@' 계좌를 새로 만듭니다": {
   "en": "A new account '%@' will be created",
-  "vi": "Sẽ tạo tài khoản mới '%@'"
+  "vi": "Sẽ tạo tài khoản mới '%@'",
+  "zh": "将新建账户“%@”",
+  "ja": "口座「%@」を新しく作成します",
+  "th": "จะสร้างกระเป๋าเงิน '%@' ใหม่"
  },
  "'%@' 삭제": {
   "en": "Delete '%@'",
-  "vi": "Xóa '%@'"
+  "vi": "Xóa '%@'",
+  "zh": "删除“%@”",
+  "ja": "「%@」を削除",
+  "th": "ลบ '%@'"
  },
  "'%@' 소분류 추가": {
   "en": "Add Subcategory to '%@'",
-  "vi": "Thêm danh mục con cho '%@'"
+  "vi": "Thêm danh mục con cho '%@'",
+  "zh": "为“%@”添加子分类",
+  "ja": "「%@」にサブカテゴリを追加",
+  "th": "เพิ่มหมวดหมู่ย่อยใน '%@'"
  },
  "'메시지' 선택 → '보낸 사람'에 카드사·은행 번호를 꼭 지정하고, '메시지 내용 포함'에 \"승인\" (베트남 은행이면 \"VND\") 입력": {
   "en": "Choose 'Message' → be sure to set 'Sender' to your card company's or bank's number, and enter \"승인\" (or \"VND\" for Vietnamese banks) in 'Message Contains'",
-  "vi": "Chọn 'Tin nhắn' → nhất định đặt 'Người gửi' là số của ngân hàng/công ty thẻ, và nhập \"VND\" (ngân hàng Việt Nam) hoặc \"승인\" vào 'Tin nhắn chứa'"
+  "vi": "Chọn 'Tin nhắn' → nhất định đặt 'Người gửi' là số của ngân hàng/công ty thẻ, và nhập \"VND\" (ngân hàng Việt Nam) hoặc \"승인\" vào 'Tin nhắn chứa'",
+  "zh": "选择“信息”→ 务必在“发件人”中指定信用卡公司或银行的号码，并在“信息包含”中输入 \"승인\"（越南银行则输入 \"VND\"）",
+  "ja": "「メッセージ」を選択 → 「送信者」にカード会社・銀行の番号を必ず指定し、「メッセージに含む」に「승인」(ベトナムの銀行なら「VND」)と入力",
+  "th": "เลือก 'ข้อความ' → ตั้ง 'ผู้ส่ง' เป็นเบอร์ของบริษัทบัตรหรือธนาคารให้ได้ แล้วพิมพ์ \"승인\" (ถ้าเป็นธนาคารเวียดนามพิมพ์ \"VND\") ใน 'ข้อความมีคำว่า'"
  },
  "'문자 내용'에 단축어 입력의 '메시지'를 넣고 완료": {
   "en": "Set 'Message text' to the Shortcut Input 'Message', then Done",
-  "vi": "Đặt 'Nội dung tin nhắn' là 'Tin nhắn' từ đầu vào phím tắt rồi nhấn Xong"
+  "vi": "Đặt 'Nội dung tin nhắn' là 'Tin nhắn' từ đầu vào phím tắt rồi nhấn Xong",
+  "zh": "在“短信内容”中填入快捷指令输入的“信息”，然后点“完成”",
+  "ja": "「SMSの内容」にショートカットの入力の「メッセージ」を入れて完了",
+  "th": "ตั้ง 'ข้อความ' เป็น 'ข้อความ' จากอินพุตคำสั่งลัด แล้วแตะเสร็จสิ้น"
  },
  "'즉시 실행' 선택": {
   "en": "Choose 'Run Immediately'",
-  "vi": "Chọn 'Chạy ngay lập tức'"
+  "vi": "Chọn 'Chạy ngay lập tức'",
+  "zh": "选择“立即运行”",
+  "ja": "「すぐに実行」を選択",
+  "th": "เลือก 'เรียกใช้ทันที'"
  },
  "(가맹점 없음)": {
   "en": "(No merchant)",
-  "vi": "(Không có nơi bán)"
+  "vi": "(Không có nơi bán)",
+  "zh": "（无商户）",
+  "ja": "(加盟店なし)",
+  "th": "(ไม่มีร้านค้า)"
  },
  "(기표 %@)": {
   "en": "(posted %@)",
-  "vi": "(ghi sổ %@)"
+  "vi": "(ghi sổ %@)",
+  "zh": "（入账 %@）",
+  "ja": "(記帳 %@)",
+  "th": "(ลงบัญชี %@)"
  },
  "(내용 없음)": {
   "en": "(No description)",
-  "vi": "(Không có nội dung)"
+  "vi": "(Không có nội dung)",
+  "zh": "（无内容）",
+  "ja": "(内容なし)",
+  "th": "(ไม่มีรายละเอียด)"
  },
  "(머리글 없음)": {
   "en": "(no header)",
-  "vi": "(không có tiêu đề)"
+  "vi": "(không có tiêu đề)",
+  "zh": "（无表头）",
+  "ja": "(見出しなし)",
+  "th": "(ไม่มีหัวตาราง)"
  },
  "(빈 행)": {
   "en": "(empty row)",
-  "vi": "(dòng trống)"
+  "vi": "(dòng trống)",
+  "zh": "（空行）",
+  "ja": "(空の行)",
+  "th": "(แถวว่าง)"
  },
  "(빈칸)": {
   "en": "(blank)",
-  "vi": "(trống)"
+  "vi": "(trống)",
+  "zh": "（空白）",
+  "ja": "(空欄)",
+  "th": "(ว่าง)"
  },
  "(예: %@)": {
   "en": "(e.g. %@)",
-  "vi": "(vd: %@)"
+  "vi": "(vd: %@)",
+  "zh": "（例如：%@）",
+  "ja": "(例: %@)",
+  "th": "(เช่น %@)"
  },
  "+ 버튼으로 거래를 추가하세요.": {
   "en": "Tap + to add a transaction.",
-  "vi": "Nhấn + để thêm giao dịch."
+  "vi": "Nhấn + để thêm giao dịch.",
+  "zh": "点 + 添加交易。",
+  "ja": "+ボタンで取引を追加してください。",
+  "th": "แตะ + เพื่อเพิ่มรายการ"
  },
  "0": {
   "en": "0",
-  "vi": "0"
+  "vi": "0",
+  "zh": "0",
+  "ja": "0",
+  "th": "0"
  },
  "03/04/2024처럼 연도가 뒤에 오는 날짜를 읽는 순서": {
   "en": "How to read dates with the year last, like 03/04/2024",
-  "vi": "Cách đọc ngày có năm ở cuối, như 03/04/2024"
+  "vi": "Cách đọc ngày có năm ở cuối, như 03/04/2024",
+  "zh": "年份在后的日期（如 03/04/2024）的读取顺序",
+  "ja": "03/04/2024のように年が後ろにある日付の読み方",
+  "th": "วิธีอ่านวันที่ที่มีปีอยู่ท้าย เช่น 03/04/2024"
  },
  "1 %@": {
   "en": "1 %@",
-  "vi": "1 %@"
+  "vi": "1 %@",
+  "zh": "1 %@",
+  "ja": "1 %@",
+  "th": "1 %@"
  },
  "1 단위 통화": {
   "en": "Base unit currency",
-  "vi": "Tiền tệ gốc (1 đơn vị)"
+  "vi": "Tiền tệ gốc (1 đơn vị)",
+  "zh": "单位货币",
+  "ja": "1単位の通貨",
+  "th": "สกุลเงินหน่วย 1"
  },
  "1:1 매칭": {
   "en": "1:1 Matching",
-  "vi": "Khớp 1:1"
+  "vi": "Khớp 1:1",
+  "zh": "1:1 匹配",
+  "ja": "1:1 照合",
+  "th": "จับคู่ 1:1"
  },
  "1개월 구독": {
   "en": "Monthly",
-  "vi": "Gói 1 tháng"
+  "vi": "Gói 1 tháng",
+  "zh": "月度订阅",
+  "ja": "月額プラン",
+  "th": "รายเดือน"
  },
  "1년 구독": {
   "en": "Yearly",
-  "vi": "Gói 1 năm"
+  "vi": "Gói 1 năm",
+  "zh": "年度订阅",
+  "ja": "年額プラン",
+  "th": "รายปี"
  },
  "Apple로 계속하기": {
   "en": "Continue with Apple",
-  "vi": "Tiếp tục với Apple"
+  "vi": "Tiếp tục với Apple",
+  "zh": "通过 Apple 继续",
+  "ja": "Appleで続ける",
+  "th": "ดำเนินการต่อด้วย Apple"
  },
  "CSV": {
   "en": "CSV",
-  "vi": "CSV"
+  "vi": "CSV",
+  "zh": "CSV",
+  "ja": "CSV",
+  "th": "CSV"
  },
  "Excel (.xlsx)": {
   "en": "Excel (.xlsx)",
-  "vi": "Excel (.xlsx)"
+  "vi": "Excel (.xlsx)",
+  "zh": "Excel (.xlsx)",
+  "ja": "Excel (.xlsx)",
+  "th": "Excel (.xlsx)"
  },
  "Google로 계속하기": {
   "en": "Continue with Google",
-  "vi": "Tiếp tục với Google"
+  "vi": "Tiếp tục với Google",
+  "zh": "通过 Google 继续",
+  "ja": "Googleで続ける",
+  "th": "ดำเนินการต่อด้วย Google"
  },
  "Plus 혜택": {
   "en": "Plus benefits",
-  "vi": "Quyền lợi Plus"
+  "vi": "Quyền lợi Plus",
+  "zh": "Plus 权益",
+  "ja": "Plusの特典",
+  "th": "สิทธิประโยชน์ Plus"
  },
  "iCloud": {
   "en": "iCloud",
-  "vi": "iCloud"
+  "vi": "iCloud",
+  "zh": "iCloud",
+  "ja": "iCloud",
+  "th": "iCloud"
  },
  "iPhone은 앱이 문자나 다른 앱 알림을 직접 읽지 못하게 막아 두었습니다. 대신 단축어 앱의 '자동화'로 카드 문자가 올 때 내용을 머니북에 넘기면 자동으로 기록됩니다.": {
   "en": "iPhone doesn't let apps read messages or other apps' notifications. Instead, a Shortcuts automation can pass card messages to MoneyBook as they arrive, and they are recorded automatically.",
-  "vi": "iPhone không cho ứng dụng đọc tin nhắn hay thông báo của ứng dụng khác. Thay vào đó, dùng Tự động hóa của Phím tắt để chuyển tin nhắn thẻ cho MoneyBook khi đến, giao dịch sẽ được ghi tự động."
+  "vi": "iPhone không cho ứng dụng đọc tin nhắn hay thông báo của ứng dụng khác. Thay vào đó, dùng Tự động hóa của Phím tắt để chuyển tin nhắn thẻ cho MoneyBook khi đến, giao dịch sẽ được ghi tự động.",
+  "zh": "iPhone 不允许应用直接读取短信或其他应用的通知。可以改用“快捷指令”App 的“自动化”：收到银行卡短信时把内容交给 MoneyBook，就会自动记账。",
+  "ja": "iPhoneでは、アプリがSMSや他のアプリの通知を直接読むことはできません。代わりにショートカットアプリの「オートメーション」で、カードのSMSが届いたときに内容をMoneyBookに渡すと、自動で記録されます。",
+  "th": "iPhone ไม่อนุญาตให้แอปอ่านข้อความหรือการแจ้งเตือนของแอปอื่น แต่ใช้ 'ระบบอัตโนมัติ' ในแอปคำสั่งลัดส่งข้อความบัตรให้ MoneyBook ทันทีที่เข้ามาแทนได้ แล้วระบบจะบันทึกให้อัตโนมัติ"
  },
  "… 외 %lld행": {
   "en": "… and %lld more rows",
-  "vi": "… và %lld hàng khác"
+  "vi": "… và %lld hàng khác",
+  "zh": "… 另有 %lld 行",
+  "ja": "… ほか %lld行",
+  "th": "… และอีก %lld แถว"
  },
  "→ 순 %@": {
   "en": "→ net %@",
-  "vi": "→ còn lại %@"
+  "vi": "→ còn lại %@",
+  "zh": "→ 净额 %@",
+  "ja": "→ 差引 %@",
+  "th": "→ สุทธิ %@"
  },
  "가계부": {
   "en": "Ledger",
-  "vi": "Sổ thu chi"
+  "vi": "Sổ thu chi",
+  "zh": "账本",
+  "ja": "家計簿",
+  "th": "บัญชีรายรับรายจ่าย"
  },
  "가계부 누락": {
   "en": "Missing from Ledger",
-  "vi": "Thiếu trong sổ thu chi"
+  "vi": "Thiếu trong sổ thu chi",
+  "zh": "账本漏记",
+  "ja": "家計簿の記録漏れ",
+  "th": "ขาดจากบัญชี"
  },
  "가계부 누락 — 개인 지출인데 안 적음": {
   "en": "Missing from Ledger — personal expense not recorded",
-  "vi": "Thiếu trong sổ thu chi — chi tiêu cá nhân chưa ghi"
+  "vi": "Thiếu trong sổ thu chi — chi tiêu cá nhân chưa ghi",
+  "zh": "账本漏记 — 个人支出未记录",
+  "ja": "家計簿の記録漏れ — 個人の支出なのに未記入",
+  "th": "ขาดจากบัญชี — ค่าใช้จ่ายส่วนตัวที่ยังไม่ได้จด"
  },
  "가계부 대조": {
   "en": "Ledger Comparison",
-  "vi": "Đối chiếu sổ thu chi"
+  "vi": "Đối chiếu sổ thu chi",
+  "zh": "账本对照",
+  "ja": "家計簿との照合",
+  "th": "เทียบกับบัญชีรายรับรายจ่าย"
  },
  "가계부 설정": {
   "en": "Household book settings",
-  "vi": "Cài đặt sổ chi tiêu"
+  "vi": "Cài đặt sổ chi tiêu",
+  "zh": "账本设置",
+  "ja": "家計簿の設定",
+  "th": "ตั้งค่าบัญชีรายรับรายจ่าย"
  },
  "가계부 주인 넘기기": {
   "en": "Transfer ownership",
-  "vi": "Chuyển quyền chủ sổ"
+  "vi": "Chuyển quyền chủ sổ",
+  "zh": "转让账本所有权",
+  "ja": "オーナーを譲る",
+  "th": "โอนความเป็นเจ้าของ"
  },
  "가계부에 들어왔습니다": {
   "en": "You joined the book",
-  "vi": "Đã tham gia sổ"
+  "vi": "Đã tham gia sổ",
+  "zh": "已加入账本",
+  "ja": "家計簿に参加しました",
+  "th": "คุณเข้าร่วมบัญชีรายรับรายจ่ายแล้ว"
  },
  "가맹점 규칙": {
   "en": "Merchant Rules",
-  "vi": "Quy tắc cửa hàng"
+  "vi": "Quy tắc cửa hàng",
+  "zh": "商户规则",
+  "ja": "加盟店ルール",
+  "th": "กฎร้านค้า"
  },
  "가맹점 분류 사전": {
   "en": "Merchant Category Dictionary",
-  "vi": "Từ điển phân loại cửa hàng"
+  "vi": "Từ điển phân loại cửa hàng",
+  "zh": "商户分类词典",
+  "ja": "加盟店カテゴリ辞書",
+  "th": "พจนานุกรมหมวดหมู่ร้านค้า"
  },
  "가맹점이 교통·식대 사전에 있습니다. 회사에 청구할 건이면 가계부에 적지 않는 게 맞습니다.": {
   "en": "The merchant is in the transport/meals dictionary. If it's to be billed to the company, it shouldn't be recorded in the ledger.",
-  "vi": "Cửa hàng này có trong từ điển đi lại/ăn uống. Nếu là khoản thanh toán cho công ty thì không nên ghi vào sổ thu chi."
+  "vi": "Cửa hàng này có trong từ điển đi lại/ăn uống. Nếu là khoản thanh toán cho công ty thì không nên ghi vào sổ thu chi.",
+  "zh": "该商户在交通·餐费词典中。如果要向公司报销，就不应记入账本。",
+  "ja": "加盟店が交通費・食事代の辞書にあります。会社に請求するものなら、家計簿には記録しないのが正解です。",
+  "th": "ร้านค้านี้อยู่ในพจนานุกรมค่าเดินทาง/ค่าอาหาร ถ้าจะเบิกกับบริษัท ไม่ควรจดลงบัญชีรายรับรายจ่าย"
  },
  "가져올 행": {
   "en": "Rows to Import",
-  "vi": "Hàng sẽ nhập"
+  "vi": "Hàng sẽ nhập",
+  "zh": "要导入的行",
+  "ja": "取り込む行",
+  "th": "แถวที่จะนำเข้า"
  },
  "가족 초대는 가계부 주인이 머니북 Plus를 쓸 때 열립니다": {
   "en": "Family sharing opens when the book's owner uses MoneyBook Plus",
-  "vi": "Chia sẻ gia đình mở khi chủ sổ dùng MoneyBook Plus"
+  "vi": "Chia sẻ gia đình mở khi chủ sổ dùng MoneyBook Plus",
+  "zh": "账本所有者使用 MoneyBook Plus 后才能邀请家人",
+  "ja": "家族の招待は、家計簿のオーナーがMoneyBook Plusを使っていると利用できます",
+  "th": "การเชิญครอบครัวจะเปิดเมื่อเจ้าของบัญชีใช้ MoneyBook Plus"
  },
  "가족·연인·자녀를 초대해 한 가계부를 함께 씁니다": {
   "en": "Invite family, a partner or kids to share one ledger",
-  "vi": "Mời gia đình, người yêu hoặc con cái dùng chung một sổ"
+  "vi": "Mời gia đình, người yêu hoặc con cái dùng chung một sổ",
+  "zh": "邀请家人、伴侣或孩子，共用一个账本",
+  "ja": "家族・パートナー・子どもを招待して、ひとつの家計簿を一緒に使えます",
+  "th": "เชิญครอบครัว คู่รัก หรือลูกมาใช้บัญชีรายรับรายจ่ายเดียวกัน"
  },
  "가족·연인·친구 초대": {
   "en": "Invite family, partner or friends",
-  "vi": "Mời gia đình, người yêu, bạn bè"
+  "vi": "Mời gia đình, người yêu, bạn bè",
+  "zh": "邀请家人、伴侣或朋友",
+  "ja": "家族・パートナー・友だちを招待",
+  "th": "เชิญครอบครัว คู่รัก หรือเพื่อน"
  },
  "가족과 함께 쓰기": {
   "en": "Share with family",
-  "vi": "Dùng chung với gia đình"
+  "vi": "Dùng chung với gia đình",
+  "zh": "与家人共用",
+  "ja": "家族と一緒に使う",
+  "th": "ใช้ร่วมกับครอบครัว"
  },
  "가족에게 보이는 이름": {
   "en": "Name shown to family",
-  "vi": "Tên hiển thị với gia đình"
+  "vi": "Tên hiển thị với gia đình",
+  "zh": "家人看到的名字",
+  "ja": "家族に表示される名前",
+  "th": "ชื่อที่ครอบครัวเห็น"
  },
  "가족을 초대하고 공동·개인 계좌를 나눕니다": {
   "en": "Invite family members and separate shared and personal accounts",
-  "vi": "Mời gia đình và tách tài khoản chung với tài khoản riêng"
+  "vi": "Mời gia đình và tách tài khoản chung với tài khoản riêng",
+  "zh": "邀请家人，分开共同账户和个人账户",
+  "ja": "家族を招待して、共有口座と個人口座を分けます",
+  "th": "เชิญครอบครัวและแยกกระเป๋าเงินส่วนรวมกับส่วนตัว"
  },
  "간식비": {
   "en": "Snacks",
-  "vi": "Ăn vặt"
+  "vi": "Ăn vặt",
+  "zh": "零食",
+  "ja": "おやつ代",
+  "th": "ของว่าง"
  },
  "같은 Apple 계정으로 로그인한 iPhone·iPad·Mac에 자동으로 동기화됩니다.": {
   "en": "Syncs automatically across iPhone, iPad, and Mac signed in with the same Apple Account.",
-  "vi": "Tự động đồng bộ trên iPhone, iPad và Mac đăng nhập cùng tài khoản Apple."
+  "vi": "Tự động đồng bộ trên iPhone, iPad và Mac đăng nhập cùng tài khoản Apple.",
+  "zh": "同一 Apple 账户登录的 iPhone、iPad 和 Mac 会自动同步。",
+  "ja": "同じAppleアカウントでサインインしたiPhone・iPad・Macに自動で同期されます。",
+  "th": "ซิงค์อัตโนมัติกับ iPhone, iPad และ Mac ที่ลงชื่อเข้าด้วย Apple Account เดียวกัน"
  },
  "같은 계좌로는 이체할 수 없습니다": {
   "en": "You can't transfer to the same account",
-  "vi": "Không thể chuyển khoản vào cùng một tài khoản"
+  "vi": "Không thể chuyển khoản vào cùng một tài khoản",
+  "zh": "不能转账到同一账户",
+  "ja": "同じ口座には振替できません",
+  "th": "โอนเข้ากระเป๋าเงินเดียวกันไม่ได้"
  },
  "같은 계좌로는 이체할 수 없습니다.": {
   "en": "You can't transfer to the same account.",
-  "vi": "Không thể chuyển khoản vào cùng một tài khoản."
+  "vi": "Không thể chuyển khoản vào cùng một tài khoản.",
+  "zh": "不能转账到同一账户。",
+  "ja": "同じ口座には振替できません。",
+  "th": "โอนเข้ากระเป๋าเงินเดียวกันไม่ได้"
  },
  "같은 날짜에는 직접 입력한 환율이 자동 환율보다 우선합니다. 이후 날짜는 새 고시가 나올 때까지 이 값을 씁니다(최대 14일).": {
   "en": "On the same date, a manually entered rate overrides the automatic rate. Later dates use this value until a new rate is published (up to 14 days).",
-  "vi": "Trong cùng một ngày, tỷ giá nhập thủ công được ưu tiên hơn tỷ giá tự động. Các ngày sau dùng giá trị này cho đến khi có tỷ giá mới (tối đa 14 ngày)."
+  "vi": "Trong cùng một ngày, tỷ giá nhập thủ công được ưu tiên hơn tỷ giá tự động. Các ngày sau dùng giá trị này cho đến khi có tỷ giá mới (tối đa 14 ngày).",
+  "zh": "同一天内，手动输入的汇率优先于自动汇率。之后的日期在新汇率公布前沿用此值（最多 14 天）。",
+  "ja": "同じ日付では、手入力したレートが自動のレートより優先されます。以降の日付は、新しいレートが公示されるまでこの値を使います(最大14日)。",
+  "th": "ในวันเดียวกัน อัตราแลกเปลี่ยนที่กรอกเองจะใช้แทนอัตราอัตโนมัติ วันต่อ ๆ ไปจะใช้ค่านี้จนกว่าจะมีอัตราประกาศใหม่ (สูงสุด 14 วัน)"
  },
  "같은 문자이거나 같은 날·금액·계좌의 거래가 이미 있습니다. %@": {
   "en": "The same message, or a transaction with the same date, amount and account, already exists. %@",
-  "vi": "Đã có tin nhắn giống hệt hoặc giao dịch cùng ngày, số tiền và tài khoản. %@"
+  "vi": "Đã có tin nhắn giống hệt hoặc giao dịch cùng ngày, số tiền và tài khoản. %@",
+  "zh": "已有相同短信，或日期、金额、账户相同的交易。%@",
+  "ja": "同じSMS、または同じ日付・金額・口座の取引がすでにあります。%@",
+  "th": "มีข้อความเดียวกัน หรือรายการที่วันที่ จำนวนเงิน และกระเป๋าเงินตรงกันอยู่แล้ว %@"
  },
  "같이 붙여 넣은 승인 취소와 상쇄되어 둘 다 뺐습니다": {
   "en": "Offset by a cancellation pasted with it; both excluded",
-  "vi": "Bù trừ với tin hủy dán cùng lúc; đã bỏ cả hai"
+  "vi": "Bù trừ với tin hủy dán cùng lúc; đã bỏ cả hai",
+  "zh": "与一起粘贴的撤销短信相互抵消，两条都已排除",
+  "ja": "一緒に貼り付けた承認取消と相殺されたため、両方とも除外しました",
+  "th": "หักล้างกับการยกเลิกที่วางมาด้วยกัน จึงตัดออกทั้งคู่"
  },
  "같이 붙여 넣은 승인과 상쇄되어 둘 다 뺐습니다": {
   "en": "Offset by an approval pasted with it; both excluded",
-  "vi": "Bù trừ với giao dịch duyệt dán cùng lúc; đã bỏ cả hai"
+  "vi": "Bù trừ với giao dịch duyệt dán cùng lúc; đã bỏ cả hai",
+  "zh": "与一起粘贴的消费短信相互抵消，两条都已排除",
+  "ja": "一緒に貼り付けた承認と相殺されたため、両方とも除外しました",
+  "th": "หักล้างกับการอนุมัติที่วางมาด้วยกัน จึงตัดออกทั้งคู่"
  },
  "갚을 금액": {
   "en": "Amount to pay",
-  "vi": "Số tiền thanh toán"
+  "vi": "Số tiền thanh toán",
+  "zh": "还款金额",
+  "ja": "返済する金額",
+  "th": "ยอดที่ต้องชำระ"
  },
  "갚을 내역이 없습니다.": {
   "en": "No unpaid charges.",
-  "vi": "Không có khoản nào chưa trả."
+  "vi": "Không có khoản nào chưa trả.",
+  "zh": "没有待还的明细。",
+  "ja": "未払いの利用明細はありません。",
+  "th": "ไม่มีรายการค้างชำระ"
  },
  "개인 계좌": {
   "en": "Private account",
-  "vi": "Tài khoản cá nhân"
+  "vi": "Tài khoản cá nhân",
+  "zh": "个人账户",
+  "ja": "個人口座",
+  "th": "กระเป๋าเงินส่วนตัว"
  },
  "개인정보처리방침": {
   "en": "Privacy Policy",
-  "vi": "Chính sách quyền riêng tư"
+  "vi": "Chính sách quyền riêng tư",
+  "zh": "隐私政策",
+  "ja": "プライバシーポリシー",
+  "th": "นโยบายความเป็นส่วนตัว"
  },
  "갱신하지 못했습니다: %@": {
   "en": "Couldn't update: %@",
-  "vi": "Không thể cập nhật: %@"
+  "vi": "Không thể cập nhật: %@",
+  "zh": "更新失败：%@",
+  "ja": "更新できませんでした: %@",
+  "th": "อัปเดตไม่ได้: %@"
  },
  "거래": {
   "en": "Transactions",
-  "vi": "Giao dịch"
+  "vi": "Giao dịch",
+  "zh": "交易",
+  "ja": "取引",
+  "th": "รายการ"
  },
  "거래 금액을 찾지 못했습니다.": {
   "en": "Could not find an amount.",
-  "vi": "Không tìm thấy số tiền giao dịch."
+  "vi": "Không tìm thấy số tiền giao dịch.",
+  "zh": "未找到交易金额。",
+  "ja": "取引金額が見つかりませんでした。",
+  "th": "หาจำนวนเงินไม่เจอ"
  },
  "거래 삭제": {
   "en": "Delete Transaction",
-  "vi": "Xóa giao dịch"
+  "vi": "Xóa giao dịch",
+  "zh": "删除交易",
+  "ja": "取引を削除",
+  "th": "ลบรายการ"
  },
  "거래 수정": {
   "en": "Edit Transaction",
-  "vi": "Sửa giao dịch"
+  "vi": "Sửa giao dịch",
+  "zh": "编辑交易",
+  "ja": "取引を編集",
+  "th": "แก้ไขรายการ"
  },
  "거래 추가": {
   "en": "Add Transaction",
-  "vi": "Thêm giao dịch"
+  "vi": "Thêm giao dịch",
+  "zh": "添加交易",
+  "ja": "取引を追加",
+  "th": "เพิ่มรายการ"
  },
  "거래 통화 그대로의 금액입니다.": {
   "en": "Amounts in each transaction's own currency.",
-  "vi": "Số tiền theo đúng tiền tệ của giao dịch."
+  "vi": "Số tiền theo đúng tiền tệ của giao dịch.",
+  "zh": "按各交易原币种显示的金额。",
+  "ja": "取引ごとの通貨のままの金額です。",
+  "th": "จำนวนเงินตามสกุลเงินของแต่ละรายการ"
  },
  "거래가 없습니다": {
   "en": "No Transactions",
-  "vi": "Chưa có giao dịch"
+  "vi": "Chưa có giao dịch",
+  "zh": "暂无交易",
+  "ja": "取引がありません",
+  "th": "ไม่มีรายการ"
  },
  "거래가 있는 계좌는 삭제할 수 없습니다. 대신 숨기기를 쓰세요.": {
   "en": "An account with transactions can't be deleted. Hide it instead.",
-  "vi": "Không thể xóa tài khoản đã có giao dịch. Hãy ẩn tài khoản thay vào đó."
+  "vi": "Không thể xóa tài khoản đã có giao dịch. Hãy ẩn tài khoản thay vào đó.",
+  "zh": "有交易的账户无法删除，请改用隐藏。",
+  "ja": "取引がある口座は削除できません。代わりに非表示にしてください。",
+  "th": "กระเป๋าเงินที่มีรายการลบไม่ได้ ให้ซ่อนแทน"
  },
  "거래가 있는 계좌는 통화를 바꿀 수 없습니다.": {
   "en": "You can't change the currency of an account that has transactions.",
-  "vi": "Không thể đổi tiền tệ của tài khoản đã có giao dịch."
+  "vi": "Không thể đổi tiền tệ của tài khoản đã có giao dịch.",
+  "zh": "有交易的账户无法更改币种。",
+  "ja": "取引がある口座は通貨を変更できません。",
+  "th": "กระเป๋าเงินที่มีรายการเปลี่ยนสกุลเงินไม่ได้"
  },
  "거래번호가 같은 결제·취소 쌍": {
   "en": "Payment and cancellation with the same reference number",
-  "vi": "Cặp thanh toán và hủy có cùng mã giao dịch"
+  "vi": "Cặp thanh toán và hủy có cùng mã giao dịch",
+  "zh": "交易号相同的付款与取消",
+  "ja": "取引番号が同じ支払い・取消のペア",
+  "th": "รายการชำระและยกเลิกที่มีเลขอ้างอิงเดียวกัน"
  },
  "건강": {
   "en": "Health",
-  "vi": "Sức khỏe"
+  "vi": "Sức khỏe",
+  "zh": "健康",
+  "ja": "医療・健康",
+  "th": "สุขภาพ"
  },
  "검색": {
   "en": "Search",
-  "vi": "Tìm kiếm"
+  "vi": "Tìm kiếm",
+  "zh": "搜索",
+  "ja": "検索",
+  "th": "ค้นหา"
  },
  "결제 계좌": {
   "en": "Paying account",
-  "vi": "Tài khoản thanh toán"
+  "vi": "Tài khoản thanh toán",
+  "zh": "还款账户",
+  "ja": "引き落とし口座",
+  "th": "กระเป๋าเงินที่ใช้ชำระ"
  },
  "결제 계좌로 쓸 은행·현금 계좌를 먼저 추가하세요.": {
   "en": "First add a bank or cash account to pay from.",
-  "vi": "Hãy thêm tài khoản ngân hàng hoặc tiền mặt để thanh toán trước."
+  "vi": "Hãy thêm tài khoản ngân hàng hoặc tiền mặt để thanh toán trước.",
+  "zh": "请先添加用于还款的银行或现金账户。",
+  "ja": "引き落としに使う銀行・現金口座を先に追加してください。",
+  "th": "เพิ่มกระเป๋าเงินธนาคารหรือเงินสดที่จะใช้ชำระก่อน"
  },
  "결제 계좌에서 빠진 금액": {
   "en": "Amount taken from the paying account",
-  "vi": "Số tiền trừ từ tài khoản thanh toán"
+  "vi": "Số tiền trừ từ tài khoản thanh toán",
+  "zh": "从还款账户扣除的金额",
+  "ja": "引き落とし口座から出た金額",
+  "th": "ยอดที่หักจากกระเป๋าเงินที่ใช้ชำระ"
  },
  "결제 직후 같은 날 부분 환불 → 순액으로 합침": {
   "en": "Partial refund on the same day right after payment → merged into the net amount",
-  "vi": "Hoàn tiền một phần ngay sau thanh toán trong cùng ngày → gộp thành số tiền ròng"
+  "vi": "Hoàn tiền một phần ngay sau thanh toán trong cùng ngày → gộp thành số tiền ròng",
+  "zh": "付款后同一天部分退款 → 合并为净额",
+  "ja": "支払い直後の同日部分返金 → 差引額にまとめる",
+  "th": "คืนเงินบางส่วนในวันเดียวกันหลังชำระ → รวมเป็นยอดสุทธิ"
  },
  "결제가 승인되면 머니북 Plus가 켜집니다": {
   "en": "MoneyBook Plus turns on once the payment is approved",
-  "vi": "MoneyBook Plus sẽ bật khi thanh toán được duyệt"
+  "vi": "MoneyBook Plus sẽ bật khi thanh toán được duyệt",
+  "zh": "付款成功后将开启 MoneyBook Plus",
+  "ja": "支払いが承認されるとMoneyBook Plusが有効になります",
+  "th": "MoneyBook Plus จะเปิดใช้เมื่อการชำระเงินได้รับอนุมัติ"
  },
  "결제일": {
   "en": "Payment day",
-  "vi": "Ngày thanh toán"
+  "vi": "Ngày thanh toán",
+  "zh": "还款日",
+  "ja": "支払日",
+  "th": "วันชำระ"
  },
  "결제일에 자동으로 기록": {
   "en": "Record automatically on the payment day",
-  "vi": "Tự động ghi vào ngày thanh toán"
+  "vi": "Tự động ghi vào ngày thanh toán",
+  "zh": "在还款日自动记录",
+  "ja": "支払日に自動で記録",
+  "th": "บันทึกอัตโนมัติในวันชำระ"
  },
  "경비 후보": {
   "en": "Expense Candidate",
-  "vi": "Có thể là chi phí công ty"
+  "vi": "Có thể là chi phí công ty",
+  "zh": "报销候选",
+  "ja": "経費候補",
+  "th": "อาจเบิกจากบริษัทได้"
  },
  "경조사/회비": {
   "en": "Events/Dues",
-  "vi": "Hiếu hỷ/Hội phí"
+  "vi": "Hiếu hỷ/Hội phí",
+  "zh": "人情/会费",
+  "ja": "冠婚葬祭/会費",
+  "th": "งานพิธี/ค่าสมาชิก"
  },
  "계정": {
   "en": "Account",
-  "vi": "Tài khoản"
+  "vi": "Tài khoản",
+  "zh": "账号",
+  "ja": "アカウント",
+  "th": "บัญชีผู้ใช้"
  },
  "계정 삭제": {
   "en": "Delete account",
-  "vi": "Xóa tài khoản"
+  "vi": "Xóa tài khoản",
+  "zh": "注销账号",
+  "ja": "アカウントを削除",
+  "th": "ลบบัญชีผู้ใช้"
  },
  "계정과 혼자 쓰는 가계부, 개인 계좌의 기록이 서버에서 지워지고 되살릴 수 없습니다. 함께 쓰는 가계부의 공동 기록은 다른 구성원을 위해 남고, 내가 주인이면 다른 어른 구성원에게 넘어갑니다. 어른 구성원이 없으면 그 가계부도 지워집니다.": {
   "en": "Your account, the books only you use, and your private accounts' records are deleted from the server and can't be restored. Shared records in shared books stay for the other members, and books you own pass to another adult member. If there is no other adult, that book is deleted too.",
-  "vi": "Tài khoản, các sổ chỉ bạn dùng và dữ liệu tài khoản riêng sẽ bị xóa khỏi máy chủ và không khôi phục được. Dữ liệu chung trong sổ dùng chung được giữ lại cho các thành viên khác, và sổ bạn sở hữu sẽ chuyển cho một thành viên người lớn khác. Nếu không còn người lớn nào, sổ đó cũng bị xóa."
+  "vi": "Tài khoản, các sổ chỉ bạn dùng và dữ liệu tài khoản riêng sẽ bị xóa khỏi máy chủ và không khôi phục được. Dữ liệu chung trong sổ dùng chung được giữ lại cho các thành viên khác, và sổ bạn sở hữu sẽ chuyển cho một thành viên người lớn khác. Nếu không còn người lớn nào, sổ đó cũng bị xóa.",
+  "zh": "你的账号、仅你使用的账本以及个人账户的记录将从服务器删除，且无法恢复。共用账本中的共同记录会为其他成员保留；你是所有者的账本会转给其他成人成员。如果没有其他成人成员，该账本也会被删除。",
+  "ja": "アカウント、ひとりで使う家計簿、個人口座の記録がサーバーから削除され、元に戻せません。共有の家計簿の共有記録は他のメンバーのために残り、自分がオーナーの家計簿は他の大人のメンバーに引き継がれます。大人のメンバーがいない場合は、その家計簿も削除されます。",
+  "th": "บัญชีผู้ใช้ บัญชีรายรับรายจ่ายที่คุณใช้คนเดียว และข้อมูลในกระเป๋าเงินส่วนตัวจะถูกลบออกจากเซิร์ฟเวอร์และกู้คืนไม่ได้ ข้อมูลส่วนรวมในบัญชีที่ใช้ร่วมกันจะยังอยู่สำหรับสมาชิกคนอื่น และบัญชีที่คุณเป็นเจ้าของจะโอนให้สมาชิกผู้ใหญ่คนอื่น ถ้าไม่มีสมาชิกผู้ใหญ่ บัญชีนั้นจะถูกลบด้วย"
  },
  "계정에 올리기": {
   "en": "Upload to my account",
-  "vi": "Tải lên tài khoản"
+  "vi": "Tải lên tài khoản",
+  "zh": "上传到我的账号",
+  "ja": "アカウントにアップロード",
+  "th": "อัปโหลดไปยังบัญชีผู้ใช้ของฉัน"
  },
  "계정을 삭제할까요?": {
   "en": "Delete your account?",
-  "vi": "Xóa tài khoản?"
+  "vi": "Xóa tài khoản?",
+  "zh": "要注销账号吗？",
+  "ja": "アカウントを削除しますか?",
+  "th": "ลบบัญชีผู้ใช้ไหม"
  },
  "계정을 확인하지 못했습니다. 다시 로그인해 주세요": {
   "en": "Couldn't check your account. Please sign in again.",
-  "vi": "Không kiểm tra được tài khoản. Vui lòng đăng nhập lại."
+  "vi": "Không kiểm tra được tài khoản. Vui lòng đăng nhập lại.",
+  "zh": "无法确认账号，请重新登录",
+  "ja": "アカウントを確認できませんでした。もう一度ログインしてください",
+  "th": "ตรวจสอบบัญชีผู้ใช้ไม่ได้ กรุณาเข้าสู่ระบบอีกครั้ง"
  },
  "계정의 가계부를 받아오는 중입니다": {
   "en": "Downloading your account's books",
-  "vi": "Đang tải sổ của tài khoản"
+  "vi": "Đang tải sổ của tài khoản",
+  "zh": "正在下载账号中的账本",
+  "ja": "アカウントの家計簿をダウンロードしています",
+  "th": "กำลังดาวน์โหลดบัญชีรายรับรายจ่ายของคุณ"
  },
  "계좌": {
   "en": "Accounts",
-  "vi": "Tài khoản"
+  "vi": "Tài khoản",
+  "zh": "账户",
+  "ja": "口座",
+  "th": "กระเป๋าเงิน"
  },
  "계좌 그룹": {
   "en": "Account group",
-  "vi": "Nhóm tài khoản"
+  "vi": "Nhóm tài khoản",
+  "zh": "账户分组",
+  "ja": "口座グループ",
+  "th": "กลุ่มกระเป๋าเงิน"
  },
  "계좌 삭제": {
   "en": "Delete Account",
-  "vi": "Xóa tài khoản"
+  "vi": "Xóa tài khoản",
+  "zh": "删除账户",
+  "ja": "口座を削除",
+  "th": "ลบกระเป๋าเงิน"
  },
  "계좌 수정": {
   "en": "Edit Account",
-  "vi": "Sửa tài khoản"
+  "vi": "Sửa tài khoản",
+  "zh": "编辑账户",
+  "ja": "口座を編集",
+  "th": "แก้ไขกระเป๋าเงิน"
  },
  "계좌 없음": {
   "en": "No account",
-  "vi": "Không có tài khoản"
+  "vi": "Không có tài khoản",
+  "zh": "无账户",
+  "ja": "口座なし",
+  "th": "ไม่มีกระเป๋าเงิน"
  },
  "계좌 종류별 지출": {
   "en": "Spending by account type",
-  "vi": "Chi tiêu theo loại tài khoản"
+  "vi": "Chi tiêu theo loại tài khoản",
+  "zh": "按账户类型的支出",
+  "ja": "口座の種類別の支出",
+  "th": "รายจ่ายตามประเภทกระเป๋าเงิน"
  },
  "계좌 추가": {
   "en": "Add Account",
-  "vi": "Thêm tài khoản"
+  "vi": "Thêm tài khoản",
+  "zh": "添加账户",
+  "ja": "口座を追加",
+  "th": "เพิ่มกระเป๋าเงิน"
  },
  "계좌가 비어 있습니다": {
   "en": "Account is empty",
-  "vi": "Tài khoản đang trống"
+  "vi": "Tài khoản đang trống",
+  "zh": "账户为空",
+  "ja": "口座が空欄です",
+  "th": "กระเป๋าเงินว่างเปล่า"
  },
  "계좌를 고르세요(%@)": {
   "en": "Choose an account (%@)",
-  "vi": "Chọn tài khoản (%@)"
+  "vi": "Chọn tài khoản (%@)",
+  "zh": "请选择账户（%@）",
+  "ja": "口座を選んでください(%@)",
+  "th": "เลือกกระเป๋าเงิน (%@)"
  },
  "계좌를 선택하세요.": {
   "en": "Select an account.",
-  "vi": "Hãy chọn tài khoản."
+  "vi": "Hãy chọn tài khoản.",
+  "zh": "请选择账户。",
+  "ja": "口座を選択してください。",
+  "th": "เลือกกระเป๋าเงิน"
  },
  "계좌를 수정할 때 그룹을 고르면 자산 화면에서 그 그룹 아래에 모입니다.": {
   "en": "Pick a group when editing an account to list it under that group on the Assets screen.",
-  "vi": "Chọn nhóm khi sửa tài khoản để tài khoản hiện dưới nhóm đó trên màn hình Tài sản."
+  "vi": "Chọn nhóm khi sửa tài khoản để tài khoản hiện dưới nhóm đó trên màn hình Tài sản.",
+  "zh": "编辑账户时选择分组，它就会在资产页面中归入该分组。",
+  "ja": "口座の編集でグループを選ぶと、資産画面でそのグループの下にまとめて表示されます。",
+  "th": "เลือกกลุ่มตอนแก้ไขกระเป๋าเงิน แล้วกระเป๋าเงินจะไปอยู่ใต้กลุ่มนั้นในหน้าสินทรัพย์"
  },
  "고시 환율보다 %@ 더 받았습니다": {
   "en": "Received %@ more than the posted rate",
-  "vi": "Nhận nhiều hơn %@ so với tỷ giá niêm yết"
+  "vi": "Nhận nhiều hơn %@ so với tỷ giá niêm yết",
+  "zh": "比公布汇率多收到 %@",
+  "ja": "公示レートより%@多く受け取りました",
+  "th": "ได้มากกว่าอัตราประกาศ %@"
  },
  "고시 환율보다 %@ 적게 받았습니다 (환전 비용)": {
   "en": "Received %@ less than the posted rate (exchange cost)",
-  "vi": "Nhận ít hơn %@ so với tỷ giá niêm yết (chi phí đổi tiền)"
+  "vi": "Nhận ít hơn %@ so với tỷ giá niêm yết (chi phí đổi tiền)",
+  "zh": "比公布汇率少收到 %@（换汇成本）",
+  "ja": "公示レートより%@少なく受け取りました(両替コスト)",
+  "th": "ได้น้อยกว่าอัตราประกาศ %@ (ค่าแลกเงิน)"
  },
  "고시일": {
   "en": "Rate Date",
-  "vi": "Ngày niêm yết"
+  "vi": "Ngày niêm yết",
+  "zh": "汇率日期",
+  "ja": "公示日",
+  "th": "วันที่ประกาศ"
  },
  "고정 지출": {
   "en": "Recurring",
-  "vi": "Chi tiêu cố định"
+  "vi": "Chi tiêu cố định",
+  "zh": "固定收支",
+  "ja": "固定費",
+  "th": "รายการประจำ"
  },
  "고정 지출 수정": {
   "en": "Edit Recurring",
-  "vi": "Sửa chi tiêu cố định"
+  "vi": "Sửa chi tiêu cố định",
+  "zh": "编辑固定收支",
+  "ja": "固定費を編集",
+  "th": "แก้ไขรายการประจำ"
  },
  "고정 지출 추가": {
   "en": "Add Recurring",
-  "vi": "Thêm chi tiêu cố định"
+  "vi": "Thêm chi tiêu cố định",
+  "zh": "添加固定收支",
+  "ja": "固定費を追加",
+  "th": "เพิ่มรายการประจำ"
  },
  "고정 지출·수입": {
   "en": "Recurring Expenses & Income",
-  "vi": "Chi tiêu & thu nhập cố định"
+  "vi": "Chi tiêu & thu nhập cố định",
+  "zh": "固定支出·收入",
+  "ja": "固定費・定期収入",
+  "th": "รายจ่ายและรายรับประจำ"
  },
  "고정 지출이 없습니다": {
   "en": "No Recurring Items",
-  "vi": "Chưa có chi tiêu cố định"
+  "vi": "Chưa có chi tiêu cố định",
+  "zh": "暂无固定收支",
+  "ja": "固定費がありません",
+  "th": "ไม่มีรายการประจำ"
  },
  "고침": {
   "en": "edited",
-  "vi": "đã sửa"
+  "vi": "đã sửa",
+  "zh": "已修改",
+  "ja": "編集済み",
+  "th": "แก้ไขแล้ว"
  },
  "공과금": {
   "en": "Utilities",
-  "vi": "Hóa đơn tiện ích"
+  "vi": "Hóa đơn tiện ích",
+  "zh": "水电燃气",
+  "ja": "水道光熱費",
+  "th": "ค่าน้ำค่าไฟ"
  },
  "공동 계좌는 모두가 보고, 개인 계좌는 만든 사람만 봅니다. 자녀의 개인 계좌는 주인·관리자도 볼 수 있습니다.": {
   "en": "Everyone sees shared accounts; private accounts are visible only to whoever created them. The owner and admins can also see children's private accounts.",
-  "vi": "Mọi người đều thấy tài khoản chung; tài khoản riêng chỉ người tạo thấy. Chủ sổ và quản trị cũng xem được tài khoản riêng của con."
+  "vi": "Mọi người đều thấy tài khoản chung; tài khoản riêng chỉ người tạo thấy. Chủ sổ và quản trị cũng xem được tài khoản riêng của con.",
+  "zh": "共同账户所有人都能看到，个人账户只有创建者能看到。孩子的个人账户，所有者和管理员也能看到。",
+  "ja": "共有口座は全員が見られ、個人口座は作成した人だけが見られます。子どもの個人口座はオーナー・管理者も見られます。",
+  "th": "ทุกคนเห็นกระเป๋าเงินส่วนรวม ส่วนกระเป๋าเงินส่วนตัวมีแค่คนสร้างที่เห็น เจ้าของและผู้ดูแลเห็นกระเป๋าเงินส่วนตัวของลูกได้ด้วย"
  },
  "공유": {
   "en": "Share",
-  "vi": "Chia sẻ"
+  "vi": "Chia sẻ",
+  "zh": "分享",
+  "ja": "共有",
+  "th": "แชร์"
  },
  "관리자": {
   "en": "Admin",
-  "vi": "Quản trị"
+  "vi": "Quản trị",
+  "zh": "管理员",
+  "ja": "管理者",
+  "th": "ผู้ดูแล"
  },
  "교육": {
   "en": "Education",
-  "vi": "Giáo dục"
+  "vi": "Giáo dục",
+  "zh": "教育",
+  "ja": "教育",
+  "th": "การศึกษา"
  },
  "교차(%@)": {
   "en": "Cross (%@)",
-  "vi": "Tỷ giá chéo (%@)"
+  "vi": "Tỷ giá chéo (%@)",
+  "zh": "交叉（%@）",
+  "ja": "クロス(%@)",
+  "th": "ข้าม (%@)"
  },
  "교통/차량": {
   "en": "Transport/Car",
-  "vi": "Đi lại/Xe cộ"
+  "vi": "Đi lại/Xe cộ",
+  "zh": "交通/汽车",
+  "ja": "交通/車",
+  "th": "การเดินทาง/รถยนต์"
  },
  "구독": {
   "en": "Subscription",
-  "vi": "Gói đăng ký"
+  "vi": "Gói đăng ký",
+  "zh": "订阅",
+  "ja": "サブスクリプション",
+  "th": "สมัครสมาชิก"
  },
  "구독 관리": {
   "en": "Manage subscription",
-  "vi": "Quản lý gói đăng ký"
+  "vi": "Quản lý gói đăng ký",
+  "zh": "管理订阅",
+  "ja": "サブスクリプションの管理",
+  "th": "จัดการการสมัครสมาชิก"
  },
  "구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 값으로 자동 갱신되고, 스토어 계정으로 결제됩니다. 스토어 계정 설정에서 언제든 해지할 수 있습니다.": {
   "en": "Subscriptions renew automatically at the same price unless cancelled at least 24 hours before the period ends, and are charged to your store account. You can cancel any time in your store account settings.",
-  "vi": "Gói đăng ký tự động gia hạn với cùng mức giá nếu không hủy ít nhất 24 giờ trước khi hết kỳ, và được tính phí vào tài khoản cửa hàng. Bạn có thể hủy bất cứ lúc nào trong cài đặt tài khoản cửa hàng."
+  "vi": "Gói đăng ký tự động gia hạn với cùng mức giá nếu không hủy ít nhất 24 giờ trước khi hết kỳ, và được tính phí vào tài khoản cửa hàng. Bạn có thể hủy bất cứ lúc nào trong cài đặt tài khoản cửa hàng.",
+  "zh": "订阅若未在当期结束前至少 24 小时取消，将以相同价格自动续订，并通过商店账号扣费。你可以随时在商店账号设置中取消。",
+  "ja": "サブスクリプションは、期間終了の24時間前までに解約しない限り同じ料金で自動更新され、ストアのアカウントに請求されます。ストアのアカウント設定からいつでも解約できます。",
+  "th": "การสมัครสมาชิกจะต่ออายุอัตโนมัติในราคาเดิม เว้นแต่ยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ และจะเรียกเก็บเงินจากบัญชีสโตร์ของคุณ ยกเลิกได้ทุกเมื่อในการตั้งค่าบัญชีสโตร์"
  },
  "구독은 산 곳(%@)에서 관리합니다": {
   "en": "Manage the subscription where you bought it (%@)",
-  "vi": "Quản lý gói đăng ký tại nơi bạn đã mua (%@)"
+  "vi": "Quản lý gói đăng ký tại nơi bạn đã mua (%@)",
+  "zh": "请在购买处（%@）管理订阅",
+  "ja": "サブスクリプションは購入した場所(%@)で管理します",
+  "th": "จัดการการสมัครสมาชิกที่ที่คุณซื้อ (%@)"
  },
  "구매 내역을 다시 확인했습니다": {
   "en": "Checked your purchases again",
-  "vi": "Đã kiểm tra lại các giao dịch mua"
+  "vi": "Đã kiểm tra lại các giao dịch mua",
+  "zh": "已重新检查购买记录",
+  "ja": "購入履歴を再確認しました",
+  "th": "ตรวจสอบการซื้ออีกครั้งแล้ว"
  },
  "구매 복원": {
   "en": "Restore purchases",
-  "vi": "Khôi phục giao dịch mua"
+  "vi": "Khôi phục giao dịch mua",
+  "zh": "恢复购买",
+  "ja": "購入を復元",
+  "th": "กู้คืนการซื้อ"
  },
  "구매했습니다. 곧 머니북 Plus가 켜집니다": {
   "en": "Purchase complete. MoneyBook Plus will turn on shortly",
-  "vi": "Đã mua. MoneyBook Plus sẽ sớm được bật"
+  "vi": "Đã mua. MoneyBook Plus sẽ sớm được bật",
+  "zh": "购买成功，MoneyBook Plus 即将开启",
+  "ja": "購入しました。まもなくMoneyBook Plusが有効になります",
+  "th": "ซื้อเรียบร้อย อีกสักครู่ MoneyBook Plus จะเปิดใช้"
  },
  "구분": {
   "en": "Type",
-  "vi": "Loại"
+  "vi": "Loại",
+  "zh": "类型",
+  "ja": "区分",
+  "th": "ประเภท"
  },
  "구분은 수입·지출·이체 중 하나여야 합니다: %@": {
   "en": "Type must be income, expense or transfer: %@",
-  "vi": "Loại phải là thu, chi hoặc chuyển khoản: %@"
+  "vi": "Loại phải là thu, chi hoặc chuyển khoản: %@",
+  "zh": "类型必须是收入、支出或转账之一：%@",
+  "ja": "区分は収入・支出・振替のいずれかにしてください: %@",
+  "th": "ประเภทต้องเป็นรายรับ รายจ่าย หรือโอน: %@"
  },
  "구성원": {
   "en": "Members",
-  "vi": "Thành viên"
+  "vi": "Thành viên",
+  "zh": "成员",
+  "ja": "メンバー",
+  "th": "สมาชิก"
  },
  "권한이 없습니다. 이 가계부에서 나갔거나, 역할이 바뀌었거나, 다른 사람의 개인 계좌일 수 있습니다.": {
   "en": "No permission. You may have left this household book, your role may have changed, or it may be someone else's private account.",
-  "vi": "Không có quyền. Có thể bạn đã rời sổ này, vai trò đã thay đổi, hoặc đây là tài khoản riêng của người khác."
+  "vi": "Không có quyền. Có thể bạn đã rời sổ này, vai trò đã thay đổi, hoặc đây là tài khoản riêng của người khác.",
+  "zh": "没有权限。你可能已退出此账本、角色已变更，或这是别人的个人账户。",
+  "ja": "権限がありません。この家計簿から退出したか、役割が変わったか、他の人の個人口座の可能性があります。",
+  "th": "ไม่มีสิทธิ์ คุณอาจออกจากบัญชีรายรับรายจ่ายนี้แล้ว บทบาทอาจเปลี่ยน หรืออาจเป็นกระเป๋าเงินส่วนตัวของคนอื่น"
  },
  "규칙 삭제": {
   "en": "Delete Rule",
-  "vi": "Xóa quy tắc"
+  "vi": "Xóa quy tắc",
+  "zh": "删除规则",
+  "ja": "ルールを削除",
+  "th": "ลบกฎ"
  },
  "그 달에 %lld일이 없으면 마지막 날에 기록합니다.": {
   "en": "If the month has no day %lld, it is recorded on the last day.",
-  "vi": "Nếu tháng đó không có ngày %lld, sẽ ghi vào ngày cuối tháng."
+  "vi": "Nếu tháng đó không có ngày %lld, sẽ ghi vào ngày cuối tháng.",
+  "zh": "如果当月没有 %lld 日，则记在最后一天。",
+  "ja": "その月に%lld日がない場合は、月末日に記録します。",
+  "th": "ถ้าเดือนนั้นไม่มีวันที่ %lld จะบันทึกในวันสุดท้ายของเดือน"
  },
  "그 사람의 개인 계좌와 기록은 이 가계부에서 사라집니다.": {
   "en": "Their private accounts and records disappear from this book.",
-  "vi": "Tài khoản riêng và dữ liệu của người đó sẽ biến mất khỏi sổ này."
+  "vi": "Tài khoản riêng và dữ liệu của người đó sẽ biến mất khỏi sổ này.",
+  "zh": "此人的个人账户和记录将从此账本中消失。",
+  "ja": "その人の個人口座と記録は、この家計簿から消えます。",
+  "th": "กระเป๋าเงินส่วนตัวและข้อมูลของคนนั้นจะหายไปจากบัญชีรายรับรายจ่ายนี้"
  },
  "그래도 저장": {
   "en": "Save anyway",
-  "vi": "Vẫn lưu"
+  "vi": "Vẫn lưu",
+  "zh": "仍然保存",
+  "ja": "このまま保存",
+  "th": "บันทึกต่อไป"
  },
  "그래도 저장할까요?": {
   "en": "Save anyway?",
-  "vi": "Vẫn lưu chứ?"
+  "vi": "Vẫn lưu chứ?",
+  "zh": "仍要保存吗？",
+  "ja": "このまま保存しますか?",
+  "th": "บันทึกต่อไปไหม"
  },
  "그래도 추가": {
   "en": "Add anyway",
-  "vi": "Vẫn thêm"
+  "vi": "Vẫn thêm",
+  "zh": "仍然添加",
+  "ja": "このまま追加",
+  "th": "เพิ่มต่อไป"
  },
  "그룹": {
   "en": "Group",
-  "vi": "Nhóm"
+  "vi": "Nhóm",
+  "zh": "分组",
+  "ja": "グループ",
+  "th": "กลุ่ม"
  },
  "그룹 관리": {
   "en": "Manage Groups",
-  "vi": "Quản lý nhóm"
+  "vi": "Quản lý nhóm",
+  "zh": "管理分组",
+  "ja": "グループの管理",
+  "th": "จัดการกลุ่ม"
  },
  "그룹 없음": {
   "en": "No group",
-  "vi": "Không có nhóm"
+  "vi": "Không có nhóm",
+  "zh": "无分组",
+  "ja": "グループなし",
+  "th": "ไม่มีกลุ่ม"
  },
  "그룹 이름": {
   "en": "Group Name",
-  "vi": "Tên nhóm"
+  "vi": "Tên nhóm",
+  "zh": "分组名称",
+  "ja": "グループ名",
+  "th": "ชื่อกลุ่ม"
  },
  "그룹 추가": {
   "en": "Add Group",
-  "vi": "Thêm nhóm"
+  "vi": "Thêm nhóm",
+  "zh": "添加分组",
+  "ja": "グループを追加",
+  "th": "เพิ่มกลุ่ม"
  },
  "그룹별로 보기": {
   "en": "View by Group",
-  "vi": "Xem theo nhóm"
+  "vi": "Xem theo nhóm",
+  "zh": "按分组查看",
+  "ja": "グループ別に表示",
+  "th": "ดูตามกลุ่ม"
  },
  "그룹을 지워도 계좌는 지워지지 않고, 원래 종류의 기본 그룹으로 돌아갑니다.": {
   "en": "Deleting a group keeps its accounts. They move back to the default group for their type.",
-  "vi": "Xóa nhóm không xóa tài khoản. Tài khoản sẽ trở về nhóm mặc định theo loại của nó."
+  "vi": "Xóa nhóm không xóa tài khoản. Tài khoản sẽ trở về nhóm mặc định theo loại của nó.",
+  "zh": "删除分组不会删除账户，账户会回到其类型的默认分组。",
+  "ja": "グループを削除しても口座は削除されず、元の種類の基本グループに戻ります。",
+  "th": "ลบกลุ่มแล้วกระเป๋าเงินไม่ถูกลบ แต่จะกลับไปอยู่กลุ่มเริ่มต้นตามประเภทเดิม"
  },
  "그룹을 지워도 계좌는 지워지지 않습니다.": {
   "en": "Deleting a group doesn't delete its accounts.",
-  "vi": "Xóa nhóm sẽ không xóa các tài khoản trong nhóm."
+  "vi": "Xóa nhóm sẽ không xóa các tài khoản trong nhóm.",
+  "zh": "删除分组不会删除其中的账户。",
+  "ja": "グループを削除しても口座は削除されません。",
+  "th": "ลบกลุ่มแล้วกระเป๋าเงินไม่ถูกลบ"
  },
  "그룹이 없습니다": {
   "en": "No Groups",
-  "vi": "Chưa có nhóm"
+  "vi": "Chưa có nhóm",
+  "zh": "暂无分组",
+  "ja": "グループがありません",
+  "th": "ไม่มีกลุ่ม"
  },
  "금액": {
   "en": "Amount",
-  "vi": "Số tiền"
+  "vi": "Số tiền",
+  "zh": "金额",
+  "ja": "金額",
+  "th": "จำนวนเงิน"
  },
  "금액 대신": {
   "en": "Instead of Amount",
-  "vi": "Thay cho Số tiền"
+  "vi": "Thay cho Số tiền",
+  "zh": "代替金额",
+  "ja": "金額の代わり",
+  "th": "แทนจำนวนเงิน"
  },
  "금액(또는 출금·입금)": {
   "en": "Amount (or Withdrawal/Deposit)",
-  "vi": "Số tiền (hoặc Rút/Nộp)"
+  "vi": "Số tiền (hoặc Rút/Nộp)",
+  "zh": "金额（或出账/入账）",
+  "ja": "金額(または出金・入金)",
+  "th": "จำนวนเงิน (หรือถอน/ฝาก)"
  },
  "금액을 읽을 수 없습니다: %@": {
   "en": "Couldn't read the amount: %@",
-  "vi": "Không đọc được số tiền: %@"
+  "vi": "Không đọc được số tiền: %@",
+  "zh": "无法读取金额：%@",
+  "ja": "金額を読み取れません: %@",
+  "th": "อ่านจำนวนเงินไม่ได้: %@"
  },
  "금액을 입력하세요.": {
   "en": "Enter an amount.",
-  "vi": "Hãy nhập số tiền."
+  "vi": "Hãy nhập số tiền.",
+  "zh": "请输入金额。",
+  "ja": "金額を入力してください。",
+  "th": "กรอกจำนวนเงิน"
  },
  "금액을 찾지 못했습니다": {
   "en": "Couldn't find the amount",
-  "vi": "Không tìm thấy số tiền"
+  "vi": "Không tìm thấy số tiền",
+  "zh": "未找到金额",
+  "ja": "金額が見つかりませんでした",
+  "th": "หาจำนวนเงินไม่เจอ"
  },
  "금액이 같고 날짜가 ±1일이면 1:1로, 영수증 한 장을 품목별로 나눠 적었으면 합이 같은 항목들로 묶습니다. 날짜는 상세내용의 실거래일(NGAY)을 씁니다.": {
   "en": "If the amount is the same and the date is within ±1 day, they are matched 1:1. If one receipt was split into line items, items whose sum matches are grouped. The date uses the transaction date (NGAY) in the details.",
-  "vi": "Nếu số tiền bằng nhau và ngày lệch trong ±1 ngày thì khớp 1:1; nếu một hóa đơn được chia thành nhiều mục thì gộp các mục có tổng bằng nhau. Ngày dùng ngày giao dịch (NGAY) trong phần chi tiết."
+  "vi": "Nếu số tiền bằng nhau và ngày lệch trong ±1 ngày thì khớp 1:1; nếu một hóa đơn được chia thành nhiều mục thì gộp các mục có tổng bằng nhau. Ngày dùng ngày giao dịch (NGAY) trong phần chi tiết.",
+  "zh": "金额相同且日期相差 ±1 天以内的，按 1:1 匹配；如果一张小票拆成多项分别记账，则把合计相同的几项归为一组。日期使用明细中的实际交易日（NGAY）。",
+  "ja": "金額が同じで日付が±1日以内なら1:1で照合し、1枚のレシートを品目ごとに分けて記録した場合は、合計が一致する項目をまとめます。日付は詳細の実取引日(NGAY)を使います。",
+  "th": "ถ้าจำนวนเงินเท่ากันและวันที่ห่างกันไม่เกิน ±1 วัน จะจับคู่ 1:1 ถ้าแยกใบเสร็จใบเดียวเป็นหลายรายการ จะรวมรายการที่ยอดรวมตรงกัน วันที่ใช้วันทำรายการจริง (NGAY) ในรายละเอียด"
  },
  "금융소득": {
   "en": "Investment Income",
-  "vi": "Thu nhập tài chính"
+  "vi": "Thu nhập tài chính",
+  "zh": "理财收益",
+  "ja": "金融収入",
+  "th": "รายได้จากการลงทุน"
  },
  "기간": {
   "en": "Period",
-  "vi": "Khoảng thời gian"
+  "vi": "Khoảng thời gian",
+  "zh": "期间",
+  "ja": "期間",
+  "th": "ช่วงเวลา"
  },
  "기간 지정": {
   "en": "Custom range",
-  "vi": "Chọn khoảng"
+  "vi": "Chọn khoảng",
+  "zh": "自定义期间",
+  "ja": "期間を指定",
+  "th": "กำหนดช่วงเอง"
  },
  "기록 없이 잔액만 맞추기": {
   "en": "Adjust balance only, without recording",
-  "vi": "Chỉ điều chỉnh số dư, không ghi giao dịch"
+  "vi": "Chỉ điều chỉnh số dư, không ghi giao dịch",
+  "zh": "只调整余额，不记账",
+  "ja": "記録せずに残高だけ合わせる",
+  "th": "ปรับแค่ยอดคงเหลือ ไม่บันทึกรายการ"
  },
  "기본 그룹": {
   "en": "Default groups",
-  "vi": "Nhóm mặc định"
+  "vi": "Nhóm mặc định",
+  "zh": "默认分组",
+  "ja": "基本グループ",
+  "th": "กลุ่มเริ่มต้น"
  },
  "기본값으로 되돌리기": {
   "en": "Restore Defaults",
-  "vi": "Khôi phục mặc định"
+  "vi": "Khôi phục mặc định",
+  "zh": "恢复默认",
+  "ja": "デフォルトに戻す",
+  "th": "คืนค่าเริ่มต้น"
  },
  "기부금": {
   "en": "Donations",
-  "vi": "Quyên góp"
+  "vi": "Quyên góp",
+  "zh": "捐款",
+  "ja": "寄付",
+  "th": "เงินบริจาค"
  },
  "기준 통화": {
   "en": "Base currency",
-  "vi": "Tiền tệ cơ sở"
+  "vi": "Tiền tệ cơ sở",
+  "zh": "基准货币",
+  "ja": "基準通貨",
+  "th": "สกุลเงินหลัก"
  },
  "기준 통화 %@ · 거래마다 그날의 환율로 환산 · 이체 제외": {
   "en": "Base currency %@ · Each transaction converted at that day's rate · Transfers excluded",
-  "vi": "Tiền tệ cơ sở %@ · Mỗi giao dịch quy đổi theo tỷ giá ngày đó · Không gồm chuyển khoản"
+  "vi": "Tiền tệ cơ sở %@ · Mỗi giao dịch quy đổi theo tỷ giá ngày đó · Không gồm chuyển khoản",
+  "zh": "基准货币 %@ · 每笔交易按当天汇率换算 · 不含转账",
+  "ja": "基準通貨 %@ · 取引ごとにその日のレートで換算 · 振替を除く",
+  "th": "สกุลเงินหลัก %@ · แปลงแต่ละรายการด้วยอัตราของวันนั้น · ไม่รวมการโอน"
  },
  "기준 통화(%@)와 다른 통화의 계좌가 없습니다.": {
   "en": "No accounts in a currency other than the base currency (%@).",
-  "vi": "Không có tài khoản nào khác tiền tệ cơ sở (%@)."
+  "vi": "Không có tài khoản nào khác tiền tệ cơ sở (%@).",
+  "zh": "没有基准货币（%@）以外币种的账户。",
+  "ja": "基準通貨(%@)以外の通貨の口座がありません。",
+  "th": "ไม่มีกระเป๋าเงินที่ใช้สกุลอื่นนอกจากสกุลเงินหลัก (%@)"
  },
  "기초잔액": {
   "en": "Opening Balance",
-  "vi": "Số dư đầu kỳ"
+  "vi": "Số dư đầu kỳ",
+  "zh": "期初余额",
+  "ja": "期首残高",
+  "th": "ยอดยกมา"
  },
  "기타": {
   "en": "Other",
-  "vi": "Khác"
+  "vi": "Khác",
+  "zh": "其他",
+  "ja": "その他",
+  "th": "อื่น ๆ"
  },
  "기타 항목": {
   "en": "Other item",
-  "vi": "Mục khác"
+  "vi": "Mục khác",
+  "zh": "其他项目",
+  "ja": "その他の項目",
+  "th": "รายการอื่น"
  },
  "끌어서 순서를 바꾸세요.": {
   "en": "Drag to reorder.",
-  "vi": "Kéo để sắp xếp lại."
+  "vi": "Kéo để sắp xếp lại.",
+  "zh": "拖动以调整顺序。",
+  "ja": "ドラッグして並べ替えてください。",
+  "th": "ลากเพื่อเปลี่ยนลำดับ"
  },
  "나가기": {
   "en": "Leave",
-  "vi": "Rời khỏi"
+  "vi": "Rời khỏi",
+  "zh": "退出",
+  "ja": "退出",
+  "th": "ออก"
  },
  "나만 보는 계좌입니다. 가족에게는 이 계좌와 잔액이 보이지 않습니다.": {
   "en": "Only you can see this account. Your family won't see the account or its balance.",
-  "vi": "Chỉ bạn thấy tài khoản này. Gia đình sẽ không thấy tài khoản và số dư."
+  "vi": "Chỉ bạn thấy tài khoản này. Gia đình sẽ không thấy tài khoản và số dư.",
+  "zh": "仅你可见的账户。家人看不到此账户及其余额。",
+  "ja": "自分だけが見られる口座です。家族にはこの口座と残高は表示されません。",
+  "th": "กระเป๋าเงินนี้คุณเห็นคนเดียว ครอบครัวจะไม่เห็นกระเป๋าเงินและยอดคงเหลือนี้"
  },
  "날짜": {
   "en": "Date",
-  "vi": "Ngày"
+  "vi": "Ngày",
+  "zh": "日期",
+  "ja": "日付",
+  "th": "วันที่"
  },
  "날짜 순서": {
   "en": "Date Order",
-  "vi": "Thứ tự ngày"
+  "vi": "Thứ tự ngày",
+  "zh": "日期顺序",
+  "ja": "日付の順序",
+  "th": "ลำดับวันที่"
  },
  "날짜 없음 → 오늘": {
   "en": "No date → today",
-  "vi": "Không có ngày → hôm nay"
+  "vi": "Không có ngày → hôm nay",
+  "zh": "无日期 → 今天",
+  "ja": "日付なし → 今日",
+  "th": "ไม่มีวันที่ → วันนี้"
  },
  "날짜를 2026-12-01 처럼 적어 주세요": {
   "en": "Enter dates like 2026-12-01",
-  "vi": "Nhập ngày dạng 2026-12-01"
+  "vi": "Nhập ngày dạng 2026-12-01",
+  "zh": "日期请按 2026-12-01 的格式填写",
+  "ja": "日付は2026-12-01のように入力してください",
+  "th": "กรอกวันที่แบบ 2026-12-01"
  },
  "날짜를 읽을 수 없습니다: %@": {
   "en": "Couldn't read the date: %@",
-  "vi": "Không đọc được ngày: %@"
+  "vi": "Không đọc được ngày: %@",
+  "zh": "无法读取日期：%@",
+  "ja": "日付を読み取れません: %@",
+  "th": "อ่านวันที่ไม่ได้: %@"
  },
  "날짜를 찾지 못해 오늘로 넣었습니다": {
   "en": "Couldn't find the date, so today was used",
-  "vi": "Không tìm thấy ngày nên đã dùng hôm nay"
+  "vi": "Không tìm thấy ngày nên đã dùng hôm nay",
+  "zh": "未找到日期，已填入今天",
+  "ja": "日付が見つからなかったため、今日の日付にしました",
+  "th": "หาวันที่ไม่เจอ จึงใช้วันนี้แทน"
  },
  "남은 입금 (%lld건)": {
   "en": "Remaining Deposits (%lld)",
-  "vi": "Khoản gửi vào còn lại (%lld)"
+  "vi": "Khoản gửi vào còn lại (%lld)",
+  "zh": "剩余入账（%lld 笔）",
+  "ja": "残りの入金(%lld件)",
+  "th": "ยอดเข้าที่เหลือ (%lld รายการ)"
  },
  "내 가계부": {
   "en": "My Ledger",
-  "vi": "Sổ của tôi"
+  "vi": "Sổ của tôi",
+  "zh": "我的账本",
+  "ja": "自分の家計簿",
+  "th": "บัญชีรายรับรายจ่ายของฉัน"
  },
  "내 그룹": {
   "en": "My groups",
-  "vi": "Nhóm của tôi"
+  "vi": "Nhóm của tôi",
+  "zh": "我的分组",
+  "ja": "マイグループ",
+  "th": "กลุ่มของฉัน"
  },
  "내가 만든 가계부": {
   "en": "Created by me",
-  "vi": "Sổ tôi tạo"
+  "vi": "Sổ tôi tạo",
+  "zh": "我创建的账本",
+  "ja": "自分が作った家計簿",
+  "th": "ที่ฉันสร้าง"
  },
  "내가 쓴 카드의 실제 취소 문자인지 확인하세요. 모르는 번호에서 온 문자라면 '무시'를 누르세요.": {
   "en": "Check that this is a real cancellation message for your card. If it came from a number you don't know, tap 'Ignore'.",
-  "vi": "Hãy kiểm tra đây có đúng là tin hủy thật của thẻ bạn không. Nếu đến từ số lạ, hãy nhấn 'Bỏ qua'."
+  "vi": "Hãy kiểm tra đây có đúng là tin hủy thật của thẻ bạn không. Nếu đến từ số lạ, hãy nhấn 'Bỏ qua'.",
+  "zh": "请确认这是你所用卡片的真实撤销短信。如果来自不认识的号码，请点“忽略”。",
+  "ja": "自分のカードの本物の取消SMSか確認してください。知らない番号から届いたSMSなら「無視」をタップしてください。",
+  "th": "ตรวจดูว่าเป็นข้อความยกเลิกจริงของบัตรที่คุณใช้ ถ้ามาจากเบอร์ที่ไม่รู้จัก ให้แตะ 'ไม่สนใจ'"
  },
  "내보내기": {
   "en": "Remove",
-  "vi": "Mời ra"
+  "vi": "Mời ra",
+  "zh": "移出",
+  "ja": "外す",
+  "th": "นำออก"
  },
  "내보낼 기간": {
   "en": "Export period",
-  "vi": "Khoảng thời gian xuất"
+  "vi": "Khoảng thời gian xuất",
+  "zh": "导出期间",
+  "ja": "書き出す期間",
+  "th": "ช่วงที่จะส่งออก"
  },
  "내역 %lld건": {
   "en": "%lld charges",
-  "vi": "%lld khoản"
+  "vi": "%lld khoản",
+  "zh": "%lld 笔明细",
+  "ja": "利用明細 %lld件",
+  "th": "%lld รายการใช้จ่าย"
  },
  "내역을 고르지 않고 금액만 갚아도 됩니다. 고른 내역은 금액과 상관없이 \"갚음\"으로 표시됩니다. 앱에 기록만 하며, 실제 결제는 카드사·은행 앱에서 하세요.": {
   "en": "You can also pay just an amount without picking charges. Picked charges are marked \"paid\" whatever the amount. This only records it in the app; make the actual payment in your card or bank app.",
-  "vi": "Bạn có thể chỉ nhập số tiền mà không chọn khoản nào. Các khoản đã chọn sẽ được đánh dấu \"đã trả\" bất kể số tiền. Ứng dụng chỉ ghi lại; hãy thanh toán thật trong ứng dụng thẻ hoặc ngân hàng."
+  "vi": "Bạn có thể chỉ nhập số tiền mà không chọn khoản nào. Các khoản đã chọn sẽ được đánh dấu \"đã trả\" bất kể số tiền. Ứng dụng chỉ ghi lại; hãy thanh toán thật trong ứng dụng thẻ hoặc ngân hàng.",
+  "zh": "也可以不选明细，只还一个金额。选中的明细无论金额多少都会标为“已还”。这里只在应用内记账，实际还款请在信用卡或银行 App 中进行。",
+  "ja": "利用明細を選ばずに金額だけ返済することもできます。選んだ明細は金額に関係なく「返済済み」と表示されます。アプリに記録するだけなので、実際の支払いはカード会社・銀行のアプリで行ってください。",
+  "th": "ชำระแค่จำนวนเงินโดยไม่เลือกรายการก็ได้ รายการที่เลือกจะแสดงว่า \"ชำระแล้ว\" ไม่ว่าจะจ่ายเท่าไร แอปแค่บันทึกไว้ การชำระจริงให้ทำในแอปบัตรหรือแอปธนาคาร"
  },
  "내역을 골라 갚은 선결제는 취소할 수 있습니다. 취소하면 그 결제 기록을 지우고, 갚음으로 표시한 내역은 다시 갚지 않은 내역이 됩니다. 다른 이체는 거래 목록에서 고치거나 지우세요.": {
   "en": "You can undo an early payment that settled chosen charges. Undoing deletes the payment, and its charges become unpaid again. Edit or delete other transfers in the transaction list.",
-  "vi": "Bạn có thể hủy khoản thanh toán trước đã chọn giao dịch. Khi hủy, khoản thanh toán bị xóa và các giao dịch đó trở lại chưa trả. Hãy sửa hoặc xóa các khoản chuyển khác trong danh sách giao dịch."
+  "vi": "Bạn có thể hủy khoản thanh toán trước đã chọn giao dịch. Khi hủy, khoản thanh toán bị xóa và các giao dịch đó trở lại chưa trả. Hãy sửa hoặc xóa các khoản chuyển khác trong danh sách giao dịch.",
+  "zh": "选择明细进行的提前还款可以撤销。撤销后会删除该还款记录，标为已还的明细会恢复为未还。其他转账请在交易列表中修改或删除。",
+  "ja": "明細を選んで返済した繰り上げ返済は取り消せます。取り消すとその支払い記録を削除し、返済済みにした明細は未払いに戻ります。その他の振替は取引一覧で編集・削除してください。",
+  "th": "ยกเลิกการชำระล่วงหน้าที่เลือกรายการไว้ได้ ถ้ายกเลิก บันทึกการชำระจะถูกลบ และรายการที่ทำเครื่องหมายว่าชำระแล้วจะกลับเป็นยังไม่ชำระ การโอนอื่น ๆ ให้แก้หรือลบในรายการธุรกรรม"
  },
  "내용 (예: 실손보험료)": {
   "en": "Description (e.g. health insurance)",
-  "vi": "Nội dung (VD: phí bảo hiểm y tế)"
+  "vi": "Nội dung (VD: phí bảo hiểm y tế)",
+  "zh": "内容（例如：医疗保险费）",
+  "ja": "内容(例: 医療保険料)",
+  "th": "รายละเอียด (เช่น ค่าประกันสุขภาพ)"
  },
  "내용(가맹점)": {
   "en": "Description (merchant)",
-  "vi": "Nội dung (cửa hàng)"
+  "vi": "Nội dung (cửa hàng)",
+  "zh": "内容（商户）",
+  "ja": "内容(加盟店)",
+  "th": "รายละเอียด (ร้านค้า)"
  },
  "내용·메모 검색": {
   "en": "Search description & notes",
-  "vi": "Tìm nội dung & ghi chú"
+  "vi": "Tìm nội dung & ghi chú",
+  "zh": "搜索内容和备注",
+  "ja": "内容・メモを検索",
+  "th": "ค้นหารายละเอียดและโน้ต"
  },
  "넘기기": {
   "en": "Transfer",
-  "vi": "Chuyển"
+  "vi": "Chuyển",
+  "zh": "转让",
+  "ja": "譲る",
+  "th": "โอน"
  },
  "넘기면 나는 관리자가 되고, 그다음에는 이 가계부에서 나갈 수 있습니다. 공동 계좌와 기록은 가계부에 그대로 남습니다. 새 주인이 머니북 Plus를 쓰지 않으면 새 가족 초대는 막힙니다. 되돌리려면 새 주인이 다시 넘겨줘야 합니다.": {
   "en": "You'll become an admin and can then leave this book. Shared accounts and records stay in the book. If the new owner doesn't use MoneyBook Plus, new family invites are blocked. To undo, the new owner has to transfer it back.",
-  "vi": "Bạn sẽ thành quản trị viên và sau đó có thể rời sổ này. Tài khoản và ghi chép chung vẫn ở lại trong sổ. Nếu chủ mới không dùng MoneyBook Plus, lời mời gia đình mới sẽ bị chặn. Muốn hoàn tác, chủ mới phải chuyển lại."
+  "vi": "Bạn sẽ thành quản trị viên và sau đó có thể rời sổ này. Tài khoản và ghi chép chung vẫn ở lại trong sổ. Nếu chủ mới không dùng MoneyBook Plus, lời mời gia đình mới sẽ bị chặn. Muốn hoàn tác, chủ mới phải chuyển lại.",
+  "zh": "转让后你将成为管理员，之后可以退出此账本。共同账户和记录会保留在账本中。如果新所有者不使用 MoneyBook Plus，将无法再邀请新家人。如需撤回，需要新所有者再转让回来。",
+  "ja": "譲ると自分は管理者になり、その後この家計簿から退出できます。共有口座と記録は家計簿にそのまま残ります。新しいオーナーがMoneyBook Plusを使っていない場合、新しい家族の招待はできなくなります。元に戻すには、新しいオーナーにもう一度譲ってもらう必要があります。",
+  "th": "คุณจะเป็นผู้ดูแล แล้วจึงออกจากบัญชีรายรับรายจ่ายนี้ได้ กระเป๋าเงินส่วนรวมและข้อมูลยังอยู่ในบัญชีเหมือนเดิม ถ้าเจ้าของใหม่ไม่ได้ใช้ MoneyBook Plus จะเชิญครอบครัวใหม่ไม่ได้ ถ้าจะย้อนกลับ เจ้าของใหม่ต้องโอนคืนให้"
  },
  "눌러서 매월 예산과 이 달만 다른 예산을 정합니다. 이 달 예산을 비우면 매월 예산을 씁니다.": {
   "en": "Tap to set a monthly budget and a different budget for this month only. Leave this month's budget empty to use the monthly budget.",
-  "vi": "Chạm để đặt ngân sách hằng tháng và ngân sách riêng cho tháng này. Để trống ngân sách tháng này thì dùng ngân sách hằng tháng."
+  "vi": "Chạm để đặt ngân sách hằng tháng và ngân sách riêng cho tháng này. Để trống ngân sách tháng này thì dùng ngân sách hằng tháng.",
+  "zh": "点按设置每月预算，以及仅本月不同的预算。本月预算留空则使用每月预算。",
+  "ja": "タップして毎月の予算と、今月だけの予算を設定します。今月の予算を空欄にすると毎月の予算を使います。",
+  "th": "แตะเพื่อตั้งงบประมาณรายเดือนและงบเฉพาะเดือนนี้ ถ้าเว้นงบเดือนนี้ว่างไว้ จะใช้งบรายเดือน"
  },
  "눌러서 이름을 바꾸고, 길게 누르면(Mac은 오른쪽 클릭) 소분류 추가·삭제를 할 수 있습니다. 분류를 지워도 거래는 지워지지 않고 '미분류'가 됩니다.": {
   "en": "Tap to rename. Touch and hold (right-click on Mac) to add or delete subcategories. Deleting a category doesn't delete its transactions; they become 'Uncategorized'.",
-  "vi": "Nhấn để đổi tên; nhấn giữ (nhấp chuột phải trên Mac) để thêm hoặc xóa danh mục con. Xóa danh mục không xóa giao dịch, các giao dịch sẽ thành 'Chưa phân loại'."
+  "vi": "Nhấn để đổi tên; nhấn giữ (nhấp chuột phải trên Mac) để thêm hoặc xóa danh mục con. Xóa danh mục không xóa giao dịch, các giao dịch sẽ thành 'Chưa phân loại'.",
+  "zh": "点按可重命名，长按（Mac 上右键）可添加或删除子分类。删除分类不会删除交易，交易会变为“未分类”。",
+  "ja": "タップして名前を変更、長押し(Macでは右クリック)でサブカテゴリの追加・削除ができます。カテゴリを削除しても取引は削除されず「未分類」になります。",
+  "th": "แตะเพื่อเปลี่ยนชื่อ แตะค้าง (Mac คลิกขวา) เพื่อเพิ่มหรือลบหมวดหมู่ย่อย ลบหมวดหมู่แล้วรายการไม่ถูกลบ แต่จะเป็น 'ไม่มีหมวดหมู่'"
  },
  "눌러서 잔액 수정": {
   "en": "Tap to adjust balance",
-  "vi": "Nhấn để điều chỉnh số dư"
+  "vi": "Nhấn để điều chỉnh số dư",
+  "zh": "点按调整余额",
+  "ja": "タップして残高を修正",
+  "th": "แตะเพื่อปรับยอดคงเหลือ"
  },
  "다른 기기에 반영되지 않았습니다. 눌러서 확인하세요.": {
   "en": "They didn't reach your other devices. Tap to review.",
-  "vi": "Chưa có trên các thiết bị khác. Nhấn để xem."
+  "vi": "Chưa có trên các thiết bị khác. Nhấn để xem.",
+  "zh": "未同步到其他设备。点按查看。",
+  "ja": "他の端末に反映されていません。タップして確認してください。",
+  "th": "ยังไม่ได้ส่งไปยังอุปกรณ์อื่น แตะเพื่อตรวจสอบ"
  },
  "다른 방법": {
   "en": "Other ways",
-  "vi": "Cách khác"
+  "vi": "Cách khác",
+  "zh": "其他方式",
+  "ja": "その他の方法",
+  "th": "วิธีอื่น"
  },
  "다른 사람의 개인 계좌는 그룹을 바꿀 수 없습니다.": {
   "en": "You can't change the group of someone else's private account.",
-  "vi": "Không thể đổi nhóm tài khoản cá nhân của người khác."
+  "vi": "Không thể đổi nhóm tài khoản cá nhân của người khác.",
+  "zh": "不能更改别人个人账户的分组。",
+  "ja": "他の人の個人口座はグループを変更できません。",
+  "th": "เปลี่ยนกลุ่มของกระเป๋าเงินส่วนตัวของคนอื่นไม่ได้"
  },
  "다른 이메일 쓰기 · 다시 보내기": {
   "en": "Use another email · Resend",
-  "vi": "Dùng email khác · Gửi lại"
+  "vi": "Dùng email khác · Gửi lại",
+  "zh": "使用其他邮箱 · 重新发送",
+  "ja": "別のメールを使う · 再送信",
+  "th": "ใช้อีเมลอื่น · ส่งอีกครั้ง"
  },
  "다시 시도": {
   "en": "Try again",
-  "vi": "Thử lại"
+  "vi": "Thử lại",
+  "zh": "重试",
+  "ja": "再試行",
+  "th": "ลองอีกครั้ง"
  },
  "다시 입력": {
   "en": "Re-enter",
-  "vi": "Nhập lại"
+  "vi": "Nhập lại",
+  "zh": "重新输入",
+  "ja": "再入力",
+  "th": "กรอกใหม่"
  },
  "다운로드": {
   "en": "Download",
-  "vi": "Tải xuống"
+  "vi": "Tải xuống",
+  "zh": "下载",
+  "ja": "ダウンロード",
+  "th": "ดาวน์โหลด"
  },
  "단축어 앱 → 자동화 → 새로운 자동화": {
   "en": "Shortcuts → Automation → New Automation",
-  "vi": "Phím tắt → Tự động hóa → Tự động hóa mới"
+  "vi": "Phím tắt → Tự động hóa → Tự động hóa mới",
+  "zh": "快捷指令 → 自动化 → 新建自动化",
+  "ja": "ショートカットアプリ → オートメーション → 新規オートメーション",
+  "th": "แอปคำสั่งลัด → ระบบอัตโนมัติ → ระบบอัตโนมัติใหม่"
  },
  "단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.": {
   "en": "Cancellation messages received by Shortcuts. The original transaction is deleted only after you confirm.",
-  "vi": "Tin hủy giao dịch nhận qua Phím tắt. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận."
+  "vi": "Tin hủy giao dịch nhận qua Phím tắt. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận.",
+  "zh": "通过快捷指令收到的撤销短信。确认后才会删除原交易。",
+  "ja": "ショートカットで受け取った承認取消のSMSです。確認すると元の取引を削除します。",
+  "th": "ข้อความยกเลิกที่ได้รับผ่านคำสั่งลัด รายการเดิมจะถูกลบหลังคุณยืนยันเท่านั้น"
  },
  "닫기": {
   "en": "Close",
-  "vi": "Đóng"
+  "vi": "Đóng",
+  "zh": "关闭",
+  "ja": "閉じる",
+  "th": "ปิด"
  },
  "달력": {
   "en": "Calendar",
-  "vi": "Lịch"
+  "vi": "Lịch",
+  "zh": "日历",
+  "ja": "カレンダー",
+  "th": "ปฏิทิน"
  },
  "달력 시작 요일": {
   "en": "First day of the week",
-  "vi": "Ngày bắt đầu tuần"
+  "vi": "Ngày bắt đầu tuần",
+  "zh": "每周起始日",
+  "ja": "週の始まり",
+  "th": "วันแรกของสัปดาห์"
  },
  "달력에서 고르기": {
   "en": "Pick on calendar",
-  "vi": "Chọn trên lịch"
+  "vi": "Chọn trên lịch",
+  "zh": "在日历中选择",
+  "ja": "カレンダーから選ぶ",
+  "th": "เลือกจากปฏิทิน"
  },
  "대금이 빠져나가는 계좌를 고르세요": {
   "en": "Choose the account the bill is paid from",
-  "vi": "Chọn tài khoản dùng để trả hóa đơn thẻ"
+  "vi": "Chọn tài khoản dùng để trả hóa đơn thẻ",
+  "zh": "选择用于支付账单的账户",
+  "ja": "代金が引き落とされる口座を選んでください",
+  "th": "เลือกกระเป๋าเงินที่ใช้จ่ายบิล"
  },
  "대분류": {
   "en": "Category",
-  "vi": "Danh mục"
+  "vi": "Danh mục",
+  "zh": "分类",
+  "ja": "カテゴリ",
+  "th": "หมวดหมู่หลัก"
  },
  "대사": {
   "en": "Reconciliation",
-  "vi": "Đối soát"
+  "vi": "Đối soát",
+  "zh": "对账",
+  "ja": "照合",
+  "th": "กระทบยอด"
  },
  "대출": {
   "en": "Loan",
-  "vi": "Khoản vay"
+  "vi": "Khoản vay",
+  "zh": "贷款",
+  "ja": "ローン",
+  "th": "เงินกู้"
  },
  "동기화": {
   "en": "Sync",
-  "vi": "Đồng bộ"
+  "vi": "Đồng bộ",
+  "zh": "同步",
+  "ja": "同期",
+  "th": "ซิงค์"
  },
  "동기화 중": {
   "en": "Syncing",
-  "vi": "Đang đồng bộ"
+  "vi": "Đang đồng bộ",
+  "zh": "同步中",
+  "ja": "同期中",
+  "th": "กำลังซิงค์"
  },
  "동의하고 가입 코드 받기": {
   "en": "Agree and get sign-up code",
-  "vi": "Đồng ý và nhận mã đăng ký"
+  "vi": "Đồng ý và nhận mã đăng ký",
+  "zh": "同意并获取注册验证码",
+  "ja": "同意して登録コードを受け取る",
+  "th": "ยอมรับและรับรหัสสมัคร"
  },
  "동작 추가 → 머니북 → '카드 문자로 거래 기록'": {
   "en": "Add Action → MoneyBook → 'Record transaction from card message'",
-  "vi": "Thêm tác vụ → MoneyBook → 'Ghi giao dịch từ tin nhắn thẻ'"
+  "vi": "Thêm tác vụ → MoneyBook → 'Ghi giao dịch từ tin nhắn thẻ'",
+  "zh": "添加操作 → MoneyBook → “用银行卡短信记录交易”",
+  "ja": "アクションを追加 → MoneyBook → 「カードSMSで取引を記録」",
+  "th": "เพิ่มการทำงาน → MoneyBook → 'บันทึกรายการจากข้อความบัตร'"
  },
  "되돌리기": {
   "en": "Undo",
-  "vi": "Hoàn tác"
+  "vi": "Hoàn tác",
+  "zh": "撤销",
+  "ja": "元に戻す",
+  "th": "เลิกทำ"
  },
  "들어왔습니다. 가계부를 받아오면 여기서 고를 수 있습니다": {
   "en": "Joined. Once the book downloads, you can pick it here",
-  "vi": "Đã tham gia. Khi sổ tải xong, bạn có thể chọn ở đây"
+  "vi": "Đã tham gia. Khi sổ tải xong, bạn có thể chọn ở đây",
+  "zh": "已加入。账本下载完成后可在此选择",
+  "ja": "参加しました。家計簿のダウンロードが終わると、ここで選べます",
+  "th": "เข้าร่วมแล้ว เมื่อดาวน์โหลดบัญชีรายรับรายจ่ายเสร็จจะเลือกได้ที่นี่"
  },
  "또는": {
   "en": "or",
-  "vi": "hoặc"
+  "vi": "hoặc",
+  "zh": "或",
+  "ja": "または",
+  "th": "หรือ"
  },
  "로그아웃": {
   "en": "Sign out",
-  "vi": "Đăng xuất"
+  "vi": "Đăng xuất",
+  "zh": "退出登录",
+  "ja": "ログアウト",
+  "th": "ออกจากระบบ"
  },
  "로그아웃 · 계정 삭제 · 동기화 상태": {
   "en": "Sign out · Delete account · Sync status",
-  "vi": "Đăng xuất · Xóa tài khoản · Trạng thái đồng bộ"
+  "vi": "Đăng xuất · Xóa tài khoản · Trạng thái đồng bộ",
+  "zh": "退出登录 · 注销账号 · 同步状态",
+  "ja": "ログアウト · アカウント削除 · 同期の状態",
+  "th": "ออกจากระบบ · ลบบัญชีผู้ใช้ · สถานะการซิงค์"
  },
  "로그아웃할까요?": {
   "en": "Sign out?",
-  "vi": "Đăng xuất?"
+  "vi": "Đăng xuất?",
+  "zh": "要退出登录吗？",
+  "ja": "ログアウトしますか?",
+  "th": "ออกจากระบบไหม"
  },
  "로그인": {
   "en": "Sign in",
-  "vi": "Đăng nhập"
+  "vi": "Đăng nhập",
+  "zh": "登录",
+  "ja": "ログイン",
+  "th": "เข้าสู่ระบบ"
  },
  "로그인 없이 이 기기에서만 쓰기": {
   "en": "Use on this device only, without signing in",
-  "vi": "Chỉ dùng trên thiết bị này, không đăng nhập"
+  "vi": "Chỉ dùng trên thiết bị này, không đăng nhập",
+  "zh": "不登录，仅在此设备上使用",
+  "ja": "ログインせずにこの端末だけで使う",
+  "th": "ใช้แค่ในอุปกรณ์นี้ ไม่ต้องเข้าสู่ระบบ"
  },
  "로그인 전에 이 기기에 쓴 기록이 있고, 계정에도 가계부가 있습니다. 이 기기의 기록을 어떻게 할까요?": {
   "en": "This device has records from before you signed in, and your account already has a book. What should we do with this device's records?",
-  "vi": "Thiết bị này có dữ liệu từ trước khi đăng nhập, và tài khoản cũng đã có sổ. Bạn muốn làm gì với dữ liệu trên thiết bị này?"
+  "vi": "Thiết bị này có dữ liệu từ trước khi đăng nhập, và tài khoản cũng đã có sổ. Bạn muốn làm gì với dữ liệu trên thiết bị này?",
+  "zh": "此设备上有登录前的记录，你的账号中也已有账本。要如何处理此设备上的记录？",
+  "ja": "ログイン前にこの端末で記録したデータがあり、アカウントにも家計簿があります。この端末の記録をどうしますか?",
+  "th": "อุปกรณ์นี้มีข้อมูลที่บันทึกไว้ก่อนเข้าสู่ระบบ และบัญชีผู้ใช้ของคุณก็มีบัญชีรายรับรายจ่ายอยู่แล้ว จะทำอย่างไรกับข้อมูลในอุปกรณ์นี้"
  },
  "로그인 전에 이 기기에 쓴 기록이 지워지고 되살릴 수 없습니다. 계정의 가계부는 그대로입니다.": {
   "en": "Records written on this device before signing in will be deleted and can't be restored. Your account's books stay as they are.",
-  "vi": "Dữ liệu ghi trên thiết bị này trước khi đăng nhập sẽ bị xóa và không khôi phục được. Sổ trong tài khoản vẫn giữ nguyên."
+  "vi": "Dữ liệu ghi trên thiết bị này trước khi đăng nhập sẽ bị xóa và không khôi phục được. Sổ trong tài khoản vẫn giữ nguyên.",
+  "zh": "此设备上登录前的记录将被删除且无法恢复。账号中的账本保持不变。",
+  "ja": "ログイン前にこの端末で記録したデータが削除され、元に戻せません。アカウントの家計簿はそのままです。",
+  "th": "ข้อมูลที่บันทึกในอุปกรณ์นี้ก่อนเข้าสู่ระบบจะถูกลบและกู้คืนไม่ได้ บัญชีรายรับรายจ่ายในบัญชีผู้ใช้ของคุณยังอยู่เหมือนเดิม"
  },
  "로그인 코드": {
   "en": "Sign-in code",
-  "vi": "Mã đăng nhập"
+  "vi": "Mã đăng nhập",
+  "zh": "登录验证码",
+  "ja": "ログインコード",
+  "th": "รหัสเข้าสู่ระบบ"
  },
  "로그인됨": {
   "en": "Signed in",
-  "vi": "Đã đăng nhập"
+  "vi": "Đã đăng nhập",
+  "zh": "已登录",
+  "ja": "ログイン中",
+  "th": "เข้าสู่ระบบแล้ว"
  },
  "로그인이 필요합니다": {
   "en": "Please sign in",
-  "vi": "Vui lòng đăng nhập"
+  "vi": "Vui lòng đăng nhập",
+  "zh": "需要登录",
+  "ja": "ログインが必要です",
+  "th": "กรุณาเข้าสู่ระบบ"
  },
  "로그인하면 머니북 Plus를 쓸 수 있습니다": {
   "en": "Sign in to use MoneyBook Plus",
-  "vi": "Đăng nhập để dùng MoneyBook Plus"
+  "vi": "Đăng nhập để dùng MoneyBook Plus",
+  "zh": "登录后即可使用 MoneyBook Plus",
+  "ja": "ログインするとMoneyBook Plusを使えます",
+  "th": "เข้าสู่ระบบเพื่อใช้ MoneyBook Plus"
  },
  "로그인하면 여러 기기에서 같은 가계부를 쓰고, 가족과 함께 쓸 수 있습니다. 처음이면 자동으로 가입됩니다.": {
   "en": "Sign in to use the same book on all your devices and share it with family. First time? Your account is created automatically.",
-  "vi": "Đăng nhập để dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình. Lần đầu? Tài khoản sẽ được tạo tự động."
+  "vi": "Đăng nhập để dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình. Lần đầu? Tài khoản sẽ được tạo tự động.",
+  "zh": "登录后可在多台设备上使用同一个账本，还能与家人共用。首次登录会自动注册。",
+  "ja": "ログインすると複数の端末で同じ家計簿を使え、家族と一緒に使うこともできます。初めての場合は自動で登録されます。",
+  "th": "เข้าสู่ระบบเพื่อใช้บัญชีรายรับรายจ่ายเดียวกันในทุกอุปกรณ์และใช้ร่วมกับครอบครัว ครั้งแรกจะสมัครให้อัตโนมัติ"
  },
  "로그인하지 못했습니다": {
   "en": "Couldn't sign in",
-  "vi": "Không đăng nhập được"
+  "vi": "Không đăng nhập được",
+  "zh": "登录失败",
+  "ja": "ログインできませんでした",
+  "th": "เข้าสู่ระบบไม่ได้"
  },
  "로그인한 계정": {
   "en": "Signed-in account",
-  "vi": "Tài khoản đăng nhập"
+  "vi": "Tài khoản đăng nhập",
+  "zh": "已登录的账号",
+  "ja": "ログイン中のアカウント",
+  "th": "บัญชีผู้ใช้ที่เข้าสู่ระบบ"
  },
  "마이너스 통장": {
   "en": "Overdraft",
-  "vi": "Thấu chi"
+  "vi": "Thấu chi",
+  "zh": "透支账户",
+  "ja": "当座貸越",
+  "th": "วงเงินเบิกเกินบัญชี"
  },
  "마지막 동기화 %@": {
   "en": "Last synced %@",
-  "vi": "Đồng bộ lần cuối %@"
+  "vi": "Đồng bộ lần cuối %@",
+  "zh": "上次同步 %@",
+  "ja": "最終同期 %@",
+  "th": "ซิงค์ล่าสุด %@"
  },
  "마지막 자동 갱신": {
   "en": "Last Auto Update",
-  "vi": "Lần tự động cập nhật gần nhất"
+  "vi": "Lần tự động cập nhật gần nhất",
+  "zh": "上次自动更新",
+  "ja": "最終自動更新",
+  "th": "อัปเดตอัตโนมัติล่าสุด"
  },
  "만 14세 미만은 부모님이 보낸 자녀 초대 코드로 가입합니다.": {
   "en": "If you're under 14, sign up with the child invite code your parents sent you.",
-  "vi": "Nếu dưới 14 tuổi, hãy đăng ký bằng mã mời cho con mà bố mẹ gửi."
+  "vi": "Nếu dưới 14 tuổi, hãy đăng ký bằng mã mời cho con mà bố mẹ gửi.",
+  "zh": "未满 14 周岁的孩子，请使用父母发来的孩子邀请码注册。",
+  "ja": "14歳未満の人は、おうちの人から届いた子ども用招待コードで登録します。",
+  "th": "ถ้าอายุต่ำกว่า 14 ปี ให้สมัครด้วยรหัสเชิญลูกที่พ่อแม่ส่งให้"
  },
  "만 14세 미만은 부모의 동의로만 가입할 수 있습니다": {
   "en": "Children under 14 can sign up only with a parent's consent",
-  "vi": "Trẻ dưới 14 tuổi chỉ đăng ký được khi có sự đồng ý của bố mẹ"
+  "vi": "Trẻ dưới 14 tuổi chỉ đăng ký được khi có sự đồng ý của bố mẹ",
+  "zh": "未满 14 周岁需经父母同意才能注册",
+  "ja": "14歳未満の方は、保護者の同意がある場合のみ登録できます",
+  "th": "เด็กอายุต่ำกว่า 14 ปีสมัครได้เมื่อพ่อแม่ยินยอมเท่านั้น"
  },
  "만 14세 미만인가요?": {
   "en": "Under 14?",
-  "vi": "Dưới 14 tuổi?"
+  "vi": "Dưới 14 tuổi?",
+  "zh": "未满 14 周岁？",
+  "ja": "14歳未満ですか?",
+  "th": "อายุต่ำกว่า 14 ปีไหม"
  },
  "만 14세 이상이며, 이용약관과 개인정보처리방침에 동의합니다": {
   "en": "I am 14 or older and agree to the Terms and Privacy Policy",
-  "vi": "Tôi từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư"
+  "vi": "Tôi từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư",
+  "zh": "我已年满 14 周岁，并同意用户协议和隐私政策",
+  "ja": "14歳以上で、利用規約とプライバシーポリシーに同意します",
+  "th": "ฉันอายุ 14 ปีขึ้นไป และยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว"
  },
  "만 14세 이상이에요": {
   "en": "I'm 14 or older",
-  "vi": "Tôi từ 14 tuổi trở lên"
+  "vi": "Tôi từ 14 tuổi trở lên",
+  "zh": "我已年满 14 周岁",
+  "ja": "14歳以上です",
+  "th": "ฉันอายุ 14 ปีขึ้นไป"
  },
  "말일": {
   "en": "Last day",
-  "vi": "Ngày cuối tháng"
+  "vi": "Ngày cuối tháng",
+  "zh": "月末",
+  "ja": "月末",
+  "th": "วันสุดท้ายของเดือน"
  },
  "매월": {
   "en": "Monthly",
-  "vi": "Hàng tháng"
+  "vi": "Hàng tháng",
+  "zh": "每月",
+  "ja": "毎月",
+  "th": "รายเดือน"
  },
  "매월 %lld일 · %@ · 다음 %@": {
   "en": "Monthly on day %lld · %@ · Next %@",
-  "vi": "Hàng tháng ngày %lld · %@ · Tiếp theo %@"
+  "vi": "Hàng tháng ngày %lld · %@ · Tiếp theo %@",
+  "zh": "每月 %lld 日 · %@ · 下次 %@",
+  "ja": "毎月%lld日 · %@ · 次回 %@",
+  "th": "ทุกเดือนวันที่ %lld · %@ · ครั้งถัดไป %@"
  },
  "매월 %lld일 · %@ · 중지됨": {
   "en": "Monthly on day %lld · %@ · Paused",
-  "vi": "Hàng tháng ngày %lld · %@ · Đã dừng"
+  "vi": "Hàng tháng ngày %lld · %@ · Đã dừng",
+  "zh": "每月 %lld 日 · %@ · 已暂停",
+  "ja": "毎月%lld日 · %@ · 停止中",
+  "th": "ทุกเดือนวันที่ %lld · %@ · หยุดไว้"
  },
  "매월 반복 (고정 지출·수입으로 등록)": {
   "en": "Repeat monthly (save as recurring expense/income)",
-  "vi": "Lặp lại hàng tháng (đăng ký là chi tiêu/thu nhập cố định)"
+  "vi": "Lặp lại hàng tháng (đăng ký là chi tiêu/thu nhập cố định)",
+  "zh": "每月重复（设为固定收支）",
+  "ja": "毎月くり返す(固定費・定期収入として登録)",
+  "th": "ทำซ้ำทุกเดือน (บันทึกเป็นรายการประจำ)"
  },
  "매월 예산 사용": {
   "en": "Use monthly budget",
-  "vi": "Dùng ngân sách hằng tháng"
+  "vi": "Dùng ngân sách hằng tháng",
+  "zh": "使用每月预算",
+  "ja": "毎月の予算を使う",
+  "th": "ใช้งบประมาณรายเดือน"
  },
  "매월 정한 날이 되면 거래가 자동으로 기록됩니다. 앱을 며칠 안 열었다면 다음에 열 때 밀린 달까지 채웁니다. 규칙을 지워도 이미 기록된 거래는 남습니다.": {
   "en": "Transactions are recorded automatically on the chosen day each month. If you haven't opened the app for a few days, missed months are filled in the next time you open it. Deleting a rule keeps transactions already recorded.",
-  "vi": "Giao dịch được tự động ghi vào ngày đã chọn mỗi tháng. Nếu vài ngày bạn không mở ứng dụng, các tháng bị bỏ lỡ sẽ được bổ sung ở lần mở tiếp theo. Xóa quy tắc không xóa các giao dịch đã ghi."
+  "vi": "Giao dịch được tự động ghi vào ngày đã chọn mỗi tháng. Nếu vài ngày bạn không mở ứng dụng, các tháng bị bỏ lỡ sẽ được bổ sung ở lần mở tiếp theo. Xóa quy tắc không xóa các giao dịch đã ghi.",
+  "zh": "每月到了设定的日期会自动记录交易。如果几天没打开应用，下次打开时会补上漏掉的月份。删除规则不会删除已记录的交易。",
+  "ja": "毎月決めた日になると、取引が自動で記録されます。数日アプリを開かなかった場合は、次に開いたときに未記録の月の分まで記録します。ルールを削除しても、記録済みの取引は残ります。",
+  "th": "รายการจะบันทึกอัตโนมัติทุกเดือนในวันที่กำหนด ถ้าไม่ได้เปิดแอปหลายวัน ครั้งหน้าที่เปิดจะเติมเดือนที่ขาดให้ ลบกฎแล้วรายการที่บันทึกไปแล้วยังอยู่"
  },
  "머니북": {
   "en": "MoneyBook",
-  "vi": "MoneyBook"
+  "vi": "MoneyBook",
+  "zh": "MoneyBook",
+  "ja": "MoneyBook",
+  "th": "MoneyBook"
  },
  "머니북 Plus": {
   "en": "MoneyBook Plus",
-  "vi": "MoneyBook Plus"
+  "vi": "MoneyBook Plus",
+  "zh": "MoneyBook Plus",
+  "ja": "MoneyBook Plus",
+  "th": "MoneyBook Plus"
  },
  "머니북 Plus를 쓰고 있습니다": {
   "en": "You have MoneyBook Plus",
-  "vi": "Bạn đang dùng MoneyBook Plus"
+  "vi": "Bạn đang dùng MoneyBook Plus",
+  "zh": "你正在使用 MoneyBook Plus",
+  "ja": "MoneyBook Plusを利用中です",
+  "th": "คุณใช้ MoneyBook Plus อยู่"
  },
  "머니북 초대 코드: %@": {
   "en": "MoneyBook invite code: %@",
-  "vi": "Mã mời MoneyBook: %@"
+  "vi": "Mã mời MoneyBook: %@",
+  "zh": "MoneyBook 邀请码：%@",
+  "ja": "MoneyBookの招待コード: %@",
+  "th": "รหัสเชิญ MoneyBook: %@"
  },
  "머리글 행": {
   "en": "Header Row",
-  "vi": "Hàng tiêu đề"
+  "vi": "Hàng tiêu đề",
+  "zh": "表头行",
+  "ja": "見出し行",
+  "th": "แถวหัวตาราง"
  },
  "메모": {
   "en": "Note",
-  "vi": "Ghi chú"
+  "vi": "Ghi chú",
+  "zh": "备注",
+  "ja": "メモ",
+  "th": "โน้ต"
  },
  "메일로 보낸 6자리 코드를 넣어 주세요. 메일의 링크를 눌러도 로그인됩니다.": {
   "en": "Enter the 6-digit code we emailed you. Tapping the link in the email also signs you in.",
-  "vi": "Nhập mã 6 chữ số đã gửi qua email. Bấm vào liên kết trong email cũng đăng nhập được."
+  "vi": "Nhập mã 6 chữ số đã gửi qua email. Bấm vào liên kết trong email cũng đăng nhập được.",
+  "zh": "请输入邮件中的 6 位验证码。点邮件里的链接也可以登录。",
+  "ja": "メールで送った6桁のコードを入力してください。メール内のリンクをタップしてもログインできます。",
+  "th": "กรอกรหัส 6 หลักที่ส่งไปทางอีเมล หรือแตะลิงก์ในอีเมลก็เข้าสู่ระบบได้"
  },
  "메일로 오는 은행 알림도 같은 방법으로 '메일' 자동화에 연결할 수 있습니다. 메일은 보낸 사람을 속이기 쉬우니 문자 자동화를 먼저 쓰세요.": {
   "en": "Bank alerts sent by email can be connected the same way with a 'Mail' automation. Email senders are easy to fake, so prefer the message automation.",
-  "vi": "Thông báo ngân hàng qua email cũng có thể kết nối tương tự bằng tự động hóa 'Mail'. Người gửi email dễ bị giả mạo, nên ưu tiên tự động hóa tin nhắn."
+  "vi": "Thông báo ngân hàng qua email cũng có thể kết nối tương tự bằng tự động hóa 'Mail'. Người gửi email dễ bị giả mạo, nên ưu tiên tự động hóa tin nhắn.",
+  "zh": "通过邮件收到的银行通知，也可以用同样的方法连接到“邮件”自动化。邮件发件人容易伪造，建议优先使用短信自动化。",
+  "ja": "メールで届く銀行の通知も、同じ方法で「メール」オートメーションにつなげられます。メールは送信者を偽装しやすいので、SMSのオートメーションを優先して使ってください。",
+  "th": "การแจ้งเตือนธนาคารทางอีเมลก็เชื่อมกับระบบอัตโนมัติ 'เมล' ได้แบบเดียวกัน แต่อีเมลปลอมผู้ส่งได้ง่าย จึงควรใช้ระบบอัตโนมัติของข้อความก่อน"
  },
  "명세서 기간 밖 (정상, %lld건)": {
   "en": "Outside Statement Period (normal, %lld)",
-  "vi": "Ngoài kỳ sao kê (bình thường, %lld)"
+  "vi": "Ngoài kỳ sao kê (bình thường, %lld)",
+  "zh": "对账单期间外（正常，%lld 笔）",
+  "ja": "明細の期間外(正常、%lld件)",
+  "th": "นอกช่วงใบแจ้งยอด (ปกติ, %lld รายการ)"
  },
  "명세서 잔액을 검증하고, 결제·환불을 상계한 뒤 가계부와 맞춰 봅니다.": {
   "en": "Verifies statement balances, offsets payments and refunds, then compares with the ledger.",
-  "vi": "Xác minh số dư sao kê, bù trừ thanh toán và hoàn tiền, rồi đối chiếu với sổ thu chi."
+  "vi": "Xác minh số dư sao kê, bù trừ thanh toán và hoàn tiền, rồi đối chiếu với sổ thu chi.",
+  "zh": "核验对账单余额，冲抵付款和退款后，再与账本对照。",
+  "ja": "明細の残高を検証し、支払い・返金を相殺してから家計簿と照合します。",
+  "th": "ตรวจยอดคงเหลือในใบแจ้งยอด หักล้างการชำระกับการคืนเงิน แล้วเทียบกับบัญชีรายรับรายจ่าย"
  },
  "명세서 파일 선택 (여러 개 가능)": {
   "en": "Choose Statement Files (multiple allowed)",
-  "vi": "Chọn tệp sao kê (có thể chọn nhiều)"
+  "vi": "Chọn tệp sao kê (có thể chọn nhiều)",
+  "zh": "选择对账单文件（可多选）",
+  "ja": "明細ファイルを選択(複数可)",
+  "th": "เลือกไฟล์ใบแจ้งยอด (เลือกได้หลายไฟล์)"
  },
  "명세서를 읽지 못했습니다": {
   "en": "Couldn't read the statement",
-  "vi": "Không thể đọc sao kê"
+  "vi": "Không thể đọc sao kê",
+  "zh": "无法读取对账单",
+  "ja": "明細を読み取れませんでした",
+  "th": "อ่านใบแจ้งยอดไม่ได้"
  },
  "명세서에서 거래 행을 찾지 못했습니다.": {
   "en": "No transaction rows were found in the statement.",
-  "vi": "Không tìm thấy dòng giao dịch nào trong sao kê."
+  "vi": "Không tìm thấy dòng giao dịch nào trong sao kê.",
+  "zh": "对账单中未找到交易行。",
+  "ja": "明細に取引行が見つかりませんでした。",
+  "th": "ไม่พบแถวรายการในใบแจ้งยอด"
  },
  "명세서에서 기초잔액(Opening balance)을 찾지 못했습니다.": {
   "en": "The opening balance was not found in the statement.",
-  "vi": "Không tìm thấy số dư đầu kỳ (Opening balance) trong sao kê."
+  "vi": "Không tìm thấy số dư đầu kỳ (Opening balance) trong sao kê.",
+  "zh": "对账单中未找到期初余额（Opening balance）。",
+  "ja": "明細に期首残高(Opening balance)が見つかりませんでした。",
+  "th": "ไม่พบยอดยกมา (Opening balance) ในใบแจ้งยอด"
  },
  "모두 지우기": {
   "en": "Clear all",
-  "vi": "Xóa tất cả"
+  "vi": "Xóa tất cả",
+  "zh": "全部清除",
+  "ja": "すべて消去",
+  "th": "ลบทั้งหมด"
  },
  "모든 변경이 서버에 올라갔습니다.": {
   "en": "All changes have been uploaded to the server.",
-  "vi": "Mọi thay đổi đã được tải lên máy chủ."
+  "vi": "Mọi thay đổi đã được tải lên máy chủ.",
+  "zh": "所有更改已上传到服务器。",
+  "ja": "すべての変更がサーバーにアップロードされました。",
+  "th": "อัปโหลดการเปลี่ยนแปลงทั้งหมดขึ้นเซิร์ฟเวอร์แล้ว"
  },
  "모아서 붙여넣기": {
   "en": "Bulk paste",
-  "vi": "Dán nhiều tin"
+  "vi": "Dán nhiều tin",
+  "zh": "批量粘贴",
+  "ja": "まとめて貼り付け",
+  "th": "วางหลายข้อความ"
  },
  "목록을 모두 지울까요?": {
   "en": "Clear the whole list?",
-  "vi": "Xóa toàn bộ danh sách?"
+  "vi": "Xóa toàn bộ danh sách?",
+  "zh": "要清空整个列表吗？",
+  "ja": "リストをすべて消去しますか?",
+  "th": "ลบรายการทั้งหมดไหม"
  },
  "무료로 쓰고 있습니다": {
   "en": "You're on the free plan",
-  "vi": "Bạn đang dùng bản miễn phí"
+  "vi": "Bạn đang dùng bản miễn phí",
+  "zh": "你正在使用免费版",
+  "ja": "無料プランを利用中です",
+  "th": "คุณใช้แบบฟรีอยู่"
  },
  "무시": {
   "en": "Ignore",
-  "vi": "Bỏ qua"
+  "vi": "Bỏ qua",
+  "zh": "忽略",
+  "ja": "無視",
+  "th": "ไม่สนใจ"
  },
  "문자": {
   "en": "Messages",
-  "vi": "Tin nhắn"
+  "vi": "Tin nhắn",
+  "zh": "短信",
+  "ja": "メッセージ",
+  "th": "ข้อความ"
  },
  "문자 내용": {
   "en": "Message text",
-  "vi": "Nội dung tin nhắn"
+  "vi": "Nội dung tin nhắn",
+  "zh": "短信内容",
+  "ja": "SMSの内容",
+  "th": "เนื้อหาข้อความ"
  },
  "문자 붙여넣기": {
   "en": "Paste message",
-  "vi": "Dán tin nhắn"
+  "vi": "Dán tin nhắn",
+  "zh": "粘贴短信",
+  "ja": "SMSを貼り付け",
+  "th": "วางข้อความ"
  },
  "문자 붙여넣기나 단축어 자동화로 기록하면 여기에 원문이 남습니다.": {
   "en": "Transactions recorded by pasting a message or by a Shortcuts automation keep the original text here.",
-  "vi": "Giao dịch ghi bằng cách dán tin nhắn hoặc tự động hóa Phím tắt sẽ giữ nguyên văn tại đây."
+  "vi": "Giao dịch ghi bằng cách dán tin nhắn hoặc tự động hóa Phím tắt sẽ giữ nguyên văn tại đây.",
+  "zh": "通过粘贴短信或快捷指令自动化记录的交易，会在这里保留原文。",
+  "ja": "SMSの貼り付けやショートカットのオートメーションで記録すると、ここに原文が残ります。",
+  "th": "รายการที่บันทึกจากการวางข้อความหรือระบบอัตโนมัติของคำสั่งลัดจะเก็บข้อความต้นฉบับไว้ที่นี่"
  },
  "문자는 누구나 보낼 수 있습니다. 모르는 번호에서 온 문자는 붙여 넣지 마세요.": {
   "en": "Anyone can send a text message. Don't paste messages from numbers you don't know.",
-  "vi": "Ai cũng có thể gửi tin nhắn. Đừng dán tin nhắn từ số lạ."
+  "vi": "Ai cũng có thể gửi tin nhắn. Đừng dán tin nhắn từ số lạ.",
+  "zh": "任何人都能发短信。请勿粘贴来自陌生号码的短信。",
+  "ja": "SMSは誰でも送れます。知らない番号から届いたSMSは貼り付けないでください。",
+  "th": "ใครก็ส่งข้อความได้ อย่าวางข้อความจากเบอร์ที่ไม่รู้จัก"
  },
  "문자는 누구나 보낼 수 있습니다. 보낸 사람을 지정하지 않으면 다른 사람이 보낸 가짜 문자도 기록됩니다.": {
   "en": "Anyone can send a text message. If you don't set the sender, fake messages from others will be recorded too.",
-  "vi": "Ai cũng có thể gửi tin nhắn. Nếu không đặt người gửi, tin nhắn giả từ người khác cũng sẽ được ghi."
+  "vi": "Ai cũng có thể gửi tin nhắn. Nếu không đặt người gửi, tin nhắn giả từ người khác cũng sẽ được ghi.",
+  "zh": "任何人都能发短信。如果不指定发件人，别人发的假短信也会被记录。",
+  "ja": "SMSは誰でも送れます。送信者を指定しないと、他人が送った偽のSMSも記録されてしまいます。",
+  "th": "ใครก็ส่งข้อความได้ ถ้าไม่ระบุผู้ส่ง ข้อความปลอมจากคนอื่นก็จะถูกบันทึกด้วย"
  },
  "문자로 기록": {
   "en": "Recorded from message",
-  "vi": "Ghi từ tin nhắn"
+  "vi": "Ghi từ tin nhắn",
+  "zh": "短信记账",
+  "ja": "SMSから記録",
+  "th": "บันทึกจากข้อความ"
  },
  "문제 있는 행만 보기": {
   "en": "Show only rows with problems",
-  "vi": "Chỉ xem hàng có vấn đề"
+  "vi": "Chỉ xem hàng có vấn đề",
+  "zh": "只看有问题的行",
+  "ja": "問題のある行だけ表示",
+  "th": "แสดงเฉพาะแถวที่มีปัญหา"
  },
  "문화생활": {
   "en": "Entertainment",
-  "vi": "Giải trí"
+  "vi": "Giải trí",
+  "zh": "文化娱乐",
+  "ja": "娯楽",
+  "th": "บันเทิง"
  },
  "미분류": {
   "en": "Uncategorized",
-  "vi": "Chưa phân loại"
+  "vi": "Chưa phân loại",
+  "zh": "未分类",
+  "ja": "未分類",
+  "th": "ไม่มีหมวดหมู่"
  },
  "바꾸기": {
   "en": "Change",
-  "vi": "Đổi"
+  "vi": "Đổi",
+  "zh": "更改",
+  "ja": "変更",
+  "th": "เปลี่ยน"
  },
  "반복 거래": {
   "en": "Recurring transaction",
-  "vi": "Giao dịch định kỳ"
+  "vi": "Giao dịch định kỳ",
+  "zh": "定期交易",
+  "ja": "くり返し取引",
+  "th": "รายการประจำ"
  },
  "받은 문자": {
   "en": "Received messages",
-  "vi": "Tin nhắn đã nhận"
+  "vi": "Tin nhắn đã nhận",
+  "zh": "收到的短信",
+  "ja": "受信したSMS",
+  "th": "ข้อความที่ได้รับ"
  },
  "받은 문자가 없습니다": {
   "en": "No received messages",
-  "vi": "Chưa có tin nhắn nào"
+  "vi": "Chưa có tin nhắn nào",
+  "zh": "暂无收到的短信",
+  "ja": "受信したSMSはありません",
+  "th": "ไม่มีข้อความที่ได้รับ"
  },
  "받은 승인 취소 문자": {
   "en": "Cancellation message received",
-  "vi": "Tin hủy giao dịch đã nhận"
+  "vi": "Tin hủy giao dịch đã nhận",
+  "zh": "收到的撤销短信",
+  "ja": "受信した承認取消SMS",
+  "th": "ได้รับข้อความยกเลิก"
  },
  "보기": {
   "en": "View",
-  "vi": "Xem"
+  "vi": "Xem",
+  "zh": "查看",
+  "ja": "表示",
+  "th": "ดู"
  },
  "보험": {
   "en": "Insurance",
-  "vi": "Bảo hiểm"
+  "vi": "Bảo hiểm",
+  "zh": "保险",
+  "ja": "保険",
+  "th": "ประกัน"
  },
  "보험료·월세·통신비처럼 매달 나가는 돈을 등록하세요.": {
   "en": "Add money that goes out every month, like insurance, rent, or phone bills.",
-  "vi": "Hãy thêm các khoản chi hàng tháng như bảo hiểm, tiền thuê nhà, cước viễn thông."
+  "vi": "Hãy thêm các khoản chi hàng tháng như bảo hiểm, tiền thuê nhà, cước viễn thông.",
+  "zh": "添加每月固定支出，比如保险费、房租、话费。",
+  "ja": "保険料・家賃・通信費など、毎月出ていくお金を登録しましょう。",
+  "th": "เพิ่มเงินที่จ่ายทุกเดือน เช่น ค่าประกัน ค่าเช่า ค่าโทรศัพท์"
  },
  "복사": {
   "en": "Copy",
-  "vi": "Sao chép"
+  "vi": "Sao chép",
+  "zh": "复制",
+  "ja": "コピー",
+  "th": "คัดลอก"
  },
  "복사한 카드 문자 붙여넣기": {
   "en": "Paste a copied card message",
-  "vi": "Dán tin nhắn thẻ đã sao chép"
+  "vi": "Dán tin nhắn thẻ đã sao chép",
+  "zh": "粘贴复制的银行卡短信",
+  "ja": "コピーしたカードSMSを貼り付け",
+  "th": "วางข้อความบัตรที่คัดลอกไว้"
  },
  "복사했습니다": {
   "en": "Copied",
-  "vi": "Đã sao chép"
+  "vi": "Đã sao chép",
+  "zh": "已复制",
+  "ja": "コピーしました",
+  "th": "คัดลอกแล้ว"
  },
  "부동산": {
   "en": "Real estate",
-  "vi": "Bất động sản"
+  "vi": "Bất động sản",
+  "zh": "房地产",
+  "ja": "不動産",
+  "th": "อสังหาริมทรัพย์"
  },
  "부모님": {
   "en": "Parents",
-  "vi": "Bố mẹ"
+  "vi": "Bố mẹ",
+  "zh": "父母",
+  "ja": "保護者",
+  "th": "พ่อแม่"
  },
  "부모님(주인·관리자)이 내 개인 계좌와 기록을 볼 수 있어요. 고칠 수는 없어요.": {
   "en": "Your parents (owner and admins) can see your private accounts and records. They can't edit them.",
-  "vi": "Bố mẹ (chủ sổ và quản trị) có thể xem tài khoản riêng và dữ liệu của bạn. Họ không sửa được."
+  "vi": "Bố mẹ (chủ sổ và quản trị) có thể xem tài khoản riêng và dữ liệu của bạn. Họ không sửa được.",
+  "zh": "父母（所有者和管理员）可以看到你的个人账户和记录，但不能修改。",
+  "ja": "おうちの人(オーナー・管理者)は、あなたの個人口座と記録を見ることができます。でも、変えることはできません。",
+  "th": "พ่อแม่ (เจ้าของและผู้ดูแล) ดูกระเป๋าเงินส่วนตัวและรายการของหนูได้ แต่แก้ไม่ได้"
  },
  "부모님과 함께 이용약관과 개인정보처리방침을 읽고 동의합니다": {
   "en": "I have read and agree to the Terms and Privacy Policy together with my parents",
-  "vi": "Tôi đã cùng bố mẹ đọc và đồng ý với Điều khoản và Chính sách quyền riêng tư"
+  "vi": "Tôi đã cùng bố mẹ đọc và đồng ý với Điều khoản và Chính sách quyền riêng tư",
+  "zh": "我已和父母一起阅读并同意用户协议和隐私政策",
+  "ja": "おうちの人と一緒に利用規約とプライバシーポリシーを読んで、同意します",
+  "th": "ฉันอ่านและยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวพร้อมกับพ่อแม่แล้ว"
  },
  "부모님이 이 가계부를 볼 수 있어요": {
   "en": "Your parents can see this book",
-  "vi": "Bố mẹ có thể xem sổ này"
+  "vi": "Bố mẹ có thể xem sổ này",
+  "zh": "父母可以看到这个账本",
+  "ja": "おうちの人がこの家計簿を見られます",
+  "th": "พ่อแม่ดูบัญชีนี้ได้"
  },
  "부수입": {
   "en": "Side Income",
-  "vi": "Thu nhập phụ"
+  "vi": "Thu nhập phụ",
+  "zh": "副业收入",
+  "ja": "副収入",
+  "th": "รายได้เสริม"
  },
  "부채": {
   "en": "Liabilities",
-  "vi": "Nợ phải trả"
+  "vi": "Nợ phải trả",
+  "zh": "负债",
+  "ja": "負債",
+  "th": "หนี้สิน"
  },
  "부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.": {
   "en": "This is a liability account. Enter the amount owed as a negative (-) opening balance.",
-  "vi": "Đây là tài khoản nợ. Nhập số tiền phải trả là số âm (-) ở số dư ban đầu."
+  "vi": "Đây là tài khoản nợ. Nhập số tiền phải trả là số âm (-) ở số dư ban đầu.",
+  "zh": "这是负债账户。欠款金额请以负数（-）填入初始余额。",
+  "ja": "負債の口座です。返済する金額は、開始残高にマイナス(-)で入力してください。",
+  "th": "นี่คือกระเป๋าเงินหนี้สิน ให้กรอกยอดที่ต้องจ่ายเป็นยอดเริ่มต้นติดลบ (-)"
  },
  "분류": {
   "en": "Category",
-  "vi": "Danh mục"
+  "vi": "Danh mục",
+  "zh": "分类",
+  "ja": "カテゴリ",
+  "th": "หมวดหมู่"
  },
  "분류 관리": {
   "en": "Manage Categories",
-  "vi": "Quản lý danh mục"
+  "vi": "Quản lý danh mục",
+  "zh": "管理分类",
+  "ja": "カテゴリの管理",
+  "th": "จัดการหมวดหมู่"
  },
  "분류 이름": {
   "en": "Category Name",
-  "vi": "Tên danh mục"
+  "vi": "Tên danh mục",
+  "zh": "分类名称",
+  "ja": "カテゴリ名",
+  "th": "ชื่อหมวดหมู่"
  },
  "분류 이름처럼 직접 입력한 글자는 바뀌지 않습니다.": {
   "en": "Text you entered yourself, such as category names, won't be changed.",
-  "vi": "Chữ do bạn tự nhập, như tên danh mục, sẽ không bị thay đổi."
+  "vi": "Chữ do bạn tự nhập, như tên danh mục, sẽ không bị thay đổi.",
+  "zh": "你自己输入的文字（如分类名称）不会改变。",
+  "ja": "カテゴリ名など、自分で入力した文字は変わりません。",
+  "th": "ข้อความที่คุณกรอกเอง เช่น ชื่อหมวดหมู่ จะไม่เปลี่ยน"
  },
  "분류를 하나도 고르지 않으면 모든 거래를 보여 줍니다. 고른 분류(미분류 포함)의 수입·지출만 남기고, 이체는 뺍니다.": {
   "en": "With no category selected, all transactions are shown. Otherwise only income and expenses in the selected categories (including Uncategorized) remain, and transfers are hidden.",
-  "vi": "Không chọn danh mục nào thì hiện mọi giao dịch. Nếu chọn, chỉ giữ thu chi thuộc các danh mục đã chọn (kể cả Chưa phân loại) và ẩn chuyển khoản."
+  "vi": "Không chọn danh mục nào thì hiện mọi giao dịch. Nếu chọn, chỉ giữ thu chi thuộc các danh mục đã chọn (kể cả Chưa phân loại) và ẩn chuyển khoản.",
+  "zh": "未选择任何分类时显示全部交易。选择后只保留所选分类（含未分类）的收入和支出，不显示转账。",
+  "ja": "カテゴリを1つも選ばないと、すべての取引を表示します。選ぶと、そのカテゴリ(未分類を含む)の収入・支出だけを残し、振替は除外します。",
+  "th": "ถ้าไม่เลือกหมวดหมู่เลย จะแสดงทุกรายการ ถ้าเลือก จะเหลือแค่รายรับรายจ่ายในหมวดหมู่ที่เลือก (รวมไม่มีหมวดหมู่) และซ่อนการโอน"
  },
  "분류별": {
   "en": "By Category",
-  "vi": "Theo danh mục"
+  "vi": "Theo danh mục",
+  "zh": "按分类",
+  "ja": "カテゴリ別",
+  "th": "ตามหมวดหมู่"
  },
  "분류별 예산 (매월)": {
   "en": "Category budgets (monthly)",
-  "vi": "Ngân sách theo danh mục (hằng tháng)"
+  "vi": "Ngân sách theo danh mục (hằng tháng)",
+  "zh": "分类预算（每月）",
+  "ja": "カテゴリ別予算(毎月)",
+  "th": "งบประมาณตามหมวดหมู่ (รายเดือน)"
  },
  "분류별 예산의 합계입니다. 한 달 지출이 예산을 넘으면 저장할 때 알려 드리고, 저장은 막지 않습니다.": {
   "en": "The sum of category budgets. If a month's spending goes over, you are warned when saving, but saving is never blocked.",
-  "vi": "Là tổng ngân sách các danh mục. Nếu chi tiêu trong tháng vượt ngân sách, bạn sẽ được cảnh báo khi lưu nhưng vẫn lưu được."
+  "vi": "Là tổng ngân sách các danh mục. Nếu chi tiêu trong tháng vượt ngân sách, bạn sẽ được cảnh báo khi lưu nhưng vẫn lưu được.",
+  "zh": "各分类预算的合计。当月支出超出预算时，保存时会提醒你，但不会阻止保存。",
+  "ja": "カテゴリ別予算の合計です。1か月の支出が予算を超えると保存時にお知らせしますが、保存は止めません。",
+  "th": "ผลรวมของงบประมาณตามหมวดหมู่ ถ้ารายจ่ายในเดือนเกินงบ จะเตือนตอนบันทึก แต่ไม่ห้ามบันทึก"
  },
  "비워 둔 분류는 예산이 없습니다. 다른 통화 지출은 그날 환율로 기준 통화(%@)로 바꿔 더합니다.": {
   "en": "Empty categories have no budget. Spending in other currencies is converted to the base currency (%@) at that day's rate.",
-  "vi": "Danh mục để trống không có ngân sách. Chi tiêu bằng tiền tệ khác được quy đổi sang tiền tệ gốc (%@) theo tỷ giá ngày đó."
+  "vi": "Danh mục để trống không có ngân sách. Chi tiêu bằng tiền tệ khác được quy đổi sang tiền tệ gốc (%@) theo tỷ giá ngày đó.",
+  "zh": "留空的分类没有预算。其他币种的支出会按当天汇率换算成基准货币（%@）后计入。",
+  "ja": "空欄のカテゴリには予算がありません。他の通貨の支出は、その日のレートで基準通貨(%@)に換算して合計します。",
+  "th": "หมวดหมู่ที่เว้นว่างไว้ไม่มีงบประมาณ รายจ่ายสกุลเงินอื่นจะแปลงเป็นสกุลเงินหลัก (%@) ด้วยอัตราของวันนั้นแล้วรวมกัน"
  },
  "빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 순서를 바꾸거나 다른 그룹으로 옮기세요.": {
   "en": "Tap minus to delete. Drag the handle on the right to reorder or move to another group.",
-  "vi": "Nhấn dấu trừ để xóa. Kéo tay cầm bên phải để đổi thứ tự hoặc chuyển sang nhóm khác."
+  "vi": "Nhấn dấu trừ để xóa. Kéo tay cầm bên phải để đổi thứ tự hoặc chuyển sang nhóm khác.",
+  "zh": "点减号删除，拖动右侧手柄可调整顺序或移到其他分组。",
+  "ja": "マイナスをタップして削除し、右側のハンドルをドラッグして並べ替えたり、別のグループに移動したりできます。",
+  "th": "แตะเครื่องหมายลบเพื่อลบ ลากที่จับด้านขวาเพื่อเปลี่ยนลำดับหรือย้ายไปกลุ่มอื่น"
  },
  "사용": {
   "en": "On",
-  "vi": "Bật"
+  "vi": "Bật",
+  "zh": "开启",
+  "ja": "オン",
+  "th": "เปิด"
  },
  "사용 내역을 골라 미리 갚은 것으로 기록": {
   "en": "Pick charges and record them as paid early",
-  "vi": "Chọn các khoản chi và ghi là đã trả trước"
+  "vi": "Chọn các khoản chi và ghi là đã trả trước",
+  "zh": "选择消费明细，记为提前还款",
+  "ja": "利用明細を選んで繰り上げ返済として記録",
+  "th": "เลือกรายการใช้จ่ายแล้วบันทึกว่าชำระล่วงหน้า"
  },
  "사용 안 함": {
   "en": "Off",
-  "vi": "Tắt"
+  "vi": "Tắt",
+  "zh": "关闭",
+  "ja": "オフ",
+  "th": "ปิด"
  },
  "사진": {
   "en": "Photos",
-  "vi": "Ảnh"
+  "vi": "Ảnh",
+  "zh": "照片",
+  "ja": "写真",
+  "th": "รูปภาพ"
  },
  "사진 삭제": {
   "en": "Delete photo",
-  "vi": "Xóa ảnh"
+  "vi": "Xóa ảnh",
+  "zh": "删除照片",
+  "ja": "写真を削除",
+  "th": "ลบรูป"
  },
  "사진 있는 거래만": {
   "en": "Only with photos",
-  "vi": "Chỉ giao dịch có ảnh"
+  "vi": "Chỉ giao dịch có ảnh",
+  "zh": "仅显示带照片的交易",
+  "ja": "写真付きの取引のみ",
+  "th": "เฉพาะรายการที่มีรูป"
  },
  "사진 추가": {
   "en": "Add photos",
-  "vi": "Thêm ảnh"
+  "vi": "Thêm ảnh",
+  "zh": "添加照片",
+  "ja": "写真を追加",
+  "th": "เพิ่มรูป"
  },
  "사진에서 선택": {
   "en": "Choose from Photos",
-  "vi": "Chọn từ Ảnh"
+  "vi": "Chọn từ Ảnh",
+  "zh": "从相册选择",
+  "ja": "写真から選択",
+  "th": "เลือกจากรูปภาพ"
  },
  "사진을 불러오지 못했습니다.": {
   "en": "Couldn't load the photo.",
-  "vi": "Không thể tải ảnh."
+  "vi": "Không thể tải ảnh.",
+  "zh": "无法加载照片。",
+  "ja": "写真を読み込めませんでした。",
+  "th": "โหลดรูปไม่ได้"
  },
  "사진을 열 수 없습니다.": {
   "en": "Couldn't open the photo.",
-  "vi": "Không thể mở ảnh."
+  "vi": "Không thể mở ảnh.",
+  "zh": "无法打开照片。",
+  "ja": "写真を開けません。",
+  "th": "เปิดรูปไม่ได้"
  },
  "삭제": {
   "en": "Delete",
-  "vi": "Xóa"
+  "vi": "Xóa",
+  "zh": "删除",
+  "ja": "削除",
+  "th": "ลบ"
  },
  "삭제하지 못했습니다: %@": {
   "en": "Couldn't delete: %@",
-  "vi": "Không thể xóa: %@"
+  "vi": "Không thể xóa: %@",
+  "zh": "删除失败：%@",
+  "ja": "削除できませんでした: %@",
+  "th": "ลบไม่ได้: %@"
  },
  "상계 내역 (%lld쌍)": {
   "en": "Offsets (%lld pairs)",
-  "vi": "Chi tiết bù trừ (%lld cặp)"
+  "vi": "Chi tiết bù trừ (%lld cặp)",
+  "zh": "冲抵明细（%lld 对）",
+  "ja": "相殺の内訳(%lldペア)",
+  "th": "รายการหักล้าง (%lld คู่)"
  },
  "상대 계좌": {
   "en": "Counter Account",
-  "vi": "Tài khoản đối ứng"
+  "vi": "Tài khoản đối ứng",
+  "zh": "对方账户",
+  "ja": "相手口座",
+  "th": "กระเป๋าเงินปลายทาง"
  },
  "상대 계좌 입금액": {
   "en": "Counter Account Amount Received",
-  "vi": "Số tiền tài khoản đối ứng nhận"
+  "vi": "Số tiền tài khoản đối ứng nhận",
+  "zh": "对方账户到账金额",
+  "ja": "相手口座の入金額",
+  "th": "ยอดที่กระเป๋าเงินปลายทางได้รับ"
  },
  "상여": {
   "en": "Bonus",
-  "vi": "Thưởng"
+  "vi": "Thưởng",
+  "zh": "奖金",
+  "ja": "賞与",
+  "th": "โบนัส"
  },
  "상태를 불러오지 못했습니다": {
   "en": "Couldn't load your status",
-  "vi": "Không tải được trạng thái"
+  "vi": "Không tải được trạng thái",
+  "zh": "无法加载状态",
+  "ja": "状態を読み込めませんでした",
+  "th": "โหลดสถานะไม่ได้"
  },
  "새 그룹 만들기": {
   "en": "New group",
-  "vi": "Tạo nhóm mới"
+  "vi": "Tạo nhóm mới",
+  "zh": "新建分组",
+  "ja": "新しいグループを作成",
+  "th": "สร้างกลุ่มใหม่"
  },
  "새 환율 %lld건을 받았습니다.": {
   "en": "Received %lld new exchange rates.",
-  "vi": "Đã nhận %lld tỷ giá mới."
+  "vi": "Đã nhận %lld tỷ giá mới.",
+  "zh": "已获取 %lld 条新汇率。",
+  "ja": "新しい為替レートを%lld件取得しました。",
+  "th": "ได้รับอัตราแลกเปลี่ยนใหม่ %lld รายการ"
  },
  "새로 만든 계좌와 분류는 남습니다.": {
   "en": "Newly created accounts and categories are kept.",
-  "vi": "Tài khoản và danh mục mới tạo sẽ được giữ lại."
+  "vi": "Tài khoản và danh mục mới tạo sẽ được giữ lại.",
+  "zh": "新建的账户和分类会保留。",
+  "ja": "新しく作成した口座とカテゴリは残ります。",
+  "th": "กระเป๋าเงินและหมวดหมู่ที่สร้างใหม่จะยังอยู่"
  },
  "새로 만들 계좌": {
   "en": "New Accounts to Create",
-  "vi": "Tài khoản sẽ tạo mới"
+  "vi": "Tài khoản sẽ tạo mới",
+  "zh": "将新建的账户",
+  "ja": "新しく作成する口座",
+  "th": "กระเป๋าเงินที่จะสร้างใหม่"
  },
  "새로 만듦": {
   "en": "new",
-  "vi": "tạo mới"
+  "vi": "tạo mới",
+  "zh": "新建",
+  "ja": "新規",
+  "th": "สร้างใหม่"
  },
  "생활용품": {
   "en": "Household",
-  "vi": "Đồ gia dụng"
+  "vi": "Đồ gia dụng",
+  "zh": "生活用品",
+  "ja": "日用品",
+  "th": "ของใช้ในบ้าน"
  },
  "서버 규칙에 맞지 않는 값입니다.": {
   "en": "The value doesn't meet the server's rules.",
-  "vi": "Giá trị không đúng quy tắc của máy chủ."
+  "vi": "Giá trị không đúng quy tắc của máy chủ.",
+  "zh": "该值不符合服务器规则。",
+  "ja": "サーバーのルールに合わない値です。",
+  "th": "ค่านี้ไม่ตรงตามกฎของเซิร์ฟเวอร์"
  },
  "서버 규칙이 이 변경을 막았습니다.": {
   "en": "A server rule blocked this change.",
-  "vi": "Quy tắc của máy chủ đã chặn thay đổi này."
+  "vi": "Quy tắc của máy chủ đã chặn thay đổi này.",
+  "zh": "服务器规则阻止了此更改。",
+  "ja": "サーバーのルールにより、この変更はブロックされました。",
+  "th": "กฎของเซิร์ฟเวอร์ไม่อนุญาตการเปลี่ยนแปลงนี้"
  },
  "서버가 받을 수 없는 값입니다. 앱을 최신 버전으로 업데이트해 주세요.": {
   "en": "The server can't accept this value. Please update the app.",
-  "vi": "Máy chủ không nhận giá trị này. Vui lòng cập nhật ứng dụng."
+  "vi": "Máy chủ không nhận giá trị này. Vui lòng cập nhật ứng dụng.",
+  "zh": "服务器无法接收此值。请将应用更新到最新版本。",
+  "ja": "サーバーが受け付けられない値です。アプリを最新バージョンにアップデートしてください。",
+  "th": "เซิร์ฟเวอร์รับค่านี้ไม่ได้ กรุณาอัปเดตแอปเป็นเวอร์ชันล่าสุด"
  },
  "서버가 받지 않았습니다.": {
   "en": "The server didn't accept it.",
-  "vi": "Máy chủ không nhận."
+  "vi": "Máy chủ không nhận.",
+  "zh": "服务器未接收。",
+  "ja": "サーバーが受け付けませんでした。",
+  "th": "เซิร์ฟเวอร์ไม่รับ"
  },
  "서버가 받지 않은 변경": {
   "en": "Changes the server didn't accept",
-  "vi": "Thay đổi máy chủ không nhận"
+  "vi": "Thay đổi máy chủ không nhận",
+  "zh": "服务器未接收的更改",
+  "ja": "サーバーが受け付けなかった変更",
+  "th": "การเปลี่ยนแปลงที่เซิร์ฟเวอร์ไม่รับ"
  },
  "서버가 받지 않은 변경 %@건": {
   "en": "%@ changes not accepted by the server",
-  "vi": "%@ thay đổi máy chủ không nhận"
+  "vi": "%@ thay đổi máy chủ không nhận",
+  "zh": "%@ 项更改未被服务器接收",
+  "ja": "サーバーが受け付けなかった変更 %@件",
+  "th": "การเปลี่ยนแปลงที่เซิร์ฟเวอร์ไม่รับ %@ รายการ"
  },
  "서버가 받지 않은 변경이 없습니다": {
   "en": "No rejected changes",
-  "vi": "Không có thay đổi bị từ chối"
+  "vi": "Không có thay đổi bị từ chối",
+  "zh": "没有未被接收的更改",
+  "ja": "サーバーが受け付けなかった変更はありません",
+  "th": "ไม่มีการเปลี่ยนแปลงที่เซิร์ฟเวอร์ไม่รับ"
  },
  "서버에 같은 항목이 이미 있습니다.": {
   "en": "The same item already exists on the server.",
-  "vi": "Mục này đã có trên máy chủ."
+  "vi": "Mục này đã có trên máy chủ.",
+  "zh": "服务器上已有相同项目。",
+  "ja": "サーバーに同じ項目がすでにあります。",
+  "th": "มีรายการเดียวกันในเซิร์ฟเวอร์อยู่แล้ว"
  },
  "서버에서 처리하지 못했습니다": {
   "en": "The server couldn't complete this",
-  "vi": "Máy chủ không xử lý được"
+  "vi": "Máy chủ không xử lý được",
+  "zh": "服务器无法完成处理",
+  "ja": "サーバーで処理できませんでした",
+  "th": "เซิร์ฟเวอร์ดำเนินการไม่สำเร็จ"
  },
  "선결제": {
   "en": "Early payment",
-  "vi": "Trả trước"
+  "vi": "Trả trước",
+  "zh": "提前还款",
+  "ja": "繰り上げ返済",
+  "th": "ชำระล่วงหน้า"
  },
  "선결제 기록": {
   "en": "Record early payment",
-  "vi": "Ghi trả trước"
+  "vi": "Ghi trả trước",
+  "zh": "记录提前还款",
+  "ja": "繰り上げ返済を記録",
+  "th": "บันทึกการชำระล่วงหน้า"
  },
  "선결제 취소": {
   "en": "Cancel early payment",
-  "vi": "Hủy trả trước"
+  "vi": "Hủy trả trước",
+  "zh": "撤销提前还款",
+  "ja": "繰り上げ返済を取り消す",
+  "th": "ยกเลิกการชำระล่วงหน้า"
  },
  "선물": {
   "en": "Gifts",
-  "vi": "Quà tặng"
+  "vi": "Quà tặng",
+  "zh": "礼物",
+  "ja": "プレゼント",
+  "th": "ของขวัญ"
  },
  "선불카드": {
   "en": "Prepaid card",
-  "vi": "Thẻ trả trước"
+  "vi": "Thẻ trả trước",
+  "zh": "预付卡",
+  "ja": "プリペイドカード",
+  "th": "บัตรเติมเงิน"
  },
  "선택": {
   "en": "Select",
-  "vi": "Chọn"
+  "vi": "Chọn",
+  "zh": "选择",
+  "ja": "選択",
+  "th": "เลือก"
  },
  "선택한 기간 거래 내보내기": {
   "en": "Export transactions in this period",
-  "vi": "Xuất giao dịch trong khoảng này"
+  "vi": "Xuất giao dịch trong khoảng này",
+  "zh": "导出所选期间的交易",
+  "ja": "選択した期間の取引を書き出す",
+  "th": "ส่งออกรายการในช่วงที่เลือก"
  },
  "설정": {
   "en": "Settings",
-  "vi": "Cài đặt"
+  "vi": "Cài đặt",
+  "zh": "设置",
+  "ja": "設定",
+  "th": "การตั้งค่า"
  },
  "설정 방법 (iPhone)": {
   "en": "How to set up (iPhone)",
-  "vi": "Cách cài đặt (iPhone)"
+  "vi": "Cách cài đặt (iPhone)",
+  "zh": "设置方法（iPhone）",
+  "ja": "設定方法(iPhone)",
+  "th": "วิธีตั้งค่า (iPhone)"
  },
  "세금": {
   "en": "Taxes",
-  "vi": "Thuế"
+  "vi": "Thuế",
+  "zh": "税费",
+  "ja": "税金",
+  "th": "ภาษี"
  },
  "소분류": {
   "en": "Subcategory",
-  "vi": "Danh mục con"
+  "vi": "Danh mục con",
+  "zh": "子分类",
+  "ja": "サブカテゴリ",
+  "th": "หมวดหมู่ย่อย"
  },
  "소분류 추가": {
   "en": "Add Subcategory",
-  "vi": "Thêm danh mục con"
+  "vi": "Thêm danh mục con",
+  "zh": "添加子分类",
+  "ja": "サブカテゴリを追加",
+  "th": "เพิ่มหมวดหมู่ย่อย"
  },
  "수수료": {
   "en": "Fee",
-  "vi": "Phí"
+  "vi": "Phí",
+  "zh": "手续费",
+  "ja": "手数料",
+  "th": "ค่าธรรมเนียม"
  },
  "수수료 (선택)": {
   "en": "Fee (optional)",
-  "vi": "Phí (tùy chọn)"
+  "vi": "Phí (tùy chọn)",
+  "zh": "手续费（可选）",
+  "ja": "手数料(任意)",
+  "th": "ค่าธรรมเนียม (ไม่บังคับ)"
  },
  "수입": {
   "en": "Income",
-  "vi": "Thu nhập"
+  "vi": "Thu nhập",
+  "zh": "收入",
+  "ja": "収入",
+  "th": "รายรับ"
  },
  "수입 분류": {
   "en": "Income categories",
-  "vi": "Danh mục thu"
+  "vi": "Danh mục thu",
+  "zh": "收入分类",
+  "ja": "収入カテゴリ",
+  "th": "หมวดหมู่รายรับ"
  },
  "수입으로 기록": {
   "en": "Record as Income",
-  "vi": "Ghi là thu nhập"
+  "vi": "Ghi là thu nhập",
+  "zh": "记为收入",
+  "ja": "収入として記録",
+  "th": "บันทึกเป็นรายรับ"
  },
  "수입으로 기록하면 통계에 수입으로 잡힙니다. 잔액만 맞추면 통계에는 잡히지 않고 시작 잔액이 바뀝니다.": {
   "en": "Recording as income counts it as income in statistics. Adjusting only the balance isn't counted in statistics and changes the starting balance.",
-  "vi": "Nếu ghi là thu nhập, khoản này sẽ được tính là thu nhập trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi."
+  "vi": "Nếu ghi là thu nhập, khoản này sẽ được tính là thu nhập trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi.",
+  "zh": "记为收入会计入统计中的收入。只调整余额则不计入统计，而是改变初始余额。",
+  "ja": "収入として記録すると、統計に収入として反映されます。残高だけ合わせると統計には反映されず、開始残高が変わります。",
+  "th": "ถ้าบันทึกเป็นรายรับ จะนับเป็นรายรับในสถิติ ถ้าปรับแค่ยอดคงเหลือ จะไม่นับในสถิติ แต่ยอดเริ่มต้นจะเปลี่ยน"
  },
  "순서 편집": {
   "en": "Edit Order",
-  "vi": "Sắp xếp"
+  "vi": "Sắp xếp",
+  "zh": "编辑顺序",
+  "ja": "並べ替え",
+  "th": "แก้ไขลำดับ"
  },
  "숨기기": {
   "en": "Hide",
-  "vi": "Ẩn"
+  "vi": "Ẩn",
+  "zh": "隐藏",
+  "ja": "非表示にする",
+  "th": "ซ่อน"
  },
  "숨긴 계좌 보기": {
   "en": "Show Hidden Accounts",
-  "vi": "Hiện tài khoản ẩn"
+  "vi": "Hiện tài khoản ẩn",
+  "zh": "显示隐藏的账户",
+  "ja": "非表示の口座を表示",
+  "th": "แสดงกระเป๋าเงินที่ซ่อน"
  },
  "숨김": {
   "en": "Hidden",
-  "vi": "Đã ẩn"
+  "vi": "Đã ẩn",
+  "zh": "已隐藏",
+  "ja": "非表示",
+  "th": "ซ่อนอยู่"
  },
  "숨김 해제": {
   "en": "Unhide",
-  "vi": "Bỏ ẩn"
+  "vi": "Bỏ ẩn",
+  "zh": "取消隐藏",
+  "ja": "表示に戻す",
+  "th": "เลิกซ่อน"
  },
  "스토어와 연결하지 못했습니다. 잠시 뒤 다시 해 주세요": {
   "en": "Couldn't reach the store. Please try again later",
-  "vi": "Không kết nối được cửa hàng. Vui lòng thử lại sau"
+  "vi": "Không kết nối được cửa hàng. Vui lòng thử lại sau",
+  "zh": "无法连接商店，请稍后再试",
+  "ja": "ストアに接続できませんでした。しばらくしてからもう一度お試しください",
+  "th": "เชื่อมต่อสโตร์ไม่ได้ กรุณาลองใหม่ภายหลัง"
  },
  "승인 취소": {
   "en": "Cancelled approval",
-  "vi": "Hủy giao dịch"
+  "vi": "Hủy giao dịch",
+  "zh": "消费撤销",
+  "ja": "承認取消",
+  "th": "ยกเลิกการอนุมัติ"
  },
  "승인 취소 → 원래 거래(%@)를 지웁니다": {
   "en": "Cancellation → deletes the original transaction (%@)",
-  "vi": "Hủy giao dịch → xóa giao dịch gốc (%@)"
+  "vi": "Hủy giao dịch → xóa giao dịch gốc (%@)",
+  "zh": "消费撤销 → 删除原交易（%@）",
+  "ja": "承認取消 → 元の取引(%@)を削除します",
+  "th": "ยกเลิกการอนุมัติ → ลบรายการเดิม (%@)"
  },
  "승인 취소 문자는 바로 지우지 않고 '확인할 승인 취소'로 모아 둡니다. 거래 화면에서 확인해야 원래 거래를 지웁니다.": {
   "en": "Cancellation messages don't delete anything right away; they wait in 'Cancellations to review'. The original transaction is deleted only after you confirm on the transactions screen.",
-  "vi": "Tin hủy không xóa ngay mà được gom vào 'Hủy giao dịch cần xác nhận'. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận ở màn hình giao dịch."
+  "vi": "Tin hủy không xóa ngay mà được gom vào 'Hủy giao dịch cần xác nhận'. Giao dịch gốc chỉ bị xóa sau khi bạn xác nhận ở màn hình giao dịch.",
+  "zh": "撤销短信不会立即删除交易，而是先放入“待确认的撤销”。在交易页面确认后才会删除原交易。",
+  "ja": "承認取消のSMSはすぐには削除せず、「確認待ちの承認取消」にまとめておきます。取引画面で確認すると元の取引を削除します。",
+  "th": "ข้อความยกเลิกจะยังไม่ลบอะไรทันที แต่จะรอไว้ใน 'การยกเลิกที่รอตรวจ' รายการเดิมจะถูกลบหลังคุณยืนยันในหน้ารายการ"
  },
  "승인 취소 문자를 받았습니다. 원래 거래(%@)는 머니북에서 확인하면 지웁니다.": {
   "en": "Cancellation received. The original transaction (%@) will be deleted after you confirm in MoneyBook.",
-  "vi": "Đã nhận tin hủy. Giao dịch gốc (%@) sẽ bị xóa sau khi bạn xác nhận trong MoneyBook."
+  "vi": "Đã nhận tin hủy. Giao dịch gốc (%@) sẽ bị xóa sau khi bạn xác nhận trong MoneyBook.",
+  "zh": "已收到撤销短信。在 MoneyBook 中确认后将删除原交易（%@）。",
+  "ja": "承認取消のSMSを受信しました。元の取引(%@)はMoneyBookで確認すると削除されます。",
+  "th": "ได้รับข้อความยกเลิกแล้ว รายการเดิม (%@) จะถูกลบเมื่อคุณยืนยันใน MoneyBook"
  },
  "승인 취소: 원래 거래(%@)를 지웠습니다.": {
   "en": "Cancellation: deleted the original transaction (%@).",
-  "vi": "Hủy giao dịch: đã xóa giao dịch gốc (%@)."
+  "vi": "Hủy giao dịch: đã xóa giao dịch gốc (%@).",
+  "zh": "消费撤销：已删除原交易（%@）。",
+  "ja": "承認取消: 元の取引(%@)を削除しました。",
+  "th": "ยกเลิกการอนุมัติ: ลบรายการเดิม (%@) แล้ว"
  },
  "시스템 설정 따르기": {
   "en": "Follow System Setting",
-  "vi": "Theo cài đặt hệ thống"
+  "vi": "Theo cài đặt hệ thống",
+  "zh": "跟随系统设置",
+  "ja": "システム設定に従う",
+  "th": "ตามการตั้งค่าระบบ"
  },
  "시작": {
   "en": "Start",
-  "vi": "Bắt đầu"
+  "vi": "Bắt đầu",
+  "zh": "开始",
+  "ja": "開始",
+  "th": "เริ่ม"
  },
  "시작 잔액": {
   "en": "Starting Balance",
-  "vi": "Số dư ban đầu"
+  "vi": "Số dư ban đầu",
+  "zh": "初始余额",
+  "ja": "開始残高",
+  "th": "ยอดเริ่มต้น"
  },
  "시작일": {
   "en": "Start date",
-  "vi": "Ngày bắt đầu"
+  "vi": "Ngày bắt đầu",
+  "zh": "开始日期",
+  "ja": "開始日",
+  "th": "วันที่เริ่ม"
  },
  "식비": {
   "en": "Food",
-  "vi": "Ăn uống"
+  "vi": "Ăn uống",
+  "zh": "餐饮",
+  "ja": "食費",
+  "th": "ค่าอาหาร"
  },
  "신용카드": {
   "en": "Credit card",
-  "vi": "Thẻ tín dụng"
+  "vi": "Thẻ tín dụng",
+  "zh": "信用卡",
+  "ja": "クレジットカード",
+  "th": "บัตรเครดิต"
  },
  "실제 잔액": {
   "en": "Actual Balance",
-  "vi": "Số dư thực tế"
+  "vi": "Số dư thực tế",
+  "zh": "实际余额",
+  "ja": "実際の残高",
+  "th": "ยอดคงเหลือจริง"
  },
  "실제 적용 환율: 1 %@ = %@ %@": {
   "en": "Rate actually applied: 1 %@ = %@ %@",
-  "vi": "Tỷ giá thực tế: 1 %@ = %@ %@"
+  "vi": "Tỷ giá thực tế: 1 %@ = %@ %@",
+  "zh": "实际适用汇率：1 %@ = %@ %@",
+  "ja": "実際の適用レート: 1 %@ = %@ %@",
+  "th": "อัตราที่ใช้จริง: 1 %@ = %@ %@"
  },
  "아래 변경은 서버가 받지 않아 다른 기기에 반영되지 않았고, 이 기기의 화면도 서버 값으로 돌아갔습니다. 필요한 것은 다시 입력하고, 확인한 것은 지우세요.": {
   "en": "The server didn't accept the changes below, so they didn't reach your other devices, and this device went back to the server's values. Re-enter what you still need and clear what you've checked.",
-  "vi": "Máy chủ không nhận các thay đổi dưới đây nên chúng không có trên các thiết bị khác, và thiết bị này đã trở về giá trị của máy chủ. Hãy nhập lại những gì cần và xóa những gì đã kiểm tra."
+  "vi": "Máy chủ không nhận các thay đổi dưới đây nên chúng không có trên các thiết bị khác, và thiết bị này đã trở về giá trị của máy chủ. Hãy nhập lại những gì cần và xóa những gì đã kiểm tra.",
+  "zh": "以下更改未被服务器接收，因此没有同步到其他设备，此设备的界面也已恢复为服务器上的值。仍需要的请重新输入，已确认的请清除。",
+  "ja": "以下の変更はサーバーが受け付けなかったため他の端末に反映されず、この端末の画面もサーバーの値に戻りました。必要なものは再入力し、確認したものは消去してください。",
+  "th": "เซิร์ฟเวอร์ไม่รับการเปลี่ยนแปลงด้านล่าง จึงไม่ถึงอุปกรณ์อื่น และหน้าจอในอุปกรณ์นี้กลับเป็นค่าของเซิร์ฟเวอร์แล้ว ส่วนที่ยังต้องการให้กรอกใหม่ ส่วนที่ตรวจแล้วให้ลบออก"
  },
  "아래 입력줄에 \"커피 4,000원\"처럼 적거나 + 버튼을 누르세요.": {
   "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
-  "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +."
+  "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +.",
+  "zh": "在下方输入栏输入“咖啡 4,000”之类的内容，或点 + 按钮。",
+  "ja": "下の入力欄に「コーヒー 4,000」のように書くか、+ボタンをタップしてください。",
+  "th": "พิมพ์ในช่องด้านล่าง เช่น \"กาแฟ 4,000 วอน\" หรือแตะ +"
  },
  "아직 갚지 않은 내역": {
   "en": "Unpaid charges",
-  "vi": "Khoản chưa trả"
+  "vi": "Khoản chưa trả",
+  "zh": "未还明细",
+  "ja": "未払いの利用明細",
+  "th": "รายการที่ยังไม่ชำระ"
  },
  "아직 서버에 올라가지 않은 변경이 %@건 있습니다. 지금 로그아웃하면 이 변경은 사라집니다.": {
   "en": "%@ changes haven't been uploaded yet. If you sign out now, they will be lost.",
-  "vi": "Có %@ thay đổi chưa được tải lên. Nếu đăng xuất bây giờ, các thay đổi này sẽ mất."
+  "vi": "Có %@ thay đổi chưa được tải lên. Nếu đăng xuất bây giờ, các thay đổi này sẽ mất.",
+  "zh": "还有 %@ 项更改尚未上传到服务器。现在退出登录，这些更改将会丢失。",
+  "ja": "まだサーバーにアップロードされていない変更が%@件あります。今ログアウトすると、これらの変更は失われます。",
+  "th": "มีการเปลี่ยนแปลง %@ รายการที่ยังไม่ได้อัปโหลดขึ้นเซิร์ฟเวอร์ ถ้าออกจากระบบตอนนี้ การเปลี่ยนแปลงนี้จะหายไป"
  },
  "아직 없습니다.": {
   "en": "None yet.",
-  "vi": "Chưa có."
+  "vi": "Chưa có.",
+  "zh": "暂无。",
+  "ja": "まだありません。",
+  "th": "ยังไม่มี"
  },
  "안전하게 쓰기": {
   "en": "Using it safely",
-  "vi": "Dùng an toàn"
+  "vi": "Dùng an toàn",
+  "zh": "安全使用",
+  "ja": "安全に使うために",
+  "th": "ใช้อย่างปลอดภัย"
  },
  "알 수 없는 계좌": {
   "en": "Unknown account",
-  "vi": "Tài khoản không xác định"
+  "vi": "Tài khoản không xác định",
+  "zh": "未知账户",
+  "ja": "不明な口座",
+  "th": "กระเป๋าเงินที่ไม่รู้จัก"
  },
  "앱 정보": {
   "en": "About",
-  "vi": "Thông tin ứng dụng"
+  "vi": "Thông tin ứng dụng",
+  "zh": "关于",
+  "ja": "アプリ情報",
+  "th": "เกี่ยวกับแอป"
  },
  "앱을 완전히 종료했다가 다시 열면 바뀐 언어로 보입니다. / Restart the app to apply. / Khởi động lại ứng dụng để áp dụng.": {
   "en": "Restart the app to apply.",
-  "vi": "Khởi động lại ứng dụng để áp dụng."
+  "vi": "Khởi động lại ứng dụng để áp dụng.",
+  "zh": "完全关闭应用后重新打开，即可显示新语言。",
+  "ja": "アプリを完全に終了してから開き直すと、新しい言語で表示されます。",
+  "th": "ปิดแอปให้สนิทแล้วเปิดใหม่ เพื่อใช้ภาษาที่เปลี่ยน / Restart the app to apply."
  },
  "어른 구성원으로 바꾸기": {
   "en": "Change to adult member",
-  "vi": "Chuyển thành thành viên người lớn"
+  "vi": "Chuyển thành thành viên người lớn",
+  "zh": "改为成人成员",
+  "ja": "大人のメンバーに変更",
+  "th": "เปลี่ยนเป็นสมาชิกผู้ใหญ่"
  },
  "언어 / Language": {
   "en": "Language",
-  "vi": "Ngôn ngữ / Language"
+  "vi": "Ngôn ngữ / Language",
+  "zh": "语言 / Language",
+  "ja": "言語 / Language",
+  "th": "ภาษา / Language"
  },
  "업로드": {
   "en": "Upload",
-  "vi": "Tải lên"
+  "vi": "Tải lên",
+  "zh": "上传",
+  "ja": "アップロード",
+  "th": "อัปโหลด"
  },
  "업로드 기록": {
   "en": "Upload History",
-  "vi": "Lịch sử tải lên"
+  "vi": "Lịch sử tải lên",
+  "zh": "上传记录",
+  "ja": "アップロード履歴",
+  "th": "ประวัติการอัปโหลด"
  },
  "업로드 템플릿 받기": {
   "en": "Get Upload Template",
-  "vi": "Tải mẫu tải lên"
+  "vi": "Tải mẫu tải lên",
+  "zh": "下载上传模板",
+  "ja": "アップロード用テンプレートを入手",
+  "th": "รับเทมเพลตอัปโหลด"
  },
  "없음": {
   "en": "None",
-  "vi": "Không có"
+  "vi": "Không có",
+  "zh": "无",
+  "ja": "なし",
+  "th": "ไม่มี"
  },
  "엑셀": {
   "en": "Excel",
-  "vi": "Excel"
+  "vi": "Excel",
+  "zh": "Excel",
+  "ja": "Excel",
+  "th": "Excel"
  },
  "엑셀 · 은행 명세서 대사": {
   "en": "Excel · Bank reconciliation",
-  "vi": "Excel · Đối soát sao kê"
+  "vi": "Excel · Đối soát sao kê",
+  "zh": "Excel · 银行对账单对账",
+  "ja": "Excel · 銀行明細の照合",
+  "th": "Excel · กระทบยอดกับใบแจ้งยอดธนาคาร"
  },
  "엑셀 업로드": {
   "en": "Excel upload",
-  "vi": "Tải lên Excel"
+  "vi": "Tải lên Excel",
+  "zh": "Excel 上传",
+  "ja": "Excelアップロード",
+  "th": "อัปโหลด Excel"
  },
  "엑셀·CSV 파일 가져오기": {
   "en": "Import Excel/CSV File",
-  "vi": "Nhập tệp Excel/CSV"
+  "vi": "Nhập tệp Excel/CSV",
+  "zh": "导入 Excel/CSV 文件",
+  "ja": "Excel・CSVファイルを取り込む",
+  "th": "นำเข้าไฟล์ Excel/CSV"
  },
  "여러 기기에서 같은 가계부를 쓰고 가족과 함께 씁니다": {
   "en": "Use the same book on all devices and share it with family",
-  "vi": "Dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình"
+  "vi": "Dùng cùng một sổ trên mọi thiết bị và chia sẻ với gia đình",
+  "zh": "在多台设备上使用同一个账本，并与家人共用",
+  "ja": "複数の端末で同じ家計簿を使い、家族とも一緒に使えます",
+  "th": "ใช้บัญชีรายรับรายจ่ายเดียวกันในทุกอุปกรณ์และใช้ร่วมกับครอบครัว"
  },
  "여러 문자를 한꺼번에 붙여넣기": {
   "en": "Paste many messages at once",
-  "vi": "Dán nhiều tin nhắn cùng lúc"
+  "vi": "Dán nhiều tin nhắn cùng lúc",
+  "zh": "一次粘贴多条短信",
+  "ja": "複数のSMSをまとめて貼り付け",
+  "th": "วางหลายข้อความพร้อมกัน"
  },
  "연간": {
   "en": "Yearly",
-  "vi": "Hàng năm"
+  "vi": "Hàng năm",
+  "zh": "年度",
+  "ja": "年間",
+  "th": "รายปี"
  },
  "연결된 계좌나 분류가 서버에서 지워졌습니다.": {
   "en": "The linked account or category was deleted on the server.",
-  "vi": "Tài khoản hoặc danh mục liên kết đã bị xóa trên máy chủ."
+  "vi": "Tài khoản hoặc danh mục liên kết đã bị xóa trên máy chủ.",
+  "zh": "关联的账户或分类已在服务器上删除。",
+  "ja": "リンクされた口座またはカテゴリがサーバーで削除されました。",
+  "th": "กระเป๋าเงินหรือหมวดหมู่ที่เชื่อมไว้ถูกลบในเซิร์ฟเวอร์แล้ว"
  },
  "연결됨": {
   "en": "Connected",
-  "vi": "Đã kết nối"
+  "vi": "Đã kết nối",
+  "zh": "已连接",
+  "ja": "接続済み",
+  "th": "เชื่อมต่อแล้ว"
  },
  "열 매핑": {
   "en": "Column Mapping",
-  "vi": "Ánh xạ cột"
+  "vi": "Ánh xạ cột",
+  "zh": "列映射",
+  "ja": "列の対応付け",
+  "th": "จับคู่คอลัมน์"
  },
  "열: %@. 다른 머리글(거래일자, 적요 등)과 은행 내역의 출금·입금 열도 자동으로 알아봅니다.": {
   "en": "Columns: %@. Other headers (transaction date, description, etc.) and the withdrawal/deposit columns of bank statements are also detected automatically.",
-  "vi": "Cột: %@. Ứng dụng cũng tự nhận diện các tiêu đề khác (ngày giao dịch, diễn giải, v.v.) và các cột rút tiền/gửi tiền trong sao kê ngân hàng."
+  "vi": "Cột: %@. Ứng dụng cũng tự nhận diện các tiêu đề khác (ngày giao dịch, diễn giải, v.v.) và các cột rút tiền/gửi tiền trong sao kê ngân hàng.",
+  "zh": "列：%@。其他表头（交易日期、摘要等）和银行明细中的出账/入账列也会自动识别。",
+  "ja": "列: %@。その他の見出し(取引日、摘要など)や、銀行明細の出金・入金の列も自動で認識します。",
+  "th": "คอลัมน์: %@ หัวตารางอื่น (วันที่ทำรายการ รายละเอียด ฯลฯ) และคอลัมน์ถอน/ฝากในรายการเดินบัญชีธนาคารก็ตรวจจับได้อัตโนมัติ"
  },
  "영수증": {
   "en": "Receipt",
-  "vi": "Hóa đơn"
+  "vi": "Hóa đơn",
+  "zh": "小票",
+  "ja": "レシート",
+  "th": "ใบเสร็จ"
  },
  "영수증 촬영": {
   "en": "Scan receipt",
-  "vi": "Chụp hóa đơn"
+  "vi": "Chụp hóa đơn",
+  "zh": "拍小票",
+  "ja": "レシートを撮影",
+  "th": "สแกนใบเสร็จ"
  },
  "영수증 통화(%@) 계좌가 없습니다. 계좌를 확인하세요.": {
   "en": "No account in the receipt currency (%@). Check your accounts.",
-  "vi": "Không có tài khoản theo tiền tệ của hóa đơn (%@). Hãy kiểm tra tài khoản."
+  "vi": "Không có tài khoản theo tiền tệ của hóa đơn (%@). Hãy kiểm tra tài khoản.",
+  "zh": "没有小票币种（%@）的账户。请检查账户。",
+  "ja": "レシートの通貨(%@)の口座がありません。口座を確認してください。",
+  "th": "ไม่มีกระเป๋าเงินสกุลเงินตามใบเสร็จ (%@) กรุณาตรวจสอบกระเป๋าเงิน"
  },
  "영수증 합산 매칭": {
   "en": "Receipt Sum Matching",
-  "vi": "Khớp theo tổng hóa đơn"
+  "vi": "Khớp theo tổng hóa đơn",
+  "zh": "小票合计匹配",
+  "ja": "レシート合計の照合",
+  "th": "จับคู่ยอดรวมใบเสร็จ"
  },
  "영수증, 음식 사진 등 최대 %lld장. 사진은 줄여서 저장하고 iCloud로 동기화합니다.": {
   "en": "Receipts, food photos and more, up to %lld. Photos are resized and synced via iCloud.",
-  "vi": "Hóa đơn, ảnh món ăn…, tối đa %lld ảnh. Ảnh được thu nhỏ và đồng bộ qua iCloud."
+  "vi": "Hóa đơn, ảnh món ăn…, tối đa %lld ảnh. Ảnh được thu nhỏ và đồng bộ qua iCloud.",
+  "zh": "小票、美食照片等，最多 %lld 张。照片会压缩保存并通过 iCloud 同步。",
+  "ja": "レシートや料理の写真など、最大%lld枚。写真は縮小して保存し、iCloudで同期します。",
+  "th": "ใบเสร็จ รูปอาหาร ฯลฯ ได้สูงสุด %lld รูป รูปจะถูกย่อขนาดและซิงค์ผ่าน iCloud"
  },
  "영수증, 음식 사진 등 최대 %lld장. 사진은 줄여서 저장합니다.": {
   "en": "Receipts, food photos and more, up to %lld. Photos are saved at a reduced size.",
-  "vi": "Hóa đơn, ảnh món ăn... tối đa %lld ảnh. Ảnh được thu nhỏ khi lưu."
+  "vi": "Hóa đơn, ảnh món ăn... tối đa %lld ảnh. Ảnh được thu nhỏ khi lưu.",
+  "zh": "小票、美食照片等，最多 %lld 张。照片会压缩保存。",
+  "ja": "レシートや料理の写真など、最大%lld枚。写真は縮小して保存します。",
+  "th": "ใบเสร็จ รูปอาหาร ฯลฯ ได้สูงสุด %lld รูป รูปจะถูกย่อขนาดก่อนบันทึก"
  },
  "영수증에서 읽은 값을 채웠습니다. 저장 전에 확인하세요.": {
   "en": "Filled in values read from the receipt. Review before saving.",
-  "vi": "Đã điền các giá trị đọc từ hóa đơn. Hãy kiểm tra trước khi lưu."
+  "vi": "Đã điền các giá trị đọc từ hóa đơn. Hãy kiểm tra trước khi lưu.",
+  "zh": "已填入从小票识别的内容，保存前请确认。",
+  "ja": "レシートから読み取った値を入力しました。保存前に確認してください。",
+  "th": "กรอกค่าที่อ่านจากใบเสร็จให้แล้ว ตรวจก่อนบันทึก"
  },
  "영수증을 읽지 못했습니다": {
   "en": "Couldn't read the receipt",
-  "vi": "Không thể đọc hóa đơn"
+  "vi": "Không thể đọc hóa đơn",
+  "zh": "无法识别小票",
+  "ja": "レシートを読み取れませんでした",
+  "th": "อ่านใบเสร็จไม่ได้"
  },
  "예산": {
   "en": "Budget",
-  "vi": "Ngân sách"
+  "vi": "Ngân sách",
+  "zh": "预算",
+  "ja": "予算",
+  "th": "งบประมาณ"
  },
  "예산 설정": {
   "en": "Budget settings",
-  "vi": "Cài đặt ngân sách"
+  "vi": "Cài đặt ngân sách",
+  "zh": "预算设置",
+  "ja": "予算の設定",
+  "th": "ตั้งค่างบประมาณ"
  },
  "예산은 필터·검색과 상관없이 그달 전체 지출로 계산합니다.": {
   "en": "Budgets use all of the month's spending, regardless of filters or search.",
-  "vi": "Ngân sách tính theo toàn bộ chi tiêu trong tháng, không phụ thuộc bộ lọc hay tìm kiếm."
+  "vi": "Ngân sách tính theo toàn bộ chi tiêu trong tháng, không phụ thuộc bộ lọc hay tìm kiếm.",
+  "zh": "预算按当月全部支出计算，与筛选和搜索无关。",
+  "ja": "予算は、フィルターや検索に関係なく、その月の支出全体で計算します。",
+  "th": "งบประมาณคิดจากรายจ่ายทั้งเดือน ไม่ขึ้นกับตัวกรองหรือการค้นหา"
  },
  "예산을 넘습니다": {
   "en": "Over budget",
-  "vi": "Vượt ngân sách"
+  "vi": "Vượt ngân sách",
+  "zh": "超出预算",
+  "ja": "予算オーバーです",
+  "th": "เกินงบประมาณ"
  },
  "예산이 없습니다. 분류별 예산을 정하면 넘을 때 알려 드립니다.": {
   "en": "No budget. Set category budgets to be warned when you go over.",
-  "vi": "Chưa có ngân sách. Đặt ngân sách theo danh mục để được cảnh báo khi vượt."
+  "vi": "Chưa có ngân sách. Đặt ngân sách theo danh mục để được cảnh báo khi vượt.",
+  "zh": "暂无预算。设置分类预算后，超出时会提醒你。",
+  "ja": "予算がありません。カテゴリ別予算を設定すると、超えたときにお知らせします。",
+  "th": "ไม่มีงบประมาณ ตั้งงบตามหมวดหมู่ไว้ แล้วจะเตือนเมื่อใช้เกิน"
  },
  "오기입 의심": {
   "en": "Possible Entry Error",
-  "vi": "Nghi nhập sai"
+  "vi": "Nghi nhập sai",
+  "zh": "疑似记错",
+  "ja": "入力ミスの疑い",
+  "th": "อาจจดผิด"
  },
  "오기입 의심 — 가계부에만 있음": {
   "en": "Possible Entry Error — only in ledger",
-  "vi": "Nghi nhập sai — chỉ có trong sổ thu chi"
+  "vi": "Nghi nhập sai — chỉ có trong sổ thu chi",
+  "zh": "疑似记错 — 仅账本中有",
+  "ja": "入力ミスの疑い — 家計簿にだけある",
+  "th": "อาจจดผิด — มีแค่ในบัญชีรายรับรายจ่าย"
  },
  "오늘 적용 환율 → %@": {
   "en": "Today's rate → %@",
-  "vi": "Tỷ giá áp dụng hôm nay → %@"
+  "vi": "Tỷ giá áp dụng hôm nay → %@",
+  "zh": "今日汇率 → %@",
+  "ja": "今日の適用レート → %@",
+  "th": "อัตราวันนี้ → %@"
  },
  "오류": {
   "en": "Error",
-  "vi": "Lỗi"
+  "vi": "Lỗi",
+  "zh": "错误",
+  "ja": "エラー",
+  "th": "ข้อผิดพลาด"
  },
  "오류(제외)": {
   "en": "Error (excluded)",
-  "vi": "Lỗi (loại trừ)"
+  "vi": "Lỗi (loại trừ)",
+  "zh": "错误（已排除）",
+  "ja": "エラー(除外)",
+  "th": "ข้อผิดพลาด (ไม่นำเข้า)"
  },
  "오프라인 · 연결되면 자동으로 동기화합니다": {
   "en": "Offline · syncs automatically when connected",
-  "vi": "Ngoại tuyến · tự đồng bộ khi có kết nối"
+  "vi": "Ngoại tuyến · tự đồng bộ khi có kết nối",
+  "zh": "离线 · 联网后自动同步",
+  "ja": "オフライン · 接続すると自動で同期します",
+  "th": "ออฟไลน์ · จะซิงค์อัตโนมัติเมื่อเชื่อมต่อ"
  },
  "올해": {
   "en": "This year",
-  "vi": "Năm nay"
+  "vi": "Năm nay",
+  "zh": "今年",
+  "ja": "今年",
+  "th": "ปีนี้"
  },
  "완료": {
   "en": "Done",
-  "vi": "Xong"
+  "vi": "Xong",
+  "zh": "完成",
+  "ja": "完了",
+  "th": "เสร็จสิ้น"
  },
  "요약": {
   "en": "Summary",
-  "vi": "Tóm tắt"
+  "vi": "Tóm tắt",
+  "zh": "汇总",
+  "ja": "概要",
+  "th": "สรุป"
  },
  "요약 · %@": {
   "en": "Summary · %@",
-  "vi": "Tóm tắt · %@"
+  "vi": "Tóm tắt · %@",
+  "zh": "汇总 · %@",
+  "ja": "概要 · %@",
+  "th": "สรุป · %@"
  },
  "용돈": {
   "en": "Allowance",
-  "vi": "Tiền tiêu vặt"
+  "vi": "Tiền tiêu vặt",
+  "zh": "零花钱",
+  "ja": "お小遣い",
+  "th": "ค่าขนม"
  },
  "원래 거래": {
   "en": "Original transaction",
-  "vi": "Giao dịch gốc"
+  "vi": "Giao dịch gốc",
+  "zh": "原交易",
+  "ja": "元の取引",
+  "th": "รายการเดิม"
  },
  "원래 거래 지우기": {
   "en": "Delete original",
-  "vi": "Xóa giao dịch gốc"
+  "vi": "Xóa giao dịch gốc",
+  "zh": "删除原交易",
+  "ja": "元の取引を削除",
+  "th": "ลบรายการเดิม"
  },
  "원래 승인 거래(%@)를 지울까요? 지우면 지출과 예산 사용액에서 빠집니다.": {
   "en": "Delete the original transaction (%@)? It will be removed from spending and budget usage.",
-  "vi": "Xóa giao dịch gốc (%@)? Giao dịch sẽ bị trừ khỏi chi tiêu và ngân sách đã dùng."
+  "vi": "Xóa giao dịch gốc (%@)? Giao dịch sẽ bị trừ khỏi chi tiêu và ngân sách đã dùng.",
+  "zh": "要删除原消费交易（%@）吗？删除后将从支出和预算用量中扣除。",
+  "ja": "元の承認取引(%@)を削除しますか?削除すると、支出と予算の使用額から外れます。",
+  "th": "ลบรายการอนุมัติเดิม (%@) ไหม ถ้าลบ จะถูกตัดออกจากรายจ่ายและยอดใช้งบประมาณ"
  },
  "원래 승인을 찾지 못해 수입으로 기록합니다": {
   "en": "Original approval not found; recorded as income",
-  "vi": "Không tìm thấy giao dịch gốc; ghi là khoản thu"
+  "vi": "Không tìm thấy giao dịch gốc; ghi là khoản thu",
+  "zh": "未找到原消费，记为收入",
+  "ja": "元の承認が見つからないため、収入として記録します",
+  "th": "ไม่พบการอนุมัติเดิม จึงบันทึกเป็นรายรับ"
  },
  "월": {
   "en": "Month",
-  "vi": "Tháng"
+  "vi": "Tháng",
+  "zh": "月",
+  "ja": "月",
+  "th": "เดือน"
  },
  "월 요약": {
   "en": "Monthly summary",
-  "vi": "Tóm tắt tháng"
+  "vi": "Tóm tắt tháng",
+  "zh": "月度汇总",
+  "ja": "月の概要",
+  "th": "สรุปรายเดือน"
  },
  "월/일/연도 (03/04 = 3월 4일)": {
   "en": "Month/Day/Year (03/04 = March 4)",
-  "vi": "Tháng/Ngày/Năm (03/04 = 4 tháng 3)"
+  "vi": "Tháng/Ngày/Năm (03/04 = 4 tháng 3)",
+  "zh": "月/日/年（03/04 = 3 月 4 日）",
+  "ja": "月/日/年(03/04 = 3月4日)",
+  "th": "เดือน/วัน/ปี (03/04 = 4 มีนาคม)"
  },
  "월간": {
   "en": "Monthly",
-  "vi": "Hàng tháng"
+  "vi": "Hàng tháng",
+  "zh": "月度",
+  "ja": "月間",
+  "th": "รายเดือน"
  },
  "월급": {
   "en": "Salary",
-  "vi": "Lương"
+  "vi": "Lương",
+  "zh": "工资",
+  "ja": "給与",
+  "th": "เงินเดือน"
  },
  "월별": {
   "en": "By Month",
-  "vi": "Theo tháng"
+  "vi": "Theo tháng",
+  "zh": "按月",
+  "ja": "月別",
+  "th": "ตามเดือน"
  },
  "월요일": {
   "en": "Monday",
-  "vi": "Thứ Hai"
+  "vi": "Thứ Hai",
+  "zh": "星期一",
+  "ja": "月曜日",
+  "th": "วันจันทร์"
  },
  "월평균 수입": {
   "en": "Avg. Monthly Income",
-  "vi": "Thu nhập TB hàng tháng"
+  "vi": "Thu nhập TB hàng tháng",
+  "zh": "月均收入",
+  "ja": "月平均収入",
+  "th": "รายรับเฉลี่ยต่อเดือน"
  },
  "월평균 지출": {
   "en": "Avg. Monthly Expense",
-  "vi": "Chi tiêu TB hàng tháng"
+  "vi": "Chi tiêu TB hàng tháng",
+  "zh": "月均支出",
+  "ja": "月平均支出",
+  "th": "รายจ่ายเฉลี่ยต่อเดือน"
  },
  "위에서부터 처음 맞는 줄을 씁니다. '+'로 이으면 모두 들어 있어야 맞습니다(예: MOCA.,CORP + TID 31000010).": {
   "en": "The first matching line from the top is used. When joined with '+', all parts must be present (e.g. MOCA.,CORP + TID 31000010).",
-  "vi": "Dùng dòng khớp đầu tiên từ trên xuống. Nếu nối bằng '+', tất cả phần phải có mặt mới khớp (VD: MOCA.,CORP + TID 31000010)."
+  "vi": "Dùng dòng khớp đầu tiên từ trên xuống. Nếu nối bằng '+', tất cả phần phải có mặt mới khớp (VD: MOCA.,CORP + TID 31000010).",
+  "zh": "从上往下使用第一条匹配的规则。用“+”连接时，必须全部包含才算匹配（例如：MOCA.,CORP + TID 31000010）。",
+  "ja": "上から順に、最初に一致した行を使います。「+」でつなぐと、すべてが含まれている場合のみ一致します(例: MOCA.,CORP + TID 31000010)。",
+  "th": "ใช้บรรทัดแรกจากด้านบนที่ตรง ถ้าเชื่อมด้วย '+' ต้องมีครบทุกส่วนจึงจะตรง (เช่น MOCA.,CORP + TID 31000010)"
  },
  "은행": {
   "en": "Bank",
-  "vi": "Ngân hàng"
+  "vi": "Ngân hàng",
+  "zh": "银行",
+  "ja": "銀行",
+  "th": "ธนาคาร"
  },
  "은행 고시 환율 (선택)": {
   "en": "Bank's posted rate (optional)",
-  "vi": "Tỷ giá niêm yết của ngân hàng (tùy chọn)"
+  "vi": "Tỷ giá niêm yết của ngân hàng (tùy chọn)",
+  "zh": "银行公布汇率（可选）",
+  "ja": "銀行の公示レート(任意)",
+  "th": "อัตราประกาศของธนาคาร (ไม่บังคับ)"
  },
  "은행 기말잔액": {
   "en": "Bank Closing Balance",
-  "vi": "Số dư cuối kỳ của ngân hàng"
+  "vi": "Số dư cuối kỳ của ngân hàng",
+  "zh": "银行期末余额",
+  "ja": "銀行の期末残高",
+  "th": "ยอดคงเหลือปลายงวดของธนาคาร"
  },
  "은행 명세서 대사": {
   "en": "Bank Statement Reconciliation",
-  "vi": "Đối soát sao kê ngân hàng"
+  "vi": "Đối soát sao kê ngân hàng",
+  "zh": "银行对账单对账",
+  "ja": "銀行明細の照合",
+  "th": "กระทบยอดกับใบแจ้งยอดธนาคาร"
  },
  "은행 앱 푸시 알림은 iPhone에서 읽을 방법이 없습니다. 은행 앱 설정에서 문자(SMS) 또는 메일 알림을 켜 두면 위 방법으로 자동 입력할 수 있습니다.": {
   "en": "Bank app push notifications can't be read on iPhone. Turn on SMS or email alerts in your bank app's settings to use the automation above.",
-  "vi": "Không thể đọc thông báo đẩy của ứng dụng ngân hàng trên iPhone. Hãy bật thông báo SMS hoặc email trong cài đặt ứng dụng ngân hàng để dùng cách trên."
+  "vi": "Không thể đọc thông báo đẩy của ứng dụng ngân hàng trên iPhone. Hãy bật thông báo SMS hoặc email trong cài đặt ứng dụng ngân hàng để dùng cách trên.",
+  "zh": "iPhone 无法读取银行 App 的推送通知。在银行 App 设置中开启短信（SMS）或邮件通知，就能用上面的方法自动记账。",
+  "ja": "銀行アプリのプッシュ通知はiPhoneでは読み取れません。銀行アプリの設定でSMSまたはメールの通知をオンにすると、上の方法で自動入力できます。",
+  "th": "iPhone อ่านการแจ้งเตือนแบบพุชของแอปธนาคารไม่ได้ ให้เปิดการแจ้งเตือนทาง SMS หรืออีเมลในการตั้งค่าแอปธนาคาร แล้วจะบันทึกอัตโนมัติด้วยวิธีข้างบนได้"
  },
  "은행 앱에 찍힌 잔액을 넣으세요. 저장할 때 차액을 지출·수입으로 기록할지 묻습니다.": {
   "en": "Enter the balance shown in your bank app. When saving, you'll be asked whether to record the difference as an expense or income.",
-  "vi": "Nhập số dư hiển thị trên ứng dụng ngân hàng. Khi lưu, bạn sẽ được hỏi có ghi khoản chênh lệch là chi tiêu hay thu nhập không."
+  "vi": "Nhập số dư hiển thị trên ứng dụng ngân hàng. Khi lưu, bạn sẽ được hỏi có ghi khoản chênh lệch là chi tiêu hay thu nhập không.",
+  "zh": "请输入银行 App 中显示的余额。保存时会询问是否将差额记为支出或收入。",
+  "ja": "銀行アプリに表示されている残高を入力してください。保存時に、差額を支出・収入として記録するか確認します。",
+  "th": "กรอกยอดคงเหลือที่เห็นในแอปธนาคาร ตอนบันทึกจะถามว่าจะบันทึกส่วนต่างเป็นรายจ่ายหรือรายรับ"
  },
  "은행: %@ %@ %@": {
   "en": "Bank: %@ %@ %@",
-  "vi": "Ngân hàng: %@ %@ %@"
+  "vi": "Ngân hàng: %@ %@ %@",
+  "zh": "银行：%@ %@ %@",
+  "ja": "銀行: %@ %@ %@",
+  "th": "ธนาคาร: %@ %@ %@"
  },
  "이 가계부에서 나갈까요?": {
   "en": "Leave this book?",
-  "vi": "Rời khỏi sổ này?"
+  "vi": "Rời khỏi sổ này?",
+  "zh": "要退出此账本吗？",
+  "ja": "この家計簿から退出しますか?",
+  "th": "ออกจากบัญชีรายรับรายจ่ายนี้ไหม"
  },
  "이 가계부의 기록이 이 기기에서 사라집니다. 다시 들어오려면 초대 코드가 필요합니다.": {
   "en": "This book's records disappear from this device. You'll need an invite code to rejoin.",
-  "vi": "Dữ liệu của sổ này sẽ biến mất khỏi thiết bị. Cần mã mời để tham gia lại."
+  "vi": "Dữ liệu của sổ này sẽ biến mất khỏi thiết bị. Cần mã mời để tham gia lại.",
+  "zh": "此账本的记录将从此设备上消失。要重新加入需要邀请码。",
+  "ja": "この家計簿の記録がこの端末から消えます。再び参加するには招待コードが必要です。",
+  "th": "ข้อมูลของบัญชีรายรับรายจ่ายนี้จะหายไปจากอุปกรณ์นี้ ถ้าจะกลับเข้ามาอีกต้องใช้รหัสเชิญ"
  },
  "이 결제 기록을 지우고 내역 %lld건을 다시 갚지 않은 내역으로 돌립니다.": {
   "en": "This deletes the payment record and returns %lld charges to unpaid.",
-  "vi": "Bản ghi thanh toán sẽ bị xóa và %lld khoản trở lại thành chưa trả."
+  "vi": "Bản ghi thanh toán sẽ bị xóa và %lld khoản trở lại thành chưa trả.",
+  "zh": "将删除此还款记录，并把 %lld 笔明细恢复为未还。",
+  "ja": "この支払い記録を削除し、利用明細%lld件を未払いに戻します。",
+  "th": "จะลบบันทึกการชำระนี้ และเปลี่ยน %lld รายการใช้จ่ายกลับเป็นยังไม่ชำระ"
  },
  "이 계좌를 쓰는 고정 지출도 함께 삭제됩니다.": {
   "en": "Recurring items using this account will also be deleted.",
-  "vi": "Các khoản định kỳ dùng tài khoản này cũng sẽ bị xóa."
+  "vi": "Các khoản định kỳ dùng tài khoản này cũng sẽ bị xóa.",
+  "zh": "使用此账户的固定收支也会一并删除。",
+  "ja": "この口座を使う固定費も一緒に削除されます。",
+  "th": "รายการประจำที่ใช้กระเป๋าเงินนี้จะถูกลบไปด้วย"
  },
  "이 기간 %@ 내역이 없습니다.": {
   "en": "No %@ in this period.",
-  "vi": "Không có %@ trong khoảng thời gian này."
+  "vi": "Không có %@ trong khoảng thời gian này.",
+  "zh": "此期间没有 %@ 记录。",
+  "ja": "この期間の%@はありません。",
+  "th": "ไม่มี%@ในช่วงนี้"
  },
  "이 기기 기록을 지울까요?": {
   "en": "Delete this device's records?",
-  "vi": "Xóa dữ liệu trên thiết bị này?"
+  "vi": "Xóa dữ liệu trên thiết bị này?",
+  "zh": "要删除此设备上的记录吗？",
+  "ja": "この端末の記録を削除しますか?",
+  "th": "ลบข้อมูลในอุปกรณ์นี้ไหม"
  },
  "이 기기에 남겨 둔 기록만 지웁니다. 서버와 다른 기기에는 영향이 없습니다.": {
   "en": "Only the records kept on this device are removed. The server and other devices are not affected.",
-  "vi": "Chỉ xóa bản ghi lưu trên thiết bị này. Máy chủ và các thiết bị khác không bị ảnh hưởng."
+  "vi": "Chỉ xóa bản ghi lưu trên thiết bị này. Máy chủ và các thiết bị khác không bị ảnh hưởng.",
+  "zh": "只删除保留在此设备上的记录，不影响服务器和其他设备。",
+  "ja": "この端末に残っている記録だけを削除します。サーバーや他の端末には影響しません。",
+  "th": "ลบเฉพาะข้อมูลที่เก็บไว้ในอุปกรณ์นี้ ไม่กระทบเซิร์ฟเวอร์และอุปกรณ์อื่น"
  },
  "이 기기에서 계정의 가계부를 지웁니다. 계정에는 그대로 남아 있어 다시 로그인하면 받아옵니다.": {
   "en": "Your account's books are removed from this device. They stay in your account and come back when you sign in again.",
-  "vi": "Sổ của tài khoản sẽ bị xóa khỏi thiết bị này. Chúng vẫn còn trong tài khoản và sẽ tải lại khi bạn đăng nhập."
+  "vi": "Sổ của tài khoản sẽ bị xóa khỏi thiết bị này. Chúng vẫn còn trong tài khoản và sẽ tải lại khi bạn đăng nhập.",
+  "zh": "将从此设备删除账号中的账本。账本仍保留在账号中，重新登录即可恢复。",
+  "ja": "この端末からアカウントの家計簿を削除します。アカウントにはそのまま残っているので、再ログインするとダウンロードされます。",
+  "th": "จะลบบัญชีรายรับรายจ่ายของบัญชีผู้ใช้ออกจากอุปกรณ์นี้ ข้อมูลยังอยู่ในบัญชีผู้ใช้ และจะกลับมาเมื่อเข้าสู่ระบบอีกครั้ง"
  },
  "이 기기에서 카드 문자를 자동으로 받아 기록하는 기능은 나중에 지원할 예정입니다.": {
   "en": "Automatically recording card text messages on this device will be supported later.",
-  "vi": "Tính năng tự động nhận và ghi tin nhắn thẻ trên thiết bị này sẽ được hỗ trợ sau."
+  "vi": "Tính năng tự động nhận và ghi tin nhắn thẻ trên thiết bị này sẽ được hỗ trợ sau.",
+  "zh": "在此设备上自动接收并记录银行卡短信的功能将在以后支持。",
+  "ja": "この端末でカードのSMSを自動で受け取って記録する機能は、今後対応予定です。",
+  "th": "การรับข้อความบัตรและบันทึกอัตโนมัติในอุปกรณ์นี้จะรองรับในภายหลัง"
  },
  "이 기기에서는 구독할 수 없습니다. 휴대폰 앱에서 구독해 주세요.": {
   "en": "You can't subscribe on this device. Please subscribe in the phone app.",
-  "vi": "Không thể đăng ký trên thiết bị này. Vui lòng đăng ký trong ứng dụng điện thoại."
+  "vi": "Không thể đăng ký trên thiết bị này. Vui lòng đăng ký trong ứng dụng điện thoại.",
+  "zh": "此设备无法订阅。请在手机 App 中订阅。",
+  "ja": "この端末ではサブスクリプションを購入できません。スマートフォンのアプリから購入してください。",
+  "th": "สมัครสมาชิกในอุปกรณ์นี้ไม่ได้ กรุณาสมัครในแอปบนโทรศัพท์"
  },
  "이 기기에서는 구매할 수 없습니다(구입 제한 설정을 확인해 주세요)": {
   "en": "Purchases aren't allowed on this device (check purchase restrictions)",
-  "vi": "Thiết bị này không cho phép mua (hãy kiểm tra giới hạn mua hàng)"
+  "vi": "Thiết bị này không cho phép mua (hãy kiểm tra giới hạn mua hàng)",
+  "zh": "此设备无法购买（请检查购买限制设置）",
+  "ja": "この端末では購入できません(購入の制限設定を確認してください)",
+  "th": "ซื้อในอุปกรณ์นี้ไม่ได้ (ตรวจการจำกัดการซื้อ)"
  },
  "이 기기에서는 영수증 글자 인식을 아직 지원하지 않습니다. 사진만 첨부했으니 값을 직접 입력하세요.": {
   "en": "Receipt text recognition isn't supported on this device yet. The photo is attached; enter the values yourself.",
-  "vi": "Thiết bị này chưa hỗ trợ nhận dạng chữ trên hóa đơn. Ảnh đã được đính kèm, hãy tự nhập các giá trị."
+  "vi": "Thiết bị này chưa hỗ trợ nhận dạng chữ trên hóa đơn. Ảnh đã được đính kèm, hãy tự nhập các giá trị.",
+  "zh": "此设备暂不支持小票文字识别。已附上照片，请手动输入。",
+  "ja": "この端末ではレシートの文字認識にまだ対応していません。写真だけ添付したので、値を手入力してください。",
+  "th": "อุปกรณ์นี้ยังไม่รองรับการอ่านตัวอักษรในใบเสร็จ แนบรูปไว้แล้ว กรุณากรอกค่าเอง"
  },
  "이 기기의 가계부가 계정에 따로 하나 더 생깁니다. 설정 → 가족과 함께 쓰기에서 가계부를 골라 씁니다.": {
   "en": "This device's book is added to your account as a separate book. Pick which book to use in Settings → Share with family.",
-  "vi": "Sổ trên thiết bị này được thêm vào tài khoản thành một sổ riêng. Chọn sổ để dùng trong Cài đặt → Dùng chung với gia đình."
+  "vi": "Sổ trên thiết bị này được thêm vào tài khoản thành một sổ riêng. Chọn sổ để dùng trong Cài đặt → Dùng chung với gia đình.",
+  "zh": "此设备的账本会作为另一个账本添加到你的账号中。可在 设置 → 与家人共用 中选择要使用的账本。",
+  "ja": "この端末の家計簿が、アカウントに別の家計簿としてもう1つ追加されます。設定 → 家族と一緒に使う で家計簿を選んで使います。",
+  "th": "บัญชีรายรับรายจ่ายในอุปกรณ์นี้จะถูกเพิ่มเข้าบัญชีผู้ใช้เป็นอีกบัญชีหนึ่ง เลือกบัญชีที่จะใช้ได้ที่ การตั้งค่า → ใช้ร่วมกับครอบครัว"
  },
  "이 기기의 기록": {
   "en": "Records on this device",
-  "vi": "Dữ liệu trên thiết bị này"
+  "vi": "Dữ liệu trên thiết bị này",
+  "zh": "此设备上的记录",
+  "ja": "この端末の記録",
+  "th": "ข้อมูลในอุปกรณ์นี้"
  },
  "이 분류를 삭제합니다.": {
   "en": "This category will be deleted.",
-  "vi": "Danh mục này sẽ bị xóa."
+  "vi": "Danh mục này sẽ bị xóa.",
+  "zh": "将删除此分类。",
+  "ja": "このカテゴリを削除します。",
+  "th": "จะลบหมวดหมู่นี้"
  },
  "이 분류를 쓰는 거래 %lld건은 지워지지 않고 미분류가 됩니다.": {
   "en": "%lld transactions using this category won't be deleted; they'll become Uncategorized.",
-  "vi": "%lld giao dịch dùng danh mục này sẽ không bị xóa mà chuyển thành Chưa phân loại."
+  "vi": "%lld giao dịch dùng danh mục này sẽ không bị xóa mà chuyển thành Chưa phân loại.",
+  "zh": "使用此分类的 %lld 笔交易不会被删除，将变为未分类。",
+  "ja": "このカテゴリを使っている取引%lld件は削除されず、未分類になります。",
+  "th": "%lld รายการที่ใช้หมวดหมู่นี้จะไม่ถูกลบ แต่จะเป็นไม่มีหมวดหมู่"
  },
  "이 스토어 계정의 구매는 다른 머니북 계정에서 쓰고 있습니다": {
   "en": "This store account's purchase is used by another MoneyBook account",
-  "vi": "Giao dịch của tài khoản cửa hàng này đang được tài khoản MoneyBook khác sử dụng"
+  "vi": "Giao dịch của tài khoản cửa hàng này đang được tài khoản MoneyBook khác sử dụng",
+  "zh": "此商店账号的购买已被另一个 MoneyBook 账号使用",
+  "ja": "このストアアカウントの購入は、別のMoneyBookアカウントで使用されています",
+  "th": "การซื้อของบัญชีสโตร์นี้ถูกใช้กับบัญชี MoneyBook อื่นอยู่"
  },
  "이 업로드로 들어온 거래 %lld건을 삭제할까요?": {
   "en": "Delete the %lld transactions imported by this upload?",
-  "vi": "Xóa %lld giao dịch được nhập từ lần tải lên này?"
+  "vi": "Xóa %lld giao dịch được nhập từ lần tải lên này?",
+  "zh": "要删除此次上传导入的 %lld 笔交易吗？",
+  "ja": "このアップロードで取り込んだ取引%lld件を削除しますか?",
+  "th": "ลบ %lld รายการที่นำเข้าจากการอัปโหลดนี้ไหม"
  },
  "이 이메일로 가입한 계정이 없습니다. 약관에 동의하면 가입 코드를 보내 드립니다.": {
   "en": "There is no account for this email. Agree to the terms and we will send you a sign-up code.",
-  "vi": "Chưa có tài khoản nào với email này. Hãy đồng ý với điều khoản, chúng tôi sẽ gửi mã đăng ký."
+  "vi": "Chưa có tài khoản nào với email này. Hãy đồng ý với điều khoản, chúng tôi sẽ gửi mã đăng ký.",
+  "zh": "该邮箱还没有注册账号。同意条款后，我们会把注册验证码发给你。",
+  "ja": "このメールアドレスで登録されたアカウントはありません。規約に同意すると登録コードをお送りします。",
+  "th": "ไม่มีบัญชีผู้ใช้ที่สมัครด้วยอีเมลนี้ ยอมรับข้อกำหนดแล้วเราจะส่งรหัสสมัครให้"
  },
  "이 작업은 되돌릴 수 없습니다.": {
   "en": "This can't be undone.",
-  "vi": "Không thể hoàn tác."
+  "vi": "Không thể hoàn tác.",
+  "zh": "此操作无法撤销。",
+  "ja": "この操作は元に戻せません。",
+  "th": "การดำเนินการนี้ย้อนกลับไม่ได้"
  },
  "이름": {
   "en": "Name",
-  "vi": "Tên"
+  "vi": "Tên",
+  "zh": "名称",
+  "ja": "名前",
+  "th": "ชื่อ"
  },
  "이름 변경": {
   "en": "Rename",
-  "vi": "Đổi tên"
+  "vi": "Đổi tên",
+  "zh": "重命名",
+  "ja": "名前を変更",
+  "th": "เปลี่ยนชื่อ"
  },
  "이메일": {
   "en": "Email",
-  "vi": "Email"
+  "vi": "Email",
+  "zh": "邮箱",
+  "ja": "メール",
+  "th": "อีเมล"
  },
  "이메일 주소를 확인해 주세요": {
   "en": "Check your email address",
-  "vi": "Kiểm tra địa chỉ email"
+  "vi": "Kiểm tra địa chỉ email",
+  "zh": "请检查邮箱地址",
+  "ja": "メールアドレスを確認してください",
+  "th": "กรุณาตรวจสอบที่อยู่อีเมล"
  },
  "이메일로 로그인 코드 받기": {
   "en": "Email me a sign-in code",
-  "vi": "Gửi mã đăng nhập qua email"
+  "vi": "Gửi mã đăng nhập qua email",
+  "zh": "通过邮件获取登录验证码",
+  "ja": "メールでログインコードを受け取る",
+  "th": "ส่งรหัสเข้าสู่ระบบทางอีเมล"
  },
  "이미 같은 거래가 있습니다": {
   "en": "The same transaction already exists",
-  "vi": "Đã có giao dịch giống hệt"
+  "vi": "Đã có giao dịch giống hệt",
+  "zh": "已存在相同交易",
+  "ja": "同じ取引がすでにあります",
+  "th": "มีรายการเดียวกันอยู่แล้ว"
  },
  "이미 기록된 거래는 지워지지 않습니다.": {
   "en": "Transactions already recorded won't be deleted.",
-  "vi": "Các giao dịch đã ghi sẽ không bị xóa."
+  "vi": "Các giao dịch đã ghi sẽ không bị xóa.",
+  "zh": "已记录的交易不会被删除。",
+  "ja": "記録済みの取引は削除されません。",
+  "th": "รายการที่บันทึกไปแล้วจะไม่ถูกลบ"
  },
  "이미 기록된 거래입니다": {
   "en": "Already recorded",
-  "vi": "Giao dịch đã được ghi"
+  "vi": "Giao dịch đã được ghi",
+  "zh": "已记录过的交易",
+  "ja": "記録済みの取引です",
+  "th": "บันทึกไปแล้ว"
  },
  "이미 기록된 거래입니다.": {
   "en": "This transaction is already recorded.",
-  "vi": "Giao dịch này đã được ghi."
+  "vi": "Giao dịch này đã được ghi.",
+  "zh": "该交易已记录。",
+  "ja": "この取引はすでに記録されています。",
+  "th": "รายการนี้บันทึกไปแล้ว"
  },
  "이미 기록했거나 같이 붙여 넣은 문자와 같아 뺐습니다": {
   "en": "Excluded: already recorded or same as another pasted message",
-  "vi": "Đã bỏ: đã ghi trước đó hoặc trùng với tin nhắn dán cùng lúc"
+  "vi": "Đã bỏ: đã ghi trước đó hoặc trùng với tin nhắn dán cùng lúc",
+  "zh": "与已记录或一起粘贴的短信重复，已排除",
+  "ja": "記録済み、または一緒に貼り付けたSMSと同じため除外しました",
+  "th": "ตัดออก: บันทึกไปแล้วหรือซ้ำกับข้อความที่วางมาด้วยกัน"
  },
  "이미 받은 승인 취소 문자입니다.": {
   "en": "This cancellation message was already received.",
-  "vi": "Tin hủy này đã được nhận trước đó."
+  "vi": "Tin hủy này đã được nhận trước đó.",
+  "zh": "已收到过此撤销短信。",
+  "ja": "すでに受信した承認取消SMSです。",
+  "th": "ได้รับข้อความยกเลิกนี้ไปแล้ว"
  },
  "이미 산 상품입니다. 구매 복원을 눌러 주세요": {
   "en": "You already own this. Tap Restore purchases",
-  "vi": "Bạn đã mua gói này. Hãy nhấn Khôi phục giao dịch mua"
+  "vi": "Bạn đã mua gói này. Hãy nhấn Khôi phục giao dịch mua",
+  "zh": "你已购买此商品。请点“恢复购买”",
+  "ja": "購入済みの商品です。「購入を復元」をタップしてください",
+  "th": "คุณซื้อสินค้านี้แล้ว กรุณาแตะกู้คืนการซื้อ"
  },
  "이번 달": {
   "en": "This month",
-  "vi": "Tháng này"
+  "vi": "Tháng này",
+  "zh": "本月",
+  "ja": "今月",
+  "th": "เดือนนี้"
  },
  "이번 달 것도 지금 기록": {
   "en": "Also record this month's now",
-  "vi": "Ghi luôn khoản của tháng này"
+  "vi": "Ghi luôn khoản của tháng này",
+  "zh": "本月的也立即记录",
+  "ja": "今月分も今すぐ記録",
+  "th": "บันทึกของเดือนนี้ด้วยตอนนี้เลย"
  },
  "이번 달 지출이 없습니다": {
   "en": "No spending this month",
-  "vi": "Tháng này chưa có chi tiêu"
+  "vi": "Tháng này chưa có chi tiêu",
+  "zh": "本月暂无支出",
+  "ja": "今月の支出はありません",
+  "th": "เดือนนี้ไม่มีรายจ่าย"
  },
  "이용 기간 마감일": {
   "en": "Statement closing day",
-  "vi": "Ngày chốt sao kê"
+  "vi": "Ngày chốt sao kê",
+  "zh": "账单日",
+  "ja": "締め日",
+  "th": "วันตัดรอบบัตร"
  },
  "이용약관": {
   "en": "Terms",
-  "vi": "Điều khoản"
+  "vi": "Điều khoản",
+  "zh": "用户协议",
+  "ja": "利用規約",
+  "th": "ข้อกำหนดการใช้งาน"
  },
  "이전 내역 %lld건 보기": {
   "en": "Show %lld older",
-  "vi": "Xem %lld mục cũ hơn"
+  "vi": "Xem %lld mục cũ hơn",
+  "zh": "查看更早的 %lld 条",
+  "ja": "以前の%lld件を表示",
+  "th": "ดูรายการก่อนหน้า %lld รายการ"
  },
  "이제 %@ 님의 개인 계좌와 기록은 본인만 봅니다. 공동 계좌는 계속 함께 씁니다. 다시 자녀로 되돌릴 수는 없습니다.": {
   "en": "From now on only %@ can see their private accounts and records. Shared accounts stay shared. This can't be changed back to child.",
-  "vi": "Từ giờ chỉ %@ xem được tài khoản và ghi chép cá nhân của mình. Tài khoản chung vẫn dùng chung. Không thể chuyển lại thành con."
+  "vi": "Từ giờ chỉ %@ xem được tài khoản và ghi chép cá nhân của mình. Tài khoản chung vẫn dùng chung. Không thể chuyển lại thành con.",
+  "zh": "从现在起，只有 %@ 本人能看到自己的个人账户和记录。共同账户仍然共用。无法再改回孩子。",
+  "ja": "これから%@さんの個人口座と記録は本人だけが見られます。共有口座は引き続き一緒に使います。子どもに戻すことはできません。",
+  "th": "ต่อจากนี้มีแค่ %@ ที่เห็นกระเป๋าเงินส่วนตัวและรายการของตัวเอง กระเป๋าเงินส่วนรวมยังใช้ร่วมกันเหมือนเดิม และเปลี่ยนกลับเป็นลูกไม่ได้"
  },
  "이체": {
   "en": "Transfer",
-  "vi": "Chuyển khoản"
+  "vi": "Chuyển khoản",
+  "zh": "转账",
+  "ja": "振替",
+  "th": "โอน"
  },
  "이체 수수료": {
   "en": "Transfer fee",
-  "vi": "Phí chuyển khoản"
+  "vi": "Phí chuyển khoản",
+  "zh": "转账手续费",
+  "ja": "振込手数料",
+  "th": "ค่าธรรมเนียมการโอน"
  },
  "이체는 상대 계좌가 필요합니다": {
   "en": "A transfer needs a counter account",
-  "vi": "Chuyển khoản cần tài khoản đối ứng"
+  "vi": "Chuyển khoản cần tài khoản đối ứng",
+  "zh": "转账需要选择对方账户",
+  "ja": "振替には相手口座が必要です",
+  "th": "การโอนต้องมีกระเป๋าเงินปลายทาง"
  },
  "인식된 글자 (%lld줄)": {
   "en": "Recognized Text (%lld lines)",
-  "vi": "Văn bản nhận dạng (%lld dòng)"
+  "vi": "Văn bản nhận dạng (%lld dòng)",
+  "zh": "识别的文字（%lld 行）",
+  "ja": "認識した文字(%lld行)",
+  "th": "ข้อความที่อ่านได้ (%lld บรรทัด)"
  },
  "인터넷 연결을 확인해 주세요": {
   "en": "Check your internet connection",
-  "vi": "Kiểm tra kết nối internet"
+  "vi": "Kiểm tra kết nối internet",
+  "zh": "请检查网络连接",
+  "ja": "インターネット接続を確認してください",
+  "th": "กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต"
  },
  "인터넷에 연결되어 있어야 합니다": {
   "en": "You need to be online",
-  "vi": "Cần kết nối internet"
+  "vi": "Cần kết nối internet",
+  "zh": "需要联网",
+  "ja": "インターネットに接続している必要があります",
+  "th": "ต้องเชื่อมต่ออินเทอร์เน็ต"
  },
  "일/월/연도 (03/04 = 4월 3일)": {
   "en": "Day/Month/Year (03/04 = April 3)",
-  "vi": "Ngày/Tháng/Năm (03/04 = 3 tháng 4)"
+  "vi": "Ngày/Tháng/Năm (03/04 = 3 tháng 4)",
+  "zh": "日/月/年（03/04 = 4 月 3 日）",
+  "ja": "日/月/年(03/04 = 4月3日)",
+  "th": "วัน/เดือน/ปี (03/04 = 3 เมษายน)"
  },
  "일요일": {
   "en": "Sunday",
-  "vi": "Chủ nhật"
+  "vi": "Chủ nhật",
+  "zh": "星期日",
+  "ja": "日曜日",
+  "th": "วันอาทิตย์"
  },
  "일일": {
   "en": "Daily",
-  "vi": "Hằng ngày"
+  "vi": "Hằng ngày",
+  "zh": "每日",
+  "ja": "日別",
+  "th": "รายวัน"
  },
  "읽은 거래 %lld건": {
   "en": "%lld transactions read",
-  "vi": "Đã đọc %lld giao dịch"
+  "vi": "Đã đọc %lld giao dịch",
+  "zh": "识别到 %lld 笔交易",
+  "ja": "読み取った取引 %lld件",
+  "th": "อ่านได้ %lld รายการ"
  },
  "읽은 거래가 없습니다": {
   "en": "No transactions found",
-  "vi": "Không đọc được giao dịch nào"
+  "vi": "Không đọc được giao dịch nào",
+  "zh": "未识别到交易",
+  "ja": "読み取った取引はありません",
+  "th": "ไม่พบรายการ"
  },
  "입금": {
   "en": "Deposit",
-  "vi": "Nộp vào"
+  "vi": "Nộp vào",
+  "zh": "入账",
+  "ja": "入金",
+  "th": "เงินเข้า"
  },
  "입금 계좌": {
   "en": "To account",
-  "vi": "Tài khoản nhận"
+  "vi": "Tài khoản nhận",
+  "zh": "转入账户",
+  "ja": "入金口座",
+  "th": "กระเป๋าเงินปลายทาง"
  },
  "입금 계좌를 선택하세요.": {
   "en": "Select the receiving account.",
-  "vi": "Hãy chọn tài khoản nhận."
+  "vi": "Hãy chọn tài khoản nhận.",
+  "zh": "请选择转入账户。",
+  "ja": "入金口座を選択してください。",
+  "th": "เลือกกระเป๋าเงินปลายทาง"
  },
  "입금 계좌에서": {
   "en": "From receiving account",
-  "vi": "Từ tài khoản nhận"
+  "vi": "Từ tài khoản nhận",
+  "zh": "从转入账户扣除",
+  "ja": "入金口座から",
+  "th": "จากกระเป๋าเงินปลายทาง"
  },
  "입금(상계 후)": {
   "en": "Deposits (after offset)",
-  "vi": "Tiền gửi vào (sau bù trừ)"
+  "vi": "Tiền gửi vào (sau bù trừ)",
+  "zh": "入账（冲抵后）",
+  "ja": "入金(相殺後)",
+  "th": "เงินเข้า (หลังหักล้าง)"
  },
  "입금액": {
   "en": "Amount received",
-  "vi": "Số tiền nhận"
+  "vi": "Số tiền nhận",
+  "zh": "到账金额",
+  "ja": "入金額",
+  "th": "ยอดที่ได้รับ"
  },
  "자녀": {
   "en": "Child",
-  "vi": "Con"
+  "vi": "Con",
+  "zh": "孩子",
+  "ja": "子ども",
+  "th": "ลูก"
  },
  "자녀 계정에서는 구독할 수 없습니다": {
   "en": "Child accounts can't subscribe",
-  "vi": "Tài khoản trẻ em không thể đăng ký"
+  "vi": "Tài khoản trẻ em không thể đăng ký",
+  "zh": "孩子账号无法订阅",
+  "ja": "子どものアカウントではサブスクリプションを購入できません",
+  "th": "บัญชีผู้ใช้ของลูกสมัครสมาชิกไม่ได้"
  },
  "자녀 초대": {
   "en": "Invite a child",
-  "vi": "Mời con"
+  "vi": "Mời con",
+  "zh": "邀请孩子",
+  "ja": "子どもを招待",
+  "th": "เชิญลูก"
  },
  "자녀 초대 코드": {
   "en": "Child invite code",
-  "vi": "Mã mời cho con"
+  "vi": "Mã mời cho con",
+  "zh": "孩子邀请码",
+  "ja": "子ども用招待コード",
+  "th": "รหัสเชิญลูก"
  },
  "자녀 초대 코드가 아닙니다. 부모님께 자녀 초대 코드를 받아 주세요": {
   "en": "This isn't a child invite code. Ask your parents for a child invite code.",
-  "vi": "Đây không phải mã mời cho con. Hãy xin bố mẹ mã mời cho con."
+  "vi": "Đây không phải mã mời cho con. Hãy xin bố mẹ mã mời cho con.",
+  "zh": "这不是孩子邀请码。请向父母要孩子邀请码",
+  "ja": "子ども用の招待コードではありません。おうちの人から子ども用招待コードをもらってください",
+  "th": "นี่ไม่ใช่รหัสเชิญลูก ขอรหัสเชิญลูกจากพ่อแม่นะ"
  },
  "자녀가 머니북 로그인 화면에서 '만 14세 미만인가요?'를 누르고 이 코드를 넣습니다. 7일 동안, 한 번 쓸 수 있습니다.": {
   "en": "On the MoneyBook sign-in screen, your child taps 'Under 14?' and enters this code. It works once, for 7 days.",
-  "vi": "Trên màn hình đăng nhập MoneyBook, con bấm 'Dưới 14 tuổi?' và nhập mã này. Dùng được một lần, trong 7 ngày."
+  "vi": "Trên màn hình đăng nhập MoneyBook, con bấm 'Dưới 14 tuổi?' và nhập mã này. Dùng được một lần, trong 7 ngày.",
+  "zh": "孩子在 MoneyBook 登录页点“未满 14 周岁？”并输入此码。7 天内有效，仅可使用一次。",
+  "ja": "子どもがMoneyBookのログイン画面で「14歳未満ですか?」をタップして、このコードを入力します。7日間、1回だけ使えます。",
+  "th": "ในหน้าเข้าสู่ระบบของ MoneyBook ให้ลูกแตะ 'อายุต่ำกว่า 14 ปีไหม' แล้วกรอกรหัสนี้ ใช้ได้ครั้งเดียว ภายใน 7 วัน"
  },
  "자녀가 자라 더 볼 필요가 없으면 자녀 옆 버튼으로 어른 구성원으로 바꾸세요. 그때부터 개인 계좌는 본인만 봅니다.": {
   "en": "When a child no longer needs oversight, use the button next to them to make them an adult member. From then on only they can see their private accounts.",
-  "vi": "Khi con không còn cần theo dõi, dùng nút bên cạnh để chuyển thành thành viên người lớn. Từ đó chỉ người đó xem được tài khoản cá nhân của mình."
+  "vi": "Khi con không còn cần theo dõi, dùng nút bên cạnh để chuyển thành thành viên người lớn. Từ đó chỉ người đó xem được tài khoản cá nhân của mình.",
+  "zh": "孩子长大、不再需要查看时，点孩子旁边的按钮将其改为成人成员。之后个人账户只有本人能看到。",
+  "ja": "子どもが成長して見守る必要がなくなったら、子どもの横のボタンで大人のメンバーに変更してください。それ以降、個人口座は本人だけが見られます。",
+  "th": "เมื่อลูกโตแล้วไม่ต้องดูแลต่อ ให้ใช้ปุ่มข้างชื่อลูกเปลี่ยนเป็นสมาชิกผู้ใหญ่ ตั้งแต่นั้นจะมีแค่ลูกที่เห็นกระเป๋าเงินส่วนตัวของตัวเอง"
  },
  "자녀는 이 코드로 가입해 이 가계부에 들어옵니다. 부모(주인·관리자)는 자녀의 개인 계좌와 기록을 볼 수 있지만 고칠 수는 없고, 자녀 화면에는 부모님이 볼 수 있다고 항상 표시됩니다.": {
   "en": "Your child signs up with this code and joins this book. Parents (owner and admins) can see the child's private accounts and records but can't edit them, and the child's screen always says that parents can see it.",
-  "vi": "Con đăng ký bằng mã này và tham gia sổ. Bố mẹ (chủ sổ và quản trị) xem được tài khoản riêng và dữ liệu của con nhưng không sửa được, và màn hình của con luôn ghi rõ bố mẹ có thể xem."
+  "vi": "Con đăng ký bằng mã này và tham gia sổ. Bố mẹ (chủ sổ và quản trị) xem được tài khoản riêng và dữ liệu của con nhưng không sửa được, và màn hình của con luôn ghi rõ bố mẹ có thể xem.",
+  "zh": "孩子用此码注册并加入此账本。父母（所有者和管理员）可以查看孩子的个人账户和记录，但不能修改；孩子的界面上会一直显示父母可以查看。",
+  "ja": "子どもはこのコードで登録し、この家計簿に参加します。保護者(オーナー・管理者)は子どもの個人口座と記録を見られますが編集はできず、子どもの画面には保護者が見られることが常に表示されます。",
+  "th": "ลูกสมัครด้วยรหัสนี้และเข้าร่วมบัญชีรายรับรายจ่ายนี้ พ่อแม่ (เจ้าของและผู้ดูแล) ดูกระเป๋าเงินส่วนตัวและรายการของลูกได้แต่แก้ไม่ได้ และหน้าจอของลูกจะแสดงเสมอว่าพ่อแม่ดูได้"
  },
  "자동 (%@)": {
   "en": "Automatic (%@)",
-  "vi": "Tự động (%@)"
+  "vi": "Tự động (%@)",
+  "zh": "自动（%@）",
+  "ja": "自動(%@)",
+  "th": "อัตโนมัติ (%@)"
  },
  "자동 인식으로 되돌리기": {
   "en": "Revert to Auto-Detect",
-  "vi": "Quay lại tự nhận diện"
+  "vi": "Quay lại tự nhận diện",
+  "zh": "恢复自动识别",
+  "ja": "自動認識に戻す",
+  "th": "กลับไปใช้การตรวจจับอัตโนมัติ"
  },
  "자동 입력이 어려우면 문자를 복사한 뒤 거래 화면 아래 붙여넣기 버튼을 누르세요. 여러 건은 '모아서 붙여넣기'로 한 번에 넣을 수 있습니다.": {
   "en": "If automation isn't an option, copy the message and tap the paste button at the bottom of the transactions screen. Use 'Bulk paste' for several at once.",
-  "vi": "Nếu không dùng tự động hóa được, hãy sao chép tin nhắn rồi nhấn nút dán ở cuối màn hình giao dịch. Dùng 'Dán nhiều tin' để nhập nhiều tin cùng lúc."
+  "vi": "Nếu không dùng tự động hóa được, hãy sao chép tin nhắn rồi nhấn nút dán ở cuối màn hình giao dịch. Dùng 'Dán nhiều tin' để nhập nhiều tin cùng lúc.",
+  "zh": "如果无法自动记账，可以复制短信，然后点交易页面下方的粘贴按钮。多条短信可用“批量粘贴”一次导入。",
+  "ja": "自動入力が難しい場合は、SMSをコピーしてから取引画面下の貼り付けボタンをタップしてください。複数件は「まとめて貼り付け」で一度に入力できます。",
+  "th": "ถ้าใช้ระบบอัตโนมัติไม่ได้ ให้คัดลอกข้อความแล้วแตะปุ่มวางที่ด้านล่างหน้ารายการ ถ้ามีหลายข้อความ ใช้ 'วางหลายข้อความ' ใส่ทีเดียวได้"
  },
  "자동은 기기의 지역 설정을 따릅니다. 한국·미국은 일요일, 베트남·영국은 월요일부터 시작합니다.": {
   "en": "Automatic follows your device's region: Sunday in Korea and the US, Monday in Vietnam and the UK.",
-  "vi": "Tự động theo khu vực của thiết bị: Hàn Quốc, Mỹ bắt đầu từ Chủ nhật; Việt Nam, Anh bắt đầu từ thứ Hai."
+  "vi": "Tự động theo khu vực của thiết bị: Hàn Quốc, Mỹ bắt đầu từ Chủ nhật; Việt Nam, Anh bắt đầu từ thứ Hai.",
+  "zh": "“自动”跟随设备的地区设置：韩国和美国从星期日开始，越南和英国从星期一开始。",
+  "ja": "自動の場合は端末の地域設定に従います。韓国・アメリカ・日本は日曜日、ベトナム・イギリスは月曜日から始まります。",
+  "th": "อัตโนมัติจะตามการตั้งค่าภูมิภาคของอุปกรณ์ เกาหลีและสหรัฐฯ เริ่มวันอาทิตย์ เวียดนามและสหราชอาณาจักรเริ่มวันจันทร์"
  },
  "자산": {
   "en": "Assets",
-  "vi": "Tài sản"
+  "vi": "Tài sản",
+  "zh": "资产",
+  "ja": "資産",
+  "th": "สินทรัพย์"
  },
  "잔액 수정": {
   "en": "Edit Balance",
-  "vi": "Sửa số dư"
+  "vi": "Sửa số dư",
+  "zh": "修改余额",
+  "ja": "残高を修正",
+  "th": "แก้ไขยอดคงเหลือ"
  },
  "잔액 체인이 깨진 명세서가 있어 상계와 대조를 멈췄습니다. 빠진 기간의 명세서를 받거나 은행에 문의하세요.": {
   "en": "A statement has a broken balance chain, so offsetting and comparison were stopped. Get the statement for the missing period or contact the bank.",
-  "vi": "Có sao kê bị đứt chuỗi số dư nên đã dừng bù trừ và đối chiếu. Hãy lấy sao kê của giai đoạn còn thiếu hoặc liên hệ ngân hàng."
+  "vi": "Có sao kê bị đứt chuỗi số dư nên đã dừng bù trừ và đối chiếu. Hãy lấy sao kê của giai đoạn còn thiếu hoặc liên hệ ngân hàng.",
+  "zh": "有对账单的余额链断裂，已停止冲抵和对照。请获取缺失期间的对账单或联系银行。",
+  "ja": "残高のつながりが崩れた明細があるため、相殺と照合を中止しました。抜けている期間の明細を入手するか、銀行に問い合わせてください。",
+  "th": "มีใบแจ้งยอดที่ยอดคงเหลือต่อกันไม่ได้ จึงหยุดการหักล้างและการเทียบ ให้หาใบแจ้งยอดของช่วงที่ขาดหรือติดต่อธนาคาร"
  },
  "잔액이 %@ 늘어납니다": {
   "en": "Balance will increase by %@",
-  "vi": "Số dư sẽ tăng %@"
+  "vi": "Số dư sẽ tăng %@",
+  "zh": "余额将增加 %@",
+  "ja": "残高が%@増えます",
+  "th": "ยอดคงเหลือจะเพิ่มขึ้น %@"
  },
  "잔액이 %@ 줄어듭니다": {
   "en": "Balance will decrease by %@",
-  "vi": "Số dư sẽ giảm %@"
+  "vi": "Số dư sẽ giảm %@",
+  "zh": "余额将减少 %@",
+  "ja": "残高が%@減ります",
+  "th": "ยอดคงเหลือจะลดลง %@"
  },
  "잠시 뒤에 다시 시도해 주세요": {
   "en": "Please try again in a moment",
-  "vi": "Vui lòng thử lại sau giây lát"
+  "vi": "Vui lòng thử lại sau giây lát",
+  "zh": "请稍后再试",
+  "ja": "しばらくしてからもう一度お試しください",
+  "th": "กรุณาลองใหม่อีกสักครู่"
  },
  "잠시만 기다려 주세요": {
   "en": "One moment, please",
-  "vi": "Vui lòng đợi một chút"
+  "vi": "Vui lòng đợi một chút",
+  "zh": "请稍候",
+  "ja": "少々お待ちください",
+  "th": "กรุณารอสักครู่"
  },
  "저는 이 자녀의 법정대리인(부모 등)이며, 자녀의 가입과 개인정보 처리에 동의합니다.": {
   "en": "I am this child's legal guardian (parent, etc.) and consent to the child's sign-up and the processing of their personal information.",
-  "vi": "Tôi là người giám hộ hợp pháp (bố mẹ, v.v.) của con và đồng ý cho con đăng ký và xử lý thông tin cá nhân của con."
+  "vi": "Tôi là người giám hộ hợp pháp (bố mẹ, v.v.) của con và đồng ý cho con đăng ký và xử lý thông tin cá nhân của con.",
+  "zh": "我是该孩子的法定监护人（父母等），同意孩子注册并同意处理孩子的个人信息。",
+  "ja": "私はこの子どもの法定代理人(親など)であり、子どもの登録と個人情報の取り扱いに同意します。",
+  "th": "ฉันเป็นผู้แทนโดยชอบธรรม (เช่น พ่อแม่) ของเด็กคนนี้ และยินยอมให้เด็กสมัครและให้ประมวลผลข้อมูลส่วนบุคคลของเด็ก"
  },
  "저장": {
   "en": "Save",
-  "vi": "Lưu"
+  "vi": "Lưu",
+  "zh": "保存",
+  "ja": "保存",
+  "th": "บันทึก"
  },
  "저장하면 매월 같은 날 자동으로 기록할 규칙을 확인합니다.": {
   "en": "When you save, you'll be asked to confirm a rule to record this automatically on the same day each month.",
-  "vi": "Khi lưu, bạn sẽ được xác nhận quy tắc tự động ghi vào cùng ngày mỗi tháng."
+  "vi": "Khi lưu, bạn sẽ được xác nhận quy tắc tự động ghi vào cùng ngày mỗi tháng.",
+  "zh": "保存时会请你确认一条每月同一天自动记录的规则。",
+  "ja": "保存すると、毎月同じ日に自動で記録するルールを確認します。",
+  "th": "เมื่อบันทึก จะถามยืนยันกฎสำหรับบันทึกอัตโนมัติในวันเดียวกันทุกเดือน"
  },
  "저장하지 못했습니다": {
   "en": "Couldn't save",
-  "vi": "Không thể lưu"
+  "vi": "Không thể lưu",
+  "zh": "保存失败",
+  "ja": "保存できませんでした",
+  "th": "บันทึกไม่ได้"
  },
  "저장했습니다": {
   "en": "Saved",
-  "vi": "Đã lưu"
+  "vi": "Đã lưu",
+  "zh": "已保存",
+  "ja": "保存しました",
+  "th": "บันทึกแล้ว"
  },
  "저축": {
   "en": "Savings",
-  "vi": "Tiết kiệm"
+  "vi": "Tiết kiệm",
+  "zh": "储蓄",
+  "ja": "貯蓄",
+  "th": "เงินออม"
  },
  "저축·적금": {
   "en": "Savings",
-  "vi": "Tiết kiệm"
+  "vi": "Tiết kiệm",
+  "zh": "储蓄·定存",
+  "ja": "貯金・積立",
+  "th": "เงินออม/เงินฝากประจำ"
  },
  "저축률": {
   "en": "Savings Rate",
-  "vi": "Tỷ lệ tiết kiệm"
+  "vi": "Tỷ lệ tiết kiệm",
+  "zh": "储蓄率",
+  "ja": "貯蓄率",
+  "th": "อัตราการออม"
  },
  "전체": {
   "en": "All",
-  "vi": "Tất cả"
+  "vi": "Tất cả",
+  "zh": "全部",
+  "ja": "すべて",
+  "th": "ทั้งหมด"
  },
  "전체 거래 내보내기": {
   "en": "Export All Transactions",
-  "vi": "Xuất tất cả giao dịch"
+  "vi": "Xuất tất cả giao dịch",
+  "zh": "导出全部交易",
+  "ja": "すべての取引を書き出す",
+  "th": "ส่งออกรายการทั้งหมด"
  },
  "전체 선택": {
   "en": "Select all",
-  "vi": "Chọn tất cả"
+  "vi": "Chọn tất cả",
+  "zh": "全选",
+  "ja": "すべて選択",
+  "th": "เลือกทั้งหมด"
  },
  "전체 예산": {
   "en": "Total budget",
-  "vi": "Tổng ngân sách"
+  "vi": "Tổng ngân sách",
+  "zh": "总预算",
+  "ja": "全体の予算",
+  "th": "งบประมาณรวม"
  },
  "전체 예산 (분류별 합계)": {
   "en": "Total budget (sum of categories)",
-  "vi": "Tổng ngân sách (tổng các danh mục)"
+  "vi": "Tổng ngân sách (tổng các danh mục)",
+  "zh": "总预算（分类合计）",
+  "ja": "全体の予算(カテゴリ別の合計)",
+  "th": "งบประมาณรวม (ผลรวมตามหมวดหมู่)"
  },
  "전체 행": {
   "en": "All Rows",
-  "vi": "Tất cả hàng"
+  "vi": "Tất cả hàng",
+  "zh": "全部行",
+  "ja": "すべての行",
+  "th": "ทุกแถว"
  },
  "정리 후 기말잔액": {
   "en": "Closing Balance after Cleanup",
-  "vi": "Số dư cuối kỳ sau đối soát"
+  "vi": "Số dư cuối kỳ sau đối soát",
+  "zh": "整理后期末余额",
+  "ja": "整理後の期末残高",
+  "th": "ยอดปลายงวดหลังจัดระเบียบ"
  },
  "정리 후 잔액이 은행 기말잔액과 %@ 다릅니다.": {
   "en": "The cleaned balance differs from the bank closing balance by %@.",
-  "vi": "Số dư sau đối soát chênh lệch %@ so với số dư cuối kỳ của ngân hàng."
+  "vi": "Số dư sau đối soát chênh lệch %@ so với số dư cuối kỳ của ngân hàng.",
+  "zh": "整理后的余额与银行期末余额相差 %@。",
+  "ja": "整理後の残高が銀行の期末残高と%@異なります。",
+  "th": "ยอดหลังจัดระเบียบต่างจากยอดปลายงวดของธนาคาร %@"
  },
  "정리된 거래 · 정리 잔액": {
   "en": "Cleaned Transactions · Cleaned Balance",
-  "vi": "Giao dịch đã đối soát · Số dư sau đối soát"
+  "vi": "Giao dịch đã đối soát · Số dư sau đối soát",
+  "zh": "整理后的交易 · 整理后余额",
+  "ja": "整理後の取引 · 整理後の残高",
+  "th": "รายการที่จัดระเบียบแล้ว · ยอดหลังจัดระเบียบ"
  },
  "정말 삭제할까요?": {
   "en": "Really delete?",
-  "vi": "Thật sự xóa?"
+  "vi": "Thật sự xóa?",
+  "zh": "确定要删除吗？",
+  "ja": "本当に削除しますか?",
+  "th": "ลบจริงไหม"
  },
  "정하지 않음": {
   "en": "Not set",
-  "vi": "Chưa chọn"
+  "vi": "Chưa chọn",
+  "zh": "未设置",
+  "ja": "未設定",
+  "th": "ไม่ได้ตั้ง"
  },
  "종료": {
   "en": "End",
-  "vi": "Kết thúc"
+  "vi": "Kết thúc",
+  "zh": "结束",
+  "ja": "終了",
+  "th": "สิ้นสุด"
  },
  "종료일": {
   "en": "End Date",
-  "vi": "Ngày kết thúc"
+  "vi": "Ngày kết thúc",
+  "zh": "结束日期",
+  "ja": "終了日",
+  "th": "วันที่สิ้นสุด"
  },
  "종료일이 시작일보다 앞입니다": {
   "en": "The end date is before the start date",
-  "vi": "Ngày kết thúc trước ngày bắt đầu"
+  "vi": "Ngày kết thúc trước ngày bắt đầu",
+  "zh": "结束日期早于开始日期",
+  "ja": "終了日が開始日より前です",
+  "th": "วันที่สิ้นสุดอยู่ก่อนวันที่เริ่ม"
  },
  "종류": {
   "en": "Type",
-  "vi": "Loại"
+  "vi": "Loại",
+  "zh": "类型",
+  "ja": "種類",
+  "th": "ประเภท"
  },
  "종류별로 보기": {
   "en": "View by Type",
-  "vi": "Xem theo loại"
+  "vi": "Xem theo loại",
+  "zh": "按类型查看",
+  "ja": "種類別に表示",
+  "th": "ดูตามประเภท"
  },
  "주거/통신": {
   "en": "Housing/Phone",
-  "vi": "Nhà ở/Viễn thông"
+  "vi": "Nhà ở/Viễn thông",
+  "zh": "居住/通讯",
+  "ja": "住居/通信",
+  "th": "ที่อยู่อาศัย/โทรศัพท์"
  },
  "주인": {
   "en": "Owner",
-  "vi": "Chủ sổ"
+  "vi": "Chủ sổ",
+  "zh": "所有者",
+  "ja": "オーナー",
+  "th": "เจ้าของ"
  },
  "준비 중": {
   "en": "Coming soon",
-  "vi": "Sắp ra mắt"
+  "vi": "Sắp ra mắt",
+  "zh": "即将推出",
+  "ja": "準備中",
+  "th": "เร็ว ๆ นี้"
  },
  "중복 의심": {
   "en": "Possible duplicate",
-  "vi": "Nghi trùng lặp"
+  "vi": "Nghi trùng lặp",
+  "zh": "疑似重复",
+  "ja": "重複の疑い",
+  "th": "อาจซ้ำ"
  },
  "중복 의심 행도 가져오기": {
   "en": "Also import possible duplicate rows",
-  "vi": "Nhập cả các hàng nghi trùng lặp"
+  "vi": "Nhập cả các hàng nghi trùng lặp",
+  "zh": "也导入疑似重复的行",
+  "ja": "重複の疑いがある行も取り込む",
+  "th": "นำเข้าแถวที่อาจซ้ำด้วย"
  },
  "지금 갱신": {
   "en": "Update Now",
-  "vi": "Cập nhật ngay"
+  "vi": "Cập nhật ngay",
+  "zh": "立即更新",
+  "ja": "今すぐ更新",
+  "th": "อัปเดตตอนนี้"
  },
  "지금 쓸 수 있는 방법": {
   "en": "What you can use now",
-  "vi": "Cách dùng được ngay bây giờ"
+  "vi": "Cách dùng được ngay bây giờ",
+  "zh": "目前可用的方法",
+  "ja": "今使える方法",
+  "th": "วิธีที่ใช้ได้ตอนนี้"
  },
  "지금은 Techcombank 명세서(SaoKeTK_*.xlsx)를 읽습니다. 잔액 체인 검증 → 결제·환불 상계 → 가계부 대조 순서로 진행하고, 정리 후 잔액이 은행 기말잔액과 차이 0인지 확인합니다.": {
   "en": "Currently reads Techcombank statements (SaoKeTK_*.xlsx). It verifies the balance chain, offsets payments and refunds, then compares with the ledger, and checks that the cleaned balance differs from the bank closing balance by 0.",
-  "vi": "Hiện đọc sao kê Techcombank (SaoKeTK_*.xlsx). Thực hiện theo thứ tự: xác minh chuỗi số dư, bù trừ thanh toán và hoàn tiền, đối chiếu sổ thu chi, rồi kiểm tra số dư sau đối soát chênh lệch 0 so với số dư cuối kỳ của ngân hàng."
+  "vi": "Hiện đọc sao kê Techcombank (SaoKeTK_*.xlsx). Thực hiện theo thứ tự: xác minh chuỗi số dư, bù trừ thanh toán và hoàn tiền, đối chiếu sổ thu chi, rồi kiểm tra số dư sau đối soát chênh lệch 0 so với số dư cuối kỳ của ngân hàng.",
+  "zh": "目前支持读取 Techcombank 对账单（SaoKeTK_*.xlsx）。按 余额链核验 → 付款·退款冲抵 → 账本对照 的顺序进行，并确认整理后的余额与银行期末余额相差为 0。",
+  "ja": "現在はTechcombankの明細(SaoKeTK_*.xlsx)を読み取ります。残高のつながりの検証 → 支払い・返金の相殺 → 家計簿との照合の順に進め、整理後の残高と銀行の期末残高の差が0かを確認します。",
+  "th": "ตอนนี้อ่านใบแจ้งยอด Techcombank (SaoKeTK_*.xlsx) ได้ โดยตรวจความต่อเนื่องของยอดคงเหลือ → หักล้างการชำระกับการคืนเงิน → เทียบกับบัญชีรายรับรายจ่าย แล้วตรวจว่ายอดหลังจัดระเบียบต่างจากยอดปลายงวดของธนาคารเป็น 0"
  },
  "지금은 살 수 있는 상품이 없습니다": {
   "en": "Nothing is available to buy right now",
-  "vi": "Hiện chưa có gói nào để mua"
+  "vi": "Hiện chưa có gói nào để mua",
+  "zh": "目前没有可购买的商品",
+  "ja": "現在購入できる商品はありません",
+  "th": "ตอนนี้ไม่มีสินค้าให้ซื้อ"
  },
  "지금은 이 기기에만 저장됩니다. 가족과 함께 쓰기가 준비되면 로그인한 기기끼리 자동으로 동기화됩니다.": {
   "en": "Data is stored only on this device for now. When family sharing is ready, signed-in devices will sync automatically.",
-  "vi": "Hiện dữ liệu chỉ được lưu trên thiết bị này. Khi tính năng dùng chung với gia đình sẵn sàng, các thiết bị đã đăng nhập sẽ tự động đồng bộ."
+  "vi": "Hiện dữ liệu chỉ được lưu trên thiết bị này. Khi tính năng dùng chung với gia đình sẵn sàng, các thiết bị đã đăng nhập sẽ tự động đồng bộ.",
+  "zh": "目前仅保存在此设备上。家人共用功能上线后，已登录的设备之间会自动同步。",
+  "ja": "現在はこの端末にのみ保存されます。家族と一緒に使う機能の準備ができたら、ログインした端末どうしで自動的に同期されます。",
+  "th": "ตอนนี้ข้อมูลเก็บไว้ในอุปกรณ์นี้เท่านั้น เมื่อฟีเจอร์ใช้ร่วมกับครอบครัวพร้อม อุปกรณ์ที่เข้าสู่ระบบจะซิงค์กันอัตโนมัติ"
  },
  "지금은 이 기기에만 저장됩니다. 로그인하면 지금까지의 기록을 계정에 올립니다.": {
   "en": "For now everything is saved only on this device. When you sign in, your records so far are uploaded to your account.",
-  "vi": "Hiện dữ liệu chỉ lưu trên thiết bị này. Khi đăng nhập, dữ liệu đến nay sẽ được tải lên tài khoản."
+  "vi": "Hiện dữ liệu chỉ lưu trên thiết bị này. Khi đăng nhập, dữ liệu đến nay sẽ được tải lên tài khoản.",
+  "zh": "目前仅保存在此设备上。登录后会把现有记录上传到你的账号。",
+  "ja": "現在はこの端末にのみ保存されます。ログインすると、これまでの記録をアカウントにアップロードします。",
+  "th": "ตอนนี้ข้อมูลเก็บไว้ในอุปกรณ์นี้เท่านั้น เมื่อเข้าสู่ระบบ ข้อมูลที่บันทึกมาจะอัปโหลดขึ้นบัญชีผู้ใช้"
  },
  "지난 확인: %@까지 %@": {
   "en": "Last reviewed: through %@, %@",
-  "vi": "Lần xác nhận trước: đến %@, %@"
+  "vi": "Lần xác nhận trước: đến %@, %@",
+  "zh": "上次核对：截至 %@，%@",
+  "ja": "前回の確認: %@まで %@",
+  "th": "ตรวจล่าสุด: ถึง %@, %@"
  },
  "지난달": {
   "en": "Last month",
-  "vi": "Tháng trước"
+  "vi": "Tháng trước",
+  "zh": "上月",
+  "ja": "先月",
+  "th": "เดือนที่แล้ว"
  },
  "지우고 계정의 가계부 쓰기": {
   "en": "Delete and use my account's book",
-  "vi": "Xóa và dùng sổ của tài khoản"
+  "vi": "Xóa và dùng sổ của tài khoản",
+  "zh": "删除并使用账号中的账本",
+  "ja": "削除してアカウントの家計簿を使う",
+  "th": "ลบแล้วใช้บัญชีรายรับรายจ่ายของบัญชีผู้ใช้"
  },
  "지우기": {
   "en": "Delete",
-  "vi": "Xóa"
+  "vi": "Xóa",
+  "zh": "删除",
+  "ja": "削除",
+  "th": "ลบ"
  },
  "지움": {
   "en": "deleted",
-  "vi": "đã xóa"
+  "vi": "đã xóa",
+  "zh": "已删除",
+  "ja": "削除済み",
+  "th": "ลบแล้ว"
  },
  "지출": {
   "en": "Expense",
-  "vi": "Chi tiêu"
+  "vi": "Chi tiêu",
+  "zh": "支出",
+  "ja": "支出",
+  "th": "รายจ่าย"
  },
  "지출 (체크카드)": {
   "en": "Spending (debit card)",
-  "vi": "Chi tiêu (thẻ ghi nợ)"
+  "vi": "Chi tiêu (thẻ ghi nợ)",
+  "zh": "支出（借记卡）",
+  "ja": "支出(デビットカード)",
+  "th": "รายจ่าย (บัตรเดบิต)"
  },
  "지출 (카드)": {
   "en": "Spending (credit card)",
-  "vi": "Chi tiêu (thẻ tín dụng)"
+  "vi": "Chi tiêu (thẻ tín dụng)",
+  "zh": "支出（信用卡）",
+  "ja": "支出(クレジットカード)",
+  "th": "รายจ่าย (บัตรเครดิต)"
  },
  "지출 (현금, 은행)": {
   "en": "Spending (cash, bank)",
-  "vi": "Chi tiêu (tiền mặt, ngân hàng)"
+  "vi": "Chi tiêu (tiền mặt, ngân hàng)",
+  "zh": "支出（现金、银行）",
+  "ja": "支出(現金・銀行)",
+  "th": "รายจ่าย (เงินสด ธนาคาร)"
  },
  "지출 분류": {
   "en": "Expense categories",
-  "vi": "Danh mục chi"
+  "vi": "Danh mục chi",
+  "zh": "支出分类",
+  "ja": "支出カテゴリ",
+  "th": "หมวดหมู่รายจ่าย"
  },
  "지출·수입으로 기록할 때": {
   "en": "When recording as expense/income",
-  "vi": "Khi ghi là chi tiêu/thu nhập"
+  "vi": "Khi ghi là chi tiêu/thu nhập",
+  "zh": "记为支出或收入时",
+  "ja": "支出・収入として記録するとき",
+  "th": "เมื่อบันทึกเป็นรายจ่าย/รายรับ"
  },
  "지출로 기록": {
   "en": "Record as Expense",
-  "vi": "Ghi là chi tiêu"
+  "vi": "Ghi là chi tiêu",
+  "zh": "记为支出",
+  "ja": "支出として記録",
+  "th": "บันทึกเป็นรายจ่าย"
  },
  "지출로 기록하면 통계에 지출로 잡힙니다. 잔액만 맞추면 통계에는 잡히지 않고 시작 잔액이 바뀝니다.": {
   "en": "Recording as an expense counts it as an expense in statistics. Adjusting only the balance isn't counted in statistics and changes the starting balance.",
-  "vi": "Nếu ghi là chi tiêu, khoản này sẽ được tính là chi tiêu trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi."
+  "vi": "Nếu ghi là chi tiêu, khoản này sẽ được tính là chi tiêu trong thống kê. Nếu chỉ điều chỉnh số dư, khoản này không vào thống kê và số dư ban đầu sẽ thay đổi.",
+  "zh": "记为支出会计入统计中的支出。只调整余额则不计入统计，而是改变初始余额。",
+  "ja": "支出として記録すると、統計に支出として反映されます。残高だけ合わせると統計には反映されず、開始残高が変わります。",
+  "th": "ถ้าบันทึกเป็นรายจ่าย จะนับเป็นรายจ่ายในสถิติ ถ้าปรับแค่ยอดคงเหลือ จะไม่นับในสถิติ แต่ยอดเริ่มต้นจะเปลี่ยน"
  },
  "직접 만든 그룹의 계좌도 종류에 따라 아이콘과 자산·부채 계산이 정해집니다.": {
   "en": "Accounts in your own groups still use their type for the icon and for counting as an asset or a debt.",
-  "vi": "Tài khoản trong nhóm bạn tạo vẫn dùng loại của nó để chọn biểu tượng và tính là tài sản hay khoản nợ."
+  "vi": "Tài khoản trong nhóm bạn tạo vẫn dùng loại của nó để chọn biểu tượng và tính là tài sản hay khoản nợ.",
+  "zh": "自建分组中的账户，图标以及计为资产还是负债，仍按账户类型决定。",
+  "ja": "自分で作ったグループの口座も、種類によってアイコンと資産・負債の計算が決まります。",
+  "th": "กระเป๋าเงินในกลุ่มที่คุณสร้างเองก็ยังใช้ประเภทของตัวเองกำหนดไอคอนและการนับเป็นสินทรัพย์หรือหนี้สิน"
  },
  "직접 입력": {
   "en": "Manual",
-  "vi": "Nhập thủ công"
+  "vi": "Nhập thủ công",
+  "zh": "手动输入",
+  "ja": "手入力",
+  "th": "กรอกเอง"
  },
  "직접 입력한 환율": {
   "en": "Manually Entered Rate",
-  "vi": "Tỷ giá nhập thủ công"
+  "vi": "Tỷ giá nhập thủ công",
+  "zh": "手动输入的汇率",
+  "ja": "手入力したレート",
+  "th": "อัตราที่กรอกเอง"
  },
  "차액": {
   "en": "Difference",
-  "vi": "Chênh lệch"
+  "vi": "Chênh lệch",
+  "zh": "差额",
+  "ja": "差額",
+  "th": "ส่วนต่าง"
  },
  "차이": {
   "en": "Difference",
-  "vi": "Chênh lệch"
+  "vi": "Chênh lệch",
+  "zh": "差异",
+  "ja": "差異",
+  "th": "ส่วนต่าง"
  },
  "참여": {
   "en": "Join",
-  "vi": "Tham gia"
+  "vi": "Tham gia",
+  "zh": "加入",
+  "ja": "参加",
+  "th": "เข้าร่วม"
  },
  "처음이면 계속할 때 만 14세 이상이며 이용약관과 개인정보처리방침에 동의하는 것으로 합니다.": {
   "en": "If you are new, continuing means you are 14 or older and agree to the Terms and Privacy Policy.",
-  "vi": "Nếu bạn mới dùng, tiếp tục nghĩa là bạn từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư."
+  "vi": "Nếu bạn mới dùng, tiếp tục nghĩa là bạn từ 14 tuổi trở lên và đồng ý với Điều khoản và Chính sách quyền riêng tư.",
+  "zh": "首次使用时，继续即表示你已年满 14 周岁，并同意用户协议和隐私政策。",
+  "ja": "初めての場合は、続けることで14歳以上であり、利用規約とプライバシーポリシーに同意したものとみなされます。",
+  "th": "ถ้าเป็นผู้ใช้ใหม่ การดำเนินการต่อถือว่าคุณอายุ 14 ปีขึ้นไป และยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว"
  },
  "첨부 사진": {
   "en": "Attached photo",
-  "vi": "Ảnh đính kèm"
+  "vi": "Ảnh đính kèm",
+  "zh": "附加照片",
+  "ja": "添付写真",
+  "th": "รูปที่แนบ"
  },
  "체크카드": {
   "en": "Debit card",
-  "vi": "Thẻ ghi nợ"
+  "vi": "Thẻ ghi nợ",
+  "zh": "借记卡",
+  "ja": "デビットカード",
+  "th": "บัตรเดบิต"
  },
  "초기화": {
   "en": "Reset",
-  "vi": "Đặt lại"
+  "vi": "Đặt lại",
+  "zh": "重置",
+  "ja": "リセット",
+  "th": "รีเซ็ต"
  },
  "초대": {
   "en": "Invite",
-  "vi": "Mời"
+  "vi": "Mời",
+  "zh": "邀请",
+  "ja": "招待",
+  "th": "เชิญ"
  },
  "초대 코드": {
   "en": "Invite code",
-  "vi": "Mã mời"
+  "vi": "Mã mời",
+  "zh": "邀请码",
+  "ja": "招待コード",
+  "th": "รหัสเชิญ"
  },
  "초대 코드 만들기": {
   "en": "Create invite code",
-  "vi": "Tạo mã mời"
+  "vi": "Tạo mã mời",
+  "zh": "生成邀请码",
+  "ja": "招待コードを作成",
+  "th": "สร้างรหัสเชิญ"
  },
  "초대 코드가 맞지 않거나 기간이 지났습니다": {
   "en": "The invite code is wrong or has expired",
-  "vi": "Mã mời không đúng hoặc đã hết hạn"
+  "vi": "Mã mời không đúng hoặc đã hết hạn",
+  "zh": "邀请码错误或已过期",
+  "ja": "招待コードが正しくないか、有効期限が切れています",
+  "th": "รหัสเชิญไม่ถูกต้องหรือหมดอายุแล้ว"
  },
  "초대 코드로 참여": {
   "en": "Join with an invite code",
-  "vi": "Tham gia bằng mã mời"
+  "vi": "Tham gia bằng mã mời",
+  "zh": "用邀请码加入",
+  "ja": "招待コードで参加",
+  "th": "เข้าร่วมด้วยรหัสเชิญ"
  },
  "초대받은 사람이 들어오려면 가계부 주인이 머니북 Plus를 써야 합니다.": {
   "en": "To let invited people join, the book's owner needs MoneyBook Plus.",
-  "vi": "Để người được mời tham gia, chủ sổ cần dùng MoneyBook Plus."
+  "vi": "Để người được mời tham gia, chủ sổ cần dùng MoneyBook Plus.",
+  "zh": "受邀者要加入，账本所有者需要使用 MoneyBook Plus。",
+  "ja": "招待された人が参加するには、家計簿のオーナーがMoneyBook Plusを使っている必要があります。",
+  "th": "ผู้ที่ได้รับเชิญจะเข้าร่วมได้ เมื่อเจ้าของบัญชีรายรับรายจ่ายใช้ MoneyBook Plus"
  },
  "초대받은 사람이 로그인한 뒤 설정 → 가족과 함께 쓰기에서 이 코드를 넣습니다. 7일 동안, 한 번 쓸 수 있습니다.": {
   "en": "After signing in, the invited person enters this code in Settings → Share with family. It works once, for 7 days.",
-  "vi": "Sau khi đăng nhập, người được mời nhập mã này trong Cài đặt → Dùng chung với gia đình. Dùng được một lần, trong 7 ngày."
+  "vi": "Sau khi đăng nhập, người được mời nhập mã này trong Cài đặt → Dùng chung với gia đình. Dùng được một lần, trong 7 ngày.",
+  "zh": "受邀者登录后，在 设置 → 与家人共用 中输入此码。7 天内有效，仅可使用一次。",
+  "ja": "招待された人はログイン後、設定 → 家族と一緒に使う でこのコードを入力します。7日間、1回だけ使えます。",
+  "th": "หลังเข้าสู่ระบบ ผู้ที่ได้รับเชิญกรอกรหัสนี้ที่ การตั้งค่า → ใช้ร่วมกับครอบครัว ใช้ได้ครั้งเดียว ภายใน 7 วัน"
  },
  "총자산 (오늘 환율)": {
   "en": "Total Assets (today's rate)",
-  "vi": "Tổng tài sản (tỷ giá hôm nay)"
+  "vi": "Tổng tài sản (tỷ giá hôm nay)",
+  "zh": "总资产（今日汇率）",
+  "ja": "総資産(今日のレート)",
+  "th": "สินทรัพย์รวม (อัตราวันนี้)"
  },
  "촬영": {
   "en": "Camera",
-  "vi": "Chụp"
+  "vi": "Chụp",
+  "zh": "拍照",
+  "ja": "撮影",
+  "th": "กล้อง"
  },
  "최근 %lld일 내역만 보여 줍니다.": {
   "en": "Showing the last %lld days only.",
-  "vi": "Chỉ hiển thị %lld ngày gần đây."
+  "vi": "Chỉ hiển thị %lld ngày gần đây.",
+  "zh": "仅显示最近 %lld 天的明细。",
+  "ja": "直近%lld日の明細のみ表示しています。",
+  "th": "แสดงเฉพาะ %lld วันล่าสุด"
  },
  "최근 6개월": {
   "en": "Last 6 Months",
-  "vi": "6 tháng gần nhất"
+  "vi": "6 tháng gần nhất",
+  "zh": "最近 6 个月",
+  "ja": "直近6か月",
+  "th": "6 เดือนล่าสุด"
  },
  "최근 카드 결제": {
   "en": "Recent card payments",
-  "vi": "Thanh toán thẻ gần đây"
+  "vi": "Thanh toán thẻ gần đây",
+  "zh": "最近的刷卡消费",
+  "ja": "最近のカード決済",
+  "th": "การชำระด้วยบัตรล่าสุด"
  },
  "최대": {
   "en": "Max",
-  "vi": "Tối đa"
+  "vi": "Tối đa",
+  "zh": "最大",
+  "ja": "最大",
+  "th": "สูงสุด"
  },
  "최소": {
   "en": "Min",
-  "vi": "Tối thiểu"
+  "vi": "Tối thiểu",
+  "zh": "最小",
+  "ja": "最小",
+  "th": "ต่ำสุด"
  },
  "추가": {
   "en": "Add",
-  "vi": "Thêm"
+  "vi": "Thêm",
+  "zh": "添加",
+  "ja": "追加",
+  "th": "เพิ่ม"
  },
  "추가됨": {
   "en": "Added",
-  "vi": "Đã thêm"
+  "vi": "Đã thêm",
+  "zh": "已添加",
+  "ja": "追加済み",
+  "th": "เพิ่มแล้ว"
  },
  "축의금": {
   "en": "Gift Money",
-  "vi": "Tiền mừng"
+  "vi": "Tiền mừng",
+  "zh": "礼金",
+  "ja": "ご祝儀",
+  "th": "เงินช่วยงานแต่ง"
  },
  "출금": {
   "en": "Withdrawal",
-  "vi": "Rút ra"
+  "vi": "Rút ra",
+  "zh": "出账",
+  "ja": "出金",
+  "th": "เงินออก"
  },
  "출금 계좌": {
   "en": "From account",
-  "vi": "Tài khoản chuyển"
+  "vi": "Tài khoản chuyển",
+  "zh": "转出账户",
+  "ja": "出金口座",
+  "th": "กระเป๋าเงินต้นทาง"
  },
  "출금 계좌에서": {
   "en": "From sending account",
-  "vi": "Từ tài khoản chuyển"
+  "vi": "Từ tài khoản chuyển",
+  "zh": "从转出账户扣除",
+  "ja": "出金口座から",
+  "th": "จากกระเป๋าเงินต้นทาง"
  },
  "출금 열에 값이 있으면 지출, 입금 열에 값이 있으면 수입으로 읽습니다(구분 열이 있으면 구분이 우선). 한 열은 한 항목에만 지정되고, 가져오면 이 매핑을 기억합니다.": {
   "en": "A value in the withdrawal column is read as an expense, and a value in the deposit column as income (the Type column takes priority if present). Each column can be assigned to only one field, and this mapping is remembered after importing.",
-  "vi": "Giá trị ở cột rút tiền được hiểu là chi tiêu, giá trị ở cột gửi tiền được hiểu là thu nhập (nếu có cột Loại thì cột Loại được ưu tiên). Mỗi cột chỉ gán cho một mục và ánh xạ này sẽ được ghi nhớ sau khi nhập."
+  "vi": "Giá trị ở cột rút tiền được hiểu là chi tiêu, giá trị ở cột gửi tiền được hiểu là thu nhập (nếu có cột Loại thì cột Loại được ưu tiên). Mỗi cột chỉ gán cho một mục và ánh xạ này sẽ được ghi nhớ sau khi nhập.",
+  "zh": "出账列有值的读作支出，入账列有值的读作收入（如有“类型”列，则以类型为准）。每列只能对应一个字段，导入后会记住此映射。",
+  "ja": "出金列に値があれば支出、入金列に値があれば収入として読み取ります(区分列がある場合は区分を優先)。1つの列は1つの項目にしか割り当てられず、取り込むとこの対応付けを記憶します。",
+  "th": "ถ้ามีค่าในคอลัมน์ถอน จะอ่านเป็นรายจ่าย ถ้ามีค่าในคอลัมน์ฝาก จะอ่านเป็นรายรับ (ถ้ามีคอลัมน์ประเภท จะใช้ประเภทก่อน) แต่ละคอลัมน์กำหนดได้แค่ช่องเดียว และจะจำการจับคู่นี้ไว้หลังนำเข้า"
  },
  "출금(상계 후)": {
   "en": "Withdrawals (after offset)",
-  "vi": "Tiền rút ra (sau bù trừ)"
+  "vi": "Tiền rút ra (sau bù trừ)",
+  "zh": "出账（冲抵后）",
+  "ja": "出金(相殺後)",
+  "th": "เงินออก (หลังหักล้าง)"
  },
  "출금과 입금이 한 행에 모두 있습니다": {
   "en": "A row has both a withdrawal and a deposit",
-  "vi": "Một dòng có cả rút ra và nộp vào"
+  "vi": "Một dòng có cả rút ra và nộp vào",
+  "zh": "同一行同时有出账和入账",
+  "ja": "1つの行に出金と入金の両方があります",
+  "th": "มีทั้งเงินออกและเงินเข้าในแถวเดียวกัน"
  },
  "출처: %1$@, ECB가 고시하지 않는 통화(VND 등)는 %2$@. 주말·공휴일은 직전 고시일 환율을 씁니다.": {
   "en": "Source: %1$@; currencies the ECB doesn't publish (such as VND) come from %2$@. Weekends and holidays use the rate from the previous publication date.",
-  "vi": "Nguồn: %1$@; các loại tiền ECB không niêm yết (như VND) lấy từ %2$@. Cuối tuần và ngày lễ dùng tỷ giá của ngày niêm yết trước đó."
+  "vi": "Nguồn: %1$@; các loại tiền ECB không niêm yết (như VND) lấy từ %2$@. Cuối tuần và ngày lễ dùng tỷ giá của ngày niêm yết trước đó.",
+  "zh": "来源：%1$@；ECB 不公布的币种（如 VND）来自 %2$@。周末和节假日使用前一个公布日的汇率。",
+  "ja": "出典: %1$@。ECBが公示しない通貨(VNDなど)は%2$@。土日祝日は直前の公示日のレートを使います。",
+  "th": "ที่มา: %1$@ สกุลเงินที่ ECB ไม่ได้ประกาศ (เช่น VND) มาจาก %2$@ วันหยุดสุดสัปดาห์และวันหยุดนักขัตฤกษ์ใช้อัตราของวันประกาศก่อนหน้า"
  },
  "취소": {
   "en": "Cancel",
-  "vi": "Hủy"
+  "vi": "Hủy",
+  "zh": "取消",
+  "ja": "キャンセル",
+  "th": "ยกเลิก"
  },
  "취소 · %@": {
   "en": "Cancelled · %@",
-  "vi": "Đã hủy · %@"
+  "vi": "Đã hủy · %@",
+  "zh": "已取消 · %@",
+  "ja": "取消 · %@",
+  "th": "ยกเลิกแล้ว · %@"
  },
  "친목": {
   "en": "Socializing",
-  "vi": "Giao lưu"
+  "vi": "Giao lưu",
+  "zh": "社交聚会",
+  "ja": "交際費",
+  "th": "สังสรรค์"
  },
  "카드 대금 잔액 부족": {
   "en": "Card payment shortfall",
-  "vi": "Thiếu tiền thanh toán thẻ"
+  "vi": "Thiếu tiền thanh toán thẻ",
+  "zh": "信用卡还款余额不足",
+  "ja": "カード代金の残高不足",
+  "th": "ยอดเงินไม่พอจ่ายบัตร"
  },
  "카드 대금이 빠져나가는 계좌입니다. 선결제할 때 이 계좌에서 카드로 이체한 것으로 기록합니다.": {
   "en": "The account your card bill is paid from. Early payments are recorded as a transfer from this account to the card.",
-  "vi": "Tài khoản dùng để trả hóa đơn thẻ. Khi trả trước, ứng dụng ghi một khoản chuyển từ tài khoản này sang thẻ."
+  "vi": "Tài khoản dùng để trả hóa đơn thẻ. Khi trả trước, ứng dụng ghi một khoản chuyển từ tài khoản này sang thẻ.",
+  "zh": "用于支付信用卡账单的账户。提前还款时，会记为从此账户转账到信用卡。",
+  "ja": "カード代金が引き落とされる口座です。繰り上げ返済の際は、この口座からカードへ振り替えたものとして記録します。",
+  "th": "กระเป๋าเงินที่ใช้จ่ายบิลบัตร เมื่อชำระล่วงหน้า จะบันทึกเป็นการโอนจากกระเป๋าเงินนี้ไปยังบัตร"
  },
  "카드 명세서의 결제일과 이용 기간 마지막 날을 넣으면 결제 예정액을 보여 줍니다.": {
   "en": "Enter the payment day and the last day of the statement period from your card statement to see the upcoming payment.",
-  "vi": "Nhập ngày thanh toán và ngày cuối kỳ sao kê để xem số tiền sắp phải trả."
+  "vi": "Nhập ngày thanh toán và ngày cuối kỳ sao kê để xem số tiền sắp phải trả.",
+  "zh": "填入信用卡账单上的还款日和账单周期最后一天，即可显示待还金额。",
+  "ja": "カード明細の支払日と締め日を入力すると、支払予定額を表示します。",
+  "th": "กรอกวันชำระและวันสุดท้ายของรอบบัญชีจากใบแจ้งยอดบัตร เพื่อดูยอดที่จะต้องชำระ"
  },
  "카드 문자 기록": {
   "en": "Record card message",
-  "vi": "Ghi tin nhắn thẻ"
+  "vi": "Ghi tin nhắn thẻ",
+  "zh": "银行卡短信记账",
+  "ja": "カードSMSの記録",
+  "th": "บันทึกข้อความบัตร"
  },
  "카드 문자 자동 입력": {
   "en": "Card message auto-entry",
-  "vi": "Tự nhập tin nhắn thẻ"
+  "vi": "Tự nhập tin nhắn thẻ",
+  "zh": "银行卡短信自动记账",
+  "ja": "カードSMSの自動入力",
+  "th": "บันทึกข้อความบัตรอัตโนมัติ"
  },
  "카드 문자로 거래 기록": {
   "en": "Record transaction from card message",
-  "vi": "Ghi giao dịch từ tin nhắn thẻ"
+  "vi": "Ghi giao dịch từ tin nhắn thẻ",
+  "zh": "用银行卡短信记录交易",
+  "ja": "カードSMSで取引を記録",
+  "th": "บันทึกรายการจากข้อความบัตร"
  },
  "카드 선결제": {
   "en": "Card early payment",
-  "vi": "Trả trước thẻ"
+  "vi": "Trả trước thẻ",
+  "zh": "信用卡提前还款",
+  "ja": "カードの繰り上げ返済",
+  "th": "ชำระบัตรล่วงหน้า"
  },
  "카드 승인·취소, 은행 입출금 문자를 여러 건 붙여 넣으세요. [Web발신]이나 빈 줄로 나눕니다.": {
   "en": "Paste several card approval/cancellation or bank alert messages. They are split on [Web발신] or blank lines.",
-  "vi": "Dán nhiều tin nhắn duyệt/hủy thẻ hoặc biến động số dư ngân hàng. Tách theo [Web발신] hoặc dòng trống."
+  "vi": "Dán nhiều tin nhắn duyệt/hủy thẻ hoặc biến động số dư ngân hàng. Tách theo [Web발신] hoặc dòng trống.",
+  "zh": "粘贴多条刷卡消费/撤销或银行收支短信。以 [Web발신] 或空行分隔。",
+  "ja": "カードの承認・取消、銀行の入出金SMSを複数まとめて貼り付けてください。[Web발신]または空行で区切ります。",
+  "th": "วางข้อความอนุมัติ/ยกเลิกบัตร หรือข้อความเงินเข้า-ออกของธนาคารหลายข้อความ ระบบจะแยกตาม [Web발신] หรือบรรทัดว่าง"
  },
  "카드 승인·취소, 은행 입출금 문자를 읽어 머니북에 거래로 저장합니다.": {
   "en": "Reads card approval/cancellation and bank alert messages and saves them as transactions in MoneyBook.",
-  "vi": "Đọc tin nhắn duyệt/hủy thẻ và biến động số dư rồi lưu thành giao dịch trong MoneyBook."
+  "vi": "Đọc tin nhắn duyệt/hủy thẻ và biến động số dư rồi lưu thành giao dịch trong MoneyBook.",
+  "zh": "读取刷卡消费/撤销和银行收支短信，并作为交易保存到 MoneyBook。",
+  "ja": "カードの承認・取消、銀行の入出金SMSを読み取り、MoneyBookに取引として保存します。",
+  "th": "อ่านข้อความอนุมัติ/ยกเลิกบัตรและข้อความเงินเข้า-ออกของธนาคาร แล้วบันทึกเป็นรายการใน MoneyBook"
  },
  "카드에 갚는 금액": {
   "en": "Amount paid to the card",
-  "vi": "Số tiền trả cho thẻ"
+  "vi": "Số tiền trả cho thẻ",
+  "zh": "还给信用卡的金额",
+  "ja": "カードに返済する金額",
+  "th": "ยอดที่ชำระให้บัตร"
  },
  "커피 4,000원": {
   "en": "Coffee 4,000",
-  "vi": "Cà phê 40.000đ"
+  "vi": "Cà phê 40.000đ",
+  "zh": "咖啡 4,000",
+  "ja": "コーヒー 4,000",
+  "th": "กาแฟ 4,000 วอน"
  },
  "켠 뒤 돌아오는 결제일부터, 그 기간에 갚지 않은 금액을 결제 계좌에서 카드로 이체한 것으로 기록합니다. 결제 계좌 통화가 카드와 같아야 합니다.": {
   "en": "From the next payment day after you turn this on, the unpaid amount for that period is recorded as a transfer from the payment account to the card. The payment account must use the same currency as the card.",
-  "vi": "Từ ngày thanh toán tiếp theo sau khi bật, số tiền chưa trả trong kỳ được ghi là chuyển khoản từ tài khoản thanh toán sang thẻ. Tài khoản thanh toán phải cùng loại tiền với thẻ."
+  "vi": "Từ ngày thanh toán tiếp theo sau khi bật, số tiền chưa trả trong kỳ được ghi là chuyển khoản từ tài khoản thanh toán sang thẻ. Tài khoản thanh toán phải cùng loại tiền với thẻ.",
+  "zh": "开启后，从下一个还款日起，会把该期间未还的金额记为从还款账户转账到信用卡。还款账户的币种必须与信用卡相同。",
+  "ja": "オンにした後の次の支払日から、その期間に返済していない金額を、引き落とし口座からカードへ振り替えたものとして記録します。引き落とし口座の通貨はカードと同じである必要があります。",
+  "th": "ตั้งแต่วันชำระถัดไปหลังเปิดใช้ ยอดที่ยังไม่ชำระในรอบนั้นจะบันทึกเป็นการโอนจากกระเป๋าเงินที่ใช้ชำระไปยังบัตร กระเป๋าเงินที่ใช้ชำระต้องเป็นสกุลเงินเดียวกับบัตร"
  },
  "코드가 맞지 않거나 시간이 지났습니다": {
   "en": "The code is wrong or has expired",
-  "vi": "Mã không đúng hoặc đã hết hạn"
+  "vi": "Mã không đúng hoặc đã hết hạn",
+  "zh": "验证码错误或已过期",
+  "ja": "コードが正しくないか、有効期限が切れています",
+  "th": "รหัสไม่ถูกต้องหรือหมดเวลาแล้ว"
  },
  "클립보드에서 붙여넣기": {
   "en": "Paste from clipboard",
-  "vi": "Dán từ bộ nhớ tạm"
+  "vi": "Dán từ bộ nhớ tạm",
+  "zh": "从剪贴板粘贴",
+  "ja": "クリップボードから貼り付け",
+  "th": "วางจากคลิปบอร์ด"
  },
  "태그": {
   "en": "Tags",
-  "vi": "Thẻ"
+  "vi": "Thẻ",
+  "zh": "标签",
+  "ja": "タグ",
+  "th": "แท็ก"
  },
  "태그(쉼표로 구분)": {
   "en": "Tags (comma-separated)",
-  "vi": "Thẻ (phân cách bằng dấu phẩy)"
+  "vi": "Thẻ (phân cách bằng dấu phẩy)",
+  "zh": "标签（用逗号分隔）",
+  "ja": "タグ(カンマ区切り)",
+  "th": "แท็ก (คั่นด้วยจุลภาค)"
  },
  "토요일": {
   "en": "Saturday",
-  "vi": "Thứ Bảy"
+  "vi": "Thứ Bảy",
+  "zh": "星期六",
+  "ja": "土曜日",
+  "th": "วันเสาร์"
  },
  "통계": {
   "en": "Statistics",
-  "vi": "Thống kê"
+  "vi": "Thống kê",
+  "zh": "统计",
+  "ja": "統計",
+  "th": "สถิติ"
  },
  "통계와 총자산을 이 통화로 보여 줍니다. 바꿔도 거래 데이터는 그대로이고 환산만 다시 합니다.": {
   "en": "Statistics and total assets are shown in this currency. Changing it leaves transaction data untouched and only recalculates conversions.",
-  "vi": "Thống kê và tổng tài sản được hiển thị bằng tiền tệ này. Khi đổi, dữ liệu giao dịch được giữ nguyên và chỉ quy đổi lại."
+  "vi": "Thống kê và tổng tài sản được hiển thị bằng tiền tệ này. Khi đổi, dữ liệu giao dịch được giữ nguyên và chỉ quy đổi lại.",
+  "zh": "统计和总资产以此币种显示。更改后交易数据不变，只重新换算。",
+  "ja": "統計と総資産をこの通貨で表示します。変更しても取引データはそのままで、換算だけをやり直します。",
+  "th": "แสดงสถิติและสินทรัพย์รวมเป็นสกุลเงินนี้ เปลี่ยนแล้วข้อมูลรายการยังเหมือนเดิม แค่คำนวณการแปลงใหม่"
  },
  "통화": {
   "en": "Currency",
-  "vi": "Tiền tệ"
+  "vi": "Tiền tệ",
+  "zh": "币种",
+  "ja": "通貨",
+  "th": "สกุลเงิน"
  },
  "통화 코드를 읽을 수 없습니다: %@": {
   "en": "Couldn't read the currency code: %@",
-  "vi": "Không đọc được mã tiền tệ: %@"
+  "vi": "Không đọc được mã tiền tệ: %@",
+  "zh": "无法读取币种代码：%@",
+  "ja": "通貨コードを読み取れません: %@",
+  "th": "อ่านรหัสสกุลเงินไม่ได้: %@"
  },
  "통화가 다른 계좌로 이체할 때는 입금액(%@)을 입력하세요.": {
   "en": "When transferring to an account in another currency, enter the received amount (%@).",
-  "vi": "Khi chuyển sang tài khoản khác loại tiền, hãy nhập số tiền nhận (%@)."
+  "vi": "Khi chuyển sang tài khoản khác loại tiền, hãy nhập số tiền nhận (%@).",
+  "zh": "转账到不同币种的账户时，请输入到账金额（%@）。",
+  "ja": "通貨が異なる口座に振り替えるときは、入金額(%@)を入力してください。",
+  "th": "เมื่อโอนไปยังกระเป๋าเงินสกุลเงินอื่น ให้กรอกยอดที่ได้รับ (%@)"
  },
  "통화가 다른 계좌로 이체할 때는 입금액이 필요합니다": {
   "en": "Transfers to an account in another currency need the amount received",
-  "vi": "Chuyển khoản sang tài khoản khác loại tiền cần số tiền nhận"
+  "vi": "Chuyển khoản sang tài khoản khác loại tiền cần số tiền nhận",
+  "zh": "转账到不同币种的账户时需要填写到账金额",
+  "ja": "通貨が異なる口座への振替には入金額が必要です",
+  "th": "การโอนไปยังกระเป๋าเงินสกุลเงินอื่นต้องมียอดที่ได้รับ"
  },
  "투자": {
   "en": "Investment",
-  "vi": "Đầu tư"
+  "vi": "Đầu tư",
+  "zh": "投资",
+  "ja": "投資",
+  "th": "การลงทุน"
  },
  "파일": {
   "en": "File",
-  "vi": "Tệp"
+  "vi": "Tệp",
+  "zh": "文件",
+  "ja": "ファイル",
+  "th": "ไฟล์"
  },
  "파일에 내용이 없습니다.": {
   "en": "The file is empty.",
-  "vi": "Tệp không có nội dung."
+  "vi": "Tệp không có nội dung.",
+  "zh": "文件没有内容。",
+  "ja": "ファイルに内容がありません。",
+  "th": "ไฟล์ไม่มีข้อมูล"
  },
  "파일에서 선택": {
   "en": "Choose from Files",
-  "vi": "Chọn từ Tệp"
+  "vi": "Chọn từ Tệp",
+  "zh": "从文件选择",
+  "ja": "ファイルから選択",
+  "th": "เลือกจากไฟล์"
  },
  "파일을 읽을 수 없습니다. .xlsx 또는 .csv 파일인지 확인해 주세요.": {
   "en": "Couldn't read the file. Make sure it's an .xlsx or .csv file.",
-  "vi": "Không đọc được tệp. Hãy kiểm tra đó là tệp .xlsx hoặc .csv."
+  "vi": "Không đọc được tệp. Hãy kiểm tra đó là tệp .xlsx hoặc .csv.",
+  "zh": "无法读取文件。请确认是 .xlsx 或 .csv 文件。",
+  "ja": "ファイルを読み取れません。.xlsxまたは.csvファイルか確認してください。",
+  "th": "อ่านไฟล์ไม่ได้ ตรวจดูว่าเป็นไฟล์ .xlsx หรือ .csv"
  },
  "패션/미용": {
   "en": "Fashion/Beauty",
-  "vi": "Thời trang/Làm đẹp"
+  "vi": "Thời trang/Làm đẹp",
+  "zh": "服饰/美容",
+  "ja": "ファッション/美容",
+  "th": "แฟชั่น/ความงาม"
  },
  "패턴 (은행 상세내용에 들어 있는 글자)": {
   "en": "Pattern (text found in the bank details)",
-  "vi": "Mẫu (chữ có trong chi tiết ngân hàng)"
+  "vi": "Mẫu (chữ có trong chi tiết ngân hàng)",
+  "zh": "关键词（银行明细中包含的文字）",
+  "ja": "パターン(銀行の詳細に含まれる文字)",
+  "th": "รูปแบบ (ข้อความที่อยู่ในรายละเอียดธนาคาร)"
  },
  "편집": {
   "en": "Edit",
-  "vi": "Sửa"
+  "vi": "Sửa",
+  "zh": "编辑",
+  "ja": "編集",
+  "th": "แก้ไข"
  },
  "평생 이용": {
   "en": "Lifetime",
-  "vi": "Trọn đời"
+  "vi": "Trọn đời",
+  "zh": "终身使用",
+  "ja": "買い切り",
+  "th": "ใช้ตลอดชีพ"
  },
  "평생 이용권": {
   "en": "Lifetime",
-  "vi": "Gói trọn đời"
+  "vi": "Gói trọn đời",
+  "zh": "终身版",
+  "ja": "買い切りプラン",
+  "th": "ตลอดชีพ"
  },
  "필수": {
   "en": "Required",
-  "vi": "Bắt buộc"
+  "vi": "Bắt buộc",
+  "zh": "必填",
+  "ja": "必須",
+  "th": "จำเป็น"
  },
  "필수 · 또는 출금/입금": {
   "en": "Required · or Withdrawal/Deposit",
-  "vi": "Bắt buộc · hoặc Rút/Nộp"
+  "vi": "Bắt buộc · hoặc Rút/Nộp",
+  "zh": "必填 · 或出账/入账",
+  "ja": "必須 · または出金/入金",
+  "th": "จำเป็น · หรือถอน/ฝาก"
  },
  "필수 항목을 지정하세요: %@": {
   "en": "Assign required fields: %@",
-  "vi": "Hãy chỉ định các mục bắt buộc: %@"
+  "vi": "Hãy chỉ định các mục bắt buộc: %@",
+  "zh": "请指定必填字段：%@",
+  "ja": "必須項目を割り当ててください: %@",
+  "th": "กำหนดช่องที่จำเป็น: %@"
  },
  "필요하면 먼저 엑셀로 내보낸 뒤 지우세요.": {
   "en": "If you need them, export to Excel first.",
-  "vi": "Nếu cần, hãy xuất ra Excel trước."
+  "vi": "Nếu cần, hãy xuất ra Excel trước.",
+  "zh": "如有需要，请先导出到 Excel 再删除。",
+  "ja": "必要なら、先にExcelに書き出してから削除してください。",
+  "th": "ถ้ายังต้องใช้ ให้ส่งออกเป็น Excel ก่อนลบ"
  },
  "필터": {
   "en": "Filter",
-  "vi": "Bộ lọc"
+  "vi": "Bộ lọc",
+  "zh": "筛选",
+  "ja": "フィルター",
+  "th": "ตัวกรอง"
  },
  "필터 적용 중": {
   "en": "Filter on",
-  "vi": "Đang lọc"
+  "vi": "Đang lọc",
+  "zh": "筛选中",
+  "ja": "フィルター適用中",
+  "th": "ใช้ตัวกรองอยู่"
  },
  "한 열은 한 항목에만 지정됩니다. 가져오면 이 매핑을 기억했다가 같은 머리글의 파일에 다시 씁니다. 구분 열이 없으면 금액 부호로 판단합니다(음수 = 지출). 은행 내역처럼 출금·입금 열이 나뉘어 있으면 금액 대신 출금·입금을 지정하세요.": {
   "en": "Each column can be assigned to only one field. After importing, this mapping is remembered and reused for files with the same headers. Without a Type column, the sign of the amount decides (negative = expense). If withdrawal and deposit are separate columns, as in bank statements, assign those instead of Amount.",
-  "vi": "Mỗi cột chỉ gán cho một mục. Sau khi nhập, ánh xạ này được ghi nhớ và dùng lại cho các tệp có cùng tiêu đề. Nếu không có cột Loại, ứng dụng dựa vào dấu của số tiền (âm = chi tiêu). Nếu rút tiền và gửi tiền nằm ở hai cột riêng như sao kê ngân hàng, hãy gán hai cột đó thay cho Số tiền."
+  "vi": "Mỗi cột chỉ gán cho một mục. Sau khi nhập, ánh xạ này được ghi nhớ và dùng lại cho các tệp có cùng tiêu đề. Nếu không có cột Loại, ứng dụng dựa vào dấu của số tiền (âm = chi tiêu). Nếu rút tiền và gửi tiền nằm ở hai cột riêng như sao kê ngân hàng, hãy gán hai cột đó thay cho Số tiền.",
+  "zh": "每列只能对应一个字段。导入后会记住此映射，表头相同的文件会再次使用。没有“类型”列时按金额正负判断（负数 = 支出）。如果像银行明细那样出账和入账分成两列，请指定出账/入账代替金额。",
+  "ja": "1つの列は1つの項目にしか割り当てられません。取り込むとこの対応付けを記憶し、同じ見出しのファイルで再利用します。区分列がない場合は金額の符号で判断します(マイナス = 支出)。銀行明細のように出金・入金の列が分かれている場合は、金額の代わりに出金・入金を割り当ててください。",
+  "th": "แต่ละคอลัมน์กำหนดได้แค่ช่องเดียว หลังนำเข้าจะจำการจับคู่นี้ไว้ใช้กับไฟล์ที่มีหัวตารางเดียวกัน ถ้าไม่มีคอลัมน์ประเภท จะดูจากเครื่องหมายของจำนวนเงิน (ติดลบ = รายจ่าย) ถ้าคอลัมน์ถอนและฝากแยกกันแบบรายการเดินบัญชีธนาคาร ให้กำหนดถอน/ฝากแทนจำนวนเงิน"
  },
  "합계": {
   "en": "Total",
-  "vi": "Tổng cộng"
+  "vi": "Tổng cộng",
+  "zh": "合计",
+  "ja": "合計",
+  "th": "ยอดรวม"
  },
  "합계 항목을 못 찾아 가장 큰 금액을 넣었습니다": {
   "en": "Couldn't find a total, so the largest amount was used",
-  "vi": "Không tìm thấy mục tổng cộng nên đã dùng số tiền lớn nhất"
+  "vi": "Không tìm thấy mục tổng cộng nên đã dùng số tiền lớn nhất",
+  "zh": "未找到合计项，已填入最大金额",
+  "ja": "合計が見つからないため、いちばん大きい金額を入力しました",
+  "th": "หายอดรวมไม่เจอ จึงใช้จำนวนเงินที่มากที่สุด"
  },
  "해제": {
   "en": "Clear",
-  "vi": "Bỏ lọc"
+  "vi": "Bỏ lọc",
+  "zh": "清除",
+  "ja": "解除",
+  "th": "ล้าง"
  },
  "행": {
   "en": "Row",
-  "vi": "Hàng"
+  "vi": "Hàng",
+  "zh": "行",
+  "ja": "行",
+  "th": "แถว"
  },
  "현금": {
   "en": "Cash",
-  "vi": "Tiền mặt"
+  "vi": "Tiền mặt",
+  "zh": "现金",
+  "ja": "現金",
+  "th": "เงินสด"
  },
  "현재 잔액": {
   "en": "Current Balance",
-  "vi": "Số dư hiện tại"
+  "vi": "Số dư hiện tại",
+  "zh": "当前余额",
+  "ja": "現在の残高",
+  "th": "ยอดคงเหลือปัจจุบัน"
  },
  "형식": {
   "en": "Format",
-  "vi": "Định dạng"
+  "vi": "Định dạng",
+  "zh": "格式",
+  "ja": "形式",
+  "th": "รูปแบบ"
  },
  "확인": {
   "en": "OK",
-  "vi": "OK"
+  "vi": "OK",
+  "zh": "确定",
+  "ja": "OK",
+  "th": "ตกลง"
  },
  "확인 필요": {
   "en": "Needs Review",
-  "vi": "Cần xem lại"
+  "vi": "Cần xem lại",
+  "zh": "需要确认",
+  "ja": "要確認",
+  "th": "ต้องตรวจสอบ"
  },
  "확인할 승인 취소": {
   "en": "Cancellations to review",
-  "vi": "Hủy giao dịch cần xác nhận"
+  "vi": "Hủy giao dịch cần xác nhận",
+  "zh": "待确认的撤销",
+  "ja": "確認待ちの承認取消",
+  "th": "การยกเลิกที่รอตรวจ"
  },
  "확인할 승인 취소 %lld건": {
   "en": "%lld cancellations to review",
-  "vi": "%lld hủy giao dịch cần xác nhận"
+  "vi": "%lld hủy giao dịch cần xác nhận",
+  "zh": "%lld 条待确认的撤销",
+  "ja": "確認待ちの承認取消 %lld件",
+  "th": "การยกเลิกที่รอตรวจ %lld รายการ"
  },
  "확인할 승인 취소가 없습니다": {
   "en": "No cancellations to review",
-  "vi": "Không có hủy giao dịch cần xác nhận"
+  "vi": "Không có hủy giao dịch cần xác nhận",
+  "zh": "没有待确认的撤销",
+  "ja": "確認待ちの承認取消はありません",
+  "th": "ไม่มีการยกเลิกที่รอตรวจ"
  },
  "환급금": {
   "en": "Refunds",
-  "vi": "Tiền hoàn lại"
+  "vi": "Tiền hoàn lại",
+  "zh": "返还款",
+  "ja": "還付金",
+  "th": "เงินคืน"
  },
  "환불 %@ (%@)의 원 결제를 못 찾았습니다.": {
   "en": "Couldn't find the original payment for refund %@ (%@).",
-  "vi": "Không tìm thấy khoản thanh toán gốc của khoản hoàn tiền %@ (%@)."
+  "vi": "Không tìm thấy khoản thanh toán gốc của khoản hoàn tiền %@ (%@).",
+  "zh": "未找到退款 %@（%@）的原付款。",
+  "ja": "返金 %@ (%@) の元の支払いが見つかりませんでした。",
+  "th": "ไม่พบรายการชำระต้นทางของการคืนเงิน %@ (%@)"
  },
  "환불 입금 ↔ 같은 실거래일·같은 금액 결제": {
   "en": "Refund deposit ↔ payment with the same transaction date and amount",
-  "vi": "Tiền hoàn ↔ thanh toán cùng ngày giao dịch và cùng số tiền"
+  "vi": "Tiền hoàn ↔ thanh toán cùng ngày giao dịch và cùng số tiền",
+  "zh": "退款入账 ↔ 实际交易日和金额相同的付款",
+  "ja": "返金入金 ↔ 同じ実取引日・同じ金額の支払い",
+  "th": "เงินคืนเข้า ↔ รายการชำระที่วันทำรายการจริงและจำนวนเงินตรงกัน"
  },
  "환불 입금 ↔ 직전 같은 금액 결제": {
   "en": "Refund deposit ↔ the previous payment of the same amount",
-  "vi": "Tiền hoàn ↔ thanh toán cùng số tiền ngay trước đó"
+  "vi": "Tiền hoàn ↔ thanh toán cùng số tiền ngay trước đó",
+  "zh": "退款入账 ↔ 此前金额相同的付款",
+  "ja": "返金入金 ↔ 直前の同じ金額の支払い",
+  "th": "เงินคืนเข้า ↔ รายการชำระก่อนหน้าที่จำนวนเงินเท่ากัน"
  },
  "환산 통화": {
   "en": "Quote currency",
-  "vi": "Tiền tệ quy đổi"
+  "vi": "Tiền tệ quy đổi",
+  "zh": "换算货币",
+  "ja": "換算通貨",
+  "th": "สกุลเงินที่แปลงเป็น"
  },
  "환율": {
   "en": "Rates",
-  "vi": "Tỷ giá"
+  "vi": "Tỷ giá",
+  "zh": "汇率",
+  "ja": "為替レート",
+  "th": "ค่าเงิน"
  },
  "환율 (1 %@ = ? %@)": {
   "en": "Exchange rate (1 %@ = ? %@)",
-  "vi": "Tỷ giá (1 %@ = ? %@)"
+  "vi": "Tỷ giá (1 %@ = ? %@)",
+  "zh": "汇率（1 %@ = ? %@）",
+  "ja": "為替レート(1 %@ = ? %@)",
+  "th": "อัตราแลกเปลี่ยน (1 %@ = ? %@)"
  },
  "환율 방향 바꾸기": {
   "en": "Flip rate direction",
-  "vi": "Đổi chiều tỷ giá"
+  "vi": "Đổi chiều tỷ giá",
+  "zh": "切换汇率方向",
+  "ja": "レートの向きを反転",
+  "th": "สลับทิศทางอัตรา"
  },
  "환율 없음": {
   "en": "No Exchange Rate",
-  "vi": "Không có tỷ giá"
+  "vi": "Không có tỷ giá",
+  "zh": "无汇率",
+  "ja": "為替レートなし",
+  "th": "ไม่มีอัตราแลกเปลี่ยน"
  },
  "환율 직접 입력": {
   "en": "Enter Exchange Rate",
-  "vi": "Nhập tỷ giá thủ công"
+  "vi": "Nhập tỷ giá thủ công",
+  "zh": "手动输入汇率",
+  "ja": "為替レートを手入力",
+  "th": "กรอกอัตราแลกเปลี่ยน"
  },
  "환율 화면에서 갱신하거나 직접 입력하세요.": {
   "en": "Update on the Exchange Rate screen or enter it manually.",
-  "vi": "Hãy cập nhật trong màn hình Tỷ giá hoặc nhập thủ công."
+  "vi": "Hãy cập nhật trong màn hình Tỷ giá hoặc nhập thủ công.",
+  "zh": "请在汇率页面更新或手动输入。",
+  "ja": "為替レート画面で更新するか、手入力してください。",
+  "th": "อัปเดตในหน้าอัตราแลกเปลี่ยนหรือกรอกเอง"
  },
  "환율이 없는 거래 %lld건은 합계에서 빠졌습니다": {
   "en": "%lld transactions without an exchange rate were left out of the total",
-  "vi": "%lld giao dịch không có tỷ giá đã bị loại khỏi tổng"
+  "vi": "%lld giao dịch không có tỷ giá đã bị loại khỏi tổng",
+  "zh": "%lld 笔没有汇率的交易未计入合计",
+  "ja": "為替レートがない取引%lld件は合計から除外されました",
+  "th": "ไม่รวม %lld รายการที่ไม่มีอัตราแลกเปลี่ยนในยอดรวม"
  },
  "환율이 없어 빠진 거래": {
   "en": "Transactions Left Out (No Rate)",
-  "vi": "Giao dịch bị loại (không có tỷ giá)"
+  "vi": "Giao dịch bị loại (không có tỷ giá)",
+  "zh": "因无汇率未计入的交易",
+  "ja": "為替レートがなく除外された取引",
+  "th": "รายการที่ไม่รวมเพราะไม่มีอัตรา"
  },
  "환율이 없어 빠진 통화: %@": {
   "en": "Currencies left out (no rate): %@",
-  "vi": "Tiền tệ bị loại (không có tỷ giá): %@"
+  "vi": "Tiền tệ bị loại (không có tỷ giá): %@",
+  "zh": "因无汇率未计入的币种：%@",
+  "ja": "為替レートがなく除外された通貨: %@",
+  "th": "สกุลเงินที่ไม่รวมเพราะไม่มีอัตรา: %@"
  },
  "환전 수수료": {
   "en": "Exchange fee",
-  "vi": "Phí đổi tiền"
+  "vi": "Phí đổi tiền",
+  "zh": "换汇手续费",
+  "ja": "両替手数料",
+  "th": "ค่าธรรมเนียมแลกเงิน"
  },
  "회사 경비 후보 (교통·식대 등)": {
   "en": "Company Expense Candidates (transport, meals, etc.)",
-  "vi": "Có thể là chi phí công ty (đi lại, ăn uống, v.v.)"
+  "vi": "Có thể là chi phí công ty (đi lại, ăn uống, v.v.)",
+  "zh": "公司报销候选（交通、餐费等）",
+  "ja": "会社経費の候補(交通費・食事代など)",
+  "th": "อาจเบิกจากบริษัทได้ (ค่าเดินทาง ค่าอาหาร ฯลฯ)"
  },
  "회사 경비 후보 — 아직 청구 안 한 건": {
   "en": "Company Expense Candidates — not yet billed",
-  "vi": "Có thể là chi phí công ty — chưa thanh toán/yêu cầu hoàn"
+  "vi": "Có thể là chi phí công ty — chưa thanh toán/yêu cầu hoàn",
+  "zh": "公司报销候选 — 尚未报销",
+  "ja": "会社経費の候補 — まだ請求していないもの",
+  "th": "อาจเบิกจากบริษัทได้ — ยังไม่ได้เบิก"
  },
  "회사 관련": {
   "en": "Work",
-  "vi": "Công việc"
+  "vi": "Công việc",
+  "zh": "工作相关",
+  "ja": "仕事関連",
+  "th": "งาน"
  },
  "회사환급": {
   "en": "Work Reimbursement",
-  "vi": "Công ty hoàn tiền"
+  "vi": "Công ty hoàn tiền",
+  "zh": "公司报销",
+  "ja": "会社精算",
+  "th": "เงินเบิกคืนจากบริษัท"
  }
 }

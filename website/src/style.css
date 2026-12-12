@@ -14,6 +14,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: var(--font); color: var(--ink); background: #fff; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+/* keep-all 은 띄어쓰기 없는 중국어·일본어 줄을 못 바꾼다 */
+:lang(zh) body, :lang(ja) body, :lang(zh) .legal td, :lang(ja) .legal td { word-break: normal; line-break: strict; }
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { word-break: auto-phrase; } /* 문절 단위로 줄바꿈(Chrome). 안 되는 브라우저는 위 normal */
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; letter-spacing: -0.02em; }

@@ -1,0 +1,19 @@
+{
+  "@@locale": "ja",
+  "appTitle": "MoneyBook",
+  "tabTransactions": "取引",
+  "tabCalendar": "カレンダー",
+  "tabAccounts": "資産",
+  "tabStatistics": "統計",
+  "tabSettings": "設定",
+  "addTransaction": "取引を追加",
+  "comingSoon": "近日公開",
+  "emptyTransactions": "取引はまだありません",
+  "settingsFamily": "家族の家計簿",
+  "settingsFamilyHint": "家族を招待し、共有口座と個人口座を分けます",
+  "settingsLanguage": "言語",
+  "settingsAbout": "アプリ情報",
+  "income": "収入",
+  "expense": "支出",
+  "total": "合計"
+}

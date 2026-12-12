@@ -29,8 +29,8 @@ Future<PowerSyncDatabase> openDatabase({String? directory}) async {
 Future<LedgerRepository> openRepository({String? directory}) async {
   final db = await openDatabase(directory: directory);
   final language = ui.PlatformDispatcher.instance.locale.languageCode;
-  // 기본 계좌·분류 이름은 기기 언어로. 한국어·베트남어가 아니면 화면(시스템 언어)과 같이 영어로 만든다.
-  final nameLanguage = const {'ko', 'vi'}.contains(language) ? language : 'en';
+  // 기본 계좌·분류 이름은 기기 언어로. 앱이 모르는 언어면 화면(시스템 언어)과 같이 영어로 만든다.
+  final nameLanguage = Tr.languages.contains(language) ? language : 'en';
   final household = await LedgerRepository.ensureDefaults(db,
       baseCurrency: localeCurrency(), name: (ko) => Tr.translate(nameLanguage, ko));
   return LedgerRepository(db, household);
@@ -44,7 +44,7 @@ CurrencyCode localeCurrency() {
     'SG': 'SGD', 'HK': 'HKD', 'TH': 'THB', 'TW': 'TWD', 'PH': 'PHP', 'ID': 'IDR', 'MY': 'MYR', 'CH': 'CHF', 'NZ': 'NZD',
     'DE': 'EUR', 'FR': 'EUR', 'IT': 'EUR', 'ES': 'EUR', 'NL': 'EUR',
   };
-  final byLanguage = {'ko': 'KRW', 'vi': 'VND', 'ja': 'JPY'};
+  final byLanguage = {'ko': 'KRW', 'vi': 'VND', 'ja': 'JPY', 'zh': 'CNY', 'th': 'THB'};
   final code = byCountry[locale.countryCode] ?? byLanguage[locale.languageCode] ?? 'KRW';
   return CurrencyCode.tryParse(code)!;
 }

@@ -13,4 +13,9 @@ void main() {
     expect(emailLanguageOf(AppLanguage.system, const Locale('vi', 'VN')), 'vi');
     expect(emailLanguageOf(AppLanguage.system, const Locale('ja')), 'en');
   });
+
+  test('화면만 번역된 언어(중국어·일본어·태국어)는 메일 템플릿이 없어 영어', () {
+    expect(emailLanguageOf(AppLanguage.zh, const Locale('ko')), 'en');
+    expect(emailLanguageOf(AppLanguage.th, const Locale('ko')), 'en');
+  });
 }

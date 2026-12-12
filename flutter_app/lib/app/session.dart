@@ -145,7 +145,7 @@ class SessionController extends Notifier<SessionState> {
   /// 기본 이름(계좌·분류)은 기기 언어로.
   static String Function(String) defaultNamer() {
     final language = ui.PlatformDispatcher.instance.locale.languageCode;
-    final nameLanguage = const {'ko', 'vi'}.contains(language) ? language : 'en';
+    final nameLanguage = Tr.languages.contains(language) ? language : 'en';
     return (ko) => Tr.translate(nameLanguage, ko);
   }
 

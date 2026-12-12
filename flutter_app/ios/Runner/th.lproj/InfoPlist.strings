@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "MoneyBook";
+"NSCameraUsageDescription" = "ถ่ายรูปใบเสร็จและสินค้าที่ซื้อเพื่อแนบกับรายการ";
+"NSPhotoLibraryUsageDescription" = "เลือกรูปใบเสร็จและสินค้าที่ซื้อเพื่อแนบกับรายการ";

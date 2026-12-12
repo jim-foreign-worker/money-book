@@ -2,661 +2,1057 @@
   "brand": {
     "ko": "머니북",
     "en": "MoneyBook",
-    "vi": "MoneyBook"
+    "vi": "MoneyBook",
+    "zh": "MoneyBook",
+    "ja": "MoneyBook",
+    "th": "MoneyBook"
   },
   "meta.title": {
     "ko": "머니북 — 혼자 써도, 함께 써도 좋은 가계부",
     "en": "MoneyBook — a budget app for just you, or for all of you",
-    "vi": "MoneyBook — sổ chi tiêu dùng riêng cũng được, dùng chung cũng hay"
+    "vi": "MoneyBook — sổ chi tiêu dùng riêng cũng được, dùng chung cũng hay",
+    "zh": "MoneyBook — 一个人用、一家人用都好用的记账本",
+    "ja": "MoneyBook — ひとりでも、みんなでも使える家計簿",
+    "th": "MoneyBook — บัญชีรายรับรายจ่ายที่ใช้คนเดียวก็ดี ใช้ร่วมกันก็ได้"
   },
   "meta.description": {
     "ko": "내 가계부는 나만 보게, 우리 집·아이·여행 가계부는 함께. Android·iPhone·Mac·Windows에서 쓰는 가계부 머니북.",
     "en": "Keep your own budget private, and share the home, kids and trip budgets. MoneyBook on Android, iPhone, Mac and Windows.",
-    "vi": "Sổ của mình chỉ mình xem, sổ gia đình, sổ của con, quỹ du lịch thì dùng chung. MoneyBook trên Android, iPhone, Mac và Windows."
+    "vi": "Sổ của mình chỉ mình xem, sổ gia đình, sổ của con, quỹ du lịch thì dùng chung. MoneyBook trên Android, iPhone, Mac và Windows.",
+    "zh": "自己的账本只有自己看，家庭、孩子、旅行的账本一起记。MoneyBook 记账，支持 Android、iPhone、Mac、Windows。",
+    "ja": "自分の家計簿は自分だけに、わが家・子ども・旅行の家計簿はみんなで。Android・iPhone・Mac・Windowsで使える家計簿アプリ MoneyBook。",
+    "th": "บัญชีของฉันเห็นแค่ฉัน ส่วนบัญชีของบ้าน ของลูก และทริปเที่ยวใช้ร่วมกัน MoneyBook ใช้ได้บน Android, iPhone, Mac และ Windows"
   },
   "nav.together": {
     "ko": "혼자·함께",
     "en": "Solo & shared",
-    "vi": "Riêng & chung"
+    "vi": "Riêng & chung",
+    "zh": "独享·共用",
+    "ja": "ひとりで・みんなで",
+    "th": "คนเดียว·ร่วมกัน"
   },
   "nav.features": {
     "ko": "기능",
     "en": "Features",
-    "vi": "Tính năng"
+    "vi": "Tính năng",
+    "zh": "功能",
+    "ja": "機能",
+    "th": "ฟีเจอร์"
   },
   "nav.download": {
     "ko": "다운로드",
     "en": "Download",
-    "vi": "Tải về"
+    "vi": "Tải về",
+    "zh": "下载",
+    "ja": "ダウンロード",
+    "th": "ดาวน์โหลด"
   },
   "nav.faq": {
     "ko": "자주 묻는 질문",
     "en": "FAQ",
-    "vi": "Câu hỏi"
+    "vi": "Câu hỏi",
+    "zh": "常见问题",
+    "ja": "よくある質問",
+    "th": "คำถามที่พบบ่อย"
   },
   "hero.eyebrow": {
     "ko": "혼자 써도, 함께 써도",
     "en": "Just you, or all of you",
-    "vi": "Dùng riêng hay dùng chung"
+    "vi": "Dùng riêng hay dùng chung",
+    "zh": "一个人用，一家人用",
+    "ja": "ひとりでも、みんなでも",
+    "th": "ใช้คนเดียวก็ได้ ใช้ร่วมกันก็ดี"
   },
   "hero.title": {
     "ko": "내 돈은 나답게,<br>우리 돈은 함께",
     "en": "Your money, your way.<br>Shared money, together.",
-    "vi": "Tiền riêng theo ý mình,<br>tiền chung cùng nhau"
+    "vi": "Tiền riêng theo ý mình,<br>tiền chung cùng nhau",
+    "zh": "自己的钱，按自己的方式；<br>大家的钱，一起管",
+    "ja": "自分のお金は自分らしく、<br>みんなのお金はみんなで",
+    "th": "เงินของฉัน ในแบบของฉัน<br>เงินของเรา ดูแลด้วยกัน"
   },
   "hero.lead": {
     "ko": "혼자 쓰는 내 가계부로 시작하세요. 필요할 때 가족·연인·자녀를 초대해 함께 쓰는 가계부를 따로 만들고, 내 개인 계좌는 나만 볼 수 있게 둡니다.",
     "en": "Start with a budget that is just yours. When you need to, invite your family, partner or kids to a separate shared budget — your personal accounts stay visible only to you.",
-    "vi": "Bắt đầu với sổ của riêng bạn. Khi cần, mời gia đình, người thương hay con cái vào một sổ dùng chung riêng — tài khoản cá nhân vẫn chỉ mình bạn thấy."
+    "vi": "Bắt đầu với sổ của riêng bạn. Khi cần, mời gia đình, người thương hay con cái vào một sổ dùng chung riêng — tài khoản cá nhân vẫn chỉ mình bạn thấy.",
+    "zh": "先从只属于你的账本开始。需要时，邀请家人、伴侣或孩子，另建一个共用账本；你的个人账户依然只有你能看到。",
+    "ja": "まずは自分だけの家計簿から始めましょう。必要なときに家族・パートナー・子どもを招待して共有の家計簿を別に作れます。個人口座は自分だけが見られるようにしておけます。",
+    "th": "เริ่มจากบัญชีรายรับรายจ่ายของคุณเอง เมื่อต้องการ ค่อยเชิญครอบครัว คู่รัก หรือลูกมาใช้บัญชีร่วมกันแยกต่างหาก ส่วนกระเป๋าเงินส่วนตัวยังเห็นแค่คุณคนเดียว"
   },
   "hero.cta": {
     "ko": "다운로드",
     "en": "Download",
-    "vi": "Tải về"
+    "vi": "Tải về",
+    "zh": "下载",
+    "ja": "ダウンロード",
+    "th": "ดาวน์โหลด"
   },
   "hero.cta2": {
     "ko": "쓰는 방법 보기",
     "en": "See how it works",
-    "vi": "Xem cách dùng"
+    "vi": "Xem cách dùng",
+    "zh": "看看怎么用",
+    "ja": "使い方を見る",
+    "th": "ดูวิธีใช้"
   },
   "hero.platforms": {
     "ko": "Android · iPhone · Mac · Windows",
     "en": "Android · iPhone · Mac · Windows",
-    "vi": "Android · iPhone · Mac · Windows"
+    "vi": "Android · iPhone · Mac · Windows",
+    "zh": "Android · iPhone · Mac · Windows",
+    "ja": "Android · iPhone · Mac · Windows",
+    "th": "Android · iPhone · Mac · Windows"
   },
   "together.title": {
     "ko": "혼자서도, 함께라도",
     "en": "On your own, or together",
-    "vi": "Một mình hay cùng nhau"
+    "vi": "Một mình hay cùng nhau",
+    "zh": "一个人也行，一起也行",
+    "ja": "ひとりでも、みんなでも",
+    "th": "คนเดียวก็ได้ ด้วยกันก็ดี"
   },
   "together.lead": {
     "ko": "내 가계부는 나만 봅니다. 함께 쓸 가계부는 따로 만들어 초대한 사람과만 나누고, 어떤 계좌를 보여 줄지도 내가 정합니다. 한 사람이 여러 가계부를 오가며 씁니다.",
     "en": "Your own budget is for your eyes only. Shared budgets are separate, open only to the people you invite, and you decide which accounts they see. Switch between as many budgets as you need.",
-    "vi": "Sổ của bạn chỉ bạn xem. Sổ dùng chung được tạo riêng, chỉ người được mời mới thấy, và bạn tự chọn tài khoản nào được chia sẻ. Chuyển qua lại giữa nhiều sổ dễ dàng."
+    "vi": "Sổ của bạn chỉ bạn xem. Sổ dùng chung được tạo riêng, chỉ người được mời mới thấy, và bạn tự chọn tài khoản nào được chia sẻ. Chuyển qua lại giữa nhiều sổ dễ dàng.",
+    "zh": "你的账本只有你能看。共用账本单独建立，只和你邀请的人共享，哪些账户给谁看也由你决定。一个人可以在多个账本之间切换。",
+    "ja": "自分の家計簿は自分だけが見られます。共有する家計簿は別に作って招待した人とだけ共有し、どの口座を見せるかも自分で決められます。ひとりで複数の家計簿を切り替えて使えます。",
+    "th": "บัญชีของคุณเห็นแค่คุณ บัญชีที่ใช้ร่วมกันสร้างแยกไว้และแบ่งให้เฉพาะคนที่เชิญ คุณเลือกเองว่าจะให้เห็นกระเป๋าเงินไหน และสลับใช้หลายบัญชีได้ตามต้องการ"
   },
   "together.kids.tag": {
     "ko": "가장 많이 쓰는 방법",
     "en": "Most loved",
-    "vi": "Được dùng nhiều nhất"
+    "vi": "Được dùng nhiều nhất",
+    "zh": "最受欢迎",
+    "ja": "いちばん人気の使い方",
+    "th": "ใช้กันมากที่สุด"
   },
   "together.kids.title": {
     "ko": "자녀와 함께",
     "en": "With your kids",
-    "vi": "Cùng con cái"
+    "vi": "Cùng con cái",
+    "zh": "和孩子一起",
+    "ja": "子どもと一緒に",
+    "th": "ใช้กับลูก"
   },
   "together.kids.body": {
     "ko": "아이가 직접 용돈을 기록하고, 부모는 아이의 소비 습관을 함께 봅니다. 잔소리 대신 같은 화면을 보며 이야기합니다.",
     "en": "Kids record their own allowance, and parents see their spending habits too. Talk it over looking at the same screen instead of nagging.",
-    "vi": "Con tự ghi tiền tiêu vặt, bố mẹ cùng theo dõi thói quen chi tiêu. Cùng nhìn một màn hình để trò chuyện thay vì cằn nhằn."
+    "vi": "Con tự ghi tiền tiêu vặt, bố mẹ cùng theo dõi thói quen chi tiêu. Cùng nhìn một màn hình để trò chuyện thay vì cằn nhằn.",
+    "zh": "孩子自己记零花钱，父母一起看孩子的消费习惯。不用唠叨，看着同一个画面聊一聊就好。",
+    "ja": "子どもが自分でお小遣いを記録し、親も子どものお金の使い方を一緒に見られます。小言の代わりに、同じ画面を見ながら話し合えます。",
+    "th": "ลูกจดเงินค่าขนมเอง พ่อแม่ก็เห็นนิสัยการใช้เงินของลูกด้วย คุยกันโดยดูหน้าจอเดียวกัน แทนการบ่น"
   },
   "together.family.title": {
     "ko": "가족과 함께",
     "en": "With your family",
-    "vi": "Cùng gia đình"
+    "vi": "Cùng gia đình",
+    "zh": "和家人一起",
+    "ja": "家族と一緒に",
+    "th": "ใช้กับครอบครัว"
   },
   "together.family.body": {
     "ko": "부부가 각자 쓴 카드와 현금이 한 가계부에 모입니다. 공동 재산과 예산을 함께 관리합니다.",
     "en": "Both partners' cards and cash add up in one budget. Manage shared savings and budgets together.",
-    "vi": "Thẻ và tiền mặt của cả hai vợ chồng về chung một sổ. Cùng quản lý tài sản và ngân sách chung."
+    "vi": "Thẻ và tiền mặt của cả hai vợ chồng về chung một sổ. Cùng quản lý tài sản và ngân sách chung.",
+    "zh": "夫妻各自刷的卡、花的现金都汇总到一个账本里，一起管理共同财产和预算。",
+    "ja": "夫婦それぞれのカードと現金が、ひとつの家計簿にまとまります。共有の資産と予算を一緒に管理できます。",
+    "th": "บัตรและเงินสดที่สามีภรรยาใช้รวมอยู่ในบัญชีเดียว ดูแลเงินออมและงบประมาณของบ้านด้วยกัน"
   },
   "together.trip.title": {
     "ko": "연인·친구와 여행 통장",
     "en": "Trip money with partners and friends",
-    "vi": "Quỹ du lịch với bạn bè, người thương"
+    "vi": "Quỹ du lịch với bạn bè, người thương",
+    "zh": "和伴侣、朋友的旅行账本",
+    "ja": "パートナー・友だちと旅行の財布",
+    "th": "กระเป๋าเงินทริปกับคู่รักและเพื่อน"
   },
   "together.trip.body": {
     "ko": "여행 경비를 같이 기록하고, 여러 나라 돈도 그날 환율로 바로 합칩니다.",
     "en": "Log trip expenses together, and money in different currencies is added up at that day's rate.",
-    "vi": "Cùng ghi chi phí chuyến đi, tiền nhiều nước được cộng ngay theo tỷ giá của ngày hôm đó."
+    "vi": "Cùng ghi chi phí chuyến đi, tiền nhiều nước được cộng ngay theo tỷ giá của ngày hôm đó.",
+    "zh": "一起记录旅行花费，不同国家的货币也按当天汇率直接合计。",
+    "ja": "旅行の費用を一緒に記録し、いろいろな国の通貨もその日のレートですぐに合計します。",
+    "th": "จดค่าใช้จ่ายทริปด้วยกัน เงินหลายสกุลก็รวมให้ทันทีด้วยอัตราแลกเปลี่ยนของวันนั้น"
   },
   "kids.eyebrow": {
     "ko": "자녀 가계부",
     "en": "Kids' budget",
-    "vi": "Sổ của con"
+    "vi": "Sổ của con",
+    "zh": "孩子的账本",
+    "ja": "子どもの家計簿",
+    "th": "บัญชีของลูก"
   },
   "kids.title": {
     "ko": "몰래 보는 게 아니라,<br>함께 보는 가계부",
     "en": "Not watching in secret —<br>looking at it together",
-    "vi": "Không phải xem lén,<br>mà là cùng nhau xem"
+    "vi": "Không phải xem lén,<br>mà là cùng nhau xem",
+    "zh": "不是偷偷看，<br>而是一起看的账本",
+    "ja": "こっそり見るのではなく、<br>一緒に見る家計簿",
+    "th": "ไม่ใช่แอบดู<br>แต่ดูไปด้วยกัน"
   },
   "kids.lead": {
     "ko": "부모는 아이의 계좌와 거래를 볼 수 있고, 아이 화면에는 그 사실이 항상 표시됩니다. 아이는 부모의 개인 계좌를 볼 수 없습니다.",
     "en": "Parents can see their child's accounts and spending, and the child's screen always says so. Kids can't see their parents' personal accounts.",
-    "vi": "Bố mẹ xem được tài khoản và giao dịch của con, và màn hình của con luôn hiển thị điều đó. Con không xem được tài khoản riêng của bố mẹ."
+    "vi": "Bố mẹ xem được tài khoản và giao dịch của con, và màn hình của con luôn hiển thị điều đó. Con không xem được tài khoản riêng của bố mẹ.",
+    "zh": "父母可以查看孩子的账户和交易，孩子的界面上也会一直显示这一点。孩子看不到父母的个人账户。",
+    "ja": "親は子どもの口座と取引を見られ、子どもの画面にはそのことが常に表示されます。子どもは親の個人口座を見ることはできません。",
+    "th": "พ่อแม่เห็นกระเป๋าเงินและรายการของลูกได้ และหน้าจอของลูกจะบอกเรื่องนี้เสมอ ลูกไม่เห็นกระเป๋าเงินส่วนตัวของพ่อแม่"
   },
   "kids.point1": {
     "ko": "매달 용돈을 자동으로 기록",
     "en": "Monthly allowance recorded automatically",
-    "vi": "Tự động ghi tiền tiêu vặt hằng tháng"
+    "vi": "Tự động ghi tiền tiêu vặt hằng tháng",
+    "zh": "每月零花钱自动记账",
+    "ja": "毎月のお小遣いを自動で記録",
+    "th": "บันทึกเงินค่าขนมรายเดือนให้อัตโนมัติ"
   },
   "kids.point2": {
     "ko": "아이별 예산과, 넘었을 때 부모에게 알림",
     "en": "A budget for each child, with a heads-up to parents when it's exceeded",
-    "vi": "Ngân sách cho từng con, báo cho bố mẹ khi vượt mức"
+    "vi": "Ngân sách cho từng con, báo cho bố mẹ khi vượt mức",
+    "zh": "每个孩子单独设预算，超出时提醒父母",
+    "ja": "子どもごとの予算と、超えたときの親への通知",
+    "th": "งบประมาณแยกของลูกแต่ละคน และแจ้งพ่อแม่เมื่อใช้เกิน"
   },
   "kids.point3": {
     "ko": "간식·책·게임처럼 어디에 썼는지 분류별 리포트",
     "en": "Reports by category — snacks, books, games",
-    "vi": "Báo cáo theo danh mục — đồ ăn vặt, sách, trò chơi"
+    "vi": "Báo cáo theo danh mục — đồ ăn vặt, sách, trò chơi",
+    "zh": "零食、书本、游戏……按分类看钱花在哪儿",
+    "ja": "おやつ・本・ゲームなど、何に使ったかがわかるカテゴリ別レポート",
+    "th": "รายงานตามหมวดหมู่ว่าใช้ไปกับอะไร เช่น ขนม หนังสือ เกม"
   },
   "kids.point4": {
     "ko": "자녀 화면에는 광고 없음. 자녀 계정은 부모의 초대로만 만듭니다",
     "en": "No ads on kids' screens. Kids' accounts are created only by a parent's invitation",
-    "vi": "Màn hình của trẻ không có quảng cáo. Tài khoản của con chỉ tạo được qua lời mời của bố mẹ"
+    "vi": "Màn hình của trẻ không có quảng cáo. Tài khoản của con chỉ tạo được qua lời mời của bố mẹ",
+    "zh": "孩子的界面没有广告。孩子账号只能通过父母邀请创建",
+    "ja": "子どもの画面には広告なし。子どものアカウントは親の招待でのみ作成できます",
+    "th": "หน้าจอของลูกไม่มีโฆษณา บัญชีผู้ใช้ของลูกสร้างได้จากคำเชิญของพ่อแม่เท่านั้น"
   },
   "kids.notice.title": {
     "ko": "부모님이 볼 수 있어요",
     "en": "Your parents can see this",
-    "vi": "Bố mẹ có thể xem"
+    "vi": "Bố mẹ có thể xem",
+    "zh": "爸爸妈妈可以看到哦",
+    "ja": "おうちの人が見られます",
+    "th": "พ่อแม่ดูได้นะ"
   },
   "kids.notice.body": {
     "ko": "이 가계부는 엄마·아빠와 함께 봐요",
     "en": "You share this budget with Mom and Dad",
-    "vi": "Sổ này con dùng chung với bố mẹ"
+    "vi": "Sổ này con dùng chung với bố mẹ",
+    "zh": "这个账本是和爸爸妈妈一起看的",
+    "ja": "この家計簿は、お母さん・お父さんと一緒に見ます",
+    "th": "บัญชีนี้หนูดูด้วยกันกับพ่อแม่"
   },
   "kids.budget.snack": {
     "ko": "간식",
     "en": "Snacks",
-    "vi": "Đồ ăn vặt"
+    "vi": "Đồ ăn vặt",
+    "zh": "零食",
+    "ja": "おやつ",
+    "th": "ขนม"
   },
   "kids.budget.books": {
     "ko": "책·학용품",
     "en": "Books & school",
-    "vi": "Sách & đồ dùng học tập"
+    "vi": "Sách & đồ dùng học tập",
+    "zh": "书本·文具",
+    "ja": "本・学用品",
+    "th": "หนังสือ·อุปกรณ์การเรียน"
   },
   "kids.budget.games": {
     "ko": "게임",
     "en": "Games",
-    "vi": "Trò chơi"
+    "vi": "Trò chơi",
+    "zh": "游戏",
+    "ja": "ゲーム",
+    "th": "เกม"
   },
   "features.title": {
     "ko": "기록은 빠르게, 정리는 저절로",
     "en": "Fast to record, organized for you",
-    "vi": "Ghi nhanh, tự sắp xếp"
+    "vi": "Ghi nhanh, tự sắp xếp",
+    "zh": "记账快，整理自动",
+    "ja": "記録はすばやく、整理は自動で",
+    "th": "จดเร็ว จัดระเบียบให้เอง"
   },
   "features.lead": {
     "ko": "가계부가 귀찮아서 그만두지 않도록 만들었습니다.",
     "en": "Built so you don't give up because budgeting feels like a chore.",
-    "vi": "Được làm ra để bạn không bỏ cuộc vì thấy ghi chép phiền phức."
+    "vi": "Được làm ra để bạn không bỏ cuộc vì thấy ghi chép phiền phức.",
+    "zh": "让你不会因为记账太麻烦而放弃。",
+    "ja": "面倒で家計簿をやめてしまわないように作りました。",
+    "th": "ออกแบบมาเพื่อไม่ให้คุณเลิกจดบัญชีเพราะรู้สึกยุ่งยาก"
   },
   "f.quick.title": {
     "ko": "한 줄로 입력",
     "en": "One-line entry",
-    "vi": "Nhập một dòng"
+    "vi": "Nhập một dòng",
+    "zh": "一行就能记",
+    "ja": "1行で入力",
+    "th": "กรอกบรรทัดเดียว"
   },
   "f.quick.body": {
     "ko": "\"커피 4,000원\"처럼 적기만 하면 금액과 내용이 채워집니다.",
     "en": "Just type \"coffee 4,000\" and the amount and note are filled in.",
-    "vi": "Chỉ cần gõ \"cà phê 50.000đ\", số tiền và nội dung được điền sẵn."
+    "vi": "Chỉ cần gõ \"cà phê 50.000đ\", số tiền và nội dung được điền sẵn.",
+    "zh": "只要输入“咖啡 4,000”，金额和内容就自动填好。",
+    "ja": "「コーヒー 4,000」のように書くだけで、金額と内容が入力されます。",
+    "th": "แค่พิมพ์ \"กาแฟ 4,000\" ก็กรอกจำนวนเงินและรายละเอียดให้"
   },
   "f.sms.title": {
     "ko": "카드·은행 문자 붙여넣기",
     "en": "Paste card and bank texts",
-    "vi": "Dán tin nhắn thẻ, ngân hàng"
+    "vi": "Dán tin nhắn thẻ, ngân hàng",
+    "zh": "粘贴银行卡·银行短信",
+    "ja": "カード・銀行のSMSを貼り付け",
+    "th": "วางข้อความจากบัตรและธนาคาร"
   },
   "f.sms.body": {
     "ko": "승인·취소·입출금 문자를 여러 건 한꺼번에 붙여 넣으면 계좌를 찾아 기록하고 중복은 뺍니다.",
     "en": "Paste many approval, cancellation or transfer texts at once — accounts are matched and duplicates skipped.",
-    "vi": "Dán nhiều tin nhắn giao dịch cùng lúc — tự tìm tài khoản và bỏ qua giao dịch trùng."
+    "vi": "Dán nhiều tin nhắn giao dịch cùng lúc — tự tìm tài khoản và bỏ qua giao dịch trùng.",
+    "zh": "把多条消费、撤销、收支短信一次粘贴进来，自动匹配账户记账，并去掉重复。",
+    "ja": "承認・取消・入出金のSMSを複数まとめて貼り付けると、口座を見つけて記録し、重複は除外します。",
+    "th": "วางข้อความอนุมัติ ยกเลิก และเงินเข้า-ออกหลายข้อความพร้อมกัน ระบบจะหากระเป๋าเงินให้ บันทึก และตัดรายการซ้ำออก"
   },
   "f.receipt.title": {
     "ko": "영수증 사진으로 입력",
     "en": "Scan receipts",
-    "vi": "Chụp hóa đơn"
+    "vi": "Chụp hóa đơn",
+    "zh": "拍小票记账",
+    "ja": "レシートの写真で入力",
+    "th": "กรอกด้วยรูปใบเสร็จ"
   },
   "f.receipt.body": {
     "ko": "사진을 찍으면 날짜·금액·가게를 읽어 채웁니다. 글자는 기기 안에서 읽습니다.",
     "en": "Take a photo and the date, total and store are filled in. Text is read on your device.",
-    "vi": "Chụp ảnh là ngày, tổng tiền và cửa hàng được điền sẵn. Chữ được đọc ngay trên máy."
+    "vi": "Chụp ảnh là ngày, tổng tiền và cửa hàng được điền sẵn. Chữ được đọc ngay trên máy.",
+    "zh": "拍张照片，就能识别日期、金额和商家并自动填入。文字识别在设备上完成。",
+    "ja": "写真を撮ると、日付・金額・お店を読み取って入力します。文字は端末内で読み取ります。",
+    "th": "ถ่ายรูปแล้วระบบจะอ่านวันที่ ยอดเงิน และร้านค้าให้ ตัวอักษรอ่านภายในอุปกรณ์ของคุณ"
   },
   "f.currency.title": {
     "ko": "여러 통화, 그날 환율",
     "en": "Many currencies, that day's rate",
-    "vi": "Nhiều loại tiền, tỷ giá đúng ngày"
+    "vi": "Nhiều loại tiền, tỷ giá đúng ngày",
+    "zh": "多币种，按当天汇率",
+    "ja": "複数の通貨、その日のレート",
+    "th": "หลายสกุลเงิน ใช้อัตราของวันนั้น"
   },
   "f.currency.body": {
     "ko": "원화·달러·동 등 계좌마다 통화를 두고, 통계는 거래한 날의 환율로 합칩니다.",
     "en": "Give each account its own currency — won, dollars, dong — and totals use the rate of the day you spent.",
-    "vi": "Mỗi tài khoản một loại tiền — won, đô, đồng — và thống kê dùng tỷ giá của ngày giao dịch."
+    "vi": "Mỗi tài khoản một loại tiền — won, đô, đồng — và thống kê dùng tỷ giá của ngày giao dịch.",
+    "zh": "韩元、美元、越南盾……每个账户可设不同币种，统计时按交易当天的汇率合计。",
+    "ja": "ウォン・ドル・ドンなど口座ごとに通貨を設定でき、統計は取引した日のレートで合計します。",
+    "th": "ตั้งสกุลเงินให้แต่ละกระเป๋าเงิน เช่น วอน ดอลลาร์ ดอง และสถิติจะรวมด้วยอัตราของวันที่ใช้จ่าย"
   },
   "f.stats.title": {
     "ko": "예산과 통계",
     "en": "Budgets and reports",
-    "vi": "Ngân sách và thống kê"
+    "vi": "Ngân sách và thống kê",
+    "zh": "预算与统计",
+    "ja": "予算と統計",
+    "th": "งบประมาณและสถิติ"
   },
   "f.stats.body": {
     "ko": "분류별 예산을 넘으면 알려 주고, 월간·연간 리포트로 어디에 썼는지 보여 줍니다.",
     "en": "Get a warning when a category goes over budget, and see where it went in monthly and yearly reports.",
-    "vi": "Cảnh báo khi vượt ngân sách theo danh mục, báo cáo tháng và năm cho biết tiền đi đâu."
+    "vi": "Cảnh báo khi vượt ngân sách theo danh mục, báo cáo tháng và năm cho biết tiền đi đâu.",
+    "zh": "分类预算超出时提醒你，月度、年度报表让你看清钱花在哪儿。",
+    "ja": "カテゴリ別の予算を超えるとお知らせし、月間・年間レポートで何に使ったかを表示します。",
+    "th": "เตือนเมื่อใช้เกินงบตามหมวดหมู่ และมีรายงานรายเดือนและรายปีให้เห็นว่าใช้ไปกับอะไร"
   },
   "f.recurring.title": {
     "ko": "고정 지출 자동 기록",
     "en": "Recurring bills, recorded for you",
-    "vi": "Tự ghi chi phí cố định"
+    "vi": "Tự ghi chi phí cố định",
+    "zh": "固定收支自动记录",
+    "ja": "固定費を自動で記録",
+    "th": "บันทึกรายการประจำอัตโนมัติ"
   },
   "f.recurring.body": {
     "ko": "보험료·월세·용돈처럼 매달 나가는 돈은 한 번만 등록하세요.",
     "en": "Insurance, rent, allowance — set up monthly money once.",
-    "vi": "Bảo hiểm, tiền nhà, tiền tiêu vặt — chỉ cần cài một lần."
+    "vi": "Bảo hiểm, tiền nhà, tiền tiêu vặt — chỉ cần cài một lần.",
+    "zh": "保险费、房租、零花钱这类每月固定的钱，只需设置一次。",
+    "ja": "保険料・家賃・お小遣いなど、毎月出ていくお金は一度登録するだけ。",
+    "th": "เงินที่จ่ายทุกเดือน เช่น ค่าประกัน ค่าเช่า ค่าขนมลูก ตั้งไว้ครั้งเดียวพอ"
   },
   "f.photos.title": {
     "ko": "사진 첨부",
     "en": "Photos on every entry",
-    "vi": "Đính kèm ảnh"
+    "vi": "Đính kèm ảnh",
+    "zh": "添加照片",
+    "ja": "写真を添付",
+    "th": "แนบรูป"
   },
   "f.photos.body": {
     "ko": "영수증뿐 아니라 맛있게 먹은 음식 사진도 거래마다 10장까지 남깁니다.",
     "en": "Keep up to 10 photos per entry — receipts, or that great dinner.",
-    "vi": "Lưu đến 10 ảnh mỗi giao dịch — hóa đơn, hay bữa ăn ngon."
+    "vi": "Lưu đến 10 ảnh mỗi giao dịch — hóa đơn, hay bữa ăn ngon.",
+    "zh": "不只是小票，好吃的美食照片也能留下，每笔交易最多 10 张。",
+    "ja": "レシートだけでなく、おいしかった料理の写真も取引ごとに10枚まで残せます。",
+    "th": "เก็บรูปได้สูงสุด 10 รูปต่อรายการ ไม่ใช่แค่ใบเสร็จ แต่รวมถึงรูปอาหารอร่อย ๆ ด้วย"
   },
   "f.excel.title": {
     "ko": "엑셀로 옮기기",
     "en": "Excel in and out",
-    "vi": "Nhập, xuất Excel"
+    "vi": "Nhập, xuất Excel",
+    "zh": "用 Excel 导入导出",
+    "ja": "Excelで移行",
+    "th": "ย้ายข้อมูลด้วย Excel"
   },
   "f.excel.body": {
     "ko": "쓰던 가계부를 엑셀·CSV로 가져오고, 언제든 내보낼 수 있습니다.",
     "en": "Bring your old records in from Excel or CSV, and export any time.",
-    "vi": "Nhập sổ cũ từ Excel, CSV và xuất ra bất cứ lúc nào."
+    "vi": "Nhập sổ cũ từ Excel, CSV và xuất ra bất cứ lúc nào.",
+    "zh": "以前的账本可以用 Excel、CSV 导入，也能随时导出。",
+    "ja": "これまでの家計簿をExcel・CSVで取り込み、いつでも書き出せます。",
+    "th": "นำเข้าบัญชีเดิมจาก Excel หรือ CSV และส่งออกได้ทุกเมื่อ"
   },
   "shot.daily": {
     "ko": "날짜별 거래",
     "en": "Daily entries",
-    "vi": "Giao dịch theo ngày"
+    "vi": "Giao dịch theo ngày",
+    "zh": "按日期查看交易",
+    "ja": "日付別の取引",
+    "th": "รายการตามวัน"
   },
   "shot.calendar": {
     "ko": "달력",
     "en": "Calendar",
-    "vi": "Lịch"
+    "vi": "Lịch",
+    "zh": "日历",
+    "ja": "カレンダー",
+    "th": "ปฏิทิน"
   },
   "shot.stats": {
     "ko": "통계",
     "en": "Reports",
-    "vi": "Thống kê"
+    "vi": "Thống kê",
+    "zh": "统计",
+    "ja": "統計",
+    "th": "สถิติ"
   },
   "shot.receipt": {
     "ko": "영수증 인식",
     "en": "Receipt scan",
-    "vi": "Đọc hóa đơn"
+    "vi": "Đọc hóa đơn",
+    "zh": "小票识别",
+    "ja": "レシート読み取り",
+    "th": "อ่านใบเสร็จ"
   },
   "shot.assets": {
     "ko": "자산",
     "en": "Accounts",
-    "vi": "Tài sản"
+    "vi": "Tài sản",
+    "zh": "资产",
+    "ja": "資産",
+    "th": "สินทรัพย์"
   },
   "privacy.title": {
     "ko": "우리 집 돈 이야기는 우리끼리",
     "en": "Your money stays between you",
-    "vi": "Chuyện tiền nhà mình, chỉ nhà mình biết"
+    "vi": "Chuyện tiền nhà mình, chỉ nhà mình biết",
+    "zh": "家里的钱，只在家里说",
+    "ja": "わが家のお金の話は、わが家だけで",
+    "th": "เรื่องเงินในบ้าน รู้กันแค่ในบ้าน"
   },
   "privacy.p1.title": {
     "ko": "사진은 기기 안에서",
     "en": "Photos stay on your device",
-    "vi": "Ảnh xử lý trên máy"
+    "vi": "Ảnh xử lý trên máy",
+    "zh": "照片留在设备上",
+    "ja": "写真は端末の中で",
+    "th": "รูปอยู่ในอุปกรณ์"
   },
   "privacy.p1.body": {
     "ko": "영수증 글자는 휴대폰과 컴퓨터 안에서 읽습니다. 글자를 읽으려고 사진을 서버로 보내지 않습니다.",
     "en": "Receipt text is read on your phone or computer. Photos are never sent to a server to read them.",
-    "vi": "Chữ trên hóa đơn được đọc ngay trên điện thoại, máy tính. Ảnh không gửi lên máy chủ để đọc."
+    "vi": "Chữ trên hóa đơn được đọc ngay trên điện thoại, máy tính. Ảnh không gửi lên máy chủ để đọc.",
+    "zh": "小票上的文字在手机或电脑上识别，不会为了识别文字把照片发送到服务器。",
+    "ja": "レシートの文字はスマートフォンやパソコンの中で読み取ります。文字を読むために写真をサーバーへ送ることはありません。",
+    "th": "ตัวอักษรในใบเสร็จอ่านภายในโทรศัพท์หรือคอมพิวเตอร์ของคุณ เราไม่ส่งรูปไปเซิร์ฟเวอร์เพื่ออ่านตัวอักษร"
   },
   "privacy.p2.title": {
     "ko": "가계부는 광고에 안 씀",
     "en": "Your records stay out of ads",
-    "vi": "Không dùng sổ cho quảng cáo"
+    "vi": "Không dùng sổ cho quảng cáo",
+    "zh": "账本不用于广告",
+    "ja": "家計簿は広告に使いません",
+    "th": "ไม่นำบัญชีไปใช้กับโฆษณา"
   },
   "privacy.p2.body": {
     "ko": "무료판에는 광고가 보이지만 맞춤 광고는 쓰지 않습니다. 가계부 내용은 광고 업체에 보내지 않습니다.",
     "en": "The free version shows ads, but never personalized ones. Your records are never sent to ad companies.",
-    "vi": "Bản miễn phí có quảng cáo, nhưng không cá nhân hóa. Dữ liệu sổ không bao giờ được gửi cho bên quảng cáo."
+    "vi": "Bản miễn phí có quảng cáo, nhưng không cá nhân hóa. Dữ liệu sổ không bao giờ được gửi cho bên quảng cáo.",
+    "zh": "免费版会显示广告，但不使用个性化广告。账本内容不会发送给广告公司。",
+    "ja": "無料版には広告が表示されますが、パーソナライズ広告は使いません。家計簿の内容を広告会社に送ることはありません。",
+    "th": "รุ่นฟรีมีโฆษณา แต่ไม่ใช้โฆษณาแบบปรับตามบุคคล และไม่ส่งข้อมูลบัญชีรายรับรายจ่ายให้บริษัทโฆษณา"
   },
   "privacy.p3.title": {
     "ko": "보여 줄 사람만",
     "en": "Only the people you choose",
-    "vi": "Chỉ người bạn chọn"
+    "vi": "Chỉ người bạn chọn",
+    "zh": "只给想给的人看",
+    "ja": "見せたい人にだけ",
+    "th": "เฉพาะคนที่คุณเลือก"
   },
   "privacy.p3.body": {
     "ko": "가계부는 초대한 사람만 볼 수 있습니다. 개인 계좌는 가족에게도 숨길 수 있습니다.",
     "en": "Only people you invite can see a budget. Personal accounts can be hidden even from family.",
-    "vi": "Chỉ người được mời mới xem được sổ. Tài khoản riêng có thể ẩn kể cả với gia đình."
+    "vi": "Chỉ người được mời mới xem được sổ. Tài khoản riêng có thể ẩn kể cả với gia đình.",
+    "zh": "只有你邀请的人才能看到账本。个人账户甚至可以对家人隐藏。",
+    "ja": "家計簿は招待した人だけが見られます。個人口座は家族にも非表示にできます。",
+    "th": "เฉพาะคนที่คุณเชิญเท่านั้นที่เห็นบัญชีรายรับรายจ่าย กระเป๋าเงินส่วนตัวซ่อนได้แม้แต่จากครอบครัว"
   },
   "download.title": {
     "ko": "어디서나 같은 가계부",
     "en": "The same budget everywhere",
-    "vi": "Cùng một sổ ở mọi nơi"
+    "vi": "Cùng một sổ ở mọi nơi",
+    "zh": "随时随地，同一个账本",
+    "ja": "どこでも同じ家計簿",
+    "th": "บัญชีเดียวกันในทุกที่"
   },
   "download.lead": {
     "ko": "휴대폰에서 적고, 컴퓨터에서 크게 정리하세요.",
     "en": "Jot it down on your phone, sort it out on the big screen.",
-    "vi": "Ghi trên điện thoại, sắp xếp trên màn hình lớn."
+    "vi": "Ghi trên điện thoại, sắp xếp trên màn hình lớn.",
+    "zh": "在手机上随手记，在电脑上大屏整理。",
+    "ja": "スマートフォンで記録して、パソコンの大きな画面で整理しましょう。",
+    "th": "จดบนโทรศัพท์ แล้วจัดระเบียบบนจอใหญ่ของคอมพิวเตอร์"
   },
   "download.soon": {
     "ko": "출시 예정",
     "en": "Coming soon",
-    "vi": "Sắp ra mắt"
+    "vi": "Sắp ra mắt",
+    "zh": "即将上线",
+    "ja": "近日公開",
+    "th": "เร็ว ๆ นี้"
   },
   "download.android": {
     "ko": "Google Play",
     "en": "Google Play",
-    "vi": "Google Play"
+    "vi": "Google Play",
+    "zh": "Google Play",
+    "ja": "Google Play",
+    "th": "Google Play"
   },
   "download.ios": {
     "ko": "App Store",
     "en": "App Store",
-    "vi": "App Store"
+    "vi": "App Store",
+    "zh": "App Store",
+    "ja": "App Store",
+    "th": "App Store"
   },
   "download.mac": {
     "ko": "Mac 다운로드",
     "en": "Download for Mac",
-    "vi": "Tải cho Mac"
+    "vi": "Tải cho Mac",
+    "zh": "下载 Mac 版",
+    "ja": "Mac版をダウンロード",
+    "th": "ดาวน์โหลดสำหรับ Mac"
   },
   "download.windows": {
     "ko": "Windows 다운로드",
     "en": "Download for Windows",
-    "vi": "Tải cho Windows"
+    "vi": "Tải cho Windows",
+    "zh": "下载 Windows 版",
+    "ja": "Windows版をダウンロード",
+    "th": "ดาวน์โหลดสำหรับ Windows"
   },
   "faq.title": {
     "ko": "자주 묻는 질문",
     "en": "Frequently asked questions",
-    "vi": "Câu hỏi thường gặp"
+    "vi": "Câu hỏi thường gặp",
+    "zh": "常见问题",
+    "ja": "よくある質問",
+    "th": "คำถามที่พบบ่อย"
   },
   "faq.q1": {
     "ko": "어떤 기기에서 쓸 수 있나요?",
     "en": "Which devices does it work on?",
-    "vi": "Dùng được trên thiết bị nào?"
+    "vi": "Dùng được trên thiết bị nào?",
+    "zh": "可以在哪些设备上使用？",
+    "ja": "どの端末で使えますか?",
+    "th": "ใช้กับอุปกรณ์อะไรได้บ้าง"
   },
   "faq.a1": {
     "ko": "Android 휴대폰, iPhone·iPad, Mac, Windows PC에서 씁니다. 한 계정으로 로그인하면 어느 기기에서나 같은 가계부가 보입니다.",
     "en": "Android phones, iPhone and iPad, Mac and Windows PCs. Sign in with one account and see the same budget on every device.",
-    "vi": "Điện thoại Android, iPhone, iPad, Mac và máy tính Windows. Đăng nhập một tài khoản là thấy cùng một sổ trên mọi thiết bị."
+    "vi": "Điện thoại Android, iPhone, iPad, Mac và máy tính Windows. Đăng nhập một tài khoản là thấy cùng một sổ trên mọi thiết bị.",
+    "zh": "支持 Android 手机、iPhone 和 iPad、Mac、Windows 电脑。用同一个账号登录，在任何设备上都能看到同一个账本。",
+    "ja": "Androidスマートフォン、iPhone・iPad、Mac、Windows PCで使えます。ひとつのアカウントでログインすれば、どの端末でも同じ家計簿が表示されます。",
+    "th": "ใช้ได้บนโทรศัพท์ Android, iPhone และ iPad, Mac และ PC Windows เข้าสู่ระบบด้วยบัญชีผู้ใช้เดียว แล้วจะเห็นบัญชีรายรับรายจ่ายเดียวกันทุกอุปกรณ์"
   },
   "faq.q2": {
     "ko": "무료인가요?",
     "en": "Is it free?",
-    "vi": "Có miễn phí không?"
+    "vi": "Có miễn phí không?",
+    "zh": "免费吗？",
+    "ja": "無料ですか?",
+    "th": "ใช้ฟรีไหม"
   },
   "faq.a2": {
     "ko": "혼자 쓰는 기본 기능은 무료입니다. 여럿이 함께 쓰는 기능은 유료 구독(머니북 Plus)으로 제공할 예정이며, 가격은 출시할 때 안내합니다.",
     "en": "The basics for one person are free. Sharing with others will be part of a paid subscription (MoneyBook Plus); pricing will be announced at launch.",
-    "vi": "Các tính năng cơ bản cho một người là miễn phí. Dùng chung sẽ thuộc gói trả phí (MoneyBook Plus); giá sẽ được công bố khi ra mắt."
+    "vi": "Các tính năng cơ bản cho một người là miễn phí. Dùng chung sẽ thuộc gói trả phí (MoneyBook Plus); giá sẽ được công bố khi ra mắt.",
+    "zh": "一个人使用的基本功能免费。多人共用功能将通过付费订阅（MoneyBook Plus）提供，价格将在上线时公布。",
+    "ja": "ひとりで使う基本機能は無料です。複数人で一緒に使う機能は有料のサブスクリプション(MoneyBook Plus)で提供する予定で、価格はリリース時にお知らせします。",
+    "th": "ฟีเจอร์พื้นฐานสำหรับใช้คนเดียวใช้ฟรี ฟีเจอร์ใช้ร่วมกันหลายคนจะเป็นการสมัครสมาชิกแบบเสียเงิน (MoneyBook Plus) และจะแจ้งราคาตอนเปิดตัว"
   },
   "faq.q3": {
     "ko": "영수증 사진이 서버로 가나요?",
     "en": "Are my receipt photos sent to a server?",
-    "vi": "Ảnh hóa đơn có bị gửi lên máy chủ không?"
+    "vi": "Ảnh hóa đơn có bị gửi lên máy chủ không?",
+    "zh": "小票照片会上传到服务器吗？",
+    "ja": "レシートの写真はサーバーに送られますか?",
+    "th": "รูปใบเสร็จถูกส่งไปเซิร์ฟเวอร์ไหม"
   },
   "faq.a3": {
     "ko": "글자를 읽을 때는 보내지 않습니다. 기기 안에서 읽습니다. 사진을 여러 기기에서 보려고 동기화를 켜면 그때만 내 계정 저장공간에 올라갑니다.",
     "en": "Not to read them — that happens on your device. Photos are uploaded to your account's storage only if you sync them to see them on other devices.",
-    "vi": "Không gửi để đọc chữ — việc đó làm ngay trên máy. Ảnh chỉ tải lên kho lưu trữ của tài khoản khi bạn bật đồng bộ để xem trên thiết bị khác."
+    "vi": "Không gửi để đọc chữ — việc đó làm ngay trên máy. Ảnh chỉ tải lên kho lưu trữ của tài khoản khi bạn bật đồng bộ để xem trên thiết bị khác.",
+    "zh": "识别文字时不会上传，识别在设备上完成。只有当你为了在多台设备上查看照片而开启同步时，照片才会上传到你账号的存储空间。",
+    "ja": "文字を読み取るときは送りません。端末の中で読み取ります。複数の端末で写真を見るために同期をオンにした場合にのみ、自分のアカウントのストレージにアップロードされます。",
+    "th": "ไม่ส่งไปเพื่ออ่านตัวอักษร เพราะอ่านภายในอุปกรณ์ รูปจะอัปโหลดไปยังพื้นที่เก็บข้อมูลของบัญชีผู้ใช้ก็ต่อเมื่อคุณเปิดซิงค์เพื่อดูรูปในหลายอุปกรณ์เท่านั้น"
   },
   "faq.q4": {
     "ko": "어떤 언어를 지원하나요?",
     "en": "Which languages are supported?",
-    "vi": "Hỗ trợ những ngôn ngữ nào?"
+    "vi": "Hỗ trợ những ngôn ngữ nào?",
+    "zh": "支持哪些语言？",
+    "ja": "どの言語に対応していますか?",
+    "th": "รองรับภาษาอะไรบ้าง"
   },
   "faq.a4": {
-    "ko": "한국어, 영어, 베트남어를 지원합니다. 카드·은행 문자도 한국과 베트남 형식을 읽습니다.",
-    "en": "Korean, English and Vietnamese. Card and bank texts in Korean and Vietnamese formats are understood too.",
-    "vi": "Tiếng Hàn, tiếng Anh và tiếng Việt. Tin nhắn thẻ và ngân hàng định dạng Hàn Quốc, Việt Nam cũng đọc được."
+    "ko": "한국어, 영어, 베트남어, 중국어(간체), 일본어, 태국어를 지원합니다. 카드·은행 문자는 한국과 베트남 형식을 읽습니다.",
+    "en": "Korean, English, Vietnamese, Simplified Chinese, Japanese and Thai. Card and bank texts in Korean and Vietnamese formats are understood.",
+    "vi": "Tiếng Hàn, tiếng Anh, tiếng Việt, tiếng Trung giản thể, tiếng Nhật và tiếng Thái. Tin nhắn thẻ và ngân hàng định dạng Hàn Quốc, Việt Nam đọc được.",
+    "zh": "支持韩语、英语、越南语、简体中文、日语和泰语。银行卡和银行短信可识别韩国和越南的格式。",
+    "ja": "韓国語・英語・ベトナム語・中国語（簡体字）・日本語・タイ語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式を読み取ります。",
+    "th": "รองรับภาษาเกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) ญี่ปุ่น และไทย ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม"
   },
   "faq.q5": {
     "ko": "쓰던 가계부를 옮길 수 있나요?",
     "en": "Can I move my old records over?",
-    "vi": "Có chuyển được sổ cũ sang không?"
+    "vi": "Có chuyển được sổ cũ sang không?",
+    "zh": "以前的账本可以迁移过来吗？",
+    "ja": "今まで使っていた家計簿を移行できますか?",
+    "th": "ย้ายบัญชีเดิมมาได้ไหม"
   },
   "faq.a5": {
     "ko": "엑셀(.xlsx)이나 CSV로 내보낸 파일을 가져올 수 있습니다. 열 이름이 달라도 화면에서 맞춰 줄 수 있습니다.",
     "en": "Yes — import an Excel (.xlsx) or CSV export. If the column names differ, you can match them on screen.",
-    "vi": "Được — nhập tệp Excel (.xlsx) hoặc CSV. Nếu tên cột khác, bạn có thể ghép lại trên màn hình."
+    "vi": "Được — nhập tệp Excel (.xlsx) hoặc CSV. Nếu tên cột khác, bạn có thể ghép lại trên màn hình.",
+    "zh": "可以导入从 Excel（.xlsx）或 CSV 导出的文件。即使列名不同，也可以在界面上手动对应。",
+    "ja": "Excel(.xlsx)やCSVで書き出したファイルを取り込めます。列名が違っても、画面上で対応付けできます。",
+    "th": "นำเข้าไฟล์ที่ส่งออกเป็น Excel (.xlsx) หรือ CSV ได้ ถ้าชื่อคอลัมน์ไม่ตรงกัน ก็จับคู่บนหน้าจอได้"
   },
   "together.solo.title": {
     "ko": "나만의 가계부",
     "en": "Just for you",
-    "vi": "Sổ của riêng bạn"
+    "vi": "Sổ của riêng bạn",
+    "zh": "只属于自己的账本",
+    "ja": "自分だけの家計簿",
+    "th": "บัญชีของฉันคนเดียว"
   },
   "together.solo.body": {
     "ko": "내 분류, 내 예산, 내 통화로 꾸밉니다. 혼자 쓰는 기본 기능은 무료이고, 아무와도 나누지 않습니다.",
     "en": "Your categories, your budgets, your currency. The basics are free for one person, and nothing is shared unless you choose.",
-    "vi": "Danh mục, ngân sách, tiền tệ theo ý bạn. Dùng một mình miễn phí, không chia sẻ gì nếu bạn không muốn."
+    "vi": "Danh mục, ngân sách, tiền tệ theo ý bạn. Dùng một mình miễn phí, không chia sẻ gì nếu bạn không muốn.",
+    "zh": "用自己的分类、自己的预算、自己的币种。一个人使用的基本功能免费，不会和任何人共享。",
+    "ja": "自分のカテゴリ、自分の予算、自分の通貨で使えます。ひとりで使う基本機能は無料で、誰とも共有しません。",
+    "th": "ปรับหมวดหมู่ งบประมาณ และสกุลเงินในแบบของคุณ ฟีเจอร์พื้นฐานสำหรับคนเดียวใช้ฟรี และไม่แชร์กับใครถ้าคุณไม่เลือก"
   },
   "legal.terms.title": {
     "ko": "이용약관",
     "en": "Terms of Service",
-    "vi": "Điều khoản sử dụng"
+    "vi": "Điều khoản sử dụng",
+    "zh": "用户协议",
+    "ja": "利用規約",
+    "th": "ข้อกำหนดการใช้งาน"
   },
   "legal.privacy.title": {
     "ko": "개인정보처리방침",
     "en": "Privacy Policy",
-    "vi": "Chính sách quyền riêng tư"
+    "vi": "Chính sách quyền riêng tư",
+    "zh": "隐私政策",
+    "ja": "プライバシーポリシー",
+    "th": "นโยบายความเป็นส่วนตัว"
   },
   "legal.delete_account.title": {
     "ko": "계정 및 데이터 삭제",
     "en": "Delete account and data",
-    "vi": "Xóa tài khoản và dữ liệu"
+    "vi": "Xóa tài khoản và dữ liệu",
+    "zh": "删除账号和数据",
+    "ja": "アカウントとデータの削除",
+    "th": "ลบบัญชีผู้ใช้และข้อมูล"
   },
   "legal.effective": {
     "ko": "시행일",
     "en": "Effective",
-    "vi": "Ngày hiệu lực"
+    "vi": "Ngày hiệu lực",
+    "zh": "生效日期",
+    "ja": "施行日",
+    "th": "วันที่มีผล"
   },
   "legal.missing": {
     "ko": "미정",
     "en": "TBD",
-    "vi": "Chưa có"
+    "vi": "Chưa có",
+    "zh": "待定",
+    "ja": "未定",
+    "th": "ยังไม่กำหนด"
   },
   "footer.biz.name": {
     "ko": "상호",
     "en": "Business",
-    "vi": "Đơn vị"
+    "vi": "Đơn vị",
+    "zh": "公司名称",
+    "ja": "商号",
+    "th": "ชื่อกิจการ"
   },
   "footer.biz.owner": {
     "ko": "대표",
     "en": "Owner",
-    "vi": "Đại diện"
+    "vi": "Đại diện",
+    "zh": "负责人",
+    "ja": "代表者",
+    "th": "ผู้แทน"
   },
   "footer.biz.reg_no": {
     "ko": "사업자등록번호",
     "en": "Business reg. no.",
-    "vi": "Số ĐKKD"
+    "vi": "Số ĐKKD",
+    "zh": "营业执照号",
+    "ja": "事業者登録番号",
+    "th": "เลขทะเบียนผู้ประกอบการ"
   },
   "account.title": {
     "ko": "내 계정 · 쿠폰",
     "en": "My account · Coupons",
-    "vi": "Tài khoản · Phiếu ưu đãi"
+    "vi": "Tài khoản · Phiếu ưu đãi",
+    "zh": "我的账号 · 优惠券",
+    "ja": "マイアカウント · クーポン",
+    "th": "บัญชีผู้ใช้ของฉัน · คูปอง"
   },
   "account.lead": {
     "ko": "머니북 계정으로 로그인해 머니북 Plus 기간을 확인하고 쿠폰을 넣을 수 있습니다.",
     "en": "Sign in with your MoneyBook account to see your MoneyBook Plus period and redeem a coupon.",
-    "vi": "Đăng nhập tài khoản MoneyBook để xem thời hạn MoneyBook Plus và nhập phiếu ưu đãi."
+    "vi": "Đăng nhập tài khoản MoneyBook để xem thời hạn MoneyBook Plus và nhập phiếu ưu đãi.",
+    "zh": "用 MoneyBook 账号登录，查看 MoneyBook Plus 的有效期并兑换优惠券。",
+    "ja": "MoneyBookアカウントでログインすると、MoneyBook Plusの期間を確認し、クーポンを入力できます。",
+    "th": "เข้าสู่ระบบด้วยบัญชี MoneyBook เพื่อดูระยะเวลา MoneyBook Plus และใช้คูปอง"
   },
   "account.noscript": {
     "ko": "이 페이지는 JavaScript가 켜져 있어야 합니다.",
     "en": "This page needs JavaScript.",
-    "vi": "Trang này cần bật JavaScript."
+    "vi": "Trang này cần bật JavaScript.",
+    "zh": "此页面需要开启 JavaScript。",
+    "ja": "このページを使うにはJavaScriptを有効にしてください。",
+    "th": "หน้านี้ต้องเปิด JavaScript"
   },
   "account.off": {
     "ko": "계정 기능을 준비하고 있습니다. 잠시 뒤에 다시 와 주세요.",
     "en": "Accounts are coming soon. Please check back later.",
-    "vi": "Tính năng tài khoản sắp ra mắt. Vui lòng quay lại sau."
+    "vi": "Tính năng tài khoản sắp ra mắt. Vui lòng quay lại sau.",
+    "zh": "账号功能正在准备中，请稍后再来。",
+    "ja": "アカウント機能を準備中です。しばらくしてからもう一度お越しください。",
+    "th": "กำลังเตรียมฟีเจอร์บัญชีผู้ใช้ กรุณากลับมาใหม่ภายหลัง"
   },
   "account.login.title": {
     "ko": "로그인",
     "en": "Sign in",
-    "vi": "Đăng nhập"
+    "vi": "Đăng nhập",
+    "zh": "登录",
+    "ja": "ログイン",
+    "th": "เข้าสู่ระบบ"
   },
   "account.login.help": {
     "ko": "앱에서 쓰는 이메일을 넣으면 6자리 로그인 코드를 보내 드립니다. 처음이면 자동으로 가입됩니다.",
     "en": "Enter the email you use in the app and we will send a 6-digit sign-in code. If you are new, an account is created for you.",
-    "vi": "Nhập email bạn dùng trong ứng dụng, chúng tôi sẽ gửi mã đăng nhập 6 chữ số. Nếu là lần đầu, tài khoản sẽ được tạo tự động."
+    "vi": "Nhập email bạn dùng trong ứng dụng, chúng tôi sẽ gửi mã đăng nhập 6 chữ số. Nếu là lần đầu, tài khoản sẽ được tạo tự động.",
+    "zh": "输入你在 App 中使用的邮箱，我们会发送 6 位登录验证码。首次使用会自动注册。",
+    "ja": "アプリで使っているメールアドレスを入力すると、6桁のログインコードをお送りします。初めての場合は自動で登録されます。",
+    "th": "กรอกอีเมลที่ใช้ในแอป แล้วเราจะส่งรหัสเข้าสู่ระบบ 6 หลักให้ ถ้าเป็นครั้งแรกจะสมัครให้อัตโนมัติ"
   },
   "account.email": {
     "ko": "이메일",
     "en": "Email",
-    "vi": "Email"
+    "vi": "Email",
+    "zh": "邮箱",
+    "ja": "メールアドレス",
+    "th": "อีเมล"
   },
   "account.agree": {
     "ko": "만 14세 이상이며, 다음에 동의합니다:",
     "en": "I am 14 or older and agree to the",
-    "vi": "Tôi từ 14 tuổi trở lên và đồng ý với"
+    "vi": "Tôi từ 14 tuổi trở lên và đồng ý với",
+    "zh": "我已年满 14 周岁，并同意以下内容：",
+    "ja": "14歳以上で、以下に同意します:",
+    "th": "ฉันอายุ 14 ปีขึ้นไป และยอมรับ:"
   },
   "account.kids": {
     "ko": "만 14세 미만은 앱에서 부모님이 보낸 자녀 초대 코드로 가입해 주세요.",
     "en": "Under 14? Please join in the app with the child invite code from your parent.",
-    "vi": "Dưới 14 tuổi? Hãy đăng ký trong ứng dụng bằng mã mời dành cho con do bố mẹ gửi."
+    "vi": "Dưới 14 tuổi? Hãy đăng ký trong ứng dụng bằng mã mời dành cho con do bố mẹ gửi.",
+    "zh": "未满 14 周岁的孩子，请在 App 中使用父母发来的孩子邀请码注册。",
+    "ja": "14歳未満の方は、アプリでおうちの人から届いた子ども用招待コードを使って登録してください。",
+    "th": "อายุต่ำกว่า 14 ปี กรุณาสมัครในแอปด้วยรหัสเชิญลูกที่พ่อแม่ส่งให้"
   },
   "account.send": {
     "ko": "로그인 코드 받기",
     "en": "Send sign-in code",
-    "vi": "Gửi mã đăng nhập"
+    "vi": "Gửi mã đăng nhập",
+    "zh": "获取登录验证码",
+    "ja": "ログインコードを受け取る",
+    "th": "รับรหัสเข้าสู่ระบบ"
   },
   "account.code": {
     "ko": "6자리 코드",
     "en": "6-digit code",
-    "vi": "Mã 6 chữ số"
+    "vi": "Mã 6 chữ số",
+    "zh": "6 位验证码",
+    "ja": "6桁のコード",
+    "th": "รหัส 6 หลัก"
   },
   "account.verify": {
     "ko": "로그인",
     "en": "Sign in",
-    "vi": "Đăng nhập"
+    "vi": "Đăng nhập",
+    "zh": "登录",
+    "ja": "ログイン",
+    "th": "เข้าสู่ระบบ"
   },
   "account.other_email": {
     "ko": "다른 이메일 · 다시 보내기",
     "en": "Use another email · Resend",
-    "vi": "Email khác · Gửi lại"
+    "vi": "Email khác · Gửi lại",
+    "zh": "使用其他邮箱 · 重新发送",
+    "ja": "別のメールを使う · 再送信",
+    "th": "ใช้อีเมลอื่น · ส่งอีกครั้ง"
   },
   "account.signout": {
     "ko": "로그아웃",
     "en": "Sign out",
-    "vi": "Đăng xuất"
+    "vi": "Đăng xuất",
+    "zh": "退出登录",
+    "ja": "ログアウト",
+    "th": "ออกจากระบบ"
   },
   "account.plus.title": {
     "ko": "머니북 Plus",
     "en": "MoneyBook Plus",
-    "vi": "MoneyBook Plus"
+    "vi": "MoneyBook Plus",
+    "zh": "MoneyBook Plus",
+    "ja": "MoneyBook Plus",
+    "th": "MoneyBook Plus"
   },
   "account.coupon.title": {
     "ko": "쿠폰 코드 넣기",
     "en": "Enter a coupon code",
-    "vi": "Nhập mã phiếu ưu đãi"
+    "vi": "Nhập mã phiếu ưu đãi",
+    "zh": "输入优惠券代码",
+    "ja": "クーポンコードを入力",
+    "th": "กรอกรหัสคูปอง"
   },
   "account.coupon.apply": {
     "ko": "쿠폰 사용",
     "en": "Redeem",
-    "vi": "Sử dụng"
+    "vi": "Sử dụng",
+    "zh": "兑换",
+    "ja": "クーポンを使う",
+    "th": "ใช้คูปอง"
   },
   "account.coupon.note": {
     "ko": "쿠폰 기간은 지금 남은 Plus 기간이 끝난 뒤에 이어집니다. 앱에서는 다시 로그인하거나 잠시 뒤에 반영됩니다.",
     "en": "Coupon time is added after your current Plus period ends. The app picks it up after a moment or the next sign-in.",
-    "vi": "Thời gian của phiếu được cộng nối sau khi thời hạn Plus hiện tại kết thúc. Ứng dụng sẽ cập nhật sau ít phút hoặc khi đăng nhập lại."
+    "vi": "Thời gian của phiếu được cộng nối sau khi thời hạn Plus hiện tại kết thúc. Ứng dụng sẽ cập nhật sau ít phút hoặc khi đăng nhập lại.",
+    "zh": "优惠券的时长会在当前 Plus 有效期结束后接着计算。App 中需要重新登录或稍等片刻才会显示。",
+    "ja": "クーポンの期間は、現在残っているPlusの期間が終わった後に追加されます。アプリには再ログインするか、しばらくすると反映されます。",
+    "th": "ระยะเวลาจากคูปองจะต่อจากระยะเวลา Plus ที่เหลืออยู่ ในแอปจะแสดงผลหลังเข้าสู่ระบบใหม่หรือรอสักครู่"
   },
   "footer.account": {
     "ko": "내 계정 · 쿠폰",
     "en": "My account · Coupons",
-    "vi": "Tài khoản · Phiếu ưu đãi"
+    "vi": "Tài khoản · Phiếu ưu đãi",
+    "zh": "我的账号 · 优惠券",
+    "ja": "マイアカウント · クーポン",
+    "th": "บัญชีผู้ใช้ของฉัน · คูปอง"
   },
   "accjs.loading": {
     "ko": "확인하는 중…",
     "en": "Checking…",
-    "vi": "Đang kiểm tra…"
+    "vi": "Đang kiểm tra…",
+    "zh": "正在确认…",
+    "ja": "確認中…",
+    "th": "กำลังตรวจสอบ…"
   },
   "accjs.sending": {
     "ko": "보내는 중…",
     "en": "Sending…",
-    "vi": "Đang gửi…"
+    "vi": "Đang gửi…",
+    "zh": "正在发送…",
+    "ja": "送信中…",
+    "th": "กำลังส่ง…"
   },
   "accjs.sent_to": {
     "ko": "%s 로 6자리 코드를 보냈습니다. 메일의 링크를 눌러도 됩니다.",
     "en": "We sent a 6-digit code to %s. You can also tap the link in the email.",
-    "vi": "Đã gửi mã 6 chữ số tới %s. Bạn cũng có thể bấm vào liên kết trong email."
+    "vi": "Đã gửi mã 6 chữ số tới %s. Bạn cũng có thể bấm vào liên kết trong email.",
+    "zh": "已向 %s 发送 6 位验证码。也可以直接点邮件中的链接。",
+    "ja": "%s に6桁のコードを送りました。メール内のリンクをタップしてもログインできます。",
+    "th": "ส่งรหัส 6 หลักไปที่ %s แล้ว แตะลิงก์ในอีเมลก็ได้"
   },
   "accjs.bad_email": {
     "ko": "이메일 주소를 확인해 주세요.",
     "en": "Please check the email address.",
-    "vi": "Vui lòng kiểm tra địa chỉ email."
+    "vi": "Vui lòng kiểm tra địa chỉ email.",
+    "zh": "请检查邮箱地址。",
+    "ja": "メールアドレスを確認してください。",
+    "th": "กรุณาตรวจสอบที่อยู่อีเมล"
   },
   "accjs.bad_code": {
     "ko": "코드가 맞지 않거나 시간이 지났습니다.",
     "en": "The code is wrong or has expired.",
-    "vi": "Mã không đúng hoặc đã hết hạn."
+    "vi": "Mã không đúng hoặc đã hết hạn.",
+    "zh": "验证码错误或已过期。",
+    "ja": "コードが正しくないか、有効期限が切れています。",
+    "th": "รหัสไม่ถูกต้องหรือหมดเวลาแล้ว"
   },
   "accjs.rate": {
     "ko": "잠시 뒤에 다시 시도해 주세요.",
     "en": "Please try again in a moment.",
-    "vi": "Vui lòng thử lại sau ít phút."
+    "vi": "Vui lòng thử lại sau ít phút.",
+    "zh": "请稍后再试。",
+    "ja": "しばらくしてからもう一度お試しください。",
+    "th": "กรุณาลองใหม่อีกสักครู่"
   },
   "accjs.network": {
     "ko": "인터넷 연결을 확인해 주세요.",
     "en": "Please check your internet connection.",
-    "vi": "Vui lòng kiểm tra kết nối Internet."
+    "vi": "Vui lòng kiểm tra kết nối Internet.",
+    "zh": "请检查网络连接。",
+    "ja": "インターネット接続を確認してください。",
+    "th": "กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต"
   },
   "accjs.generic": {
     "ko": "처리하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.",
     "en": "Something went wrong. Please try again later.",
-    "vi": "Đã có lỗi. Vui lòng thử lại sau."
+    "vi": "Đã có lỗi. Vui lòng thử lại sau.",
+    "zh": "处理失败，请稍后再试。",
+    "ja": "処理できませんでした。しばらくしてからもう一度お試しください。",
+    "th": "ดำเนินการไม่สำเร็จ กรุณาลองใหม่อีกสักครู่"
   },
   "accjs.link_failed": {
     "ko": "메일의 링크가 맞지 않거나 시간이 지났습니다. 코드로 로그인해 주세요.",
     "en": "The email link is invalid or has expired. Please sign in with the code.",
-    "vi": "Liên kết trong email không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập bằng mã."
+    "vi": "Liên kết trong email không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập bằng mã.",
+    "zh": "邮件中的链接无效或已过期，请使用验证码登录。",
+    "ja": "メールのリンクが正しくないか、有効期限が切れています。コードでログインしてください。",
+    "th": "ลิงก์ในอีเมลไม่ถูกต้องหรือหมดเวลาแล้ว กรุณาเข้าสู่ระบบด้วยรหัส"
   },
   "accjs.signed_in_as": {
     "ko": "%s 로 로그인했습니다.",
     "en": "Signed in as %s.",
-    "vi": "Đã đăng nhập: %s."
+    "vi": "Đã đăng nhập: %s.",
+    "zh": "已用 %s 登录。",
+    "ja": "%s でログインしました。",
+    "th": "เข้าสู่ระบบเป็น %s แล้ว"
   },
   "accjs.signed_out": {
     "ko": "로그아웃했습니다.",
     "en": "Signed out.",
-    "vi": "Đã đăng xuất."
+    "vi": "Đã đăng xuất.",
+    "zh": "已退出登录。",
+    "ja": "ログアウトしました。",
+    "th": "ออกจากระบบแล้ว"
   },
   "accjs.plus_none": {
     "ko": "지금은 Plus를 쓰고 있지 않습니다.",
     "en": "You don’t have Plus right now.",
-    "vi": "Hiện bạn chưa dùng Plus."
+    "vi": "Hiện bạn chưa dùng Plus.",
+    "zh": "你目前没有使用 Plus。",
+    "ja": "現在Plusは利用していません。",
+    "th": "ตอนนี้คุณไม่ได้ใช้ Plus"
   },
   "accjs.plus_until": {
     "ko": "%s까지 Plus를 쓸 수 있습니다.",
     "en": "Plus is active until %s.",
-    "vi": "Plus có hiệu lực đến %s."
+    "vi": "Plus có hiệu lực đến %s.",
+    "zh": "Plus 有效期至 %s。",
+    "ja": "%sまでPlusを利用できます。",
+    "th": "ใช้ Plus ได้ถึง %s"
   },
   "accjs.plus_life": {
     "ko": "Plus를 기간 없이 쓸 수 있습니다.",
     "en": "Plus is active with no end date.",
-    "vi": "Plus có hiệu lực không thời hạn."
+    "vi": "Plus có hiệu lực không thời hạn.",
+    "zh": "Plus 永久有效。",
+    "ja": "Plusを期限なしで利用できます。",
+    "th": "ใช้ Plus ได้แบบไม่มีวันหมดอายุ"
   },
   "accjs.until": {
     "ko": "%s까지",
     "en": "until %s",
-    "vi": "đến %s"
+    "vi": "đến %s",
+    "zh": "至 %s",
+    "ja": "%sまで",
+    "th": "ถึง %s"
   },
   "accjs.src_store": {
     "ko": "스토어 구독",
     "en": "Store subscription",
-    "vi": "Gói đăng ký qua cửa hàng"
+    "vi": "Gói đăng ký qua cửa hàng",
+    "zh": "商店订阅",
+    "ja": "ストアのサブスクリプション",
+    "th": "สมัครสมาชิกผ่านสโตร์"
   },
   "accjs.src_coupon": {
     "ko": "쿠폰 %s개월",
     "en": "Coupon, %s months",
-    "vi": "Phiếu %s tháng"
+    "vi": "Phiếu %s tháng",
+    "zh": "优惠券 %s 个月",
+    "ja": "クーポン %sか月",
+    "th": "คูปอง %s เดือน"
   },
   "accjs.src_admin": {
     "ko": "머니북 제공 %s개월",
     "en": "From MoneyBook, %s months",
-    "vi": "MoneyBook tặng %s tháng"
+    "vi": "MoneyBook tặng %s tháng",
+    "zh": "MoneyBook 赠送 %s 个月",
+    "ja": "MoneyBook提供 %sか月",
+    "th": "MoneyBook มอบให้ %s เดือน"
   },
   "accjs.coupon_ok": {
     "ko": "쿠폰을 넣었습니다. %s까지 Plus를 쓸 수 있습니다.",
     "en": "Coupon redeemed. Plus is active until %s.",
-    "vi": "Đã dùng phiếu. Plus có hiệu lực đến %s."
+    "vi": "Đã dùng phiếu. Plus có hiệu lực đến %s.",
+    "zh": "优惠券兑换成功。Plus 有效期至 %s。",
+    "ja": "クーポンを登録しました。%sまでPlusを利用できます。",
+    "th": "ใช้คูปองแล้ว ใช้ Plus ได้ถึง %s"
   },
   "accjs.coupon_bad": {
     "ko": "쿠폰 코드가 맞지 않거나 기간이 지났습니다.",
     "en": "The coupon code is invalid or has expired.",
-    "vi": "Mã phiếu không đúng hoặc đã hết hạn."
+    "vi": "Mã phiếu không đúng hoặc đã hết hạn.",
+    "zh": "优惠券代码无效或已过期。",
+    "ja": "クーポンコードが正しくないか、有効期限が切れています。",
+    "th": "รหัสคูปองไม่ถูกต้องหรือหมดอายุแล้ว"
   },
   "accjs.coupon_used": {
     "ko": "이미 쓴 쿠폰입니다.",
     "en": "You have already used this coupon.",
-    "vi": "Bạn đã dùng phiếu này rồi."
+    "vi": "Bạn đã dùng phiếu này rồi.",
+    "zh": "这张优惠券已经用过了。",
+    "ja": "すでに使用したクーポンです。",
+    "th": "คุณใช้คูปองนี้ไปแล้ว"
   }
 }

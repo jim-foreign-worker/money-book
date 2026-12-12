@@ -18,6 +18,7 @@ import '../core/spreadsheet/xlsx.dart';
 import '../data/ledger_snapshot.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
+import 'analytics.dart';
 
 /// 파일을 읽지 못했을 때. [messageKey] 는 tr() 키(한국어 원문).
 enum SpreadsheetError implements Exception {
@@ -221,6 +222,7 @@ class SpreadsheetService {
       }
       result = ImportCommitResult(batchId: batchId, count: drafts.length);
     });
+    Analytics.instance.track('import_done');
     return result;
   }
 

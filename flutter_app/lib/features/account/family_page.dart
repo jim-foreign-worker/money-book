@@ -10,6 +10,7 @@ import '../../services/cloud.dart';
 import '../../ui/components.dart';
 import '../settings/settings_common.dart';
 import 'login_page.dart';
+import '../../services/analytics.dart';
 
 /// 역할 이름.
 String roleTitle(BuildContext context, String role) => tr(context, switch (role) {
@@ -63,6 +64,7 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
     final householdId = ref.read(repositoryProvider).householdId;
     String? code;
     await _run(() async => code = await _cloud.createInvite(householdId, child: child));
+    if (code != null) Analytics.instance.track('invite_created', {'role': child ? 'child' : 'adult'});
     if (code != null && mounted) await _showCode(code!, child: child);
   }
 
@@ -129,6 +131,7 @@ class _FamilyPageState extends ConsumerState<FamilyPage> {
     if (code.isEmpty) return;
     await _run(() async {
       final household = await _cloud.acceptInvite(code);
+      Analytics.instance.track('invite_accepted');
       _code.clear();
       final opened = await ref.read(sessionProvider.notifier).openJoinedHousehold(household);
       if (mounted) showMessage(context, tr(context, opened ? '가계부에 들어왔습니다' : '들어왔습니다. 가계부를 받아오면 여기서 고를 수 있습니다'));

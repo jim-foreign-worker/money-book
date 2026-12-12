@@ -113,6 +113,9 @@ abstract class CloudService {
   /// 내 머니북 Plus·광고 제거 상태.
   Future<PlusStatus> myPlus();
 
+  /// 사용 통계 이벤트를 보낸다(로그인하지 않아도 된다). 돌려주는 값: 서버가 저장한 개수.
+  Future<int> trackEvents(List<Map<String, Object?>> events);
+
   PowerSyncBackendConnector connector();
 
   /// 첨부 사진 파일(저장소 attachments 버킷). 이미 있으면 올린 것으로 친다.
@@ -337,6 +340,12 @@ class SupabaseCloud implements CloudService {
 
   @override
   Future<PlusStatus> myPlus() => _guard(() async => PlusStatus.fromJson(await _c.rpc<dynamic>('my_plus')));
+
+  @override
+  Future<int> trackEvents(List<Map<String, Object?>> events) async {
+    final n = await _c.rpc<dynamic>('track_events', params: {'events': events});
+    return n is int ? n : 0;
+  }
 
   @override
   Future<String> displayName() => _guard(() async {

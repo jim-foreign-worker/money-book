@@ -21,6 +21,7 @@ import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
 import '../services/ads.dart';
+import '../services/analytics.dart';
 import '../services/shortfall_notifications.dart';
 import '../ui/ad_banner.dart';
 import '../ui/components.dart';
@@ -42,6 +43,9 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   int _index = 0;
   bool _running = false;
   Timer? _alertTimer;
+
+  /// 내 역할(자녀인지)을 알았다: 그 뒤에야 사용 통계를 보낸다(자녀 계정은 보내지 않는다).
+  bool _roleKnown = false;
 
   @override
   void initState() {
@@ -67,6 +71,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
       unawaited(_startupTasks());
       _refreshToday();
       ref.invalidate(noAdsProvider);
+      if (_roleKnown) Analytics.instance.appOpened();
     }
   }
 
@@ -148,7 +153,16 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final stack = IndexedStack(index: index, children: [for (final p in pages) p.$4]);
     // 자녀 화면에는 부모님이 볼 수 있다는 것을 항상 보여 준다(몰래 보는 기능이 아니라 함께 보는 기능).
-    final isChild = ref.watch(myRoleProvider).value == 'child';
+    final role = ref.watch(myRoleProvider);
+    final isChild = role.value == 'child';
+    if (role.hasValue && !_roleKnown) {
+      _roleKnown = true;
+      Analytics.instance.child = isChild;
+      Analytics.instance.trackOnce('home_ready', {'signed_in': ref.read(sessionProvider).user == null ? 'no' : 'yes'});
+      Analytics.instance.appOpened();
+    } else if (role.hasValue) {
+      Analytics.instance.child = isChild;
+    }
     final body = isChild ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)]) : stack;
     // 광고: 모든 탭 아래(휴대폰은 하단 탭 바로 위). 자녀 화면·광고 없음 계정·데스크톱에는 없다.
     final unit = AdsConfig.bannerUnit;

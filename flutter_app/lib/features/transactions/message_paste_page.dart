@@ -16,6 +16,7 @@ import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
 import 'transaction_editor.dart';
+import '../../services/analytics.dart';
 
 class _Row {
   _Row({required this.draft, required this.accountId, required this.include});
@@ -176,6 +177,9 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
         }
       });
       if (toDelete.isNotEmpty) await repo.deleteTransactions(toDelete);
+      for (var i = 0; i < saved - toDelete.length; i++) {
+        Analytics.instance.track('transaction_added', {'source': 'message'});
+      }
       for (final row in rows.where((r) => r.include && r.cancels != null)) {
         await matching!.rememberCancellation(row.draft.original);
       }

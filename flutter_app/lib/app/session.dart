@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/providers.dart';
 import '../data/repository.dart';
 import '../l10n/tr.dart';
+import '../services/analytics.dart';
 import '../services/cloud.dart';
 import '../services/photo_sync.dart';
 import '../services/shortfall_notifications.dart';
@@ -185,6 +186,11 @@ class SessionController extends Notifier<SessionState> {
         await d.prefs.setString(_householdKey, household);
       }
       final server = await d.cloud!.myHouseholdIds();
+      // 첫 실행 퍼널: 로그인 성공. 계정에 가계부가 없으면 새 가입으로 본다. 방법은 로그인 화면에서 고른 것(메일 링크면 email).
+      Analytics.instance.track('login_done', {
+        'method': Analytics.instance.loginMethod ?? 'email',
+        'new_user': server.isEmpty && pending == null ? 'yes' : 'no',
+      });
       final localOwners = await d.db.getAll('SELECT DISTINCT owner_id FROM households');
       final localIsMine = localOwners.every((r) => r['owner_id'] == localUserId || r['owner_id'] == user.id);
       if (!localIsMine) {

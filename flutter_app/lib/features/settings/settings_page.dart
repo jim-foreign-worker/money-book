@@ -11,6 +11,7 @@ import '../account/plus_page.dart';
 import '../../core/week_start.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
+import '../../services/analytics.dart';
 import '../../services/cloud_config.dart';
 import '../../ui/components.dart';
 import '../spreadsheet/import_export_page.dart';
@@ -97,6 +98,7 @@ class SettingsPage extends ConsumerWidget {
               SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 로그인하면 지금까지의 기록을 계정에 올립니다.')),
           ],
 
+          if (CloudConfig.enabled) const _AnalyticsSwitch(),
           AboutListTile(
             icon: const Icon(Icons.info_outline),
             applicationName: tr(context, '머니북'),
@@ -170,4 +172,27 @@ class _LanguageSection extends ConsumerWidget {
       SectionFooter(tr(context, '자동은 기기의 지역 설정을 따릅니다. 한국·미국은 일요일, 베트남·영국은 월요일부터 시작합니다.')),
     ]);
   }
+}
+
+/// '사용 통계 보내기'(기본 켜짐). 끄면 모아 둔 것도 버린다.
+class _AnalyticsSwitch extends StatefulWidget {
+  const _AnalyticsSwitch();
+
+  @override
+  State<_AnalyticsSwitch> createState() => _AnalyticsSwitchState();
+}
+
+class _AnalyticsSwitchState extends State<_AnalyticsSwitch> {
+  @override
+  Widget build(BuildContext context) => SwitchListTile(
+        key: const ValueKey('settings.analytics'),
+        secondary: const Icon(Icons.insights_outlined),
+        title: Text(tr(context, '사용 통계 보내기')),
+        subtitle: Text(tr(context, '어떤 기능을 쓰는지만 보냅니다. 금액·메모·이메일은 보내지 않고, 내 계정과 잇지 않습니다.')),
+        value: !Analytics.instance.off,
+        onChanged: (on) async {
+          await Analytics.instance.setOff(!on);
+          if (mounted) setState(() {});
+        },
+      );
 }

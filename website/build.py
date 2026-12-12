@@ -34,7 +34,7 @@ BUSINESS = {
     'email': 'help@studio417.com',  # 문의·개인정보 요청 이메일
     'officer': '유지명',  # 개인정보 보호책임자 이름
 }
-LEGAL_EFFECTIVE = '2026-12-07'  # 약관·방침 시행일. 내용을 바꾸면 고친다.
+LEGAL_EFFECTIVE = '2026-12-12'  # 약관·방침 시행일. 내용을 바꾸면 고친다.
 LEGAL_PAGES = ['terms', 'privacy', 'delete-account']  # src/legal/<언어>/<이름>.html
 
 

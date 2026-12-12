@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/session.dart';
 import '../../l10n/tr.dart';
+import '../../services/analytics.dart';
 import '../../services/cloud.dart';
 
 /// 로그인·가입(처음이면 가입). 이메일 코드(또는 메일의 링크), Google, Apple.
@@ -34,6 +35,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.firstRun) Analytics.instance.track('login_shown');
+  }
+
+  @override
   void dispose() {
     _email.dispose();
     _code.dispose();
@@ -49,7 +56,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   /// Google·Apple: 계정이 있는지 미리 알 수 없어 성인은 버튼 아래 고지로 갈음하고, 자녀는 동의·초대 코드가 먼저다.
   bool get _canUseProvider => !_childMode || (_agreed && _childInviteOk);
 
-  Future<void> _run(Future<void> Function() action) async {
+  Future<void> _run(Future<void> Function() action, {String? stage}) async {
     setState(() {
       _busy = true;
       _error = null;
@@ -57,6 +64,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     try {
       await action();
     } on CloudException catch (e) {
+      if (stage != null) Analytics.instance.track('login_failed', {'stage': stage});
       if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -65,10 +73,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   CloudService get _cloud => ref.read(cloudProvider)!;
 
-  Future<void> _sendCode() => _run(() async {
+  Future<void> _sendCode() => _run(stage: 'send', () async {
         final email = _email.text.trim();
         if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) throw const CloudException('이메일 주소를 확인해 주세요');
+        _choose('email');
         final sent = await _cloud.sendEmailCode(email, allowSignUp: _needsConsent);
+        if (sent) Analytics.instance.track('email_code_sent');
         if (!mounted) return;
         setState(() {
           if (sent) {
@@ -82,9 +92,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         if (!sent) FocusManager.instance.primaryFocus?.unfocus();
       });
 
-  Future<void> _verify() => _run(() => _cloud.verifyEmailCode(_email.text, _code.text));
+  Future<void> _verify() => _run(stage: 'verify', () => _cloud.verifyEmailCode(_email.text, _code.text));
 
-  Future<void> _provider(SignInProvider provider) => _run(() => _cloud.signInWith(provider));
+  Future<void> _provider(SignInProvider provider) => _run(stage: provider.name, () {
+        _choose(provider.name);
+        return _cloud.signInWith(provider);
+      });
+
+  /// 로그인 방법을 고른 것(첫 실행 퍼널). 같은 방법을 여러 번 눌러도 한 번만.
+  void _choose(String method) {
+    if (Analytics.instance.loginMethod == method) return;
+    Analytics.instance.loginMethod = method;
+    Analytics.instance.track('login_choice', {'method': method});
+  }
 
   Future<void> _checkInvite() => _run(() async {
         if (_invite.text.trim().isEmpty) return;
@@ -96,6 +116,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       });
 
   void _setChildMode(bool child) => setState(() {
+        Analytics.instance.child = child; // 자녀 가입은 통계를 보내지 않는다
         _childMode = child;
         _childInviteOk = false;
         _agreed = false;
@@ -234,7 +255,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               if (widget.firstRun)
                 TextButton(
                   key: const ValueKey('login.skip'),
-                  onPressed: _busy ? null : () => ref.read(sessionProvider.notifier).skipLogin(),
+                  onPressed: _busy
+                      ? null
+                      : () {
+                          Analytics.instance.track('login_choice', {'method': 'skip'});
+                          ref.read(sessionProvider.notifier).skipLogin();
+                        },
                   child: Text(tr(context, '로그인 없이 이 기기에서만 쓰기')),
                 ),
             ]),

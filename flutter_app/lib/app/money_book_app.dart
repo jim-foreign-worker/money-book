@@ -8,6 +8,7 @@ import '../features/account/account_page.dart';
 import '../features/account/login_page.dart';
 import 'home_shell.dart';
 import 'plus.dart';
+import '../services/analytics.dart';
 import 'session.dart';
 
 class MoneyBookApp extends ConsumerWidget {
@@ -17,6 +18,8 @@ class MoneyBookApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(emailLanguageSyncProvider);
     ref.watch(billingAccountSyncProvider);
+    final Locale shownLocale = ref.watch(languageProvider).locale ?? ref.watch(deviceLocaleProvider);
+    Analytics.instance.lang = shownLocale.languageCode;
     final seed = Colors.teal;
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

@@ -17,6 +17,7 @@ import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../services/photo_tools.dart';
 import '../../services/receipt_scanner.dart';
+import '../../services/analytics.dart';
 import '../../ui/components.dart';
 import '../../ui/amount_input.dart';
 import '../settings/recurring_page.dart';
@@ -93,6 +94,15 @@ class TransactionEditorPage extends ConsumerStatefulWidget {
 }
 
 class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
+  /// 사용 통계용 입력 경로: 영수증 · 카드 문자 · 입력줄(금액·내용이 채워져 옴) · 직접(+ 버튼).
+  String get _source {
+    final p = widget.prefill;
+    if (widget.scan != null) return 'receipt';
+    if (sourceMessage.isNotEmpty) return 'message';
+    if (p != null && (p.amount != null || p.content.isNotEmpty)) return 'quick';
+    return 'manual';
+  }
+
   TransactionKind kind = TransactionKind.expense;
   LocalDay day = LocalDay.today();
   final amountController = TextEditingController();
@@ -315,6 +325,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         importBatchId: widget.item?.importBatchId,
       );
       final id = await repo.saveTransaction(draft, id: widget.item?.id);
+      if (widget.item == null) Analytics.instance.track('transaction_added', {'source': _source});
       if (isTransfer && mounted) {
         final feeAccount = feeFromCounter ? counterAccountId! : accountId!;
         await repo.setTransferFee(id,

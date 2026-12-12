@@ -9361,5 +9361,31 @@
   "pt": "Reembolso da empresa",
   "tr": "İş masrafı iadesi",
   "fr": "Remboursement employeur"
+ },
+ "사용 통계 보내기": {
+  "en": "Send usage statistics",
+  "vi": "Gửi thống kê sử dụng",
+  "zh": "发送使用统计",
+  "ja": "利用状況の統計を送信",
+  "th": "ส่งสถิติการใช้งาน",
+  "id": "Kirim statistik penggunaan",
+  "ru": "Отправлять статистику использования",
+  "es": "Enviar estadísticas de uso",
+  "pt": "Enviar estatísticas de uso",
+  "tr": "Kullanım istatistiklerini gönder",
+  "fr": "Envoyer des statistiques d'utilisation"
+ },
+ "어떤 기능을 쓰는지만 보냅니다. 금액·메모·이메일은 보내지 않고, 내 계정과 잇지 않습니다.": {
+  "en": "Only which features you use is sent. Amounts, notes and email are never sent, and it isn't linked to your account.",
+  "vi": "Chỉ gửi những tính năng bạn dùng. Không gửi số tiền, ghi chú hay email, và không liên kết với tài khoản của bạn.",
+  "zh": "只发送你使用了哪些功能。不会发送金额、备注或邮箱，也不会与你的账号关联。",
+  "ja": "どの機能を使ったかだけを送信します。金額・メモ・メールアドレスは送らず、アカウントとも結び付けません。",
+  "th": "ส่งเฉพาะว่าคุณใช้ฟีเจอร์ใด ไม่ส่งจำนวนเงิน บันทึก หรืออีเมล และไม่เชื่อมกับบัญชีของคุณ",
+  "id": "Hanya fitur yang Anda pakai yang dikirim. Jumlah uang, catatan, dan email tidak dikirim, dan tidak dikaitkan dengan akun Anda.",
+  "ru": "Отправляется только то, какими функциями вы пользуетесь. Суммы, заметки и e-mail не отправляются и не связываются с вашим аккаунтом.",
+  "es": "Solo se envía qué funciones usas. Nunca se envían importes, notas ni el correo, y no se vincula con tu cuenta.",
+  "pt": "Só é enviado quais recursos você usa. Valores, anotações e e-mail nunca são enviados, e nada é ligado à sua conta.",
+  "tr": "Yalnızca hangi özellikleri kullandığın gönderilir. Tutarlar, notlar ve e-posta gönderilmez ve hesabınla ilişkilendirilmez.",
+  "fr": "Seules les fonctionnalités utilisées sont envoyées. Les montants, notes et e-mails ne sont jamais envoyés, et rien n'est lié à votre compte."
  }
 }

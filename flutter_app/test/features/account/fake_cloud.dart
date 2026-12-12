@@ -116,6 +116,14 @@ class FakeCloud implements CloudService {
   PlusStatus plus = PlusStatus.none;
   @override
   Future<PlusStatus> myPlus() async => plus;
+
+  /// 보낸 사용 통계 이벤트.
+  final events = <Map<String, Object?>>[];
+  @override
+  Future<int> trackEvents(List<Map<String, Object?>> list) async {
+    events.addAll(list);
+    return list.length;
+  }
   @override
   Future<String> displayName() async => '나';
   @override

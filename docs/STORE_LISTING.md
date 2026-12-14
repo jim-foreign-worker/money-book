@@ -60,7 +60,7 @@
 · 로그인 없이 이 기기에서만 쓸 수도 있습니다.
 
 ■ 어디서나 같은 가계부
-Android, iPhone·iPad, Mac, Windows에서 한 계정으로 같은 가계부를 씁니다. 휴대폰에서 적고, 컴퓨터에서 크게 정리하세요.
+한 계정으로 휴대폰과 태블릿에서 같은 가계부를 씁니다. 가족이 적은 내역도 바로 함께 보입니다.
 
 한국어·영어·베트남어·중국어(간체)·일본어·태국어·인도네시아어·러시아어·스페인어·포르투갈어·튀르키예어·프랑스어를 지원하며, 카드·은행 문자는 한국과 베트남 형식만 읽습니다.
 
@@ -94,7 +94,7 @@ MoneyBook starts as a budget that is just yours. When you need to, invite family
 · You can also use it on this device only, without signing in.
 
 ■ The same budget everywhere
-Android, iPhone and iPad, Mac and Windows — one account, the same budget. Jot it down on your phone, sort it out on the big screen.
+One account, the same budget on your phone and tablet. What your family adds shows up for everyone right away.
 
 Available in Korean, English, Vietnamese, Simplified Chinese, Japanese, Thai, Indonesian, Russian, Spanish, Portuguese, Turkish and French. Card and bank texts are read only in Korean and Vietnamese formats.
 
@@ -128,7 +128,7 @@ MoneyBook bắt đầu với sổ chi tiêu của riêng bạn. Khi cần, hãy 
 · Có thể dùng chỉ trên máy này mà không cần đăng nhập.
 
 ■ Cùng một sổ ở mọi nơi
-Android, iPhone và iPad, Mac, Windows — một tài khoản, cùng một sổ. Ghi trên điện thoại, sắp xếp trên màn hình lớn.
+Một tài khoản, cùng một sổ trên điện thoại và máy tính bảng. Khoản gia đình ghi cũng hiện ngay cho mọi người.
 
 Hỗ trợ tiếng Hàn, Anh, Việt, Trung giản thể, Nhật, Thái, Indonesia, Nga, Tây Ban Nha, Bồ Đào Nha, Thổ Nhĩ Kỳ và Pháp. Chỉ đọc được tin nhắn thẻ, ngân hàng định dạng Hàn Quốc và Việt Nam.
 
@@ -192,7 +192,7 @@ MoneyBook 从只属于你的账本开始。需要时，邀请家人、伴侣或�
 · 也可以不登录，只在这台设备上使用。
 
 ■ 随时随地，同一个账本
-Android、iPhone 和 iPad、Mac、Windows，一个账号，同一个账本。在手机上随手记，在电脑上大屏整理。
+一个账号，手机和平板上都是同一个账本。家人记下的账目也会马上同步给大家。
 
 支持简体中文、韩语、英语、越南语、日语、泰语、印尼语、俄语、西班牙语、葡萄牙语、土耳其语和法语。银行卡和银行短信仅识别韩国和越南的格式。
 
@@ -250,7 +250,7 @@ MoneyBookは、自分だけの家計簿から始まります。必要なとき�
 · ログインせずに、この端末だけで使うこともできます。
 
 ■ どこでも同じ家計簿
-Android、iPhone・iPad、Mac、Windowsで、ひとつのアカウントで同じ家計簿を使えます。スマートフォンで記録して、パソコンの大きな画面で整理しましょう。
+ひとつのアカウントで、スマートフォンでもタブレットでも同じ家計簿を使えます。家族が記録した内容もすぐにみんなに表示されます。
 
 日本語・韓国語・英語・ベトナム語・中国語（簡体字）・タイ語・インドネシア語・ロシア語・スペイン語・ポルトガル語・トルコ語・フランス語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式のみ読み取ります。
 
@@ -304,7 +304,7 @@ MoneyBook เริ่มจากบัญชีรายรับรายจ�
 · ใช้แค่ในอุปกรณ์นี้โดยไม่ต้องเข้าสู่ระบบก็ได้
 
 ■ บัญชีเดียวกันในทุกที่
-ใช้บัญชีรายรับรายจ่ายเดียวกันบน Android, iPhone และ iPad, Mac และ Windows ด้วยบัญชีผู้ใช้เดียว จดบนโทรศัพท์ แล้วจัดระเบียบบนจอใหญ่
+ใช้บัญชีรายรับรายจ่ายเดียวกันทั้งบนโทรศัพท์และแท็บเล็ตด้วยบัญชีผู้ใช้เดียว รายการที่ครอบครัวจดไว้ก็แสดงให้ทุกคนเห็นทันที
 
 รองรับภาษาไทย เกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) ญี่ปุ่น อินโดนีเซีย รัสเซีย สเปน โปรตุเกส ตุรกี และฝรั่งเศส ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม
 
@@ -374,7 +374,7 @@ MoneyBook dimulai sebagai buku keuangan milik Anda sendiri. Saat perlu, undang k
 · Anda juga bisa memakainya di perangkat ini saja, tanpa masuk akun.
 
 ■ Buku keuangan yang sama di mana saja
-Android, iPhone dan iPad, Mac, dan Windows — satu akun, buku keuangan yang sama. Catat di ponsel, rapikan di layar besar.
+Satu akun, buku keuangan yang sama di ponsel dan tablet. Catatan dari keluarga langsung terlihat oleh semua.
 
 Tersedia dalam bahasa Korea, Inggris, Vietnam, Tionghoa Sederhana, Jepang, Thai, Indonesia, Rusia, Spanyol, Portugis, Turki, dan Prancis. SMS kartu dan bank yang bisa dibaca hanya format Korea dan Vietnam.
 
@@ -438,7 +438,7 @@ MoneyBook начинается с книги учёта только для ва
 · Можно пользоваться и без входа — только на этом устройстве.
 
 ■ Одна книга везде
-Android, iPhone и iPad, Mac и Windows — один аккаунт, одна книга. Записывайте на телефоне, разбирайтесь на большом экране.
+Один аккаунт — одна книга на телефоне и планшете. Записи членов семьи сразу видны всем.
 
 Языки: корейский, английский, вьетнамский, китайский (упрощённый), японский, тайский, индонезийский, русский, испанский, португальский, турецкий и французский. SMS от карт и банков распознаются только в корейском и вьетнамском форматах.
 
@@ -508,7 +508,7 @@ MoneyBook empieza como un libro de cuentas solo tuyo. Cuando lo necesites, invit
 · También puedes usarlo solo en este dispositivo, sin iniciar sesión.
 
 ■ El mismo libro de cuentas en todas partes
-Android, iPhone y iPad, Mac y Windows: una cuenta, el mismo libro. Anótalo en el teléfono y ordénalo en la pantalla grande.
+Una cuenta, el mismo libro en el teléfono y la tableta. Lo que anota tu familia aparece al instante para todos.
 
 Disponible en coreano, inglés, vietnamita, chino simplificado, japonés, tailandés, indonesio, ruso, español, portugués, turco y francés. Los SMS de tarjetas y bancos solo se leen en los formatos de Corea y Vietnam.
 
@@ -578,7 +578,7 @@ O MoneyBook começa como um livro-caixa só seu. Quando precisar, convide sua fa
 · Você também pode usar só neste dispositivo, sem entrar em uma conta.
 
 ■ O mesmo livro-caixa em todo lugar
-Android, iPhone e iPad, Mac e Windows — uma conta, o mesmo livro-caixa. Anote no celular, organize na tela grande.
+Uma conta, o mesmo livro-caixa no celular e no tablet. O que sua família anota aparece na hora para todos.
 
 Disponível em coreano, inglês, vietnamita, chinês simplificado, japonês, tailandês, indonésio, russo, espanhol, português, turco e francês. O app lê SMS de cartão e banco apenas nos formatos da Coreia e do Vietnã.
 
@@ -642,7 +642,7 @@ MoneyBook, yalnızca sana ait bir bütçe defteriyle başlar. Gerektiğinde aile
 · Giriş yapmadan yalnızca bu cihazda da kullanabilirsin.
 
 ■ Her yerde aynı bütçe defteri
-Android, iPhone ve iPad, Mac ve Windows — tek kullanıcı hesabı, aynı bütçe defteri. Telefonda hızlıca not al, büyük ekranda düzenle.
+Tek kullanıcı hesabıyla telefonda ve tablette aynı bütçe defteri. Ailenin eklediği kayıtlar herkese anında görünür.
 
 Desteklenen diller: Korece, İngilizce, Vietnamca, Basitleştirilmiş Çince, Japonca, Tayca, Endonezce, Rusça, İspanyolca, Portekizce, Türkçe ve Fransızca. Kart ve banka SMS'lerinde yalnızca Kore ve Vietnam formatları okunur.
 
@@ -712,7 +712,7 @@ MoneyBook commence comme un carnet de comptes rien qu'à vous. Au besoin, invite
 · Vous pouvez aussi l'utiliser sur un seul appareil, sans vous connecter.
 
 ■ Le même carnet partout
-Android, iPhone et iPad, Mac et Windows : un seul compte, le même carnet. Notez sur votre téléphone, faites le point sur grand écran.
+Un seul compte, le même carnet sur téléphone et tablette. Ce que votre famille note apparaît aussitôt pour tous.
 
 Disponible en coréen, anglais, vietnamien, chinois simplifié, japonais, thaï, indonésien, russe, espagnol, portugais, turc et français. Seuls les SMS de carte et de banque aux formats coréen et vietnamien sont lus.
 

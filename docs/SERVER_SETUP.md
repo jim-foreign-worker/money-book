@@ -33,8 +33,20 @@
   - 유형은 **웹 애플리케이션**입니다.
   - 승인된 리디렉션 URI: Supabase가 보여 주는 `https://xxxx.supabase.co/auth/v1/callback`
   - Client ID와 Secret을 Supabase **Providers → Google**에 넣습니다.
-- **Apple**: Apple Developer에서 Services ID와 키(.p8)를 만들어 Supabase **Providers → Apple**에 넣습니다. Apple 개발자 계정이 필요합니다.
+- **Apple**: 앱은 웹 방식(Supabase `signInWithOAuth`)이라 Services ID와 키(.p8)로 만든 시크릿이 필요합니다.
   - App Store 규칙상 Google 로그인을 넣으면 Apple 로그인도 있어야 합니다(앱은 둘 다 준비됨).
+  - Apple 쪽(2026-12-14 만듦, 팀 `BDKHSJ35T5`):
+    - 앱 ID `com.moneybookplus.app`, `com.moneybookplus.app.dev`: 둘 다 Sign in with Apple 켬
+    - Services ID `com.moneybookplus.app.signin`: 도메인은 개발·운영 Supabase 주소 2개, 돌아올 주소는 각 `https://<ref>.supabase.co/auth/v1/callback`
+    - 키 ID `K27H7M3UH5` (Sign in with Apple). `.p8` 파일은 사용자가 따로 보관합니다. 저장소·채팅에 넣지 않습니다.
+  - `supabase/config.jsonc`의 `auth.external.apple`에 Services ID가 들어 있습니다. 시크릿은 환경변수로만 넣습니다. 반영은 사용자가 터미널에서 직접 합니다(값이 화면·대화에 남지 않게):
+    ```bash
+    SUPABASE_AUTH_EXTERNAL_APPLE_SECRET="$(python3 tool/apple_client_secret.py <AuthKey_K27H7M3UH5.p8 경로>)" tool/supabase-dev.sh config push --yes
+    ```
+    운영은 같은 방식으로 `supabase config push`를 실행합니다. 시크릿 없이 push 하면 빈 시크릿이 올라가 Apple 로그인이 깨집니다.
+  - **시크릿은 최대 6개월만 유효합니다**(스크립트는 180일). 만들 때 찍히는 만료일을 아래에 적고, 그 전에 다시 만들어 개발·운영 둘 다 push 합니다.
+    - 개발 서버 시크릿 만료일: (아직 안 넣음)
+    - 운영 서버 시크릿 만료일: (아직 안 넣음)
 
 ## 2. PowerSync
 

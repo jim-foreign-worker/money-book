@@ -411,8 +411,11 @@
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
       "apple": {
-        "enabled": false,
-        "client_id": "",
+        // 앱은 웹 방식(signInWithOAuth)이라 Services ID 가 client_id 다(Apple 개발자 계정 BDKHSJ35T5).
+        // secret 은 tool/apple_client_secret.py 로 만든 JWT. 6개월마다 만료되니 docs/SERVER_SETUP.md 의 갱신일을 지킨다.
+        // 이 값을 반영(config push)할 때는 SUPABASE_AUTH_EXTERNAL_APPLE_SECRET 을 함께 넣어야 한다. 없으면 빈 시크릿이 올라간다.
+        "enabled": true,
+        "client_id": "com.moneybookplus.app.signin",
         // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
         "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
         // Overrides the default auth callback URL derived from auth.external_url.

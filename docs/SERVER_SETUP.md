@@ -29,10 +29,14 @@
   - Redirect URLs: 앱 `com.moneybookplus.app://login-callback`, 홈페이지 `https://moneybookplus.com/**`, 로컬 시험 `http://localhost:8417/**`
   - 메일 코드 6자리, 1시간 유효. 메일 한 통에 코드와 링크가 함께 있고 한·영·베 문구입니다. Windows는 메일 링크로 앱이 열리지 않아 코드로만 로그인합니다.
 - **SMTP**: 기본 메일 서버는 시간당 발송 수가 매우 적습니다. 출시 전에 **SMTP Settings**에서 자체 메일 서버를 연결하세요(Resend, SES 등). 보내는 주소 예: `help@studio417.com`.
-- **Google**: Google Cloud Console에서 OAuth 클라이언트를 만듭니다.
-  - 유형은 **웹 애플리케이션**입니다.
-  - 승인된 리디렉션 URI: Supabase가 보여 주는 `https://xxxx.supabase.co/auth/v1/callback`
-  - Client ID와 Secret을 Supabase **Providers → Google**에 넣습니다.
+- **Google**: 개인 Google 계정(studio417developer)의 Google Cloud 프로젝트 `moneybook-517714`(조직 없음, 결제 없음)에 만들었습니다(2026-12-14).
+  - OAuth 동의 화면(브랜딩): 앱 이름 "MoneyBook Plus", 대상 **외부**. 처음엔 "테스트" 상태라 시험 사용자만 로그인됩니다. 출시 전에 **프로덕션으로 게시**하고, 로고·홈페이지·개인정보처리방침 주소를 넣어 브랜드 인증을 받습니다(무료, 며칠 걸림).
+  - 웹 OAuth 클라이언트 "Supabase dev prod": 승인된 리디렉션 URI는 개발·운영 Supabase 의 `https://<ref>.supabase.co/auth/v1/callback` 2개.
+  - Client ID는 `supabase/config.jsonc` 의 `auth.external.google` 에 있습니다. **Client Secret은 만들 때 한 번만 보이니** 비밀번호 관리자에 보관하고, 저장소·채팅에 넣지 않습니다.
+  - 반영(개발): 구글 시크릿은 입력창으로 받고(화면·기록에 안 남게), 애플 시크릿은 함께 다시 만듭니다(둘 중 하나라도 빠지면 빈 값이 올라갑니다):
+    ```bash
+    cd ~/dev/money-book && read -rs "SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET?Google Client Secret: " && export SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET && SUPABASE_AUTH_EXTERNAL_APPLE_SECRET="$(python3 tool/apple_client_secret.py <AuthKey_K27H7M3UH5.p8 경로>)" tool/supabase-dev.sh config push --yes
+    ```
 - **Apple**: 앱은 웹 방식(Supabase `signInWithOAuth`)이라 Services ID와 키(.p8)로 만든 시크릿이 필요합니다.
   - App Store 규칙상 Google 로그인을 넣으면 Apple 로그인도 있어야 합니다(앱은 둘 다 준비됨).
   - Apple 쪽(2026-12-14 만듦, 팀 `BDKHSJ35T5`):

@@ -427,6 +427,15 @@
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
         "email_optional": false
+      },
+      // Google Cloud 프로젝트 moneybook-517714(개인 계정)의 웹 OAuth 클라이언트 "Supabase dev prod".
+      // 돌아올 주소는 개발·운영 Supabase 의 /auth/v1/callback. secret 은 환경변수로만 넣는다(docs/SERVER_SETUP.md).
+      // 이 값을 반영(config push)할 때는 SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET 도 함께 넣어야 한다. 없으면 빈 시크릿이 올라간다.
+      "google": {
+        "enabled": true,
+        "client_id": "1017228959478-mh11cp5lf6hmth6pfedg746turnq782b.apps.googleusercontent.com",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "skip_nonce_check": false
       }
     },
 

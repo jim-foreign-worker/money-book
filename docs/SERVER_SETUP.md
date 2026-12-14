@@ -30,8 +30,8 @@
   - 메일 코드 6자리, 1시간 유효. 메일 한 통에 코드와 링크가 함께 있고 한·영·베 문구입니다. Windows는 메일 링크로 앱이 열리지 않아 코드로만 로그인합니다.
 - **SMTP**: 기본 메일 서버는 시간당 발송 수가 매우 적습니다. 출시 전에 **SMTP Settings**에서 자체 메일 서버를 연결하세요(Resend, SES 등). 보내는 주소 예: `help@studio417.com`.
 - **Google**: 개인 Google 계정(studio417developer)의 Google Cloud 프로젝트 `moneybook-517714`(조직 없음, 결제 없음)에 만들었습니다(2026-12-14).
-  - OAuth 동의 화면(브랜딩): 앱 이름 "MoneyBook Plus", 대상 **외부**, 홈페이지·개인정보처리방침·약관 = moneybookplus.com, 승인된 도메인 = 개발·운영 supabase.co 주소와 moneybookplus.com. **2026-12-14 프로덕션으로 게시함**(기본 범위만이라 심사 없음). 새 프로젝트 직후엔 시험 사용자 저장·게시가 "업데이트 중 오류"로 한동안 실패했다가 나중에 됨.
-  - 구글 화면에는 앱 이름 대신 `<ref>.supabase.co` 로 표시된다. "머니북"으로 보이려면 Supabase 사용자 도메인(유료) 또는 브랜드 인증(로고 업로드 후 제출)이 필요.
+  - OAuth 동의 화면(브랜딩): 앱 이름 "MoneyBook"(홈페이지 영어판 이름과 맞춤), 로고 120×120(앱 아이콘), 대상 **외부**, 홈페이지·개인정보처리방침·약관 = moneybookplus.com, 승인된 도메인 = 개발·운영 supabase.co 주소와 moneybookplus.com. **2026-12-14 프로덕션으로 게시함**(기본 범위만이라 심사 없음). 새 프로젝트 직후엔 시험 사용자 저장·게시가 "업데이트 중 오류"로 한동안 실패했다가 나중에 됨.
+  - **브랜드 인증 완료·게시(2026-12-14)**: Search Console 에서 studio417developer 로 `https://moneybookplus.com/` 소유권 확인(HTML 파일 `googlefde608358bd7f673.html`, `website/build.py` 가 만든다. 지우면 확인이 풀린다) → 브랜딩 화면 「브랜딩 확인」이 몇 분 만에 통과 → 「브랜딩 게시」. 이제 구글 로그인 화면에 로고와 "MoneyBook(으)로 이동"이 보이고 supabase.co 는 안 보인다. 로고·이름·도메인을 바꾸면 다시 인증·게시해야 한다(인증 결과는 7일 안에 게시해야 함). 「인증 센터」 페이지는 자주 "로드할 수 없습니다"라 브랜딩 화면의 버튼을 쓴다.
   - 개발 서버 반영·로그인 확인 2026-12-14(시뮬레이터, 개발 앱).
   - 웹 OAuth 클라이언트 "Supabase dev prod": 승인된 리디렉션 URI는 개발·운영 Supabase 의 `https://<ref>.supabase.co/auth/v1/callback` 2개.
   - Client ID는 `supabase/config.jsonc` 의 `auth.external.google` 에 있습니다. **Client Secret은 만들 때 한 번만 보이니** 비밀번호 관리자에 보관하고, 저장소·채팅에 넣지 않습니다.

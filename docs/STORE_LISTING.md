@@ -11,19 +11,21 @@
 
 | 칸 | 제한 | ko | en | vi |
 |---|---|---|---|---|
-| 앱 이름 (App Store·Play 공통) | 30자 | 머니북 - 가족 가계부 | MoneyBook - Family Budget | MoneyBook - Chi tiêu gia đình |
-| 부제 (App Store) | 30자 | 혼자 써도, 함께 써도 좋은 가계부 | Just you, or all of you | Dùng riêng hay dùng chung |
-| 간단한 설명 (Play) | 80자 | 내 가계부는 나만, 우리 집·아이·여행 가계부는 함께. 문자·영수증으로 빠르게 기록. | Keep your budget private, share the home, kids and trip ones. Log from texts. | Sổ riêng của bạn, sổ chung cho gia đình, con, chuyến đi. Ghi nhanh từ tin nhắn. |
+| 앱 이름 (App Store·Play 공통) | 30자 | 머니북 플러스 - 똑똑한 가계부 | MoneyBook - Family Budget | MoneyBook - Chi tiêu gia đình |
+| 부제 (App Store) | 30자 | 한 줄 입력, 카드 문자로 쉬운 기록 | Just you, or all of you | Dùng riêng hay dùng chung |
+| 간단한 설명 (Play) | 80자 | 부부·가족이 함께 쓰는 똑똑한 가계부. "커피 4,000원" 한 줄이면 끝, 카드 문자도 한 번에. | Keep your budget private, share the home, kids and trip ones. Log from texts. | Sổ riêng của bạn, sổ chung cho gia đình, con, chuyến đi. Ghi nhanh từ tin nhắn. |
+
+- 2026-12-14: 한국어 이름을 "머니북 플러스 - 똑똑한 가계부"로 정하고 App Store Connect 운영 앱을 이 이름으로 만들었다. 부제·간단한 설명·홍보 문구·키워드·설명 첫 세 줄도 ASO 기준(부부·가족·공유 키워드, 이름과 부제 단어는 키워드에서 뺌)으로 바꿨다. 영어·베트남어와 나머지 언어의 이름은 아직 예전 안이라 한국어에 맞춰 다시 정한다.
 
 ## 2. 홍보 문구 (App Store, 170자, 심사 없이 바꿀 수 있음)
 
-- ko: 내 돈은 나답게, 우리 돈은 함께. 혼자 쓰는 가계부로 시작하고, 필요할 때 가족·자녀·친구를 초대하세요. 가계부 내용은 광고에 쓰지 않습니다.
+- ko: 내 돈은 나답게, 우리 돈은 함께. 혼자 쓰는 가계부로 시작해 필요할 때 가족을 초대하세요. 한 줄 입력과 카드 문자 붙여넣기로 기록은 1초. 가계부 내용은 광고에 쓰지 않습니다.
 - en: Your money, your way. Shared money, together. Start with a budget that's just yours, and invite family, kids or friends when you need to. Your records never feed ads.
 - vi: Tiền riêng theo ý mình, tiền chung cùng nhau. Bắt đầu với sổ của riêng bạn, mời gia đình, con cái hay bạn bè khi cần. Không dùng dữ liệu của bạn cho quảng cáo.
 
 ## 3. 키워드 (App Store, 100자, 쉼표로, 띄어쓰기 없이, 앱 이름에 든 단어는 빼도 됨)
 
-- ko: 가계부,용돈,자녀,부부,공유,가족,가계부앱,지출,예산,영수증,카드문자,환율,여행경비,자산관리,엑셀
+- ko: 부부,가족,공유,커플,신혼,용돈기입장,자녀,지출,예산,영수증,환율,여행경비,어플,금전출납부,엑셀,저축,고정지출
 - en: budget,expense,tracker,family,kids,allowance,shared,receipt,currency,travel,money,spending,couple
 - vi: chi tiêu,ngân sách,tiền tiêu vặt,gia đình,con cái,hóa đơn,tỷ giá,du lịch,quản lý tiền,sổ thu chi
 
@@ -31,7 +33,9 @@
 
 ### ko
 
-내 돈은 나답게, 우리 돈은 함께.
+부부·가족이 함께 쓰는 가계부, 머니북 플러스.
+"커피 4,000원" 한 줄이면 기록 끝. 카드·은행 문자는 여러 건을 한 번에 붙여 넣으세요.
+내 개인 계좌는 나만, 우리 집 가계부는 함께. 2027년 6월까지 모든 기능 무료.
 
 머니북은 혼자 쓰는 내 가계부로 시작합니다. 필요할 때 가족·연인·자녀를 초대해 함께 쓰는 가계부를 따로 만들고, 내 개인 계좌는 나만 볼 수 있게 둡니다. 한 사람이 여러 가계부를 오가며 씁니다.
 

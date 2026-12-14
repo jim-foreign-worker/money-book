@@ -53,7 +53,7 @@
     운영은 같은 방식으로 `supabase config push`를 실행합니다. 시크릿 없이 push 하면 빈 시크릿이 올라가 Apple 로그인이 깨집니다.
   - **시크릿은 최대 6개월만 유효합니다**(스크립트는 180일). 만들 때 찍히는 만료일을 아래에 적고, 그 전에 다시 만들어 개발·운영 둘 다 push 합니다.
     - 개발 서버 시크릿 만료일: **2027-06-12** (2026-12-14 넣음)
-    - 운영 서버 시크릿 만료일: (아직 안 넣음)
+    - 운영 서버 시크릿 만료일: **2027-06-12** (2026-12-14 넣음)
 
 ## 2. PowerSync
 
@@ -113,6 +113,8 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 
 - 두 앱은 한 기기에 나란히 깔리고 데이터가 섞이지 않습니다.
 - Android 는 gradle 이 `MB_ENV`를 직접 읽습니다. iOS·macOS 는 `tool/env.sh`가 `Env.xcconfig`(저장소에 안 올림)를 써서 앱 id·이름을 바꾸므로, 스크립트 없이 Xcode·flutter 로 바로 빌드하면 **직전에 고른 환경의 앱 id** 로 빌드됩니다.
+- **2026-12-14 운영 반영**: 분석 마이그레이션 2개(`20261212000002`·`…03`, 13개월 삭제 예약 확인), `review-login` 함수, 비밀값 REVIEW_EMAIL·REVIEW_CODE(심사용 `+review` 주소), Google·Apple 로그인 켜기와 시크릿. 운영 SMTP 는 이미 Resend(smtp.resend.com). `revenuecat-webhook` 은 인앱 결제가 없는 첫 출시라 배포하지 않음. 반영 뒤 `supabase config diff` 의 선언 항목 차이 0.
+  - 함정: `supabase secrets set` 은 터미널이 아니면 `--yes` 가 있어야 한다(없으면 아무것도 안 바꾸고 끝남). `db push` 는 `--remote` 가 없으면 로컬을 본다.
 - 서버 반영 순서: **개발 서버에 마이그레이션·설정 → 개발용 앱으로 시험 → 운영 서버 → 운영 앱**. 개발 서버에는 `tool/supabase-dev.sh config push --yes`·`tool/supabase-dev.sh db push` 로 반영합니다. 운영 연결(`supabase/.temp`)은 건드리지 않고, `supabase` 폴더 복사본을 개발 서버(`flutter_app/cloud.dev.json`의 주소)에 연결해 씁니다. 개발용 앱 로그인 주소(`com.moneybookplus.app.dev://login-callback`)는 이 복사본에만 더해져 개발 서버에만 들어갑니다. 운영 `config.jsonc`에 직접 넣지 않습니다.
 - 개발 Supabase 도 **SMTP를 연결해야** 메일 문구(`config push`)가 들어갑니다. 무료 요금제는 기본 메일 서버로 메일 문구를 바꿀 수 없습니다.
 

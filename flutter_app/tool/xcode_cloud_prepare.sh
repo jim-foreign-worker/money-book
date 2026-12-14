@@ -34,8 +34,10 @@ if ! command -v flutter >/dev/null 2>&1; then
   fi
   export PATH="$flutter_home/bin:$PATH"
 fi
-flutter --version | head -1
+# head 로 자르면 안 된다: 처음 실행한 flutter 는 여러 줄을 쓰는데 head 가 먼저 닫으면 Broken pipe 로 죽는다(2026-12-14 Xcode Cloud).
 flutter config --no-analytics >/dev/null
+flutter_version="$(flutter --version)"
+echo "${flutter_version%%$'\n'*}"
 flutter precache "--$platform"
 
 # --- 서버 값(운영) ---------------------------------------------------------------------

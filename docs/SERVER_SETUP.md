@@ -39,6 +39,7 @@
     - 앱 ID `com.moneybookplus.app`, `com.moneybookplus.app.dev`: 둘 다 Sign in with Apple 켬
     - Services ID `com.moneybookplus.app.signin`: 도메인은 개발·운영 Supabase 주소 2개, 돌아올 주소는 각 `https://<ref>.supabase.co/auth/v1/callback`
     - 키 ID `K27H7M3UH5` (Sign in with Apple). `.p8` 파일은 사용자가 따로 보관합니다. 저장소·채팅에 넣지 않습니다.
+    - App Store Connect 앱: 개발용 "머니북 DEV" (`com.moneybookplus.app.dev`, Apple ID 6847140436, SKU `moneybook-ios-dev`, TestFlight 용). 운영용은 최종 이름을 정한 뒤 만듭니다.
   - `supabase/config.jsonc`의 `auth.external.apple`에 Services ID가 들어 있습니다. 시크릿은 환경변수로만 넣습니다. 반영은 사용자가 터미널에서 직접 합니다(값이 화면·대화에 남지 않게):
     ```bash
     SUPABASE_AUTH_EXTERNAL_APPLE_SECRET="$(python3 tool/apple_client_secret.py <AuthKey_K27H7M3UH5.p8 경로>)" tool/supabase-dev.sh config push --yes

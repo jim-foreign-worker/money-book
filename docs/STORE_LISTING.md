@@ -11,11 +11,11 @@
 
 | 칸 | 제한 | ko | en | vi |
 |---|---|---|---|---|
-| 앱 이름 (App Store·Play 공통) | 30자 | 머니북 플러스 - 똑똑한 가계부 | MoneyBook - Family Budget | MoneyBook - Chi tiêu gia đình |
-| 부제 (App Store) | 30자 | 한 줄 입력, 카드 문자로 쉬운 기록 | Just you, or all of you | Dùng riêng hay dùng chung |
-| 간단한 설명 (Play) | 80자 | 부부·가족이 함께 쓰는 똑똑한 가계부. "커피 4,000원" 한 줄이면 끝, 카드 문자도 한 번에. | Keep your budget private, share the home, kids and trip ones. Log from texts. | Sổ riêng của bạn, sổ chung cho gia đình, con, chuyến đi. Ghi nhanh từ tin nhắn. |
+| 앱 이름 (App Store·Play 공통) | 30자 | 머니북 플러스 - 똑똑한 가계부 | MoneyBook Plus - Smart Budget | MoneyBook Plus - Sổ thu chi |
+| 부제 (App Store) | 30자 | 한 줄 입력, 카드 문자로 쉬운 기록 | Family & couple expense log | Nhập 1 dòng, dán tin nhắn thẻ |
+| 간단한 설명 (Play) | 80자 | 부부·가족이 함께 쓰는 똑똑한 가계부. "커피 4,000원" 한 줄이면 끝, 카드 문자도 한 번에. | Budget app for couples & families. Type "Coffee 4.50" and done. Scan receipts. | Sổ thu chi cho vợ chồng, gia đình. Gõ "Cà phê 30.000đ" là xong, dán tin nhắn NH. |
 
-- 2026-12-14: 한국어 이름을 "머니북 플러스 - 똑똑한 가계부"로 정하고 App Store Connect 운영 앱을 이 이름으로 만들었다. 부제·간단한 설명·홍보 문구·키워드·설명 첫 세 줄도 ASO 기준(부부·가족·공유 키워드, 이름과 부제 단어는 키워드에서 뺌)으로 바꿨다. 영어·베트남어와 나머지 언어의 이름은 아직 예전 안이라 한국어에 맞춰 다시 정한다.
+- 2026-12-14: 한국어 이름을 "머니북 플러스 - 똑똑한 가계부"로 정하고 App Store Connect 운영 앱을 이 이름으로 만들었다. 부제·간단한 설명·홍보 문구·키워드·설명 첫 세 줄도 ASO 기준(부부·가족·공유 키워드, 이름과 부제 단어는 키워드에서 뺌)으로 바꿨다. 같은 날 나머지 11개 언어의 이름·부제·간단한 설명도 맞췄다(이름은 "MoneyBook Plus + 그 나라 가계부 검색어", 부제·간단한 설명은 부부·가족 공유와 한 줄 입력). 카드 문자는 한국·베트남 형식만 읽으므로 ko·vi 에만 넣었다. 홍보 문구·키워드·설명 본문은 언어별로 예전 안 그대로이니 출시 전에 원어민 검수 때 같이 본다.
 
 ## 2. 홍보 문구 (App Store, 170자, 심사 없이 바꿀 수 있음)
 
@@ -145,17 +145,17 @@ Chính sách quyền riêng tư: https://moneybookplus.com/vi/privacy/
 
 字数用 python len() 统计。
 
-#### 1. App 名称（App Store·Google Play，≤30） — 16 字
+#### 1. App 名称（App Store·Google Play，≤30） — 21 字
 
-MoneyBook - 家庭记账
+MoneyBook Plus - 智能记账
 
-#### 2. 副标题（App Store，≤30） — 12 字
+#### 2. 副标题（App Store，≤30） — 14 字
 
-一个人用、一家人用都好用
+夫妻家庭共享账本，一句话记账
 
-#### 3. 简短说明（Google Play，≤80） — 34 字
+#### 3. 简短说明（Google Play，≤80） — 38 字
 
-自己的账本自己看，家庭、孩子、旅行账本一起记。拍小票快速记账，可读取韩国和越南的银行短信。
+夫妻、家人一起用的智能记账本。输入“咖啡 25元”即可记账，还能拍小票识别。
 
 #### 4. 推广文本（App Store，≤170） — 59 字
 
@@ -203,17 +203,17 @@ Android、iPhone 和 iPad、Mac、Windows，一个账号，同一个账本。在
 
 文字数は python の len() で数えた値。
 
-#### 1. アプリ名 (App Store・Play 共通) — 18/30字
+#### 1. アプリ名 (App Store・Play 共通) — 24/30字
 
-MoneyBook - 家族の家計簿
+MoneyBook Plus - かしこい家計簿
 
-#### 1. サブタイトル (App Store) — 17/30字
+#### 1. サブタイトル (App Store) — 18/30字
 
-ひとりでも、みんなでも使える家計簿
+夫婦・家族で共有、1行でかんたん記録
 
-#### 1. 簡単な説明 (Google Play) — 49/80字
+#### 1. 簡単な説明 (Google Play) — 44/80字
 
-自分の家計簿は自分だけに、わが家・子ども・旅行の家計簿はみんなで。レシート撮影や1行入力でかんたん記録。
+夫婦・家族で使える家計簿。「コーヒー 500円」と1行入力でOK、レシート撮影でも記録。
 
 #### 2. プロモーションテキスト (App Store) — 82/170字
 
@@ -265,9 +265,9 @@ Character counts measured with Python `len()` (Unicode code points; Thai combini
 
 | Field | Limit | Count | th |
 |---|---|---|---|
-| App name (App Store · Play) | 30 | 25 | MoneyBook - จดรายจ่ายครอบครัว |
-| Subtitle (App Store) | 30 | 30 | ใช้คนเดียวก็ได้ ใช้ร่วมกันก็ดี |
-| Short description (Play) | 80 | 77 | บัญชีของฉันเห็นแค่ฉัน บัญชีบ้าน ลูก ทริปใช้ร่วมกัน จดเร็วจากข้อความและใบเสร็จ |
+| App name (App Store · Play) | 30 | 26 | MoneyBook Plus - จดรายจ่าย |
+| Subtitle (App Store) | 30 | 27 | จด 1 บรรทัด แชร์กับครอบครัว |
+| Short description (Play) | 80 | 79 | บัญชีรายจ่ายสำหรับคู่รักและครอบครัว พิมพ์ "กาแฟ 60 บาท" ก็บันทึกได้ สแกนใบเสร็จ |
 
 #### 2. Promotional text (App Store, 170) — 146/170
 
@@ -324,17 +324,17 @@ Panjang dihitung dengan Python `len()`.
 #### Name
 (29/30)
 
-MoneyBook - Keuangan Keluarga
+MoneyBook Plus: Atur Keuangan
 
 #### Subtitle
-(26/30)
+(25/30)
 
-Untuk sendiri atau bersama
+Untuk pasangan & keluarga
 
 #### Short description
-(72/80)
+(79/80)
 
-Buku keuangan pribadi, plus buku bersama untuk rumah, anak, dan liburan.
+Catatan keuangan pasangan & keluarga. Ketik "Kopi Rp25.000", langsung tercatat.
 
 #### Promo text
 (169/170)
@@ -386,19 +386,19 @@ Ketentuan: https://moneybookplus.com/en/terms/
 Длина посчитана через python len(). Ссылки на политику и условия пока ведут на английскую версию (/en/).
 
 #### Name
-27/30
+28/30
 
-MoneyBook - семейный бюджет
+MoneyBook Plus: умный бюджет
 
 #### Subtitle
-27/30 (App Store)
+29/30 (App Store)
 
-Для себя или для всей семьи
+Общий бюджет для пары и семьи
 
 #### Short description
 77/80 (Google Play)
 
-Учёт расходов для себя и семьи: общие книги, карманные деньги детей, скан чеков
+Учёт расходов для пары и семьи. Напишите «кофе 250 ₽» — и готово. Скан чеков.
 
 #### Promo text
 162/170 (App Store)
@@ -451,21 +451,21 @@ Character counts measured with Python `len()`.
 
 #### Name
 
-(App Store · Google Play, ≤30) — 30 chars
+(App Store · Google Play, ≤30) — 28 chars
 
-MoneyBook - Cuentas en familia
+MoneyBook Plus - Presupuesto
 
 #### Subtitle
 
-(App Store, ≤30) — 25 chars
+(App Store, ≤30) — 29 chars
 
-Para ti solo o para todos
+Gastos en pareja y en familia
 
 #### Short description
 
-(Google Play, ≤80) — 79 chars
+(Google Play, ≤80) — 78 chars
 
-Tu libro de cuentas en privado; el de casa, los niños y los viajes, compartido.
+Gastos en pareja y en familia. Escribe "café 3,50 €" y listo. Escanea tickets.
 
 #### Promo text
 
@@ -521,21 +521,21 @@ Lengths counted with python len().
 
 #### Name
 
-(30 / 30)
+(26 / 30)
 
-MoneyBook: Finanças da família
+MoneyBook Plus - Orçamento
 
 #### Subtitle
 
-(27 / 30)
+(28 / 30)
 
-Só seu ou de toda a família
+Gastos do casal e da família
 
 #### Short description
 
-(75 / 80)
+(73 / 80)
 
-Um livro-caixa só seu e outros em conjunto: da casa, dos filhos, da viagem.
+Controle de gastos do casal e da família. Digite "café R$ 8,50" e pronto.
 
 #### Promo text
 
@@ -590,19 +590,19 @@ Termos de uso: https://moneybookplus.com/en/terms/
 Karakter sayıları python len() ile sayıldı.
 
 #### Name
-(24/30)
-
-MoneyBook - Aile Bütçesi
-
-#### Subtitle
 (29/30)
 
-Tek başına ya da hep birlikte
+MoneyBook Plus - Akıllı Bütçe
+
+#### Subtitle
+(27/30)
+
+Çift ve aile harcama takibi
 
 #### Short description
-(78/80)
+(74/80)
 
-Kişisel bütçen sana özel; ev, çocuk ve tatil bütçesi ortak. Fişle hızlı kayıt.
+Çiftler ve aileler için bütçe. "kahve 60 TL" yaz, kaydedilsin. Fişi tarat.
 
 #### Promo text
 (169/170)
@@ -655,21 +655,21 @@ Longueurs comptées avec python len().
 
 #### Name
 
-(27/30)
+(29/30)
 
-MoneyBook - Budget familial
+MoneyBook Plus - Budget malin
 
 #### Subtitle
 
-(19/30)
+(29/30)
 
-Seul ou à plusieurs
+Dépenses en couple et famille
 
 #### Short description
 
-(78/80)
+(79/80)
 
-Votre carnet de comptes privé, et ceux de la maison, des enfants, des voyages.
+Budget à deux ou en famille. Tapez « café 3,50 € » et c'est noté. Scan tickets.
 
 #### Promo text
 

@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show PlatformDispatcher, debugPrint, kIsWeb;
 import 'package:powersync/powersync.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart' as launcher show closeInAppWebView;
 
 import '../data/repository.dart' show localUserId;
 import 'cloud_config.dart';
@@ -248,11 +249,32 @@ class SupabaseCloud implements CloudService {
   }
 
   @override
-  Future<void> signInWith(SignInProvider provider) => _guard(() => _c.auth.signInWithOAuth(
-        provider == SignInProvider.google ? OAuthProvider.google : OAuthProvider.apple,
-        redirectTo: CloudConfig.redirectUrl,
-        authScreenLaunchMode: Platform.isMacOS ? LaunchMode.externalApplication : LaunchMode.platformDefault,
-      ));
+  Future<void> signInWith(SignInProvider provider) => _guard(() async {
+        // iOS 는 앱 안 브라우저(SFSafariViewController)로 연다. 앱 주소로 돌아와 로그인이 끝나도 그 창은 저절로 닫히지 않아
+        // 구글 화면이 '계속 로딩'으로 남는다(2026-12-14 확인). 로그인되면 닫는다.
+        if (Platform.isIOS) _closeAuthViewOnSignIn();
+        await _c.auth.signInWithOAuth(
+          provider == SignInProvider.google ? OAuthProvider.google : OAuthProvider.apple,
+          redirectTo: CloudConfig.redirectUrl,
+          authScreenLaunchMode: Platform.isMacOS ? LaunchMode.externalApplication : LaunchMode.platformDefault,
+        );
+      });
+
+  StreamSubscription<AuthState>? _authViewCloser;
+  void _closeAuthViewOnSignIn() {
+    _authViewCloser?.cancel();
+    _authViewCloser = _c.auth.onAuthStateChange.listen((s) {
+      if (s.event != AuthChangeEvent.signedIn) return;
+      _authViewCloser?.cancel();
+      _authViewCloser = null;
+      launcher.closeInAppWebView();
+    });
+    // 사용자가 창을 그냥 닫으면 로그인 이벤트가 오지 않는다: 10분 뒤에는 듣기를 그만둔다.
+    Future<void>.delayed(const Duration(minutes: 10), () {
+      _authViewCloser?.cancel();
+      _authViewCloser = null;
+    });
+  }
 
   @override
   Future<void> signOut() => _guard(() => _c.auth.signOut(scope: SignOutScope.local));

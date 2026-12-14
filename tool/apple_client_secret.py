@@ -13,6 +13,7 @@ Supabase 의 Apple 로그인은 .p8 키로 서명한 JWT 를 "secret" 으로 쓴
 import base64
 import json
 import subprocess
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -43,7 +44,8 @@ def der_to_raw(der: bytes) -> bytes:
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit('사용법: python3 tool/apple_client_secret.py <AuthKey_….p8 경로>')
-    key_path = sys.argv[1]
+    # 터미널에 파일을 끌어다 놓으면 '…' 따옴표나 ~ 가 붙어 들어온다.
+    key_path = os.path.expanduser(sys.argv[1].strip().strip('\'"'))
     now = int(time.time())
     header = {'alg': 'ES256', 'kid': KEY_ID, 'typ': 'JWT'}
     claims = {'iss': TEAM_ID, 'iat': now, 'exp': now + LIFETIME, 'aud': 'https://appleid.apple.com', 'sub': SERVICES_ID}

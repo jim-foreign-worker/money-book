@@ -114,7 +114,9 @@ echo "▸ 빌드 전 점검"
 if [ "$use_pods" = 1 ]; then
   [ -s "$pods_config" ] && ok "CocoaPods 설정" || bad "pod install 결과가 없습니다 ($pods_config)"
 fi
-[ ! -s "$env_file" ] && ok "운영 앱 id·이름 (개발용 덮어쓰기 없음)" || bad "Env.xcconfig 에 개발용 값이 남아 있습니다"
+# Env.xcconfig 에는 운영 AdMob 앱 ID 가 들어갈 수 있다. 개발용 앱 id·이름 덮어쓰기만 없으면 된다.
+! grep -qE '^[[:space:]]*(MB_BUNDLE_ID|MB_DISPLAY_NAME|PRODUCT_BUNDLE_IDENTIFIER)[[:space:]]*=' "$env_file" 2>/dev/null \
+  && ok "운영 앱 id·이름 (개발용 덮어쓰기 없음)" || bad "Env.xcconfig 에 개발용 값이 남아 있습니다"
 grep -q "PrivacyInfo.xcprivacy in Resources" "$project" && [ -s "$privacy" ] \
   && ok "개인정보 매니페스트" || bad "개인정보 매니페스트가 빌드에 들어가지 않습니다"
 /usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" "$plist" 2>/dev/null | grep -q false \

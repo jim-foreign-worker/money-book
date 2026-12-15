@@ -293,6 +293,12 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
                 icon: const Icon(Icons.delete_outline),
                 label: Text(tr(context, '규칙 삭제')),
                 onPressed: () async {
+                  final ok = await confirmDialog(context,
+                      title: tr(context, '규칙 삭제'),
+                      message: tr(context, '이 작업은 되돌릴 수 없습니다.'),
+                      confirm: tr(context, '삭제'),
+                      destructive: true);
+                  if (!ok || !context.mounted) return;
                   await ref.read(repositoryProvider).deleteRecurringRule(widget.rule!.id);
                   if (context.mounted) Navigator.of(context).pop();
                 },

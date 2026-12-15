@@ -146,11 +146,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           actions: [
             TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '취소'))),
             TextButton(onPressed: () => Navigator.pop(c, 'income'), child: Text(tr(c, '수입으로 기록'))),
-            TextButton(
-              onPressed: () => Navigator.pop(c, 'delete'),
-              style: TextButton.styleFrom(foregroundColor: Colors.red),
-              child: Text(tr(c, '원래 거래 지우기')),
-            ),
+            DestructiveButton(onPressed: () => Navigator.pop(c, 'delete'), label: tr(c, '원래 거래 지우기')),
           ],
         ),
       );

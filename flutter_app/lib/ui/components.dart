@@ -216,15 +216,29 @@ Future<bool> confirmDialog(BuildContext context, {required String title, String?
       content: message == null ? null : Text(message),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr(c, '취소'))),
-        TextButton(
-          onPressed: () => Navigator.pop(c, true),
-          style: destructive ? TextButton.styleFrom(foregroundColor: Colors.red) : null,
-          child: Text(confirm),
-        ),
+        if (destructive)
+          DestructiveButton(onPressed: () => Navigator.pop(c, true), label: confirm)
+        else
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(confirm)),
       ],
     ),
   );
   return result ?? false;
+}
+
+/// 지우기처럼 되돌리기 어려운 동작의 버튼. 빨간 바탕에 흰 글자로 한눈에 위험한 버튼임을 알린다.
+class DestructiveButton extends StatelessWidget {
+  const DestructiveButton({super.key, required this.onPressed, required this.label});
+
+  final VoidCallback? onPressed;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700, foregroundColor: Colors.white),
+        child: Text(label),
+      );
 }
 
 /// 짧은 안내(스낵바).

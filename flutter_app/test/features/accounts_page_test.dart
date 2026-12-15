@@ -8,6 +8,7 @@ import 'package:money_book/data/repository.dart';
 import 'package:money_book/features/accounts/accounts_page.dart';
 import 'package:money_book/features/accounts/balance_adjust.dart';
 import 'package:money_book/features/accounts/card_prepay.dart';
+import 'package:money_book/ui/components.dart';
 
 import 'feature_test_helpers.dart';
 
@@ -374,7 +375,7 @@ void main() {
 
       await tester.tap(find.byTooltip('선결제 취소'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(TextButton, '선결제 취소'));
+      await tester.tap(find.widgetWithText(DestructiveButton, '선결제 취소'));
       await tester.pumpAndSettle();
       expect(repo.txns.where((t) => t.kind == TransactionKind.transfer), isEmpty);
       expect(repo.settledBy, isEmpty);

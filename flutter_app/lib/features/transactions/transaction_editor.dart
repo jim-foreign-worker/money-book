@@ -372,7 +372,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   Future<void> _delete() async {
     final item = widget.item;
     if (item == null) return;
-    final go = await confirmDialog(context, title: tr(context, '거래 삭제'), confirm: tr(context, '삭제'), destructive: true);
+    final go = await confirmDialog(context,
+        title: tr(context, '거래 삭제'), message: tr(context, '이 작업은 되돌릴 수 없습니다.'), confirm: tr(context, '삭제'), destructive: true);
     if (!go || !mounted) return;
     // 첨부 사진 기록·파일도 저장소가 함께 지운다.
     await ref.read(repositoryProvider).deleteTransactions([item.id]);

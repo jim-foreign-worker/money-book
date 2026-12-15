@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_book/core/local_day.dart';
 import 'package:money_book/core/records.dart';
 import 'package:money_book/features/account/rejected_uploads_page.dart';
+import 'package:money_book/ui/components.dart';
 
 import 'feature_test_helpers.dart';
 
@@ -48,7 +49,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('rejected.clear')));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, '모두 지우기').last);
+    await tester.tap(find.widgetWithText(DestructiveButton, '모두 지우기'));
     await tester.pumpAndSettle();
     expect(repo.rejected, isEmpty);
     expect(find.text('서버가 받지 않은 변경이 없습니다'), findsOneWidget);

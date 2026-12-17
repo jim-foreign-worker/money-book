@@ -84,10 +84,24 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "설치 파일 만들기 실패" }
           if ($env:MB_ENV -ne 'prod') { Rename-Item installer-out\MoneyBook-Setup.exe "MoneyBook-Setup-$env:MB_ENV.exe" }
 
+      - name: 스토어 패키지(MSIX)
+        # 운영 빌드에서만. pubspec.yaml 의 msix_config 스토어 값이 아직 TODO 면 건너뛴다.
+        if: env.MB_ENV == 'prod'
+        run: |
+          $line = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
+          $ver = $line.Split('+')[0]
+          if (Select-String -Path pubspec.yaml -Pattern '^\s+identity_name:\s*TODO' -Quiet) {
+            Write-Host "::notice::msix_config 스토어 값이 아직 TODO 라 MSIX 를 만들지 않았습니다"
+            exit 0
+          }
+          dart run msix:create --version "$ver.0" --output-path "$PWD\msix-out"
+          if ($LASTEXITCODE -ne 0) { throw "MSIX 만들기 실패" }
+
       - uses: actions/upload-artifact@v6
         with:
           name: MoneyBook-windows-${{ env.MB_ENV }}
           path: |
             flutter_app/MoneyBook-windows-${{ env.MB_ENV }}.zip
             flutter_app/installer-out/*.exe
+            flutter_app/msix-out/*.msix
           retention-days: 14

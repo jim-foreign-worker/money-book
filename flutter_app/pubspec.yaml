@@ -73,6 +73,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  msix: ^3.18.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -137,3 +138,20 @@ flutter_launcher_icons:
     generate: true
     image_path: tool/app_icon/icon_full.png
     icon_size: 256
+
+# Microsoft Store 패키지(MSIX). GitHub Actions(windows-build.yml, 운영 빌드)가 `dart run msix:create --store` 로 만든다.
+# identity_name·publisher·publisher_display_name 은 Partner Center 의 앱 > 제품 관리 > 제품 ID 에 나오는 값을 그대로 넣는다.
+# 비밀값이 아니다(패키지 안에 그대로 들어간다). 아직 앱 이름을 예약하지 않아 TODO 로 둔다 — TODO 면 워크플로가 MSIX 단계를 건너뛴다.
+# 스토어는 버전 끝자리(revision)가 0 이어야 한다 → pubspec 버전 이름에 .0 을 붙여 쓴다(같은 버전으로 다시 올릴 수 없으니 매번 올릴 것).
+msix_config:
+  display_name: 머니북
+  publisher_display_name: TODO
+  identity_name: TODO
+  publisher: TODO
+  logo_path: tool/app_icon/icon_full.png
+  capabilities: internetClient
+  languages: ko-kr, en-us, vi-vn, zh-cn, ja-jp, th-th, id-id, ru-ru, es-es, pt-br, tr-tr, fr-fr
+  store: true
+  build_windows: false
+  install_certificate: false
+  output_name: MoneyBook

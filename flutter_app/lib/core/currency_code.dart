@@ -12,10 +12,11 @@ class CurrencyCode implements Comparable<CurrencyCode> {
   }
 
   /// 표시할 때 쓰는 소수 자리수(ISO 4217 보조 단위). 계산은 반올림 없이, 표시할 때만 쓴다.
+  /// IDR 은 ISO 로는 2자리지만 실제로 소수를 쓰지 않아(Rp25.000) 0으로 본다.
   int get minorUnits => _minorUnitOverrides[code] ?? 2;
 
   static const _minorUnitOverrides = {
-    'KRW': 0, 'JPY': 0, 'VND': 0, 'CLP': 0, 'ISK': 0, 'PYG': 0, 'UGX': 0, 'XAF': 0, 'XOF': 0,
+    'KRW': 0, 'JPY': 0, 'VND': 0, 'IDR': 0, 'CLP': 0, 'ISK': 0, 'PYG': 0, 'UGX': 0, 'XAF': 0, 'XOF': 0,
     'BHD': 3, 'IQD': 3, 'JOD': 3, 'KWD': 3, 'LYD': 3, 'OMR': 3, 'TND': 3,
   };
 

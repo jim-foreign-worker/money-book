@@ -161,9 +161,7 @@ class TransactionRow extends ConsumerWidget {
         child: Row(children: [
           SizedBox(
             width: 64,
-            child: Text(categoryLabel,
-                maxLines: 2, overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
+            child: _CategoryLabel(categoryLabel, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
           ),
           const SizedBox(width: 8),
           if (thumb != null) ...[
@@ -511,4 +509,35 @@ class SummaryCells extends StatelessWidget {
       cell('합계', summary.net, null),
     ]);
   }
+}
+
+/// 목록 왼쪽의 분류 이름(최대 두 줄). 단어 하나가 칸보다 길면(Household, Transportasi/… 등)
+/// 글자 중간에서 줄이 바뀌지 않게 가장 긴 단어가 들어갈 만큼 글자를 줄인다. '/' 뒤에서는 줄을 바꿀 수 있다.
+class _CategoryLabel extends StatelessWidget {
+  const _CategoryLabel(this.label, {this.style});
+
+  final String label;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) {
+        final text = label.replaceAll('/', '/\u200B');
+        final scaler = MediaQuery.textScalerOf(context);
+        var longest = 0.0;
+        for (final word in text.split(RegExp(r'[\s\u200B]+'))) {
+          final painter = TextPainter(
+              text: TextSpan(text: word, style: style), textDirection: Directionality.of(context), textScaler: scaler)
+            ..layout();
+          if (painter.width > longest) longest = painter.width;
+          painter.dispose();
+        }
+        final width = constraints.maxWidth;
+        final child = Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: style);
+        if (longest <= width) return child;
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: SizedBox(width: longest.ceilToDouble() + 1, child: child),
+        );
+      });
 }

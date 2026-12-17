@@ -129,7 +129,8 @@ class _PeriodPicker extends StatelessWidget {
         style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8), visualDensity: VisualDensity.compact),
         // 이미 이번 달이면 눌러도 변화가 없으니 흐리게 둔다(자리는 그대로라 제목이 움직이지 않는다).
         onPressed: isCurrent ? null : onToday,
-        child: Text(todayLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+        // 긴 언어(This month, Bulan ini 등)는 잘리지 않게 글자를 줄인다.
+        child: FittedBox(fit: BoxFit.scaleDown, child: Text(todayLabel, maxLines: 1)),
       ),
     );
     return Row(mainAxisSize: MainAxisSize.min, children: [

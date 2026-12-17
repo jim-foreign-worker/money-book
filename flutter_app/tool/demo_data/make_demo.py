@@ -1,4 +1,4 @@
-"""홈페이지·스토어 스크린샷용 예시 가계부(한국어·영어·베트남어).
+"""홈페이지·스토어 스크린샷용 예시 가계부(한국어·영어·베트남어·인도네시아어·스페인어).
 
     python3 tool/demo_data/make_demo.py tool/demo_data/out
 
@@ -31,33 +31,35 @@ ACCOUNT_NAMES = {
     'ko': {'cash': '현금', 'bank': '생활비 통장', 'card': '신용카드', 'kid': '아이 용돈', 'save': '비상금 저축'},
     'en': {'cash': 'Cash', 'bank': 'Checking', 'card': 'Credit Card', 'kid': "Kid's Allowance", 'save': 'Emergency Savings'},
     'vi': {'cash': 'Tiền mặt', 'bank': 'Tài khoản chi tiêu', 'card': 'Thẻ tín dụng', 'kid': 'Tiền tiêu vặt của con', 'save': 'Tiết kiệm'},
+    'id': {'cash': 'Tunai', 'bank': 'Rekening harian', 'card': 'Kartu kredit', 'kid': 'Uang saku anak', 'save': 'Dana darurat'},
+    'es': {'cash': 'Efectivo', 'bank': 'Cuenta corriente', 'card': 'Tarjeta de crédito', 'kid': 'Paga de los niños', 'save': 'Ahorros'},
 }
-CURRENCY = {'ko': 'KRW', 'en': 'USD', 'vi': 'VND'}
+CURRENCY = {'ko': 'KRW', 'en': 'USD', 'vi': 'VND', 'id': 'IDR', 'es': 'EUR'}
 
 # (분류, 계좌, 원화 금액 범위, {언어: 내용})
 DAILY = [
-    ('식비', 'card', (38000, 96000), {'ko': '마트 장보기', 'en': 'Groceries', 'vi': 'Đi chợ'}),
-    ('식비', 'card', (7000, 12000), {'ko': '점심 김밥', 'en': 'Lunch', 'vi': 'Cơm trưa'}),
-    ('식비', 'cash', (5000, 9000), {'ko': '동네 빵집', 'en': 'Bakery', 'vi': 'Tiệm bánh'}),
-    ('식비', 'card', (21000, 28000), {'ko': '치킨 배달', 'en': 'Takeout dinner', 'vi': 'Gà rán giao tận nơi'}),
-    ('간식비', 'card', (4500, 6500), {'ko': '카페 라떼', 'en': 'Coffee', 'vi': 'Cà phê sữa'}),
-    ('간식비', 'kid', (1500, 4000), {'ko': '편의점 간식', 'en': 'Snacks', 'vi': 'Ăn vặt'}),
-    ('교통/차량', 'card', (1500, 2900), {'ko': '지하철', 'en': 'Subway', 'vi': 'Grab'}),
-    ('교통/차량', 'card', (55000, 72000), {'ko': '주유', 'en': 'Gas', 'vi': 'Đổ xăng'}),
-    ('생활용품', 'card', (8000, 32000), {'ko': '생활용품점', 'en': 'Household supplies', 'vi': 'Đồ dùng gia đình'}),
-    ('문화생활', 'card', (18000, 45000), {'ko': '키즈카페', 'en': "Kids' play café", 'vi': 'Khu vui chơi trẻ em'}),
-    ('문화생활', 'card', (26000, 34000), {'ko': '가족 영화', 'en': 'Family movie', 'vi': 'Xem phim cả nhà'}),
-    ('건강', 'card', (6000, 18000), {'ko': '소아과·약국', 'en': 'Pediatrician', 'vi': 'Phòng khám nhi'}),
-    ('교육', 'kid', (3000, 12000), {'ko': '문제집', 'en': 'Workbook', 'vi': 'Sách bài tập'}),
+    ('식비', 'card', (38000, 96000), {'ko': '마트 장보기', 'en': 'Groceries', 'vi': 'Đi chợ', 'id': 'Belanja dapur', 'es': 'Compra del súper'}),
+    ('식비', 'card', (7000, 12000), {'ko': '점심 김밥', 'en': 'Lunch', 'vi': 'Cơm trưa', 'id': 'Makan siang', 'es': 'Almuerzo'}),
+    ('식비', 'cash', (5000, 9000), {'ko': '동네 빵집', 'en': 'Bakery', 'vi': 'Tiệm bánh', 'id': 'Toko roti', 'es': 'Panadería'}),
+    ('식비', 'card', (21000, 28000), {'ko': '치킨 배달', 'en': 'Takeout dinner', 'vi': 'Gà rán giao tận nơi', 'id': 'Pesan antar makan malam', 'es': 'Cena a domicilio'}),
+    ('간식비', 'card', (4500, 6500), {'ko': '카페 라떼', 'en': 'Coffee', 'vi': 'Cà phê sữa', 'id': 'Kopi susu', 'es': 'Café con leche'}),
+    ('간식비', 'kid', (1500, 4000), {'ko': '편의점 간식', 'en': 'Snacks', 'vi': 'Ăn vặt', 'id': 'Jajan', 'es': 'Merienda'}),
+    ('교통/차량', 'card', (1500, 2900), {'ko': '지하철', 'en': 'Subway', 'vi': 'Grab', 'id': 'KRL', 'es': 'Metro'}),
+    ('교통/차량', 'card', (55000, 72000), {'ko': '주유', 'en': 'Gas', 'vi': 'Đổ xăng', 'id': 'Isi bensin', 'es': 'Gasolina'}),
+    ('생활용품', 'card', (8000, 32000), {'ko': '생활용품점', 'en': 'Household supplies', 'vi': 'Đồ dùng gia đình', 'id': 'Kebutuhan rumah', 'es': 'Artículos del hogar'}),
+    ('문화생활', 'card', (18000, 45000), {'ko': '키즈카페', 'en': "Kids' play café", 'vi': 'Khu vui chơi trẻ em', 'id': 'Taman bermain anak', 'es': 'Parque infantil'}),
+    ('문화생활', 'card', (26000, 34000), {'ko': '가족 영화', 'en': 'Family movie', 'vi': 'Xem phim cả nhà', 'id': 'Nonton bareng keluarga', 'es': 'Cine en familia'}),
+    ('건강', 'card', (6000, 18000), {'ko': '소아과·약국', 'en': 'Pediatrician', 'vi': 'Phòng khám nhi', 'id': 'Dokter anak', 'es': 'Pediatra'}),
+    ('교육', 'kid', (3000, 12000), {'ko': '문제집', 'en': 'Workbook', 'vi': 'Sách bài tập', 'id': 'Buku latihan', 'es': 'Cuaderno de ejercicios'}),
 ]
 WEIGHTS = [6, 5, 4, 2, 6, 5, 6, 1, 3, 1, 1, 1, 2]
 # (날짜, 분류, 계좌, 금액, 구분, {언어: 내용})
 MONTHLY = [
-    (1, '용돈', 'kid', 50000, 'income', {'ko': '이번 달 용돈', 'en': 'Monthly allowance', 'vi': 'Tiền tiêu vặt tháng này'}),
-    (5, '교육', 'bank', 150000, 'expense', {'ko': '피아노 학원', 'en': 'Piano lessons', 'vi': 'Học đàn piano'}),
-    (20, '주거/통신', 'bank', 89000, 'expense', {'ko': '휴대폰 요금', 'en': 'Phone bill', 'vi': 'Cước điện thoại'}),
-    (25, '월급', 'bank', 3800000, 'income', {'ko': '월급', 'en': 'Salary', 'vi': 'Lương'}),
-    (25, '주거/통신', 'bank', 230000, 'expense', {'ko': '관리비', 'en': 'Utilities', 'vi': 'Phí quản lý'}),
+    (1, '용돈', 'kid', 50000, 'income', {'ko': '이번 달 용돈', 'en': 'Monthly allowance', 'vi': 'Tiền tiêu vặt tháng này', 'id': 'Uang saku bulan ini', 'es': 'Paga del mes'}),
+    (5, '교육', 'bank', 150000, 'expense', {'ko': '피아노 학원', 'en': 'Piano lessons', 'vi': 'Học đàn piano', 'id': 'Les piano', 'es': 'Clases de piano'}),
+    (20, '주거/통신', 'bank', 89000, 'expense', {'ko': '휴대폰 요금', 'en': 'Phone bill', 'vi': 'Cước điện thoại', 'id': 'Tagihan HP', 'es': 'Factura del móvil'}),
+    (25, '월급', 'bank', 3800000, 'income', {'ko': '월급', 'en': 'Salary', 'vi': 'Lương', 'id': 'Gaji', 'es': 'Nómina'}),
+    (25, '주거/통신', 'bank', 230000, 'expense', {'ko': '관리비', 'en': 'Utilities', 'vi': 'Phí quản lý', 'id': 'Iuran bulanan', 'es': 'Gastos de comunidad'}),
 ]
 
 
@@ -66,10 +68,14 @@ def convert(krw, lang):
         return f'{round(krw, -2):.0f}'
     if lang == 'en':
         return f'{krw / 1000:.2f}'
+    if lang == 'es':
+        return f'{round(krw / 1500, -1):.0f}' if krw >= 50000 else f'{krw / 1500:.2f}'
+    if lang == 'id':
+        return f'{round(krw * 12, -2):.0f}'
     return f'{round(krw * 18, -3):.0f}'
 
 
-for lang in ('ko', 'en', 'vi'):
+for lang in ('ko', 'en', 'vi', 'id', 'es'):
     rng = random.Random(417)
     names = ACCOUNT_NAMES[lang]
     rows = []

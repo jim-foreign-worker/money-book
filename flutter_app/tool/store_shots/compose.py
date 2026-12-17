@@ -1,8 +1,9 @@
 """스토어 스크린샷 꾸미기: 원본 화면 위에 제목·부제를 얹은 이미지를 만든다.
 
-    python3 tool/store_shots/compose.py <원본 폴더> <출력 폴더> <iphone|ipad>
+    python3 tool/store_shots/compose.py <원본 폴더> <출력 폴더> <iphone|ipad> [언어]
 
-원본 폴더의 파일 이름(확장자 뺀 것)이 CAPTIONS 의 키와 같아야 한다(예: 01_거래.png).
+언어를 빼면 한국어(ko). 한국어는 파일 이름(확장자 뺀 것)이 CAPTIONS 의 키와 같아야 하고(예: 01_거래.png),
+다른 언어는 파일 이름 앞 두 자리(01~04)로 문구를 찾는다(예: en/01.png).
 크기: iPhone 6.9" 1320×2868, iPad 13" 2064×2752 (App Store Connect 가 받는 크기).
 """
 import sys
@@ -14,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 SIZES = {'iphone': (1320, 2868), 'ipad': (2064, 2752)}
 BG_TOP, BG_BOTTOM = (0, 107, 94), (0, 77, 68)  # 앱 대표색(짙은 청록)
 FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
+# 라틴 문자 언어(베트남어 성조 포함)는 SF 로 쓴다. 고딕네오는 베트남어 겹친 성조가 어색하다.
+LATIN_FONT = '/System/Library/Fonts/SFNS.ttf'
 
 CAPTIONS = {
     '01_거래': ('한 줄이면 기록 끝', '"커피 4,000원"처럼 적기만 하세요'),
@@ -22,10 +25,53 @@ CAPTIONS = {
     '04_자산': ('통장·카드·현금을 한곳에', '총자산과 부채를 바로 확인'),
 }
 
+# 다른 언어: 파일 이름 앞 두 자리 → (제목, 부제). 문구는 docs/STORE_LISTING.md 의 소개와 맞춘다.
+LOCALIZED = {
+    'en': {
+        '01': ('Log it in one line', 'Just type "Coffee 4.50"'),
+        '02': ('Every day at a glance', 'See your spending on a calendar'),
+        '03': ('Know where it went', 'Category stats and budget alerts'),
+        '04': ('All your money in one place', 'Bank, cards and cash, with net worth at a glance'),
+    },
+    'id': {
+        '01': ('Catat dalam satu baris', 'Cukup ketik "kopi 25.000"'),
+        '02': ('Lihat tiap hari sekilas', 'Pengeluaran keluarga di kalender'),
+        '03': ('Tahu ke mana uangmu pergi', 'Statistik per kategori dan pengingat anggaran'),
+        '04': ('Semua uang di satu tempat', 'Rekening, kartu, dan tunai dengan total aset'),
+    },
+    'vi': {
+        '01': ('Ghi chép chỉ một dòng', 'Chỉ cần gõ "Cà phê 40.000đ"'),
+        '02': ('Mỗi ngày trong nháy mắt', 'Xem chi tiêu gia đình trên lịch'),
+        '03': ('Biết tiền đã đi đâu', 'Thống kê theo danh mục và cảnh báo ngân sách'),
+        '04': ('Mọi khoản tiền ở một nơi', 'Tài khoản, thẻ, tiền mặt và tổng tài sản'),
+    },
+    'es': {
+        '01': ('Anota en una sola línea', 'Solo escribe "café 3 €"'),
+        '02': ('Cada día de un vistazo', 'Tus gastos en un calendario'),
+        '03': ('Sabe en qué se va tu dinero', 'Estadísticas por categoría y avisos de presupuesto'),
+        '04': ('Todo tu dinero en un lugar', 'Cuentas, tarjetas y efectivo con tu patrimonio'),
+    },
+}
+
+LANG = 'ko'
+
 
 def font(size, bold):
+    if LANG != 'ko':
+        f = ImageFont.truetype(LATIN_FONT, size)
+        f.set_variation_by_name('Bold' if bold else 'Regular')
+        return f
     # AppleSDGothicNeo.ttc: 0=Regular … 6=Bold (index 는 macOS 버전에 따라 같다)
     return ImageFont.truetype(FONT, size, index=6 if bold else 0)
+
+
+def fitted(text, size, bold, max_w):
+    """한 줄에 안 들어가면 글자 크기를 줄인다(언어마다 문구 길이가 다르다)."""
+    f = font(size, bold)
+    while f.getlength(text) > max_w and size > 20:
+        size -= 2
+        f = font(size, bold)
+    return f
 
 
 def gradient(w, h):
@@ -50,7 +96,8 @@ def compose(src, title, sub, kind):
     canvas = gradient(W, H).convert('RGBA')
     d = ImageDraw.Draw(canvas)
     s = W / 1320 if kind == 'iphone' else W / 1650
-    tf, sf = font(round(96 * s), True), font(round(54 * s), False)
+    tf = fitted(title, round(96 * s), True, W * 0.9)
+    sf = fitted(sub, round(54 * s), False, W * 0.9)
     top = round(150 * s)
     d.text((W / 2, top), title, font=tf, fill='white', anchor='mt')
     d.text((W / 2, top + round(140 * s)), sub, font=sf, fill=(220, 240, 236), anchor='mt')
@@ -71,14 +118,18 @@ def compose(src, title, sub, kind):
 
 
 def main():
+    global LANG
     src_dir, out_dir, kind = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+    LANG = sys.argv[4] if len(sys.argv) > 4 else 'ko'
+    captions = CAPTIONS if LANG == 'ko' else LOCALIZED[LANG]
     out_dir.mkdir(parents=True, exist_ok=True)
     for src in sorted(src_dir.glob('*.png')):
         stem = unicodedata.normalize('NFC', src.stem)  # macOS 파일 이름은 한글이 풀어 쓴(NFD) 꼴이다
-        if stem not in CAPTIONS:
+        key = stem if LANG == 'ko' else stem[:2]
+        if key not in captions:
             print('건너뜀(문구 없음):', src.name)
             continue
-        img = compose(src, *CAPTIONS[stem], kind)
+        img = compose(src, *captions[key], kind)
         assert img.size == SIZES[kind]
         img.save(out_dir / src.name)
         print('만듦:', out_dir / src.name, img.size)

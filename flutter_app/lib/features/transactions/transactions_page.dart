@@ -284,7 +284,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               else
                 PopupMenuButton<String>(
                   tooltip: tr(context, '영수증'),
-                  icon: const Icon(Icons.document_scanner_outlined),
+                  icon: const ReceiptCameraIcon(),
                   onSelected: _scanReceipt,
                   itemBuilder: (c) => [
                     if (cameraAvailable)

@@ -4,6 +4,22 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<!-- 앱 화면 언어(lib/l10n/tr.dart). 선언해야 Sparkle 업데이트 창·파일 선택 창 같은 시스템 창도 그 언어로 뜬다. -->
+	<array>
+		<string>ko</string>
+		<string>en</string>
+		<string>vi</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>th</string>
+		<string>id</string>
+		<string>ru</string>
+		<string>es</string>
+		<string>pt-BR</string>
+		<string>tr</string>
+		<string>fr</string>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconFile</key>

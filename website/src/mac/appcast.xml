@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>MoneyBook</title>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Thu, 17 Dec 2026 10:20:02 +0700</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/jim-foreign-worker/money-book/releases/download/mac-v1.0.0-1/MoneyBook.dmg" length="41961714" type="application/octet-stream" sparkle:edSignature="p5vCLciQTZgawTqW5rr5itPi7AYQJqdw2l56OudlvH8VlI/lG4ZOTdXbDQTIPVgdZDUkzMmkLNQA7L3cb5bADQ=="/>
+        </item>
+    </channel>
+</rss>

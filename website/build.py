@@ -59,7 +59,9 @@ DOWNLOADS = [
     {'key': 'android', 'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
     {'key': 'ios', 'os': 'iPhone · iPad', 'req': 'iOS 15.5+', 'label': 'download.ios',
      'url': 'https://apps.apple.com/app/id6847142923'},  # 나라 없는 주소: 여는 사람의 나라 스토어로 간다
-    {'key': 'mac', 'os': 'Mac', 'req': 'macOS 12+', 'label': 'download.mac', 'url': None},
+    {'key': 'mac', 'os': 'Mac', 'req': 'macOS 12+', 'label': 'download.mac',
+     # 늘 최신 DMG(flutter_app/tool/mac_release.sh publish 가 올린다. 이미 설치한 앱은 Sparkle 이 스스로 업데이트)
+     'url': 'https://github.com/jim-foreign-worker/money-book/releases/latest/download/MoneyBook.dmg'},
     {'key': 'windows', 'os': 'Windows', 'req': 'Windows 10+', 'label': 'download.windows', 'url': None},
 ]
 

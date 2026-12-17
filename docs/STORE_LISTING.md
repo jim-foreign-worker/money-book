@@ -742,6 +742,15 @@ Conditions d'utilisation : https://moneybookplus.com/en/terms/
 · Saisie automatique des SMS de carte : l'aide montre désormais chaque étape en images.
 · Petites corrections et améliorations.
 
+## 4-4. 다음 버전 할 일: 언어별 개인정보 처리방침 주소 (2026-12-17 확인)
+
+App Store Connect의 「앱 개인정보 보호」에서 모든 언어가 한국어 페이지(`https://moneybookplus.com/privacy/`)를 가리키고 있다. 이 설정은 앱 정보라서 다음 버전을 제출할 때 함께 바꾼다.
+
+- 한국어: `https://moneybookplus.com/privacy/` (그대로)
+- 베트남어: `https://moneybookplus.com/vi/privacy/`
+- 그 밖의 언어(영어, 스페인어 2개, 인도네시아어, 일본어, 튀르키예어, 프랑스어): `https://moneybookplus.com/en/privacy/`
+- 그 언어의 페이지가 없으면 영어로 연결한다. 2026-12-17 기준으로 홈페이지에는 en·vi 페이지만 있다. 새 언어 페이지가 생기면 그 주소로 바꾼다.
+
 ## 5. 개인정보 답변
 
 앱에 넣은 PrivacyInfo.xcprivacy 와 같아야 한다. 추적(tracking) 없음, 분석 SDK 없음.

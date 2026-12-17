@@ -103,6 +103,8 @@ cmd_build() {
 }
 
 cmd_publish() {
+  # 이 Mac 의 gh 활성 계정은 회사 계정이라 이 저장소에 릴리스를 못 만든다: 저장소 주인 계정의 토큰을 쓴다.
+  export GH_TOKEN="${GH_TOKEN:-$(gh auth token --user jim-foreign-worker 2>/dev/null || true)}"
   [ -f "$OUT/$DMG_NAME" ] || { echo "먼저 tool/mac_release.sh build" >&2; exit 66; }
   xcrun stapler validate "$OUT/$DMG_NAME" >/dev/null
   if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then

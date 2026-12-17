@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 홈페이지에서 받는 Mac 앱(tool/mac_release.sh 가 이 파일로 서명한다). Release.entitlements 와 같고,
+     Sparkle 이 샌드박스 안에서 설치를 맡길 수 있게 설치 도우미 두 개(-spks, -spki)와 통신만 더 허용한다. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>com.moneybookplus.app-spks</string>
+		<string>com.moneybookplus.app-spki</string>
+	</array>
+</dict>
+</plist>

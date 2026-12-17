@@ -56,10 +56,12 @@ dependencies:
   google_mlkit_text_recognition: ^1.0.3
   supabase_flutter: ^2.18.3
   url_launcher: ^6.3.3
+  # 홈페이지에서 받는 Mac 앱의 자동 업데이트(Sparkle). 네이티브만 있다.
+  mac_updater:
+    path: packages/mac_updater
   flutter_local_notifications: ^23.0.4
   google_mobile_ads: ^9.3.0
   purchases_flutter: ^12.2.0
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

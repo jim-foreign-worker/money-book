@@ -9400,5 +9400,18 @@
   "pt": "Os recursos do MoneyBook Plus, como o uso compartilhado com a família, são gratuitos até junho de 2027. Se depois alguns passarem para uma assinatura paga, avisaremos com antecedência.",
   "tr": "Aileyle paylaşım gibi MoneyBook Plus özellikleri Haziran 2027'ye kadar ücretsiz. Sonrasında bazıları ücretli aboneliğe geçerse bunu önceden duyuracağız.",
   "fr": "Les fonctionnalités MoneyBook Plus, comme le partage en famille, sont gratuites jusqu'en juin 2027. Si certaines passent ensuite à un abonnement payant, nous vous préviendrons à l'avance."
+ },
+ "업데이트 확인": {
+  "en": "Check for Updates",
+  "vi": "Kiểm tra cập nhật",
+  "zh": "检查更新",
+  "ja": "アップデートを確認",
+  "th": "ตรวจหาอัปเดต",
+  "id": "Periksa Pembaruan",
+  "ru": "Проверить обновления",
+  "es": "Buscar actualizaciones",
+  "pt": "Verificar atualizações",
+  "tr": "Güncellemeleri Denetle",
+  "fr": "Rechercher des mises à jour"
  }
 }

@@ -19,7 +19,11 @@ class BillingConfig {
   static const _googleKey = String.fromEnvironment('MB_RC_GOOGLE_KEY');
   static const _testKey = String.fromEnvironment('MB_RC_TEST_KEY');
 
-  static bool get platformSupported => !kIsWeb && (Platform.isIOS || Platform.isAndroid || Platform.isMacOS);
+  /// 홈페이지에서 받는 Mac 앱(tool/mac_release.sh, MB_DISTRIBUTION=direct). App Store 밖이라 앱 안 구매가 안 된다.
+  static const directDownload = String.fromEnvironment('MB_DISTRIBUTION') == 'direct';
+
+  static bool get platformSupported =>
+      !kIsWeb && (Platform.isIOS || Platform.isAndroid || (Platform.isMacOS && !directDownload));
 
   /// 이 기기에서 쓸 키. 없으면 null(구독 안 함).
   static String? get apiKey => platformSupported

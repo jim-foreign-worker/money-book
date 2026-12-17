@@ -13,6 +13,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../services/analytics.dart';
 import '../../services/cloud_config.dart';
+import '../../services/mac_updater.dart';
 import '../../ui/components.dart';
 import '../spreadsheet/import_export_page.dart';
 import 'budget_page.dart';
@@ -99,6 +100,7 @@ class SettingsPage extends ConsumerWidget {
           ],
 
           if (CloudConfig.enabled) const _AnalyticsSwitch(),
+          const _MacUpdateTile(),
           AboutListTile(
             icon: const Icon(Icons.info_outline),
             applicationName: tr(context, '머니북'),
@@ -114,6 +116,26 @@ class SettingsPage extends ConsumerWidget {
         title: Text(tr(context, key)),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
+      );
+}
+
+/// 업데이트 확인(홈페이지에서 받은 Mac 앱에서만 보인다).
+class _MacUpdateTile extends StatelessWidget {
+  const _MacUpdateTile();
+
+  static final _enabled = MacUpdater.enabled();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+        future: _enabled,
+        builder: (context, snap) => snap.data != true
+            ? const SizedBox.shrink()
+            : ListTile(
+                key: const ValueKey('settings.checkUpdate'),
+                leading: const Icon(Icons.system_update_alt),
+                title: Text(tr(context, '업데이트 확인')),
+                onTap: MacUpdater.check,
+              ),
       );
 }
 

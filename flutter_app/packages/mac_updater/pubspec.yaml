@@ -1,0 +1,18 @@
+name: mac_updater
+description: 홈페이지에서 받는 Mac 앱의 자동 업데이트(Sparkle). 머니북 안에서만 쓴다.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.5.0
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      macos:
+        pluginClass: MacUpdaterPlugin

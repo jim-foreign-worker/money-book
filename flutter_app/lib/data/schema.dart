@@ -98,6 +98,7 @@ const schema = Schema([
     Column.text('quoted_rate'),
     Column.text('quoted_rate_unit'),
     Column.text('fee_for'),
+    Column.integer('refund_pending'),
     Column.text('created_by'),
     Column.text('created_at'),
     Column.text('updated_at'),

@@ -201,6 +201,10 @@ class TransactionRow extends ConsumerWidget {
                   const SizedBox(width: 4),
                   Icon(Icons.feedback_outlined, size: 13, color: Colors.orange, semanticLabel: tr(context, '확인할 승인 취소')),
                 ],
+                if (item.refundPending) ...[
+                  const SizedBox(width: 4),
+                  Icon(Icons.currency_exchange, size: 13, color: Colors.teal, semanticLabel: tr(context, '환급 예정')),
+                ],
                 if (item.attachmentCount > 1) ...[
                   const SizedBox(width: 4),
                   Icon(Icons.photo_outlined, size: 13, color: secondary),

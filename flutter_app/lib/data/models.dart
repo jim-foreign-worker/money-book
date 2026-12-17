@@ -139,6 +139,7 @@ class Txn {
         quotedRate = _decOrNull(r['quoted_rate']),
         quotedRateUnit = r['quoted_rate_unit'] == null ? null : CurrencyCode.tryParse(r['quoted_rate_unit'] as String),
         feeFor = r['fee_for'] as String?,
+        refundPending = r['kind'] == 'expense' && _bool(r['refund_pending']),
         createdAt = _str(r['created_at']),
         attachmentCount = r['attachment_count'] as int? ?? 0;
   final String id;
@@ -166,6 +167,9 @@ class Txn {
 
   /// 이 거래가 수수료 지출이면 딸린 이체 id. 그 이체를 지우면 함께 지워진다.
   final String? feeFor;
+
+  /// 돈은 나갔지만 나중에 돌려받을 지출(환급 예정). 돌려받으면 지우고, 못 받으면 표시만 푼다. 지출에서만 참.
+  final bool refundPending;
   final String createdAt;
 
   /// 목록 쿼리에서만 채운다.

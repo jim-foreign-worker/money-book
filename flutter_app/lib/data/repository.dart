@@ -40,6 +40,7 @@ class TxnDraft {
     this.importBatchId,
     this.quotedRate,
     this.quotedRateUnit,
+    this.refundPending = false,
   });
 
   LocalDay day;
@@ -59,6 +60,9 @@ class TxnDraft {
   /// 은행 고시 환율(이체 전용, 기록용): 1 [quotedRateUnit] = [quotedRate] (상대 통화).
   Decimal? quotedRate;
   CurrencyCode? quotedRateUnit;
+
+  /// 환급 예정(지출에서만 저장된다).
+  bool refundPending;
 }
 
 /// 가계부 데이터 읽기·쓰기. 화면은 watch* 스트림을 구독한다.
@@ -292,6 +296,17 @@ class LedgerRepository {
           parameters: [householdId])
       .map((rs) => rs.map(Txn.new).toList());
 
+  /// 환급 예정 지출(오래된 것부터: 오래 안 들어온 환급을 먼저 보게).
+  Stream<List<Txn>> watchRefundPending() => db
+      .watch("$_txnSelect WHERE t.household_id = ? AND t.kind = 'expense' AND t.refund_pending = 1 ORDER BY t.day_number, t.created_at",
+          parameters: [householdId])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  /// 환급 예정 표시를 켜거나 끈다(지출에만).
+  Future<void> setRefundPending(String id, bool pending) => db.execute(
+      "UPDATE transactions SET refund_pending = ?, updated_at = ? WHERE id = ? AND (kind = 'expense' OR ? = 0)",
+      [_b(pending), _now(), id, _b(pending)]);
+
   Stream<List<Txn>> watchMessageTransactions() => db
       .watch("$_txnSelect WHERE t.household_id = ? AND t.source_message != '' ORDER BY t.day_number DESC, t.created_at DESC",
           parameters: [householdId])
@@ -306,24 +321,25 @@ class LedgerRepository {
     final hasRate = kind == TransactionKind.transfer && d.quotedRate != null && d.quotedRateUnit != null;
     final rate = hasRate ? DecimalText.encode(d.quotedRate!) : null;
     final rateUnit = hasRate ? d.quotedRateUnit!.code : null;
+    final refund = _b(kind == TransactionKind.expense && d.refundPending);
     final exec = tx?.execute ?? db.execute;
     if (id == null) {
       final t = insertId ?? newId();
       await exec(
         'INSERT INTO transactions (id, household_id, account_id, counter_account_id, category_id, import_batch_id, day_number, kind, amount, '
         "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, quoted_rate, quoted_rate_unit, "
-        'created_by, created_at, updated_at) '
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)",
+        'refund_pending, created_by, created_at, updated_at) '
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?)",
         [t, householdId, d.accountId, counter, category, d.importBatchId, d.day.dayNumber, kind.name, DecimalText.encode(d.amount),
-          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, rate, rateUnit, userId, now, now],
+          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, rate, rateUnit, refund, userId, now, now],
       );
       return t;
     }
     await exec(
       'UPDATE transactions SET account_id = ?, counter_account_id = ?, category_id = ?, day_number = ?, kind = ?, amount = ?, '
-      'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, updated_at = ? WHERE id = ?',
+      'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, refund_pending = ?, updated_at = ? WHERE id = ?',
       [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
-        d.tags.join(','), rate, rateUnit, now, id],
+        d.tags.join(','), rate, rateUnit, refund, now, id],
     );
     // 이체가 아니게 되면 딸린 수수료도 지운다(서버는 이체를 지울 때만 함께 지운다).
     if (kind != TransactionKind.transfer) {

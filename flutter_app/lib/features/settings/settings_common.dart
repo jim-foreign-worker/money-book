@@ -121,6 +121,10 @@ class SettingsTxnRow extends StatelessWidget {
               const SizedBox(width: 4),
               Tooltip(message: tr(context, '확인할 승인 취소'), child: const Icon(Icons.feedback_outlined, size: 14, color: Colors.orange)),
             ],
+            if (item.refundPending) ...[
+              const SizedBox(width: 4),
+              Tooltip(message: tr(context, '환급 예정'), child: const Icon(Icons.currency_exchange, size: 14, color: Colors.teal)),
+            ],
           ]),
           Text(
             '${dayTitle(context, item.day)} · $category · $account',

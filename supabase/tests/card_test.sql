@@ -41,4 +41,13 @@ select pg_temp.expect((select settled_by from transactions where id = '18000000-
 reset role;
 delete from accounts where id = 'a8000000-0000-0000-0000-000000000001';
 select pg_temp.expect((select payment_account_id from accounts where id = 'a8000000-0000-0000-0000-000000000002') is null, '결제 계좌를 지우면 비워진다');
+-- 환급 예정 표시: 이전 앱처럼 칸 없이 넣으면 false, 주인은 켜고 끌 수 있다.
+select pg_temp.expect((select not refund_pending from transactions where id = '18000000-0000-0000-0000-000000000001'), '환급 예정 기본값은 false');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'e5e5e5e5-0000-0000-0000-000000000000', false);
+update transactions set refund_pending = true where id = '18000000-0000-0000-0000-000000000001';
+select pg_temp.expect((select refund_pending from transactions where id = '18000000-0000-0000-0000-000000000001'), '지출을 환급 예정으로 표시한다');
+update transactions set refund_pending = true where id = '19000000-0000-0000-0000-000000000001';
+reset role;
+select pg_temp.expect((select not refund_pending from transactions where id = '19000000-0000-0000-0000-000000000001'), '남의 가계부 거래는 표시하지 못한다');
 select 'ALL CARD TESTS PASSED';

@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'package:powersync/powersync.dart';
 
 /// 기기 DB 는 참/거짓을 0/1 로 저장한다. 서버에서는 boolean.
-const _boolColumns = {'is_hidden', 'is_active', 'is_receipt'};
+const _boolColumns = {'is_hidden', 'is_active', 'is_receipt', 'refund_pending'};
 
 /// 로그인 전에 만든 행의 주인·작성자('local')는 올릴 때 로그인한 사용자로 바꾼다.
 const _userColumns = {'owner_id', 'created_by'};

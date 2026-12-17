@@ -125,6 +125,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   String? counterAccountId;
   String? categoryId;
   bool repeatMonthly = false;
+
+  /// 환급 예정(지출만): 돈은 나갔지만 나중에 돌려받을 지출.
+  bool refundPending = false;
   List<EditorPhoto> photos = [];
   String sourceMessage = '';
   bool loaded = false;
@@ -184,6 +187,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     memoController.text = item.memo;
     tagsController.text = item.tags.join(', ');
     sourceMessage = item.sourceMessage;
+    refundPending = item.refundPending;
     if (item.quotedRate != null) {
       rateController.text = AmountSeparators.of(context).format(item.quotedRate!);
       rateUnit = item.quotedRateUnit;
@@ -323,6 +327,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         sourceMessage: sourceMessage,
         recurringKey: widget.item?.recurringKey,
         importBatchId: widget.item?.importBatchId,
+        refundPending: kind == TransactionKind.expense && refundPending,
       );
       final id = await repo.saveTransaction(draft, id: widget.item?.id);
       if (widget.item == null) Analytics.instance.track('transaction_added', {'source': _source});
@@ -572,6 +577,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   ),
               ]),
             ),
+            if (kind == TransactionKind.expense) ...[
+              SwitchListTile(
+                key: const Key('editor.refundPending'),
+                title: Text(tr(context, '환급 예정')),
+                subtitle: Text(tr(context, '결제 취소처럼 나중에 돌려받을 돈이면 켜 두세요. 돌려받은 뒤 환급 예정 목록에서 지우면 잔액이 맞춰집니다.')),
+                value: refundPending,
+                onChanged: (v) => setState(() => refundPending = v),
+              ),
+            ],
             if (widget.item == null && kind != TransactionKind.transfer) ...[
               SwitchListTile(
                 title: Text(tr(context, '매월 반복 (고정 지출·수입으로 등록)')),

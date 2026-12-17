@@ -55,6 +55,35 @@ void main() {
     expect(await repo.watchTransactions(day, day).first, isEmpty);
   });
 
+  test('환급 예정: 지출에만 표시, 목록은 오래된 것부터, 풀거나 지우면 빠진다', () async {
+    final cash = (await repo.watchAccounts().first).single;
+    final d1 = LocalDay.of(2026, 12, 1)!, d2 = LocalDay.of(2026, 12, 3)!;
+    final late = await repo.saveTransaction(
+        TxnDraft(day: d2, kind: TransactionKind.expense, amount: Decimal.parse('1500'), accountId: cash.id, content: '택시', refundPending: true));
+    final early = await repo.saveTransaction(
+        TxnDraft(day: d1, kind: TransactionKind.expense, amount: Decimal.parse('1400'), accountId: cash.id, content: '버스', refundPending: true));
+    final plain = await repo.saveTransaction(TxnDraft(day: d1, kind: TransactionKind.expense, amount: Decimal.parse('10'), accountId: cash.id));
+    // 수입으로 저장하면 표시는 남지 않는다.
+    final income = await repo.saveTransaction(
+        TxnDraft(day: d1, kind: TransactionKind.income, amount: Decimal.parse('5'), accountId: cash.id, refundPending: true));
+    expect((await repo.watchRefundPending().first).map((t) => t.id), [early, late]);
+    expect((await repo.transaction(plain))!.refundPending, isFalse);
+    expect((await repo.transaction(income))!.refundPending, isFalse);
+    await repo.setRefundPending(income, true);
+    expect((await repo.transaction(income))!.refundPending, isFalse, reason: '수입에는 켜지지 않는다');
+
+    // 수정 화면에서 지출을 수입으로 바꾸면 표시가 풀린다.
+    await repo.saveTransaction(
+        TxnDraft(day: d2, kind: TransactionKind.income, amount: Decimal.parse('1500'), accountId: cash.id, refundPending: true), id: late);
+    expect((await repo.watchRefundPending().first).map((t) => t.id), [early]);
+
+    await repo.setRefundPending(plain, true);
+    await repo.setRefundPending(early, false);
+    expect((await repo.watchRefundPending().first).map((t) => t.id), [plain]);
+    await repo.deleteTransactions([plain]);
+    expect(await repo.watchRefundPending().first, isEmpty);
+  });
+
   test('환전 이체: 고시 환율을 남기고, 수수료는 딸린 지출로 저장·수정·삭제', () async {
     final cash = (await repo.watchAccounts().first).single;
     final usd = await repo.saveAccount(name: '달러 통장', kind: AccountKind.bank, currency: CurrencyCode.usd, openingBalance: Decimal.parse('1000'));

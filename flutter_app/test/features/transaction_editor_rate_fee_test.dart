@@ -91,4 +91,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(await repo.feeOf(item.id), isNull);
   });
+
+  testWidgets('환급 예정: 지출에만 스위치가 보이고, 켜서 저장하면 표시된다', (tester) async {
+    final repo = FakeRepo();
+    final cash = repo.accounts.single.id;
+    final id = await repo.saveTransaction(TxnDraft(day: day, kind: TransactionKind.expense, amount: Decimal.parse('1500'), accountId: cash));
+    await pumpPage(tester, repo, TransactionEditorPage(item: repo.txns.firstWhere((t) => t.id == id)), size: const Size(500, 1400));
+    final toggle = find.byKey(const Key('editor.refundPending'));
+    expect(toggle, findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pump();
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+    expect(repo.txns.firstWhere((t) => t.id == id).refundPending, isTrue);
+  });
+
+  testWidgets('환급 예정: 이체에는 스위치가 없다', (tester) async {
+    final repo = FakeRepo();
+    final cash = repo.accounts.single.id;
+    final transfer = await repo.saveTransaction(TxnDraft(
+        day: day, kind: TransactionKind.transfer, amount: Decimal.parse('1'), accountId: cash,
+        counterAccountId: await repo.saveAccount(name: '통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: Decimal.zero)));
+    await pumpPage(tester, repo, TransactionEditorPage(item: repo.txns.firstWhere((t) => t.id == transfer)),
+        size: const Size(500, 1400));
+    expect(find.byKey(const Key('editor.refundPending')), findsNothing);
+  });
 }

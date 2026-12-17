@@ -19,6 +19,7 @@ import 'package:money_book/features/settings/message_automation_help_page.dart';
 import 'package:money_book/features/settings/pending_cancellations_page.dart';
 import 'package:money_book/features/settings/recurring_page.dart';
 import 'package:money_book/features/settings/settings_common.dart';
+import 'package:money_book/features/transactions/refund_pending_page.dart';
 import 'package:powersync/powersync.dart';
 // ignore: deprecated_member_use
 import 'package:powersync/sqlite3_common.dart' show ResultSet;
@@ -87,6 +88,43 @@ void main() {
       ]));
       await tester.pumpAndSettle();
       expect(find.text('확인할 승인 취소가 없습니다'), findsOneWidget);
+    });
+
+    testWidgets('환급 예정: 오래된 것부터, 통화별 합계와 두 버튼', (tester) async {
+      final accounts = [
+        for (final (id, name, cur) in [('a1', '교통카드', 'KRW'), ('a2', 'USD 카드', 'USD')])
+          Account(ResultSet(['id', 'name', 'kind', 'currency', 'opening_balance', 'is_hidden', 'sort_order'], null, [
+            [id, name, 'creditCard', cur, '0', 0, 0],
+          ]).first),
+      ];
+      Txn txn(String id, String account, int day, String amount, String content) =>
+          Txn(ResultSet(['id', 'account_id', 'day_number', 'kind', 'amount', 'content', 'refund_pending'], null, [
+            [id, account, LocalDay.of(2026, 12, day)!.dayNumber, 'expense', amount, content, 1],
+          ]).first);
+      final items = [txn('t1', 'a1', 1, '1400', '버스'), txn('t2', 'a1', 3, '1500', '택시'), txn('t3', 'a2', 4, '12', '호텔')];
+      expect(items.every((t) => t.refundPending), isTrue);
+      await tester.pumpWidget(_app(const RefundPendingPage(), [
+        refundPendingProvider.overrideWith((ref) => Stream.value(items)),
+        snapshotProvider.overrideWithValue(AsyncValue.data(LedgerSnapshot(
+            household: _household(), accounts: accounts, categories: const [], rates: const []))),
+      ]));
+      await tester.pumpAndSettle();
+      expect(find.text('버스'), findsOneWidget);
+      expect(find.text('택시'), findsOneWidget);
+      expect(find.textContaining('₩2,900'), findsOneWidget);
+      expect(find.textContaining(r'$12'), findsWidgets);
+      expect(find.text('환급됨 (지출 지우기)'), findsNWidgets(3));
+      expect(find.text('환급 예정 해제'), findsNWidgets(3));
+    });
+
+    testWidgets('환급 예정: 비어 있음', (tester) async {
+      await tester.pumpWidget(_app(const RefundPendingPage(), [
+        refundPendingProvider.overrideWith((ref) => Stream.value(<Txn>[])),
+        snapshotProvider.overrideWithValue(AsyncValue.data(LedgerSnapshot(
+            household: _household(), accounts: const [], categories: const [], rates: const []))),
+      ]));
+      await tester.pumpAndSettle();
+      expect(find.text('환급 예정인 지출이 없습니다'), findsOneWidget);
     });
 
     testWidgets('문자 자동 입력 안내: iOS 는 단축어, Android 는 나중에 지원', (tester) async {

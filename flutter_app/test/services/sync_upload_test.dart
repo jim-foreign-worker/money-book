@@ -75,6 +75,7 @@ void main() {
     final row = serverRow({'is_hidden': 1, 'is_active': 0, 'owner_id': 'local', 'created_by': 'other', 'amount': '12.50', 'sort_order': 1},
         userId: 'u1', localUserId: 'local');
     expect(row, {'is_hidden': true, 'is_active': false, 'owner_id': 'u1', 'created_by': 'other', 'amount': '12.50', 'sort_order': 1});
+    expect(serverRow({'refund_pending': 1}, userId: 'u1', localUserId: 'local'), {'refund_pending': true});
   });
 
   test('권한·제약 위반은 버리고, 네트워크 등은 다시 시도', () {

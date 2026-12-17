@@ -15,6 +15,7 @@ import '../../l10n/tr.dart';
 import '../../services/receipt_scanner.dart';
 import '../../ui/components.dart';
 import '../settings/pending_cancellations_page.dart';
+import 'refund_pending_page.dart';
 import 'attachments.dart';
 import 'ledger_tabs.dart';
 import 'message_paste_page.dart';
@@ -231,6 +232,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   Widget build(BuildContext context) {
     final allItems = ref.watch(allTransactionsProvider);
     final pending = ref.watch(pendingCancellationsProvider).value ?? const [];
+    final refunds = ref.watch(refundPendingProvider).value ?? const [];
     final budgets = ref.watch(budgetsProvider).value ?? const [];
     final snapValue = ref.watch(snapshotProvider);
 
@@ -296,7 +298,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           body: Column(children: [
             Expanded(
               child: switch ((snapValue, allItems)) {
-                (AsyncData(value: final snap), AsyncData(value: final items)) => _body(context, snap, items, pending, budgets),
+                (AsyncData(value: final snap), AsyncData(value: final items)) => _body(context, snap, items, pending, refunds, budgets),
                 (AsyncError(:final error), _) || (_, AsyncError(:final error)) => Center(child: Text('$error')),
                 _ => const Center(child: CircularProgressIndicator()),
               },
@@ -315,7 +317,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     );
   }
 
-  Widget _body(BuildContext context, LedgerSnapshot snap, List<Txn> items, List<Txn> pending, List<Budget> budgets) {
+  Widget _body(BuildContext context, LedgerSnapshot snap, List<Txn> items, List<Txn> pending, List<Txn> refunds, List<Budget> budgets) {
     final range = tab == LedgerTab.monthly ? DayRange(YearMonth(month.year, 1).firstDay, YearMonth(month.year, 12).lastDay) : DayRange.month(month);
     final matching =
         items.where((t) => !dismissed.contains(t.id) && filter.matches(t, snap) && _matchesSearch(t, snap)).toList();
@@ -334,6 +336,15 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ),
         SectionFooter(tr(context, '단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.')),
       ],
+      if (refunds.isNotEmpty && !widget._single)
+        ListTile(
+          key: const Key('ledger.refundPending'),
+          leading: const Icon(Icons.currency_exchange, color: Colors.teal),
+          title: Text(tr(context, '환급 예정 %lld건', [refunds.length])),
+          trailing: Text(refundTotals(refunds, snap).map((m) => formatMoney(context, m)).join(' · '),
+              style: const TextStyle(color: Colors.teal)),
+          onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const RefundPendingPage())),
+        ),
       if (!widget._single)
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),

@@ -231,6 +231,7 @@ class FakeRepo implements LedgerRepository {
       'recurring_key': null,
       'source_message': '',
       'pending_cancel_message': '',
+      'refund_pending': t.kind == TransactionKind.expense && t.refundPending ? 1 : 0,
       'created_at': '',
       'attachment_count': 0,
     }));

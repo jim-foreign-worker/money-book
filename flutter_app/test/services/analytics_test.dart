@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -39,7 +40,8 @@ void main() {
     expect(e['app_version'], appVersion);
     expect(e['device_id'], matches(RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')));
     expect(e['at'], endsWith('Z'));
-    expect(e.keys.toSet(), {'device_id', 'name', 'props', 'platform', 'lang', 'app_version', 'at'});
+    expect(e['tz'], DateTime.now().timeZoneOffset.inMinutes);
+    expect(e.keys.toSet(), {'device_id', 'name', 'props', 'platform', 'lang', 'app_version', 'at', 'tz', 'eid'});
   });
 
   test('기기 id 는 한 번 만들고 계속 같다', () async {
@@ -98,6 +100,61 @@ void main() {
     a.appOpened();
     await a.flush();
     expect(sent.map((e) => e['name']), ['first_open', 'app_open']);
+  });
+
+  test('로그인 중(hold)에는 모으기만, 자녀로 밝혀지면 버린다', () async {
+    a.hold();
+    a.track('login_done');
+    await a.flush();
+    expect(sent, isEmpty);
+    a.child = true;
+    a.release();
+    await a.flush();
+    expect(sent, isEmpty);
+  });
+
+  test('로그인 중(hold)에 모은 것은 자녀가 아니면 풀 때 보낸다', () async {
+    a.hold();
+    a.track('login_done');
+    await a.flush();
+    expect(sent, isEmpty);
+    a.child = false;
+    a.release();
+    await Future<void>.delayed(Duration.zero);
+    await a.flush();
+    expect(sent.map((e) => e['name']), ['login_done']);
+  });
+
+  test('보내는 동안 대기열이 넘쳐 앞이 잘려도 보낸 줄만 지운다', () async {
+    final gate = Completer<void>();
+    a.resetForTest();
+    a.configure(prefs: prefs, platform: 'test', send: (events) async {
+      await gate.future;
+      sent.addAll(events);
+      return events.length;
+    });
+    for (var i = 0; i < 200; i++) {
+      a.track('transaction_added', {'i': '$i'});
+    }
+    final f = a.flush(); // 앞 50개를 보내는 중
+    for (var i = 200; i < 260; i++) {
+      a.track('transaction_added', {'i': '$i'}); // 200개를 넘어 앞 60개가 잘린다
+    }
+    gate.complete();
+    await f;
+    final ids = sent.map((e) => (e['props'] as Map)['i']).toList();
+    expect(ids.toSet().length, ids.length); // 같은 줄을 두 번 보내지 않는다
+    expect(ids, contains('259'));
+    expect(ids, contains('60')); // 잘리고 남은 첫 줄도 지워지지 않고 보낸다
+  });
+
+  test('꺼 둔 동안의 첫 실행은 나중에 켜도 다시 세지 않는다', () async {
+    await a.setOff(true);
+    a.trackOnce('first_open');
+    await a.setOff(false);
+    a.trackOnce('first_open');
+    await a.flush();
+    expect(sent, isEmpty);
   });
 
   test('서버 없는 빌드(send 없음)에서는 아무것도 하지 않는다', () async {

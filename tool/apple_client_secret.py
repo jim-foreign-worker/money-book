@@ -30,11 +30,14 @@ def b64url(data: bytes) -> str:
 
 def der_to_raw(der: bytes) -> bytes:
     """openssl 이 주는 DER ECDSA 서명(SEQUENCE{r, s})을 JWT 용 r||s(각 32바이트)로 바꾼다."""
-    assert der[0] == 0x30, 'ECDSA 서명 형식이 아닙니다'
+    # assert 는 python -O 에서 빠지므로 쓰지 않는다: 틀린 서명으로 만든 시크릿은 서버에서야 실패한다.
+    if len(der) < 8 or der[0] != 0x30:
+        sys.exit('ECDSA 서명 형식이 아닙니다(.p8 키 파일이 맞는지 확인하세요)')
     i = 2 if der[1] < 0x80 else 2 + (der[1] & 0x7F)
     parts = []
     for _ in range(2):
-        assert der[i] == 0x02, 'ECDSA 서명 형식이 아닙니다'
+        if i + 1 >= len(der) or der[i] != 0x02:
+            sys.exit('ECDSA 서명 형식이 아닙니다(.p8 키 파일이 맞는지 확인하세요)')
         n = der[i + 1]
         parts.append(int.from_bytes(der[i + 2:i + 2 + n], 'big').to_bytes(32, 'big'))
         i += 2 + n

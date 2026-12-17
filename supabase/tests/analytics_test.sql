@@ -61,4 +61,43 @@ select pg_temp.expect((select events from admin_event_counts(now() - interval '2
 reset role;
 select pg_temp.expect((select count(*) from analytics_events) = 14, '모두 14줄');
 select pg_temp.expect((select occurred_at from analytics_events where device_id = 'd3d3d3d3-0000-0000-0000-000000000000') > now() - interval '31 days', '먼 과거 시각을 당겼음');
+
+-- 호출 제한: 같은 IP 는 한 시간에 1,000줄까지. 넘으면 조용히 0(오류 아님, 앱이 같은 묶음을 다시 보내지 않게).
+set role anon;
+select set_config('request.headers', '{"x-forwarded-for": "203.0.113.7, 10.0.0.1"}', false);
+create temp table batch50 as select (
+  select jsonb_agg(jsonb_build_object('device_id','d4d4d4d4-0000-0000-0000-000000000000','name','app_open','at',pg_temp.t(i)))
+  from generate_series(1, 50) i) as b;
+grant select on batch50 to anon;
+select pg_temp.expect((select sum(track_events((select b from batch50))) from generate_series(1, 20)) = 1000, '한 시간 1,000줄까지는 받는다');
+select pg_temp.expect(track_events((select b from batch50)) = 0, '1,000줄을 넘으면 0(버림)');
+select set_config('request.headers', '{"x-forwarded-for": "198.51.100.9"}', false);
+select pg_temp.expect(track_events((select b from batch50)) = 50, '다른 IP 는 따로 센다');
+select set_config('request.headers', '', false);
+reset role;
+select pg_temp.expect((select count(*) from analytics_events where device_id = 'd4d4d4d4-0000-0000-0000-000000000000') = 1050, '버린 묶음은 저장 안 함');
+select pg_temp.expect((select n from analytics_rate where source = '203.0.113.7') = 1050, '버린 것도 센다');
+select pg_temp.expect_fail($$set role anon; select count(*) from analytics_rate$$, 'anon 이 한도 표 읽기');
+reset role;
+
+-- 날짜 값이 틀린 줄은 그 줄만 버린다(묶음 전체가 오류가 나 앱 대기열이 막히지 않게).
+set role anon;
+select pg_temp.expect(track_events(jsonb_build_array(
+  jsonb_build_object('device_id','d5d5d5d5-0000-0000-0000-000000000000','name','first_open','tz',540,'at',pg_temp.t(0)),
+  jsonb_build_object('device_id','d5d5d5d5-0000-0000-0000-000000000000','name','app_open','tz',540,'at','2026-13-45T00:00:00Z')
+)) = 1, '틀린 날짜 줄만 버림');
+-- 한국(UTC+9): 첫 실행 09:00 KST, 다음 날 01:00 KST(= UTC 로는 같은 날 16:00)에 다시 엶 → 다음 날 재방문.
+select pg_temp.expect(track_events(jsonb_build_array(
+  jsonb_build_object('device_id','d5d5d5d5-0000-0000-0000-000000000000','name','app_open','tz',540,'at',pg_temp.t(16 * 60))
+)) = 1, '시간대가 있는 재방문');
+select pg_temp.expect(track_events(jsonb_build_array(
+  jsonb_build_object('device_id','d6d6d6d6-0000-0000-0000-000000000000','name','first_open','tz',99999,'at',pg_temp.t(0))
+)) = 1, '이상한 시간대는 비우고 받는다');
+reset role;
+select pg_temp.expect((select tz_offset_min from analytics_events where device_id = 'd5d5d5d5-0000-0000-0000-000000000000' and name = 'first_open') = 540, '시간대 저장');
+select pg_temp.expect((select tz_offset_min from analytics_events where device_id = 'd6d6d6d6-0000-0000-0000-000000000000') is null, '범위 밖 시간대는 null');
+select pg_temp.as_user('a0a0a0a0-0000-0000-0000-000000000000');
+set role authenticated;
+select pg_temp.expect((select devices from admin_funnel(now() - interval '20 days') where step = '8 다음 날 재방문') = 2, '현지 날짜로 다음 날 재방문(옛 앱 1대 + 한국 1대)');
+reset role;
 \echo ALL ANALYTICS TESTS PASSED

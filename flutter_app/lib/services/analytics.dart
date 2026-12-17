@@ -31,6 +31,7 @@ class Analytics {
   String _platform = '';
   bool _child = false;
   bool _flushing = false;
+  bool _held = false;
   Timer? _timer;
 
   /// 지금 화면 언어(MoneyBookApp 이 맞춘다).
@@ -52,6 +53,7 @@ class Analytics {
     _send = null;
     _child = false;
     _flushing = false;
+    _held = false;
     _timer?.cancel();
     _timer = null;
     loginMethod = null;
@@ -77,6 +79,17 @@ class Analytics {
     if (value) unawaited(_prefs?.remove(_queueKey));
   }
 
+  /// 로그인 중에는 모으기만 하고 보내지 않는다: 자녀 계정인지 아직 모른다.
+  /// 자녀로 밝혀지면 [child] 가 모아 둔 것을 버리고, 아니면 [release] 가 보낸다.
+  void hold() => _held = true;
+
+  /// 역할(자녀인지)을 알았다(HomeShell), 또는 로그인하지 않고 로그인 화면을 닫았다.
+  void release() {
+    if (!_held) return;
+    _held = false;
+    unawaited(flush());
+  }
+
   String get _device {
     final prefs = _prefs!;
     var id = prefs.getString(_deviceKey);
@@ -100,6 +113,8 @@ class Analytics {
       'lang': lang,
       'app_version': appVersion,
       'at': DateTime.now().toUtc().toIso8601String(),
+      'tz': DateTime.now().timeZoneOffset.inMinutes, // 재방문을 현지 날짜로 센다
+      'eid': const Uuid().v4(), // 보낸 줄만 골라 지우려고(서버는 쓰지 않는다)
     }));
     if (queue.length > _maxQueue) queue.removeRange(0, queue.length - _maxQueue);
     unawaited(prefs.setStringList(_queueKey, queue));
@@ -110,9 +125,10 @@ class Analytics {
   /// 이 기기에서 처음 한 번만(첫 실행·첫 화면 등).
   void trackOnce(String name, [Map<String, String> props = const {}]) {
     final prefs = _prefs;
-    if (prefs == null || !_enabled) return;
+    if (prefs == null || _send == null) return;
     final key = 'analytics.once.$name';
     if (prefs.getBool(key) == true) return;
+    // 꺼 둔 동안에도 '이미 지났음'으로 표시한다: 나중에 켰을 때 첫 실행으로 다시 세지 않게.
     unawaited(prefs.setBool(key, true));
     track(name, props);
   }
@@ -131,7 +147,7 @@ class Analytics {
 
   /// 모아 둔 것을 보낸다. 실패하면 그대로 두었다가 다음에.
   Future<void> flush() async {
-    if (!_enabled || _flushing) return;
+    if (!_enabled || _flushing || _held) return;
     _flushing = true;
     try {
       final prefs = _prefs!;
@@ -140,9 +156,10 @@ class Analytics {
         if (queue.isEmpty) return;
         final batch = queue.take(_batch).toList();
         await _send!([for (final e in batch) (jsonDecode(e) as Map).cast<String, Object?>()]);
-        // 보내는 동안 새로 쌓인 것은 남긴다.
+        // 보낸 줄만 지운다. 보내는 동안 새로 쌓이거나 200개를 넘어 앞이 잘려도 엉뚱한 줄을 지우지 않는다.
+        final sent = batch.toSet();
         final now = prefs.getStringList(_queueKey) ?? const <String>[];
-        await prefs.setStringList(_queueKey, now.length >= batch.length ? now.sublist(batch.length) : const []);
+        await prefs.setStringList(_queueKey, [for (final e in now) if (!sent.contains(e)) e]);
       }
     } catch (e) {
       debugPrint('analytics flush failed ${e.runtimeType}');

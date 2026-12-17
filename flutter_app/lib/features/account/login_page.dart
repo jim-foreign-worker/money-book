@@ -37,7 +37,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   void initState() {
     super.initState();
+    // 이 화면에서 로그인하는 사람이 자녀 계정일 수 있다: 역할을 알 때까지 보내지 않는다(HomeShell 이 풀어 준다).
+    Analytics.instance.hold();
     if (widget.firstRun) Analytics.instance.track('login_shown');
+  }
+
+  @override
+  void deactivate() {
+    // 로그인하지 않고 닫았다면 기다릴 역할이 없다(dispose 에서는 ref 를 읽을 수 없다).
+    if (ref.read(sessionProvider).user == null) Analytics.instance.release();
+    super.deactivate();
   }
 
   @override

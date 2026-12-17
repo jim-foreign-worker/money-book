@@ -263,16 +263,19 @@ class SupabaseCloud implements CloudService {
   StreamSubscription<AuthState>? _authViewCloser;
   void _closeAuthViewOnSignIn() {
     _authViewCloser?.cancel();
-    _authViewCloser = _c.auth.onAuthStateChange.listen((s) {
+    late final StreamSubscription<AuthState> sub;
+    sub = _c.auth.onAuthStateChange.listen((s) {
       if (s.event != AuthChangeEvent.signedIn) return;
-      _authViewCloser?.cancel();
-      _authViewCloser = null;
+      sub.cancel();
+      if (identical(_authViewCloser, sub)) _authViewCloser = null;
       launcher.closeInAppWebView();
     });
+    _authViewCloser = sub;
     // 사용자가 창을 그냥 닫으면 로그인 이벤트가 오지 않는다: 10분 뒤에는 듣기를 그만둔다.
+    // 그 사이 다시 시도해 새로 듣고 있다면 그것은 건드리지 않는다(자기 것만 끈다).
     Future<void>.delayed(const Duration(minutes: 10), () {
-      _authViewCloser?.cancel();
-      _authViewCloser = null;
+      sub.cancel();
+      if (identical(_authViewCloser, sub)) _authViewCloser = null;
     });
   }
 

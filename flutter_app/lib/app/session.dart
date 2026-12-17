@@ -187,10 +187,13 @@ class SessionController extends Notifier<SessionState> {
       }
       final server = await d.cloud!.myHouseholdIds();
       // 첫 실행 퍼널: 로그인 성공. 계정에 가계부가 없으면 새 가입으로 본다. 방법은 로그인 화면에서 고른 것(메일 링크면 email).
+      // 자녀 계정인지는 HomeShell 이 역할을 본 뒤에 안다: 그때까지 보내지 않는다(자녀면 버린다).
+      Analytics.instance.hold();
       Analytics.instance.track('login_done', {
         'method': Analytics.instance.loginMethod ?? 'email',
         'new_user': server.isEmpty && pending == null ? 'yes' : 'no',
       });
+      Analytics.instance.loginMethod = null; // 다음 로그인(메일 링크 등)에 지난 방법이 붙지 않게
       final localOwners = await d.db.getAll('SELECT DISTINCT owner_id FROM households');
       final localIsMine = localOwners.every((r) => r['owner_id'] == localUserId || r['owner_id'] == user.id);
       if (!localIsMine) {

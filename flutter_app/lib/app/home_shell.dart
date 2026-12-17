@@ -155,13 +155,17 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     // 자녀 화면에는 부모님이 볼 수 있다는 것을 항상 보여 준다(몰래 보는 기능이 아니라 함께 보는 기능).
     final role = ref.watch(myRoleProvider);
     final isChild = role.value == 'child';
-    if (role.hasValue && !_roleKnown) {
+    // 다시 불러오는 중(가계부를 바꾼 직후 등)에는 지난 역할이 남아 있으니 확정된 값만 본다.
+    final roleSettled = role.hasValue && !role.isLoading;
+    if (roleSettled && !_roleKnown) {
       _roleKnown = true;
       Analytics.instance.child = isChild;
+      Analytics.instance.release();
       Analytics.instance.trackOnce('home_ready', {'signed_in': ref.read(sessionProvider).user == null ? 'no' : 'yes'});
       Analytics.instance.appOpened();
-    } else if (role.hasValue) {
+    } else if (roleSettled) {
       Analytics.instance.child = isChild;
+      Analytics.instance.release();
     }
     final body = isChild ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)]) : stack;
     // 광고: 모든 탭 아래(휴대폰은 하단 탭 바로 위). 자녀 화면·광고 없음 계정·데스크톱에는 없다.

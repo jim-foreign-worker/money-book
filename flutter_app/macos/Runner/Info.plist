@@ -4,6 +4,9 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>LSHasLocalizedDisplayName</key>
+	<!-- Finder·응용 프로그램 폴더도 ko.lproj/InfoPlist.strings 의 이름(머니북)을 쓰게 -->
+	<true/>
 	<key>CFBundleLocalizations</key>
 	<!-- 앱 화면 언어(lib/l10n/tr.dart). 선언해야 Sparkle 업데이트 창·파일 선택 창 같은 시스템 창도 그 언어로 뜬다. -->
 	<array>
@@ -20,6 +23,8 @@
 		<string>tr</string>
 		<string>fr</string>
 	</array>
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconFile</key>

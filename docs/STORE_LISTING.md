@@ -238,6 +238,7 @@ MoneyBookは、自分だけの家計簿から始まります。必要なとき�
 · 1行で入力:「コーヒー 500円」のように書くだけで、金額と内容が入力されます。
 · カード・銀行のSMSを貼り付け:承認・取消・入出金のSMSを複数まとめて貼り付けると、口座を見つけて記録し、重複は除外します。(韓国・ベトナムのカード会社・銀行のSMS形式に対応)
 · レシートの写真:日付・金額・お店を読み取って入力します。文字は端末内で読み取ります。
+· 払い戻し予定:あとで戻ってくる支出に印を付けておき、戻ってきたらリストから削除して残高を合わせます。
 · 複数の通貨:ウォン・ドル・ドン・円など口座ごとに通貨を設定でき、統計は取引した日のレートで合計します。
 · 予算と統計:カテゴリ別の予算を超えるとお知らせし、月間・年間レポートで何に使ったかを表示します。
 · 固定費:保険料・家賃・お小遣いなど、毎月出ていくお金は一度登録するだけ。
@@ -630,6 +631,7 @@ MoneyBook, yalnızca sana ait bir bütçe defteriyle başlar. Gerektiğinde aile
 · Tek satırda giriş: "kahve 60 TL" yaz; tutar ve açıklama kendiliğinden dolar.
 · Kart ve banka SMS'lerini yapıştır: Onay, iptal veya transfer SMS'lerini toplu yapıştır — hesaplar eşleştirilir, tekrarlar atlanır. (Şu an yalnızca Kore ve Vietnam kart/banka SMS formatları okunur; Türk bankalarının SMS'leri desteklenmez.)
 · Fiş tara: Tarih, toplam ve mağaza dolar. Metin cihazında okunur.
+· İade bekleniyor: Geri alacağın harcamayı işaretle; iade gelince listeden silerek bakiyeni eşitle.
 · Çok sayıda para birimi: Her hesaba kendi para birimini ver — lira, dolar, euro — toplamlar harcadığın günün kuruyla hesaplanır.
 · Bütçeler ve raporlar: Bir kategori bütçeyi aşınca uyarı al; paranın nereye gittiğini aylık ve yıllık raporlarda gör.
 · Düzenli ödemeler: Sigorta, kira, harçlık gibi her ay çıkan parayı bir kez ayarla.
@@ -700,6 +702,7 @@ MoneyBook commence comme un carnet de comptes rien qu'à vous. Au besoin, invite
 · Saisie en une ligne : tapez « café 3 € » et le montant et le libellé sont remplis.
 · SMS de carte et de banque : collez d'un coup plusieurs SMS d'autorisation, d'annulation ou de mouvement bancaire ; les comptes sont reconnus et les doublons ignorés. Seuls les SMS de banques et de cartes coréennes et vietnamiennes sont lus pour l'instant (les SMS des banques françaises ou d'autres pays ne sont pas pris en charge).
 · Scan de tickets : la date, le total et le magasin sont remplis. Le texte est lu sur votre appareil.
+· Remboursement attendu : marquez une dépense qui vous sera remboursée, puis supprimez-la de la liste une fois le remboursement reçu pour que votre solde soit juste.
 · Plusieurs devises : donnez à chaque compte sa devise ; les totaux utilisent le taux du jour de la dépense.
 · Budgets et bilans : soyez averti quand une catégorie dépasse son budget, et voyez où est passé l'argent dans les bilans mensuels et annuels.
 · Opérations récurrentes : enregistrez une seule fois les dépenses mensuelles, comme l'assurance, le loyer ou l'argent de poche.
@@ -718,6 +721,26 @@ Disponible en coréen, anglais, vietnamien, chinois simplifié, japonais, thaï,
 
 Politique de confidentialité : https://moneybookplus.com/en/privacy/
 Conditions d'utilisation : https://moneybookplus.com/en/terms/
+
+## 4-3. 1.0.1 업데이트 내용 (2026-12-17, ja·tr·fr)
+
+### ja
+
+· 払い戻し予定:あとで戻ってくる支出に印を付けておき、戻ってきたらリストから削除して残高を合わせられます。
+· カードSMS自動入力の説明に、手順がひと目でわかるイラストを追加しました。
+· 細かな修正と改善。
+
+### tr
+
+· İade bekleniyor: Geri alacağın harcamayı işaretle; iade gelince listeden silerek bakiyeni eşitle.
+· Kart SMS'i otomatik girişi açıklamasına adımları gösteren çizimler eklendi.
+· Küçük düzeltmeler ve iyileştirmeler.
+
+### fr
+
+· Remboursement attendu : marquez une dépense qui vous sera remboursée, puis supprimez-la une fois remboursée pour que votre solde soit juste.
+· Saisie automatique des SMS de carte : l'aide montre désormais chaque étape en images.
+· Petites corrections et améliorations.
 
 ## 5. 개인정보 답변
 

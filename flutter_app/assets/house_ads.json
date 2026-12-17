@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "ads": [
+    {
+      "id": "mobile",
+      "weight": 1,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "text": {
+        "ko": "휴대폰에서도 같은 가계부 — 밖에서 바로 기록하세요",
+        "en": "Same budget on your phone — log spending on the go",
+        "vi": "Cùng sổ chi tiêu trên điện thoại — ghi ngay khi ra ngoài",
+        "zh": "手机上也是同一个账本——出门也能随手记",
+        "ja": "スマホでも同じ家計簿 — 外出先ですぐ記録",
+        "th": "บัญชีเดียวกันบนมือถือ — จดได้ทันทีเมื่ออยู่นอกบ้าน",
+        "id": "Buku yang sama di ponsel — catat langsung saat di luar",
+        "ru": "Тот же бюджет на телефоне — записывайте траты где угодно",
+        "es": "El mismo presupuesto en tu móvil: anota tus gastos al momento",
+        "pt": "O mesmo orçamento no celular: registre gastos na hora",
+        "tr": "Aynı bütçe telefonunda — dışarıdayken hemen kaydet",
+        "fr": "Le même budget sur votre téléphone : notez vos dépenses partout"
+      },
+      "cta": {
+        "ko": "앱 받기",
+        "en": "Get the app",
+        "vi": "Tải ứng dụng",
+        "zh": "下载应用",
+        "ja": "アプリを入手",
+        "th": "ดาวน์โหลดแอป",
+        "id": "Unduh aplikasi",
+        "ru": "Скачать",
+        "es": "Descargar",
+        "pt": "Baixar app",
+        "tr": "Uygulamayı indir",
+        "fr": "Télécharger"
+      },
+      "url": "https://moneybookplus.com{prefix}/?utm_source=desktop_app&utm_medium=house_ad&utm_campaign=mobile#download"
+    },
+    {
+      "id": "family",
+      "weight": 1,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "text": {
+        "ko": "가족·연인과 함께 쓰는 가계부 — 초대 한 번이면 끝",
+        "en": "Share a budget with family or your partner — just send an invite",
+        "vi": "Sổ chi tiêu chung với gia đình — chỉ cần gửi lời mời",
+        "zh": "和家人、伴侣共用账本——发个邀请就行",
+        "ja": "家族やパートナーと共有できる家計簿 — 招待するだけ",
+        "th": "ใช้บัญชีร่วมกับครอบครัวหรือคนรัก — แค่ส่งคำเชิญ",
+        "id": "Berbagi buku keuangan dengan keluarga — cukup kirim undangan",
+        "ru": "Общий бюджет с семьёй или партнёром — просто отправьте приглашение",
+        "es": "Comparte el presupuesto con tu familia o pareja: solo envía una invitación",
+        "pt": "Compartilhe o orçamento com a família ou o parceiro: basta um convite",
+        "tr": "Ailen veya partnerinle ortak bütçe — bir davet yeter",
+        "fr": "Partagez votre budget en famille ou en couple : une simple invitation suffit"
+      },
+      "cta": {
+        "ko": "알아보기",
+        "en": "Learn more",
+        "vi": "Tìm hiểu",
+        "zh": "了解更多",
+        "ja": "詳しく見る",
+        "th": "ดูเพิ่มเติม",
+        "id": "Selengkapnya",
+        "ru": "Подробнее",
+        "es": "Saber más",
+        "pt": "Saiba mais",
+        "tr": "Daha fazla",
+        "fr": "En savoir plus"
+      },
+      "url": "https://moneybookplus.com{prefix}/?utm_source=desktop_app&utm_medium=house_ad&utm_campaign=family#together"
+    }
+  ]
+}

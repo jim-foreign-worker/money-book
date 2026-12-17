@@ -21,9 +21,11 @@ import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
 import '../services/ads.dart';
+import '../services/house_ads.dart';
 import '../services/analytics.dart';
 import '../services/shortfall_notifications.dart';
 import '../ui/ad_banner.dart';
+import '../ui/house_ad_banner.dart';
 import '../ui/components.dart';
 import 'session.dart';
 
@@ -168,7 +170,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
       Analytics.instance.release();
     }
     final body = isChild ? Column(children: [const _ParentsCanSeeBanner(), Expanded(child: stack)]) : stack;
-    // 광고: 모든 탭 아래(휴대폰은 하단 탭 바로 위). 자녀 화면·광고 없음 계정·데스크톱에는 없다.
+    // 광고: 모든 탭 아래(휴대폰은 하단 탭 바로 위). 자녀 화면·광고 없음 계정에는 없다.
+    // 휴대폰은 AdMob, PC(Mac·Windows)는 자체 광고 칸(HouseAdBanner, 내용은 홈페이지 ads/house.json).
     final unit = AdsConfig.bannerUnit;
     final noAds = ref.watch(noAdsProvider).value;
     final ad = shouldShowAds(
@@ -182,7 +185,9 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         // 알고 보니 광고가 없는 계정이면 자리가 사라질 뿐(아래로 내려가는 쪽이라 광고를 잘못 누를 일은 없다).
         : (noAds == null || !role.hasValue) && AdsConfig.platformSupported && unit != null && !isChild
             ? AdBanner.placeholder(context)
-            : null;
+            : HouseAds.platformSupported && !isChild && roleSettled
+                ? (noAds == false ? const HouseAdBanner() : noAds == null ? AdBanner.placeholder(context) : null)
+                : null;
 
     if (wide) {
       return Scaffold(

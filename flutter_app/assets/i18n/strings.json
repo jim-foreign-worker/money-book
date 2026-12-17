@@ -9677,5 +9677,18 @@
   "pt": "Número do banco",
   "tr": "Kart/banka numarası",
   "fr": "Numéro de la banque"
+ },
+ "광고": {
+  "en": "Ad",
+  "vi": "QC",
+  "zh": "广告",
+  "ja": "広告",
+  "th": "โฆษณา",
+  "id": "Iklan",
+  "ru": "Реклама",
+  "es": "Anuncio",
+  "pt": "Anúncio",
+  "tr": "Reklam",
+  "fr": "Pub"
  }
 }

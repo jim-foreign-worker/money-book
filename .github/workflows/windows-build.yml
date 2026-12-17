@@ -1,6 +1,8 @@
 name: Windows 빌드
 
-# Windows 앱(개발용 dev / 운영용 prod)을 GitHub 의 Windows 서버에서 만든다. 결과는 실행 화면의 Artifacts(zip).
+# Windows 앱(개발용 dev / 운영용 prod)을 GitHub 의 Windows 서버에서 만든다.
+# 결과는 실행 화면의 Artifacts: 설치 파일(MoneyBook-Setup.exe, windows/installer/MoneyBook.iss)과 압축본(zip).
+# 홈페이지 배포(GitHub Releases 업로드)는 여기서 하지 않는다 — 받아서 시험한 뒤 따로 올린다.
 # - build/windows 브랜치에 올리면 개발용을 만든다(main 에 올리지 않아 홈페이지 배포가 돌지 않는다).
 # - Actions 화면에서 직접 돌리면 dev/prod 를 고른다.
 # 서버 주소·키는 저장소 비밀값(DEV_* / PROD_*)에서 넣는다(docs/SERVER_SETUP.md).
@@ -64,14 +66,28 @@ jobs:
       - name: 빌드
         run: |
           flutter pub get
-          flutter build windows --release "--dart-define-from-file=cloud.$env:MB_ENV.json"
+          flutter build windows --release "--dart-define-from-file=cloud.$env:MB_ENV.json" --dart-define=MB_DISTRIBUTION=direct
           Remove-Item "cloud.$env:MB_ENV.json"
 
       - name: 묶기
         run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "MoneyBook-windows-$env:MB_ENV.zip"
 
+      - name: 설치 파일
+        # 버전은 pubspec.yaml 의 version(이름+빌드 번호). Inno Setup 이 없으면 설치한다.
+        run: |
+          $line = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
+          $ver, $build = $line.Split('+')
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          $dev = if ($env:MB_ENV -ne 'prod') { '/DDev' } else { '/DProd' }
+          & $iscc $dev "/DAppVersion=$ver" "/DBuildNumber=$build" "/DSourceDir=$PWD\build\windows\x64\runner\Release" "/DOutDir=$PWD\installer-out" windows\installer\MoneyBook.iss
+          if ($LASTEXITCODE -ne 0) { throw "설치 파일 만들기 실패" }
+          if ($env:MB_ENV -ne 'prod') { Rename-Item installer-out\MoneyBook-Setup.exe "MoneyBook-Setup-$env:MB_ENV.exe" }
+
       - uses: actions/upload-artifact@v6
         with:
           name: MoneyBook-windows-${{ env.MB_ENV }}
-          path: flutter_app/MoneyBook-windows-${{ env.MB_ENV }}.zip
+          path: |
+            flutter_app/MoneyBook-windows-${{ env.MB_ENV }}.zip
+            flutter_app/installer-out/*.exe
           retention-days: 14

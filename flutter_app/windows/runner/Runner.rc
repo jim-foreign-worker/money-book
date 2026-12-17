@@ -94,7 +94,7 @@ BEGIN
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "money_book" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 MoneyBook. All rights reserved." "\0"
-            VALUE "OriginalFilename", "money_book.exe" "\0"
+            VALUE "OriginalFilename", "MoneyBook.exe" "\0"
             VALUE "ProductName", "MoneyBook" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

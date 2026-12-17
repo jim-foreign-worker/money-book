@@ -6,6 +6,8 @@
 // - 값은 서버 비밀값으로만 둔다(저장소·앱에 없음): supabase secrets set REVIEW_EMAIL=… REVIEW_CODE=…
 //   둘 중 하나라도 없거나 코드가 12자 미만이면 꺼진 것으로 본다(짧은 코드는 맞힐 수 있다).
 // - 심사용 계정은 시험 데이터만 담는다. 심사가 끝나면 비밀값을 지워 끌 수 있다(supabase secrets unset).
+// - REVIEW_CODE_UNTIL(ISO 시각, 예: 2026-12-24T00:00:00Z)을 넣으면 그 뒤로는 스스로 꺼진다.
+//   심사가 끝난 뒤 코드를 지우는 것을 잊어도 열려 있지 않게, 제출할 때 함께 넣는다. 날짜를 읽을 수 없으면 꺼진 것으로 본다.
 // - 로그인 전에 부르므로 JWT 확인은 끈다(config.jsonc functions.review-login.verify_jwt).
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
@@ -29,6 +31,11 @@ Deno.serve(async (req) => {
   const reviewEmail = (Deno.env.get('REVIEW_EMAIL') ?? '').trim().toLowerCase();
   const reviewCode = (Deno.env.get('REVIEW_CODE') ?? '').trim();
   if (!reviewEmail || reviewCode.length < MIN_CODE) return no();
+  const until = (Deno.env.get('REVIEW_CODE_UNTIL') ?? '').trim();
+  if (until) {
+    const end = Date.parse(until);
+    if (Number.isNaN(end) || Date.now() >= end) return no();
+  }
 
   let email = '';
   let code = '';

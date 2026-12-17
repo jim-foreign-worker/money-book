@@ -41,7 +41,7 @@ CURRENCY = {'ko': 'KRW', 'en': 'USD', 'vi': 'VND', 'id': 'IDR', 'es': 'EUR', 'ja
 
 # (분류, 계좌, 원화 금액 범위, {언어: 내용})
 DAILY = [
-    ('식비', 'card', (38000, 96000), {'ko': '마트 장보기', 'en': 'Groceries', 'vi': 'Đi chợ', 'id': 'Belanja dapur', 'es': 'Compra del súper', 'ja': 'スーパーで買い物', 'tr': 'Market alışverişi', 'fr': 'Courses au supermarché'}),
+    ('식비', 'card', (38000, 96000), {'ko': '마트 장보기', 'en': 'Groceries', 'vi': 'Đi chợ', 'id': 'Belanja dapur', 'es': 'Compra del súper', 'ja': 'スーパーで買い物', 'tr': 'Market alışverişi', 'fr': 'Supermarché'}),
     ('식비', 'card', (7000, 12000), {'ko': '점심 김밥', 'en': 'Lunch', 'vi': 'Cơm trưa', 'id': 'Makan siang', 'es': 'Almuerzo', 'ja': 'ランチ', 'tr': 'Öğle yemeği', 'fr': 'Déjeuner'}),
     ('식비', 'cash', (5000, 9000), {'ko': '동네 빵집', 'en': 'Bakery', 'vi': 'Tiệm bánh', 'id': 'Toko roti', 'es': 'Panadería', 'ja': 'パン屋', 'tr': 'Fırın', 'fr': 'Boulangerie'}),
     ('식비', 'card', (21000, 28000), {'ko': '치킨 배달', 'en': 'Takeout dinner', 'vi': 'Gà rán giao tận nơi', 'id': 'Pesan antar makan malam', 'es': 'Cena a domicilio', 'ja': 'デリバリー', 'tr': 'Akşam yemeği siparişi', 'fr': 'Dîner livré'}),

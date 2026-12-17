@@ -109,4 +109,9 @@ mac.alpha_composite(bg)
 mac.alpha_composite(scaled(sym, 0.90))
 save(mac, 'icon_mac')
 
+# Microsoft Store 상자 그림(1:1, 2160×2160). 앱 아이콘과 같은 그림을 큰 크기로 — 스토어 목록·검색에 쓰인다.
+import os
+os.makedirs(f'{OUT}/../../../store_assets/final/windows', exist_ok=True)
+full.convert('RGB').resize((2160, 2160), Image.LANCZOS).save(f'{OUT}/../../../store_assets/final/windows/box_art_2160.png')
+
 print('ok')

@@ -5,6 +5,7 @@
 언어를 빼면 한국어(ko). 한국어는 파일 이름(확장자 뺀 것)이 CAPTIONS 의 키와 같아야 하고(예: 01_거래.png),
 다른 언어는 파일 이름 앞 두 자리(01~04)로 문구를 찾는다(예: en/01.png).
 크기: iPhone 6.9" 1320×2868, iPad 13" 2064×2752 (App Store Connect 가 받는 크기).
+windows: Microsoft Store 용 1920×1080 가로. iPad 원본(같은 Flutter 화면)을 쓰되 맨 위 iPadOS 상태 표시줄은 잘라낸다.
 """
 import sys
 import unicodedata
@@ -12,7 +13,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-SIZES = {'iphone': (1320, 2868), 'ipad': (2064, 2752)}
+SIZES = {'iphone': (1320, 2868), 'ipad': (2064, 2752), 'windows': (1920, 1080)}
+IPAD_STATUS_BAR = 48  # iPad 13" 원본(2배)의 상태 표시줄 높이(px)
 BG_TOP, BG_BOTTOM = (0, 107, 94), (0, 77, 68)  # 앱 대표색(짙은 청록)
 FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
 # 라틴 문자 언어(베트남어 성조 포함)는 SF 로 쓴다. 고딕네오는 베트남어 겹친 성조가 어색하다.
@@ -138,6 +140,30 @@ def compose(src, title, sub, kind):
     return canvas.convert('RGB')
 
 
+def compose_windows(src, title, sub):
+    """가로 화면: 왼쪽에 제목·부제, 오른쪽에 앱 화면."""
+    W, H = SIZES['windows']
+    canvas = gradient(W, H).convert('RGBA')
+    d = ImageDraw.Draw(canvas)
+    shot = Image.open(src).convert('RGB')
+    shot = shot.crop((0, IPAD_STATUS_BAR, shot.width, shot.height))
+    k = (H - 120) / shot.height
+    shot = shot.resize((round(shot.width * k), round(shot.height * k)), Image.LANCZOS)
+    shot = rounded(shot, 28)
+    x, y = W - shot.width - 110, 60
+    shadow = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle([x, y + 16, x + shot.width, y + 16 + shot.height], 28, fill=(0, 0, 0, 110))
+    canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(24)))
+    canvas.alpha_composite(shot, (x, y))
+    left, text_w = 110, x - 110 - 90
+    tf = fitted(title, 84, True, text_w)
+    sf = fitted(sub, 44, False, text_w)
+    d = ImageDraw.Draw(canvas)
+    d.text((left, H / 2 - 20), title, font=tf, fill='white', anchor='ls')
+    d.text((left, H / 2 + 50), sub, font=sf, fill=(220, 240, 236), anchor='ls')
+    return canvas.convert('RGB')
+
+
 def main():
     global LANG
     src_dir, out_dir, kind = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
@@ -150,7 +176,7 @@ def main():
         if key not in captions:
             print('건너뜀(문구 없음):', src.name)
             continue
-        img = compose(src, *captions[key], kind)
+        img = compose_windows(src, *captions[key]) if kind == 'windows' else compose(src, *captions[key], kind)
         assert img.size == SIZES[kind]
         img.save(out_dir / src.name)
         print('만듦:', out_dir / src.name, img.size)

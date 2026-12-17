@@ -29,9 +29,35 @@
 - 스크린샷: Windows 앱 화면 1366×768 이상, 최소 1장(4장 권장). Windows PC 에서 찍거나 Mac 앱 화면의 창 안쪽만 잘라 쓴다.
 - 가격: 무료. 시장: 전체(EU 포함).
 
+## 준비된 자료 (2026-12-17)
+- 스크린샷 1920×1080, 언어별 4장: `store_assets/final/windows/<ko|en|vi|es|id|ja|tr|fr>/`.
+  - `python3 flutter_app/tool/store_shots/compose.py store_assets/raw/ipad-13/<언어> store_assets/final/windows/<언어> windows <언어>`.
+  - 같은 Flutter 화면인 iPad 원본에서 상태 표시줄을 잘라 만든다. Windows PC 를 쓸 수 있게 되면 실제 Windows 화면으로 바꾼다.
+- 상자 그림(1:1) 2160×2160: `store_assets/final/windows/box_art_2160.png`. 앱 아이콘 그림과 같고, `tool/app_icon/draw.py` 가 만든다.
+
+## 제출 화면에 넣을 값
+- 범주: 개인 금융(Personal finance). 보조 범주는 없음.
+- 저작권: © 2026 Studio417
+- 검색어(언어마다 최대 7개):
+  - ko: 가계부, 용돈기입장, 가족 가계부, 공유 가계부, 지출 관리, 영수증, 환율
+  - en: budget, expense tracker, family budget, shared budget, allowance, receipt, currency
+  - 나머지 언어: STORE_LISTING.md 의 그 언어 키워드에서 앞쪽 7개.
+- 제품 기능(최대 20개, 한 줄씩):
+  - ko: 한 줄 입력("커피 4,000원") / 카드·은행 문자 붙여넣기 / 영수증 촬영 / 가족·연인·자녀와 함께 쓰는 공유 가계부 / 개인 계좌는 나만 보기 / 여러 통화와 그날 환율 / 예산 알림과 월·연 통계 / 고정 지출 자동 기록 / 환급 예정 표시 / 엑셀 가져오기·내보내기 / 휴대폰·태블릿·Mac·Windows 동기화
+  - en: One-line entry ("Coffee 4.50") / Paste card and bank SMS / Scan receipts / Shared budgets with family, partner or kids / Personal accounts stay private / Multiple currencies at the day's rate / Budget alerts, monthly and yearly stats / Recurring entries / Mark expected refunds / Excel import and export / Sync across phone, tablet, Mac and Windows
+- 이 버전의 새로운 기능: 첫 Windows 출시라 비워 둔다.
+- 연령 등급(IARC 설문) 답:
+  - 앱 종류: 게임 아님(유틸리티·생산성)
+  - 폭력·성·약물·도박·욕설: 모두 없음
+  - 사용자끼리 소통·콘텐츠 공유: 예. 초대한 가족끼리만 가계부를 함께 본다. 공개 채팅이나 공개 게시물은 없다.
+  - 위치 공유: 없음 / 개인정보 수집: 이메일(로그인)
+  - 디지털 구매: 없음 / 광고: Windows 앱에는 광고 없음(광고는 휴대폰 앱만)
+- 시스템 요구: Windows 10 이상, x64.
+- 계정 주소의 "시/도/지역" 칸이 경기도 대신 41 로 들어갔다. 실사에서 반려되면 Gyeonggi-do 로 고친다.
+
 ## 남은 일
 1. Partner Center 회사 계정 확인 완료 기다리기(메일).
 2. 앱 이름 예약 → 제품 ID 세 값을 pubspec 에 넣고 운영 빌드.
 3. Windows PC 에서 시험 설치(설치 파일 또는 MSIX).
 4. 스토어 등록 자료 입력 → 제출.
-5. 홈페이지 Windows 버튼을 스토어 페이지로 연결(website/build.py 의 windows url).
+5. 홈페이지 Windows 버튼을 스토어 페이지로 연결: website/build.py DOWNLOADS 의 windows url 에 `https://apps.microsoft.com/detail/<스토어 ID>` 를 넣는다. 스토어 ID 는 이름 예약 뒤 제품 ID 페이지에 나온다.

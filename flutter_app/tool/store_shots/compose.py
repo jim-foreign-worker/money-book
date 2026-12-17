@@ -17,6 +17,7 @@ BG_TOP, BG_BOTTOM = (0, 107, 94), (0, 77, 68)  # 앱 대표색(짙은 청록)
 FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
 # 라틴 문자 언어(베트남어 성조 포함)는 SF 로 쓴다. 고딕네오는 베트남어 겹친 성조가 어색하다.
 LATIN_FONT = '/System/Library/Fonts/SFNS.ttf'
+JA_FONT = '/System/Library/Fonts/ヒラギノ角ゴシック W{}.ttc'  # 고딕네오는 일본어 한자·가나 모양이 어색하다
 
 CAPTIONS = {
     '01_거래': ('한 줄이면 기록 끝', '"커피 4,000원"처럼 적기만 하세요'),
@@ -51,12 +52,32 @@ LOCALIZED = {
         '03': ('Sabe en qué se va tu dinero', 'Estadísticas por categoría y avisos de presupuesto'),
         '04': ('Todo tu dinero en un lugar', 'Cuentas, tarjetas y efectivo con tu patrimonio'),
     },
+    'ja': {
+        '01': ('1行で記録完了', '「コーヒー 500円」と書くだけ'),
+        '02': ('毎日の支出がひと目で', 'カレンダーでわが家の支出を確認'),
+        '03': ('何に使ったか自動で整理', 'カテゴリ別の統計と予算のお知らせ'),
+        '04': ('口座・カード・現金をひとつに', '総資産と負債もすぐ確認'),
+    },
+    'tr': {
+        '01': ('Tek satırda kaydet', '"kahve 60 TL" yazman yeterli'),
+        '02': ('Her gün bir bakışta', 'Harcamaların takvimde'),
+        '03': ('Paranın nereye gittiğini gör', 'Kategori istatistikleri ve bütçe uyarıları'),
+        '04': ('Tüm paran tek yerde', 'Hesaplar, kartlar ve nakit, toplam varlıkla'),
+    },
+    'fr': {
+        '01': ('Notez en une ligne', 'Tapez simplement « café 3,50 € »'),
+        '02': ('Chaque jour en un coup d\'œil', 'Vos dépenses sur un calendrier'),
+        '03': ('Sachez où va votre argent', 'Statistiques par catégorie et alertes budget'),
+        '04': ('Tout votre argent au même endroit', 'Comptes, cartes et espèces, avec votre patrimoine'),
+    },
 }
 
 LANG = 'ko'
 
 
 def font(size, bold):
+    if LANG == 'ja':
+        return ImageFont.truetype(JA_FONT.format(6 if bold else 3), size)
     if LANG != 'ko':
         f = ImageFont.truetype(LATIN_FONT, size)
         f.set_variation_by_name('Bold' if bold else 'Regular')

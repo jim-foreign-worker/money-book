@@ -3,6 +3,14 @@
     <channel>
         <title>MoneyBook</title>
         <item>
+            <title>1.0.1</title>
+            <pubDate>Thu, 17 Dec 2026 21:31:08 +0700</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/jim-foreign-worker/money-book/releases/download/mac-v1.0.1-2/MoneyBook.dmg" length="42090173" type="application/octet-stream" sparkle:edSignature="oW2UBVNW67seaz0RHi7lEfan72OF1hYo4+KIRBbY1SWu1Bgu7hUpUNm189mQb1ecJquBeIeQ0HKvoTFTP5VeCg=="/>
+        </item>
+        <item>
             <title>1.0.0</title>
             <pubDate>Thu, 17 Dec 2026 10:20:02 +0700</pubDate>
             <sparkle:version>1</sparkle:version>

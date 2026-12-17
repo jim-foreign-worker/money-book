@@ -57,7 +57,8 @@ def cloud_config():
 
 DOWNLOADS = [
     {'key': 'android', 'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
-    {'key': 'ios', 'os': 'iPhone · iPad', 'req': 'iOS 15+', 'label': 'download.ios', 'url': None},
+    {'key': 'ios', 'os': 'iPhone · iPad', 'req': 'iOS 15.5+', 'label': 'download.ios',
+     'url': 'https://apps.apple.com/app/id6847142923'},  # 나라 없는 주소: 여는 사람의 나라 스토어로 간다
     {'key': 'mac', 'os': 'Mac', 'req': 'macOS 12+', 'label': 'download.mac', 'url': None},
     {'key': 'windows', 'os': 'Windows', 'req': 'Windows 10+', 'label': 'download.windows', 'url': None},
 ]

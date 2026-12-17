@@ -82,6 +82,7 @@ flutter:
   generate: true
   assets:
     - assets/i18n/
+    - assets/images/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

@@ -6,8 +6,9 @@
 - `windows/installer/MoneyBook.iss`(Inno Setup 설치 파일)는 시험용으로만 쓴다.
 
 ## 계정
-- Partner Center **개인 개발자**(무료, 본인 이름으로 게시). storedeveloper.microsoft.com → 개인 개발자 → Microsoft 개인 계정 로그인 → ID 검증 → 프로필 → 계정 설정.
-- 로그인·신분 확인은 사용자가 직접 한다.
+- Partner Center **회사 계정**(무료). 게시자 이름 **Studio417**(사업자 스튜디오417), 업무용 이메일 jim@studio417.com.
+- 2026-12-17 가입 신청: 사업자등록증 업로드로 확인(D-U-N-S 는 아직 발급 전). "필수 실사" 검토 중 — 영업일 최대 2일, 끝나면 메일.
+- 로그인은 사용자의 기존 Microsoft 계정(jim@studio417.com 으로 새 계정 만들기는 Microsoft 가 차단함).
 
 ## 빌드
 - `.github/workflows/windows-build.yml` 을 Actions 에서 env=prod 로 돌린다.
@@ -29,7 +30,7 @@
 - 가격: 무료. 시장: 전체(EU 포함).
 
 ## 남은 일
-1. 사용자: Partner Center 가입(로그인·ID 검증).
+1. Partner Center 회사 계정 확인 완료 기다리기(메일).
 2. 앱 이름 예약 → 제품 ID 세 값을 pubspec 에 넣고 운영 빌드.
 3. Windows PC 에서 시험 설치(설치 파일 또는 MSIX).
 4. 스토어 등록 자료 입력 → 제출.

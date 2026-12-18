@@ -135,7 +135,7 @@ class _PeriodPicker extends StatelessWidget {
     );
     return Row(mainAxisSize: MainAxisSize.min, children: [
       if (wide) const SizedBox(width: _todayWidth),
-      IconButton(icon: const Icon(Icons.chevron_left), onPressed: onPrevious),
+      IconButton(tooltip: tr(context, '이전 달'), icon: const Icon(Icons.chevron_left), onPressed: onPrevious),
       Tooltip(
         message: isCurrent ? '' : todayLabel,
         child: InkWell(
@@ -150,7 +150,7 @@ class _PeriodPicker extends StatelessWidget {
           ),
         ),
       ),
-      IconButton(icon: const Icon(Icons.chevron_right), onPressed: onNext),
+      IconButton(tooltip: tr(context, '다음 달'), icon: const Icon(Icons.chevron_right), onPressed: onNext),
       if (wide) today,
     ]);
   }
@@ -245,6 +245,33 @@ class DestructiveButton extends StatelessWidget {
 /// 짧은 안내(스낵바).
 void showMessage(BuildContext context, String text) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+/// 지운 뒤 잠깐(4초) 되돌릴 수 있는 안내. 되돌리기를 누르면 [onUndo], 누르지 않고 사라지면 [onCommit].
+/// 다른 안내가 이 안내를 밀어내도 [onCommit] 이 불린다(지우기를 이어서 해도 앞의 것이 확정된다).
+/// [onCommit] 은 화면이 닫힌 뒤에도 불릴 수 있으니 BuildContext·ref 를 쓰지 말고 미리 잡아 둔 값만 쓴다.
+void showUndoMessage(BuildContext context, String text, {required VoidCallback onUndo, required VoidCallback onCommit}) {
+  final messenger = ScaffoldMessenger.of(context);
+  var undone = false;
+  messenger.hideCurrentSnackBar();
+  messenger
+      .showSnackBar(SnackBar(
+        content: Text(text),
+        duration: const Duration(seconds: 4),
+        // 되돌리기 버튼이 있는 안내는 기본으로 계속 떠 있다. 시간이 지나면 사라지고 지우기가 확정돼야 한다.
+        persist: false,
+        action: SnackBarAction(
+          label: tr(context, '되돌리기'),
+          onPressed: () {
+            undone = true;
+            onUndo();
+          },
+        ),
+      ))
+      .closed
+      .then((_) {
+    if (!undone) onCommit();
+  });
+}
 
 /// 섹션 머리글(설정·목록용).
 class SectionHeader extends StatelessWidget {

@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,11 +34,37 @@ extension RecurringPageRepository on LedgerRepository {
 }
 
 /// 고정 지출·수입 목록(보험료, 월세, 통신비, 월급 등). Swift RecurringRulesView 대응.
-class RecurringRulesPage extends ConsumerWidget {
+class RecurringRulesPage extends ConsumerStatefulWidget {
   const RecurringRulesPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RecurringRulesPage> createState() => _RecurringRulesPageState();
+}
+
+class _RecurringRulesPageState extends ConsumerState<RecurringRulesPage> {
+  /// 밀어서 지운 규칙: 되돌리기 시간 동안 숨겨 둔다(Dismissible 은 목록에서 바로 빠져야 한다).
+  final _hidden = <String>{};
+
+  /// 바로 숨기고 4초 동안 되돌릴 수 있게 한 뒤 실제로 지운다.
+  void _dismiss(RecurringRule rule) {
+    HapticFeedback.mediumImpact();
+    setState(() => _hidden.add(rule.id));
+    final repo = ref.read(repositoryProvider);
+    showUndoMessage(
+      context,
+      tr(context, '삭제했습니다'),
+      onUndo: () {
+        if (mounted) setState(() => _hidden.remove(rule.id));
+      },
+      onCommit: () => repo.deleteRecurringRule(rule.id).catchError((Object _) {
+        HapticFeedback.heavyImpact();
+        if (mounted) setState(() => _hidden.remove(rule.id));
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final rules = ref.watch(recurringRulesProvider);
     void open(RecurringRule? rule) =>
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RecurringRuleEditorPage(rule: rule)));
@@ -58,7 +85,7 @@ class RecurringRulesPage extends ConsumerWidget {
             }
             final today = LocalDay.today();
             return ListView(children: [
-              for (final rule in list)
+              for (final rule in list.where((r) => !_hidden.contains(r.id)))
                 Dismissible(
                   key: ValueKey(rule.id),
                   direction: DismissDirection.endToStart,
@@ -68,7 +95,7 @@ class RecurringRulesPage extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: const Icon(Icons.delete, color: Colors.white),
                   ),
-                  onDismissed: (_) => ref.read(repositoryProvider).deleteRecurringRule(rule.id),
+                  onDismissed: (_) => _dismiss(rule),
                   child: Opacity(
                     opacity: rule.isActive ? 1 : 0.5,
                     child: ListTile(

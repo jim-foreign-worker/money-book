@@ -9690,5 +9690,44 @@
   "pt": "Anúncio",
   "tr": "Reklam",
   "fr": "Pub"
+ },
+ "삭제했습니다": {
+  "en": "Deleted",
+  "vi": "Đã xóa",
+  "zh": "已删除",
+  "ja": "削除しました",
+  "th": "ลบแล้ว",
+  "id": "Dihapus",
+  "ru": "Удалено",
+  "es": "Eliminado",
+  "pt": "Excluído",
+  "tr": "Silindi",
+  "fr": "Supprimé"
+ },
+ "이전 달": {
+  "en": "Previous month",
+  "vi": "Tháng trước",
+  "zh": "上个月",
+  "ja": "前月",
+  "th": "เดือนก่อน",
+  "id": "Bulan sebelumnya",
+  "ru": "Предыдущий месяц",
+  "es": "Mes anterior",
+  "pt": "Mês anterior",
+  "tr": "Önceki ay",
+  "fr": "Mois précédent"
+ },
+ "다음 달": {
+  "en": "Next month",
+  "vi": "Tháng sau",
+  "zh": "下个月",
+  "ja": "翌月",
+  "th": "เดือนถัดไป",
+  "id": "Bulan berikutnya",
+  "ru": "Следующий месяц",
+  "es": "Mes siguiente",
+  "pt": "Próximo mês",
+  "tr": "Sonraki ay",
+  "fr": "Mois suivant"
  }
 }

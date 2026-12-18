@@ -97,19 +97,37 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         (snap.categoryById[item.categoryId]?.name.toLowerCase().contains(query) ?? false);
   }
 
-  Future<void> _openEditor({Txn? item, TransactionPrefill? prefill, ReceiptScan? scan}) => Navigator.push(
-        context,
-        MaterialPageRoute<bool>(builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan), fullscreenDialog: true),
-      );
+  /// 입력 화면. 저장했으면 true(지웠거나 그냥 닫았으면 아니다). 저장하면 짧게 알린다(어디 들어갔는지 확인할 수 있게).
+  Future<bool> _openEditor({Txn? item, TransactionPrefill? prefill, ReceiptScan? scan}) async {
+    final saved = await Navigator.push(
+      context,
+      MaterialPageRoute<bool>(builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan), fullscreenDialog: true),
+    );
+    if (saved == true && mounted) showMessage(context, tr(context, '저장했습니다'));
+    return saved == true;
+  }
 
+  /// 밀어서 지우기: 바로 숨기고 4초 동안 되돌릴 수 있게 한 뒤 실제로 지운다.
   void _dismiss(Txn item) {
+    HapticFeedback.mediumImpact();
     setState(() => dismissed.add(item.id));
-    // 성공하면 그대로 둔다(지운 id라 다시 나올 일이 없고, 목록이 늦게 와도 깜빡이지 않는다). 실패하면 되살린다.
-    _delete(item).catchError((Object e) {
-      if (!mounted) return;
-      setState(() => dismissed.remove(item.id));
-      showMessage(context, tr(context, '삭제하지 못했습니다: %@', ['$e']));
-    });
+    // 되돌리기 시간이 끝날 때 이 화면이 이미 닫혔을 수 있다: 저장소·안내 창구를 미리 잡아 둔다.
+    final repo = ref.read(repositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = tr(context, '삭제하지 못했습니다: %@', ['']);
+    showUndoMessage(
+      context,
+      tr(context, '삭제했습니다'),
+      onUndo: () {
+        if (mounted) setState(() => dismissed.remove(item.id));
+      },
+      // 성공하면 그대로 둔다(지운 id라 다시 나올 일이 없고, 목록이 늦게 와도 깜빡이지 않는다). 실패하면 되살린다.
+      onCommit: () => repo.deleteTransactions([item.id]).catchError((Object e) {
+        HapticFeedback.heavyImpact();
+        if (mounted) setState(() => dismissed.remove(item.id));
+        messenger.showSnackBar(SnackBar(content: Text('$failed$e')));
+      }),
+    );
   }
 
   Future<void> _delete(Txn item) async {
@@ -167,9 +185,11 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   Future<void> _submitQuick() async {
     final text = quickController.text.trim();
     if (text.isEmpty) return;
-    quickController.clear();
+    // 입력칸은 저장한 뒤에 비운다: 입력 화면에서 취소하면 쓴 글이 그대로 남아 고쳐 다시 보낼 수 있다.
     final message = CardMessageParser.parse(text, today: LocalDay.today());
     if (message != null && CardMessageParser.looksLikeAlert(text)) {
+      // 카드 문자는 여러 갈래(중복 확인·승인 취소)라 저장 여부를 하나로 알 수 없다: 넘긴 순간 비운다(전과 같다).
+      quickController.clear();
       await _openMessage(message);
       return;
     }
@@ -183,7 +203,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     } else {
       fill.content = text;
     }
-    await _openEditor(prefill: fill);
+    if (await _openEditor(prefill: fill) && mounted && quickController.text.trim() == text) quickController.clear();
   }
 
   /// 복사해 둔 카드 문자: 한 건이면 바로 입력 화면, 여러 건이면 모아서 붙여넣기 화면.
@@ -387,15 +407,26 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         LedgerTab.daily => dailySections(context, snap, periodItems, onEdit: edit, onDelete: _dismiss),
         LedgerTab.calendar => [
             CalendarSection(month: month, items: periodItems, snap: snap, selectedDay: selectedDay, onSelect: (d) => setState(() => selectedDay = d)),
-            if (selectedDay != null && month.contains(selectedDay!)) ...[
-              const SizedBox(height: 8),
-              ...dailySections(context, snap, periodItems.where((t) => t.day == selectedDay).toList(), onEdit: edit, onDelete: _dismiss),
-              ListTile(
-                leading: const Icon(Icons.add),
-                title: Text(tr(context, '%@에 추가', [dayTitle(context, selectedDay!)])),
-                onTap: () => _openEditor(prefill: TransactionPrefill(day: selectedDay)),
-              ),
-            ],
+            // 고른 날의 목록: 날짜를 바꾸면 짧게 겹쳐 바뀐다(뚝 끊기지 않게). '동작 줄이기' 설정이면 바로 바꾼다.
+            AnimatedSwitcher(
+              duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 180),
+              child: selectedDay != null && month.contains(selectedDay!)
+                  ? Column(
+                      key: ValueKey(selectedDay),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 8),
+                        ...dailySections(context, snap, periodItems.where((t) => t.day == selectedDay).toList(),
+                            onEdit: edit, onDelete: _dismiss),
+                        ListTile(
+                          leading: const Icon(Icons.add),
+                          title: Text(tr(context, '%@에 추가', [dayTitle(context, selectedDay!)])),
+                          onTap: () => _openEditor(prefill: TransactionPrefill(day: selectedDay)),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(key: ValueKey('none')),
+            ),
             // Mac·Windows 달력 화면: 휴대폰의 요약 탭 내용(계좌 종류별 지출·예산)을 달력 아래에 둔다. 위쪽에서 고른 달을 따른다.
             if (widget._single) ...[
               const Divider(height: 32),

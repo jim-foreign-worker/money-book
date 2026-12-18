@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/reconcile/merchant_rule.dart';
@@ -81,8 +82,15 @@ class _MerchantRulesPageState extends State<MerchantRulesPage> {
                             child: const Icon(Icons.delete, color: Colors.white),
                           ),
                           onDismissed: (_) {
+                            HapticFeedback.mediumImpact();
                             setState(() => rules.removeAt(i));
                             _persist();
+                            // 이미 저장에서 뺐다. 되돌리면 같은 자리에 다시 넣어 저장한다.
+                            showUndoMessage(context, tr(context, '삭제했습니다'), onCommit: () {}, onUndo: () {
+                              if (!mounted || _rules != rules) return;
+                              setState(() => rules.insert(i.clamp(0, rules.length), rule));
+                              _persist();
+                            });
                           },
                           child: Material(
                             type: MaterialType.transparency,

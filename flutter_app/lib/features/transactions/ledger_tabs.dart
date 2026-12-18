@@ -284,15 +284,16 @@ class CalendarSection extends ConsumerWidget {
               ),
             ),
         ]),
-        for (var row = 0; row < cells.length ~/ 7; row++)
+        // 큰 글씨 설정이면 칸도 같은 비율로 키운다(64 고정이면 날짜·금액 세 줄이 넘친다).
+        for (var row = 0, cellHeight = MediaQuery.textScalerOf(context).scale(64); row < cells.length ~/ 7; row++)
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (var col = 0; col < 7; col++)
               Expanded(child: () {
                 final day = cells[row * 7 + col];
-                if (day == null) return const SizedBox(height: 64);
+                if (day == null) return SizedBox(height: cellHeight);
                 final t = totals[day.dayNumber];
                 final isSelected = day == selectedDay;
-                // 수입·지출·합계 세 줄이 64px 칸에 들어가도록 줄 높이를 고정한다(기본 줄 높이면 2px 넘친다).
+                // 수입·지출·합계 세 줄이 칸(기본 64px)에 들어가도록 줄 높이를 고정한다(기본 줄 높이면 2px 넘친다).
                 const style = TextStyle(fontSize: 10, height: 1.2, fontFeatures: [FontFeature.tabularFigures()]);
                 Widget amount(Decimal value, Color? color) => FittedBox(
                       fit: BoxFit.scaleDown,
@@ -302,7 +303,7 @@ class CalendarSection extends ConsumerWidget {
                 return InkWell(
                   onTap: () => onSelect(isSelected ? null : day),
                   child: Container(
-                    height: 64,
+                    height: cellHeight,
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       color: isSelected ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.15) : null,

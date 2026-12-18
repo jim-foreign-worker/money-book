@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -347,7 +348,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         if (!mounted) return;
         await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => RecurringRuleEditorPage(template: saved)));
       }
-      if (mounted) Navigator.pop(context, true);
+      if (!mounted) return;
+      HapticFeedback.lightImpact();
+      Navigator.pop(context, true);
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -382,7 +385,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     if (!go || !mounted) return;
     // 첨부 사진 기록·파일도 저장소가 함께 지운다.
     await ref.read(repositoryProvider).deleteTransactions([item.id]);
-    if (mounted) Navigator.pop(context, true);
+    // 저장이 아니라 지운 것이라 false(부르는 쪽이 "저장했습니다"를 띄우지 않게).
+    if (mounted) Navigator.pop(context, false);
   }
 
   /// 환전: 은행 고시 환율. "1 USD = [    ] KRW", 옆 버튼으로 방향을 바꾼다. 넣으면 입금액을 채운다.

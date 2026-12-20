@@ -1,5 +1,9 @@
 # 머니북 (money-book)
 
+> **지금의 앱은 Flutter(`flutter_app/`)로 만든 "머니북 플러스"다** (iOS 출시, Mac 직접 배포, Windows·Android 준비 중).
+> 인수인계·현재 상태·남은 일은 [docs/HANDOFF.md](docs/HANDOFF.md), 기획서는 [docs/specs/](docs/specs/) 에 있다.
+> 아래는 첫 SwiftUI 앱 설명이다(보관용).
+
 iPhone·iPad·Mac 가계부. 편한가계부와 나의 예산북을 벤치마킹했고, 서버 없이 iCloud로 동기화합니다.
 
 **핵심 요구사항**

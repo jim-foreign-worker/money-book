@@ -73,8 +73,19 @@ class LedgerSnapshot {
     return parent == null ? c.name : '${parent.name} > ${c.name}';
   }
 
-  Map<String, Decimal> balances(List<Txn> all) =>
-      BalanceCalculator.balances(accounts: accounts.map((a) => a.record).toList(), transactions: records(all));
+  /// 체크카드로 쓴 돈이 바로 빠지는 은행 계좌. 체크카드가 아니거나, 연결이 없거나, 통화가 다르면 null.
+  Account? debitAccountOf(Account card) {
+    if (card.kind != AccountKind.checkCard) return null;
+    final bank = accountById[card.paymentAccountId];
+    return bank != null && bank.kind != AccountKind.checkCard && bank.currency == card.currency ? bank : null;
+  }
+
+  /// 계좌별 잔액. 연결된 체크카드의 거래는 은행 계좌에 반영한다(거래의 계좌는 카드 그대로).
+  Map<String, Decimal> balances(List<Txn> all) => BalanceCalculator.balances(
+        accounts: accounts.map((a) => a.record).toList(),
+        transactions: records(all),
+        drawsFrom: {for (final a in accounts) a.id: ?debitAccountOf(a)?.id},
+      );
 }
 
 /// 계좌·분류·환율·가계부가 모두 준비되면 값이 생긴다.

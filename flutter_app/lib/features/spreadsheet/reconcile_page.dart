@@ -366,10 +366,12 @@ class _ReconcilePageState extends ConsumerState<ReconcilePage> {
         _ => '$e',
       };
 
-  /// 대사 계좌(출금 계좌)의 지출. 내용이 비었으면 분류 이름.
+  /// 대사 계좌(출금 계좌)와 거기서 바로 빠지는 체크카드의 지출. 내용이 비었으면 분류 이름.
   static Future<List<LedgerEntry>> _ledgerExpenses(LedgerRepository repo, LedgerSnapshot snap, String accountId) async {
+    final ids = [accountId, for (final a in snap.accounts) if (snap.debitAccountOf(a)?.id == accountId) a.id];
     final rows = await repo.db.getAll(
-        "SELECT * FROM transactions WHERE household_id = ? AND account_id = ? AND kind = 'expense'", [repo.householdId, accountId]);
+        "SELECT * FROM transactions WHERE household_id = ? AND account_id IN (${ids.map((_) => '?').join(', ')}) AND kind = 'expense'",
+        [repo.householdId, ...ids]);
     return rows
         .map(Txn.new)
         .map((t) => LedgerEntry(

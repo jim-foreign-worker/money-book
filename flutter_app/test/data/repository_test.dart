@@ -329,6 +329,48 @@ void main() {
       expect(await generateCardPayments(repo, today: LocalDay.of(2027, 1, 14)!), 1);
     });
 
+    Future<String> transfer(int m, int d, String amount) => repo.saveTransaction(TxnDraft(
+        day: LocalDay.of(2026, m, d)!, kind: TransactionKind.transfer, amount: Decimal.parse(amount), accountId: bank, counterAccountId: card));
+    Future<List<String>> recorded() async => [
+          for (final r in await db.getAll("SELECT amount FROM transactions WHERE recurring_key LIKE 'card:%' ORDER BY day_number"))
+            r['amount'] as String,
+        ];
+
+    test('내역을 고르지 않은 선결제(은행 → 카드 이체)는 결제일 금액에서 뺀다', () async {
+      final a = await charge(2026, 11, 3, '30000');
+      await charge(2026, 11, 20, '20000');
+      await transfer(11, 25, '15000');
+      await enable(since: LocalDay.of(2026, 11, 20)!);
+      expect(await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!), 1);
+      expect(await recorded(), ['35000']);
+      expect((await repo.transaction(a))!.settledBy, isNotNull);
+    });
+
+    test('다 미리 갚았으면 결제일에 기록하지 않는다', () async {
+      await charge(2026, 11, 3, '30000');
+      await transfer(12, 14, '30000');
+      await enable(since: LocalDay.of(2026, 11, 20)!);
+      expect(await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!), 0);
+    });
+
+    test('지난 대금을 늦게 적었거나 시작 잔액이 없어도 이번 대금은 줄지 않는다', () async {
+      // 10월분 40,000을 결제일(11/14) 이틀 뒤에 적음 → 카드에 남은 빚으로 판단해 11월분은 그대로 나간다.
+      await charge(2026, 10, 3, '40000');
+      await charge(2026, 11, 3, '30000');
+      await transfer(11, 16, '40000');
+      await enable(since: LocalDay.of(2026, 11, 20)!);
+      await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!);
+      expect(await recorded(), ['30000']);
+    });
+
+    test('시작 잔액 없이 옛 대금을 갚은 이체는 다음 대금을 줄이지 않는다', () async {
+      await transfer(11, 14, '500000');
+      await charge(2026, 11, 3, '30000');
+      await enable(since: LocalDay.of(2026, 11, 20)!);
+      await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!);
+      expect(await recorded(), ['30000']);
+    });
+
     test('켠 날 이전 결제일, 결제 계좌 통화가 다른 카드는 기록하지 않는다', () async {
       await charge(2026, 11, 3, '30000');
       await enable(since: LocalDay.of(2026, 12, 14)!);

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/currency_code.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
 import '../../core/records.dart';
@@ -17,6 +18,26 @@ import 'balance_adjust.dart' show showFormPage;
 
 /// 선결제를 쓸 수 있는 계좌(신용카드).
 bool canPrepay(AccountKind kind) => kind == AccountKind.creditCard;
+
+/// 연결 계좌가 꼭 있어야 하는 카드: 신용카드(결제일에 빠짐), 체크카드(쓰는 즉시 빠짐).
+bool needsPaymentAccount(AccountKind kind) => kind == AccountKind.creditCard || kind == AccountKind.checkCard;
+
+/// [kind] 카드로 쓰는 데 필요한 연결이 다 있나. 체크카드는 통화가 같은 연결 계좌, 신용카드는 결제 계좌·결제일·마감일.
+/// 연결 계좌가 [accounts] 에 없으면(배우자의 개인 계좌처럼 안 보이는 계좌) 이미 정해 둔 것으로 본다.
+bool cardLinkReady(
+  AccountKind kind, {
+  required String? paymentId,
+  required CurrencyCode currency,
+  required int? payDay,
+  required int? closeDay,
+  required Iterable<Account> accounts,
+}) {
+  if (!needsPaymentAccount(kind)) return true;
+  if (paymentId == null) return false;
+  if (kind == AccountKind.creditCard) return payDay != null && closeDay != null;
+  final bank = accounts.where((a) => a.id == paymentId).firstOrNull;
+  return bank == null || bank.currency == currency;
+}
 
 /// 카드 결제 계좌로 고를 수 있는 계좌: 카드·대출이 아닌, 숨기지 않은 다른 계좌(마이너스 통장은 된다).
 /// 보기만 하는 계좌(자녀의 개인 계좌)는 뺀다.
@@ -351,22 +372,28 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
 
 /// 카드 편집 화면의 결제 계좌 고르기(없음 포함).
 class PaymentAccountField extends ConsumerWidget {
-  const PaymentAccountField({super.key, required this.cardId, required this.value, required this.onChanged});
+  const PaymentAccountField({super.key, required this.cardId, required this.value, required this.onChanged, this.currency, this.label});
 
   final String? cardId;
   final String? value;
   final ValueChanged<String?> onChanged;
 
+  /// 주면 이 통화의 계좌만 고를 수 있다.
+  final CurrencyCode? currency;
+  final String? label;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final choices =
-        paymentAccountChoices(ref.watch(accountsProvider).value ?? const <Account>[], cardId, ref.watch(repositoryProvider).userId);
+        paymentAccountChoices(ref.watch(accountsProvider).value ?? const <Account>[], cardId, ref.watch(repositoryProvider).userId)
+            .where((a) => currency == null || a.currency == currency)
+            .toList();
     final current = choices.any((a) => a.id == value) ? value : null;
     return DropdownButtonFormField<String?>(
       key: ValueKey('accountEditor.payment.$current'),
       initialValue: current,
       isExpanded: true,
-      decoration: InputDecoration(labelText: tr(context, '결제 계좌')),
+      decoration: InputDecoration(labelText: label ?? tr(context, '결제 계좌')),
       items: [
         DropdownMenuItem<String?>(value: null, child: Text(tr(context, '정하지 않음'))),
         for (final a in choices) DropdownMenuItem<String?>(value: a.id, child: Text('${a.name} · ${a.currency.code}', overflow: TextOverflow.ellipsis)),

@@ -130,10 +130,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                   key: const Key('accounts.edit'),
                   icon: const Icon(Icons.edit_outlined),
                   tooltip: tr(context, '편집'),
-                  onPressed: () => setState(() {
-                    _editing = true;
-                    _order = null;
-                  }),
+                  onPressed: _startEditing,
                 ),
                 IconButton(
                   icon: const Icon(Icons.add),
@@ -144,6 +141,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                   onSelected: _onMenu,
                   itemBuilder: (c) => [
                     CheckedPopupMenuItem(value: 'hidden', checked: _showHidden, child: Text(tr(c, '숨긴 계좌 보기'))),
+                    PopupMenuItem(value: 'order', child: Text(tr(c, '순서 바꾸기'))),
                     PopupMenuItem(value: 'groups', child: Text(tr(c, '그룹 관리'))),
                   ],
                 ),
@@ -153,6 +151,8 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
         builder: (context, snap) => asyncView(txns, (all) {
           final balances = snap.balances(all);
           final used = <String>{for (final t in all) t.accountId, ...all.map((t) => t.counterAccountId).whereType<String>()};
+          // 체크카드 거래가 빠지는 은행도 쓰는 계좌다(지우거나 통화를 바꾸면 잔액이 틀어진다).
+          used.addAll([for (final a in snap.accounts) if (used.contains(a.id)) ?snap.debitAccountOf(a)?.id]);
           final bills = {for (final b in cardBillOutlooks(snap, all, balances, LocalDay.today())) b.card.id: b};
           final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used, bills);
           return Align(
@@ -164,8 +164,15 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     );
   }
 
+  void _startEditing() => setState(() {
+        _editing = true;
+        _order = null;
+      });
+
   void _onMenu(String value) {
     switch (value) {
+      case 'order':
+        _startEditing();
       case 'hidden':
         setState(() => _showHidden = !_showHidden);
       case 'groups':
@@ -311,10 +318,14 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
       {required bool inCustomGroup, CardBillOutlook? bill}) {
     final theme = Theme.of(context);
     final hasTransactions = used.contains(account.id);
+    final bank = snap.debitAccountOf(account);
+    final needsLink = !cardLinkReady(account.kind,
+        paymentId: account.paymentAccountId, currency: account.currency, payDay: account.payDay, closeDay: account.closeDay, accounts: snap.accounts);
     final subtitle = <String>[
       account.currency.code,
       if (inCustomGroup) accountKindTitle(context, account.kind),
       if (account.isHidden) tr(context, '숨김'),
+      if (bank != null) tr(context, '%@에서 바로 빠짐', [bank.name]),
       if (bill != null)
         tr(context, '%@ 결제 %@', [dayTitle(context, bill.statement.payDate), formatMoney(context, Money(bill.amount, account.currency))]),
     ].join(' · ');
@@ -332,20 +343,34 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
             ),
           ],
         ]),
-        subtitle: Text(subtitle),
-        trailing: AmountText(Money(balance, account.currency),
-            kind: balance < Decimal.zero ? TransactionKind.expense : null,
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0)),
+        subtitle: needsLink
+            ? Text.rich(TextSpan(text: '$subtitle · ', children: [
+                TextSpan(
+                  text: account.kind == AccountKind.creditCard
+                      ? tr(context, '결제 계좌와 결제일을 정하세요')
+                      : tr(context, '연결 계좌를 정하세요'),
+                  style: TextStyle(color: theme.colorScheme.error),
+                ),
+              ]))
+            : Text(subtitle),
+        // 연결된 체크카드의 돈은 은행 계좌에 있으므로 0 을 따로 보여 주지 않는다.
+        trailing: bank != null && balance == Decimal.zero
+            ? null
+            : AmountText(Money(balance, account.currency),
+                kind: balance < Decimal.zero ? TransactionKind.expense : null,
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0)),
         onTap: () => _openEditor(account, hasTransactions: hasTransactions),
+        onLongPress: _startEditing,
       ),
     );
   }
 
-  Future<void> _openEditor(Account? account, {required bool hasTransactions}) {
+  Future<void> _openEditor(Account? account, {required bool hasTransactions, AccountKind? initialKind}) {
     final base = ref.read(householdProvider).value?.baseCurrency ?? CurrencyCode.krw;
     return showFormPage<void>(
       context,
-      (_) => AccountEditorPage(account: account, defaultCurrency: base, hasTransactions: hasTransactions),
+      (_) => AccountEditorPage(
+          account: account, defaultCurrency: base, hasTransactions: hasTransactions, initialKind: initialKind),
     );
   }
 
@@ -383,6 +408,18 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           showMessage(context, tr(context, '다른 사람의 개인 계좌는 그룹을 바꿀 수 없습니다.'));
           return;
         }
+        // 카드로 바꾸는데 연결 계좌가 없으면 편집기를 열어 정하게 한다(저장해야 바뀐다).
+        if (target case KindSection(:final kind)
+            when kind != account.kind &&
+                !cardLinkReady(kind,
+                    paymentId: account.paymentAccountId,
+                    currency: account.currency,
+                    payDay: account.payDay,
+                    closeDay: account.closeDay,
+                    accounts: snap.accounts)) {
+          await _openEditor(account, hasTransactions: used.contains(account.id), initialKind: kind);
+          return;
+        }
         await _moveToSection(account, target);
       }
       final ids = [for (final r in moved) if (r is Account) r.id];
@@ -409,7 +446,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
     return ReorderableListView(
       padding: const EdgeInsets.only(bottom: 24),
       buildDefaultDragHandles: false,
-      header: SectionFooter(tr(context, '빼기를 눌러 삭제하고, 오른쪽 손잡이를 끌어 순서를 바꾸거나 다른 그룹으로 옮기세요.')),
+      header: SectionFooter(tr(context, '화살표로 위아래 순서를 바꾸세요. 오른쪽 손잡이를 끌면 다른 그룹으로도 옮길 수 있고, 빼기를 누르면 삭제합니다.')),
       onReorderItem: move,
       children: [
         for (final (i, row) in rows.indexed)
@@ -428,6 +465,21 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                   style: row.isHidden ? TextStyle(color: theme.colorScheme.outline) : null),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(
+                  key: ValueKey('accounts.up.${row.id}'),
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.arrow_upward),
+                  tooltip: tr(context, '위로 이동'),
+                  onPressed: rows[i - 1] is Account ? () => move(i, i - 1) : null,
+                ),
+                IconButton(
+                  key: ValueKey('accounts.down.${row.id}'),
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.arrow_downward),
+                  tooltip: tr(context, '아래로 이동'),
+                  onPressed: i + 1 < rows.length && rows[i + 1] is Account ? () => move(i, i + 1) : null,
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
                   icon: Icon(row.isHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                   color: theme.colorScheme.outline,
                   tooltip: row.isHidden ? tr(context, '숨김 해제') : tr(context, '숨기기'),
@@ -461,7 +513,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
       isPrivate: a.isPrivate,
       isHidden: a.isHidden,
     );
-    if (!canPrepay(kind) && a.paymentAccountId != null) await repo.setPaymentAccount(a.id, null);
+    if (!needsPaymentAccount(kind) && a.paymentAccountId != null) await repo.setPaymentAccount(a.id, null);
   }
 
   Future<void> _setHidden(Account a, bool hidden) => ref.read(repositoryProvider).saveAccount(
@@ -505,8 +557,11 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
 
 /// 계좌 추가·수정. Swift AccountEditorView 대응 + 그룹·개인 계좌.
 class AccountEditorPage extends ConsumerStatefulWidget {
-  const AccountEditorPage({super.key, required this.account, required this.defaultCurrency, required this.hasTransactions});
+  const AccountEditorPage(
+      {super.key, required this.account, required this.defaultCurrency, required this.hasTransactions, this.initialKind});
 
+  /// 처음 고른 종류(편집 목록에서 카드 그룹으로 끌어 왔을 때). 그 종류의 기본 그룹에 넣는다.
+  final AccountKind? initialKind;
   final Account? account;
   final CurrencyCode defaultCurrency;
   final bool hasTransactions;
@@ -554,14 +609,15 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     _opening = TextEditingController(text: '0');
     _openingSeen = a?.openingBalance;
     _currency = a?.currency ?? widget.defaultCurrency;
-    _kind = a?.kind ?? AccountKind.bank;
+    _kind = widget.initialKind ?? a?.kind ?? AccountKind.bank;
     _isHidden = a?.isHidden ?? false;
     _isPrivate = a?.isPrivate ?? false;
-    _groupId = a?.groupId;
+    _groupId = widget.initialKind == null ? a?.groupId : null;
     _paymentId = a?.paymentAccountId;
     _payDay = a?.payDay;
     _closeDay = a?.closeDay;
-    _autoPay = a?.autoPayAfter != null;
+    // 결제일 자동 기록은 기본으로 켠다. 카드 설정을 마친 뒤 일부러 끈 카드만 꺼진 채로 둔다.
+    _autoPay = a?.autoPayAfter != null || a?.billing == null || a?.paymentAccountId == null;
   }
 
   @override
@@ -571,12 +627,31 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
     super.dispose();
   }
 
-  bool get _valid => _name.text.trim().isNotEmpty && AmountSeparators.of(context).parse(_opening.text) != null;
+  bool get _valid => _name.text.trim().isNotEmpty && AmountSeparators.of(context).parse(_opening.text) != null && _linkReady;
+
+  bool get _showsOpening => _kind != AccountKind.checkCard || (_openingSeen ?? Decimal.zero) != Decimal.zero;
+
+  bool get _linkReady => cardLinkReady(_kind,
+      paymentId: _paymentId,
+      currency: widget.hasTransactions ? account!.currency : _currency,
+      payDay: _payDay,
+      closeDay: _closeDay,
+      accounts: ref.read(accountsProvider).value ?? const []);
+
+  /// 체크카드의 연결 계좌를 고르면 카드 통화도 그 계좌를 따른다(거래가 있으면 통화가 같은 계좌만 보인다).
+  void _pickDebitAccount(String? id) => setState(() {
+        _paymentId = id;
+        final bank = ref.read(accountsProvider).value?.where((a) => a.id == id).firstOrNull;
+        if (bank != null && !widget.hasTransactions) _currency = bank.currency;
+      });
 
   @override
   Widget build(BuildContext context) {
     final groups = ref.watch(groupsProvider).value ?? const <AccountGroup>[];
+    ref.watch(accountsProvider); // _linkReady 가 읽는다
     final locked = widget.hasTransactions;
+    final live = _live;
+    final linkedCard = live != null && ref.watch(snapshotProvider).value?.debitAccountOf(live) != null;
     final note = Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.outline);
     const gap = SizedBox(height: 12);
 
@@ -596,7 +671,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             decoration: InputDecoration(labelText: tr(context, '이름')),
             onChanged: (_) => setState(() {}),
           ),
-          if (account != null) ...[gap, _balanceTile(context)],
+          if (account != null && !linkedCard) ...[gap, _balanceTile(context)],
           gap,
           DropdownButtonFormField<String>(
             key: ValueKey('accountEditor.group.${_groupValue(groups)}.$_pickerResets'),
@@ -632,6 +707,28 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             const SizedBox(height: 6),
             Text(tr(context, '부채 계좌입니다. 갚을 금액은 시작 잔액에 마이너스(-)로 넣으세요.'), style: note),
           ],
+          if (_kind == AccountKind.checkCard) ...[
+            gap,
+            PaymentAccountField(
+              cardId: account?.id,
+              value: _paymentId,
+              currency: locked ? account!.currency : null,
+              label: tr(context, '연결된 은행 계좌'),
+              onChanged: _pickDebitAccount,
+            ),
+            const SizedBox(height: 6),
+            Text(tr(context, '이 카드로 쓴 돈은 연결된 은행 계좌 잔액에서 바로 빠집니다.'), style: note),
+          ],
+          if (!_linkReady) ...[
+            const SizedBox(height: 6),
+            Text(
+              _kind == AccountKind.creditCard
+                  ? tr(context, '결제 계좌, 결제일, 이용 기간 마감일을 정해야 저장할 수 있습니다. 은행 계좌가 없으면 먼저 추가하세요.')
+                  : tr(context, '통화가 같은 은행 계좌를 연결해야 저장할 수 있습니다. 은행 계좌가 없으면 먼저 추가하세요.'),
+              key: const Key('accountEditor.linkNeeded'),
+              style: note?.copyWith(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
           if (canPrepay(_kind)) ...[
             gap,
             PaymentAccountField(cardId: account?.id, value: _paymentId, onChanged: (v) => setState(() => _paymentId = v)),
@@ -655,15 +752,18 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             const SizedBox(height: 6),
             Text(tr(context, '거래가 있는 계좌는 통화를 바꿀 수 없습니다.'), style: note),
           ],
-          gap,
-          TextField(
-            key: const Key('accountEditor.opening'),
-            controller: _opening,
-            keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
-            inputFormatters: [AmountInputFormatter(AmountSeparators.of(context), allowNegative: true)],
-            decoration: InputDecoration(labelText: tr(context, '시작 잔액'), suffixText: _currency.code),
-            onChanged: (_) => setState(() {}),
-          ),
+          // 체크카드는 자기 잔액이 없다. 전에 넣어 둔 시작 잔액이 있을 때만 고칠 수 있게 보여 준다.
+          if (_showsOpening) ...[
+            gap,
+            TextField(
+              key: const Key('accountEditor.opening'),
+              controller: _opening,
+              keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+              inputFormatters: [AmountInputFormatter(AmountSeparators.of(context), allowNegative: true)],
+              decoration: InputDecoration(labelText: tr(context, '시작 잔액'), suffixText: _currency.code),
+              onChanged: (_) => setState(() {}),
+            ),
+          ],
           gap,
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -721,10 +821,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             DropdownMenuItem(value: null, child: Text(tr(context, '정하지 않음'))),
             for (var d = 1; d <= 31; d++) DropdownMenuItem(value: d, child: Text(_dayLabel(context, d))),
           ],
-          onChanged: (v) => setState(() {
-            onChanged(v);
-            if (!_canAutoPay) _autoPay = false;
-          }),
+          onChanged: (v) => setState(() => onChanged(v)),
         );
     final billing = _payDay == null || _closeDay == null ? null : CardBilling(payDay: _payDay!, closeDay: _closeDay!);
     final next = billing?.nextStatement(LocalDay.today());
@@ -747,7 +844,7 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
         key: const Key('accountEditor.autoPay'),
         contentPadding: EdgeInsets.zero,
         title: Text(tr(context, '결제일에 자동으로 기록')),
-        subtitle: Text(tr(context, '켠 뒤 돌아오는 결제일부터, 그 기간에 갚지 않은 금액을 결제 계좌에서 카드로 이체한 것으로 기록합니다. 결제 계좌 통화가 카드와 같아야 합니다.')),
+        subtitle: Text(tr(context, '켠 뒤 돌아오는 결제일부터, 그 기간 대금에서 선결제를 뺀 금액을 결제 계좌에서 카드로 이체한 것으로 기록합니다. 결제 계좌 통화가 카드와 같아야 합니다.')),
         value: _autoPay && _canAutoPay,
         onChanged: _canAutoPay ? (v) => setState(() => _autoPay = v) : null,
       ),
@@ -857,12 +954,13 @@ class _AccountEditorPageState extends ConsumerState<AccountEditorPage> {
             name: _name.text.trim(),
             kind: _kind,
             currency: widget.hasTransactions ? account!.currency : _currency,
-            openingBalance: opening,
+            // 체크카드는 자기 잔액이 없다(숨긴 시작 잔액 칸에 남은 값을 저장하지 않는다).
+            openingBalance: _showsOpening ? opening : Decimal.zero,
             groupId: _inCustomGroup(ref.read(groupsProvider).value ?? const []) ? _groupId : null,
             isPrivate: _isPrivate,
             isHidden: _isHidden,
           );
-      final payment = canPrepay(_kind) ? _paymentId : null;
+      final payment = needsPaymentAccount(_kind) ? _paymentId : null;
       if (payment != (account == null ? null : _live?.paymentAccountId)) await repo.setPaymentAccount(id, payment);
       final card = canPrepay(_kind);
       final payDay = card ? _payDay : null, closeDay = card ? _closeDay : null, autoPay = card && _autoPay && _canAutoPay;

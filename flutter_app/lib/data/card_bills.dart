@@ -1,7 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/decimal_text.dart';
 import '../core/ledger/card_billing.dart';
 import '../core/local_day.dart';
 import '../core/records.dart';
@@ -20,7 +19,7 @@ class CardBillOutlook {
   final Account card;
   final CardStatement statement;
 
-  /// 이 기간에 쓰고 아직 갚지 않은 금액(지출 − 환불), 카드 통화.
+  /// 결제일에 낼 금액([amountDue]: 지출 − 환불 − 선결제), 카드 통화.
   final Decimal amount;
 
   /// 대금이 빠질 계좌. 정하지 않았으면 null.
@@ -39,6 +38,38 @@ Decimal unpaidInStatement(Account card, CardStatement s, Iterable<Txn> txns) {
     if (t.kind == TransactionKind.income) total -= t.amount;
   }
   return total;
+}
+
+/// 결제일에 결제 계좌에서 빠질 금액: 기간의 안 갚은 내역에서, 내역을 고르지 않고 미리 갚은 돈을 뺀다.
+///
+/// 내역을 골라 갚은 선결제는 그 내역이 이미 빠져 있다. 금액만 갚은 선결제나 손으로 적은 은행 → 카드 이체는
+/// 어느 내역의 것인지 모르므로 두 가지로 본다: (1) 지난 결제일 뒤 ~ 이번 결제일에 들어온 이체를 뺀 금액,
+/// (2) 카드에 실제로 남은 빚을 넘지 않는 금액. 지난 대금을 하루이틀 늦게 적었거나(1이 틀림) 시작 잔액을
+/// 넣지 않은(2가 틀림) 카드에서 대금이 사라지지 않게 둘 중 큰 쪽을 쓴다. [txns] 에는 이 카드의 모든 거래가 있어야 한다.
+Decimal amountDue(Account card, CardStatement s, Iterable<Txn> txns) {
+  final total = unpaidInStatement(card, s, txns);
+  if (total <= Decimal.zero) return total;
+  final previousPay = card.billing!.payDateIn(s.payDate.yearMonth.previous);
+  final settling = {for (final t in txns) ?t.settledBy};
+  var prepaid = Decimal.zero;
+  var owed = -card.openingBalance;
+  for (final t in txns) {
+    if (t.kind == TransactionKind.transfer) {
+      if (t.day > s.payDate) continue;
+      if (t.accountId == card.id) owed += t.amount;
+      if (t.counterAccountId == card.id) {
+        final paid = t.incomingAmount ?? t.amount;
+        owed -= paid;
+        if (t.day > previousPay && !settling.contains(t.id)) prepaid += paid;
+      }
+    } else if (t.accountId == card.id && t.day <= s.to) {
+      owed += t.kind == TransactionKind.expense ? t.amount : -t.amount;
+    }
+  }
+  final afterPrepaid = total - prepaid;
+  final capped = owed < total ? owed : total;
+  final due = afterPrepaid > capped ? afterPrepaid : capped;
+  return due > Decimal.zero ? due : Decimal.zero;
 }
 
 /// 오늘 날짜. 켜 둔 채 날이 바뀌면 HomeShell 이 [TodayNotifier.refresh] 로 바꾼다(결제일 7일 안에 든 대금을 알아챈다).
@@ -78,10 +109,10 @@ List<CardBillOutlook> cardBillOutlooks(LedgerSnapshot snap, List<Txn> txns, Map<
     final billing = card.billing;
     if (card.kind != AccountKind.creditCard || card.isHidden || billing == null) continue;
     var s = billing.nextStatement(today);
-    var amount = unpaidInStatement(card, s, txns);
+    var amount = amountDue(card, s, txns);
     if (s.payDate == today && amount <= Decimal.zero) {
       s = billing.nextStatement(today.addingDays(1));
-      amount = unpaidInStatement(card, s, txns);
+      amount = amountDue(card, s, txns);
     }
     bills.add((card, s, amount));
   }
@@ -128,16 +159,10 @@ Future<int> generateCardPayments(LedgerRepository repo, {LocalDay? today}) async
         last = s.payDate.dayNumber;
         final key = 'card:${card.id}:${s.payDate.dayNumber}';
         if (await tx.getOptional('SELECT 1 FROM transactions WHERE recurring_key = ?', [key]) != null) continue;
-        final charges = await tx.getAll(
-          "SELECT id, kind, amount FROM transactions WHERE account_id = ? AND kind IN ('expense', 'income') "
-          'AND settled_by IS NULL AND day_number BETWEEN ? AND ?',
-          [card.id, s.from.dayNumber, s.to.dayNumber],
-        );
-        var total = Decimal.zero;
-        for (final c in charges) {
-          final amount = DecimalText.decode(c['amount'] as String?) ?? Decimal.zero;
-          total += c['kind'] == 'expense' ? amount : -amount;
-        }
+        final txns = (await tx.getAll('SELECT * FROM transactions WHERE account_id = ? OR counter_account_id = ?', [card.id, card.id]))
+            .map(Txn.new)
+            .toList();
+        final total = amountDue(card, s, txns);
         if (total <= Decimal.zero) continue;
         final id = await repo.saveTransaction(
           TxnDraft(
@@ -151,9 +176,10 @@ Future<int> generateCardPayments(LedgerRepository repo, {LocalDay? today}) async
           insertId: stableId(key),
           tx: tx,
         );
-        for (final c in charges) {
+        for (final c in txns) {
+          if (c.accountId != card.id || c.kind == TransactionKind.transfer || c.settledBy != null || !s.covers(c.day)) continue;
           await tx.execute('UPDATE transactions SET settled_by = ?, updated_at = ? WHERE id = ?',
-              [id, DateTime.now().toUtc().toIso8601String(), c['id']]);
+              [id, DateTime.now().toUtc().toIso8601String(), c.id]);
         }
         created++;
       }

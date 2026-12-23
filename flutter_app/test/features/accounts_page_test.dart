@@ -138,6 +138,15 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    // 체크카드는 연결 계좌가 있어야 하므로 편집기가 열리고, 닫으면 바뀌지 않는다.
+    await dropAfter(const ValueKey('section.kind.checkCard'));
+    expect(find.byKey(const Key('accountEditor.linkNeeded')), findsOneWidget);
+    await tester.tap(find.byTooltip('취소'));
+    await tester.pumpAndSettle();
+    expect(repo.accounts.firstWhere((x) => x.id == tcb).kind, AccountKind.bank);
+
+    await repo.setPaymentAccount(tcb, repo.accounts.firstWhere((x) => x.name == '현금').id);
+    await tester.pumpAndSettle();
     await dropAfter(const ValueKey('section.kind.checkCard'));
     var a = repo.accounts.firstWhere((x) => x.id == tcb);
     expect(a.kind, AccountKind.checkCard);
@@ -161,6 +170,28 @@ void main() {
     list().onReorderItem!(indexOf(ValueKey(cash)), indexOf(ValueKey(cash)));
     await tester.pumpAndSettle();
     expect(repo.accounts.firstWhere((x) => x.id == cash).kind, AccountKind.cash);
+  });
+
+  testWidgets('순서 바꾸기: 위·아래 화살표로 그룹 안에서 옮긴다', (tester) async {
+    final repo = FakeRepo();
+    Future<String> bank(String name) => repo.saveAccount(name: name, kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'));
+    final a = await bank('가은행'), b = await bank('나은행'), c = await bank('다은행');
+    await pumpPage(tester, repo, const AccountsPage(), size: const Size(375, 2400));
+    await tester.longPress(find.text('가은행')); // 길게 눌러도 편집 모드
+    await tester.pumpAndSettle();
+    List<String> order() => ([...repo.accounts]..sort((x, y) => x.sortOrder.compareTo(y.sortOrder)))
+        .where((x) => x.kind == AccountKind.bank).map((x) => x.id).toList();
+    IconButton button(String dir, String id) => tester.widget(find.byKey(ValueKey('accounts.$dir.$id')));
+
+    expect(button('up', a).onPressed, isNull, reason: '그룹 맨 위');
+    expect(button('down', c).onPressed, isNull, reason: '그룹 맨 아래');
+    await tester.tap(find.byKey(ValueKey('accounts.up.$c')));
+    await tester.pumpAndSettle();
+    expect(order(), [a, c, b]);
+    await tester.tap(find.byKey(ValueKey('accounts.down.$a')));
+    await tester.pumpAndSettle();
+    expect(order(), [c, a, b]);
+    expect(repo.accounts.where((x) => [a, b, c].contains(x.id)).every((x) => x.kind == AccountKind.bank), isTrue);
   });
 
   testWidgets('편집 모드: 신용카드를 은행으로 옮기면 결제 계좌가 지워진다', (tester) async {
@@ -341,7 +372,10 @@ void main() {
       repo = FakeRepo();
       bank = await repo.saveAccount(name: '월급통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('500000'));
       card = await repo.saveAccount(name: '신한카드', kind: AccountKind.creditCard, currency: CurrencyCode.krw, openingBalance: d('0'));
-      if (withPayment) await repo.setPaymentAccount(card, bank);
+      if (withPayment) {
+        await repo.setPaymentAccount(card, bank);
+        await repo.setCardBilling(card, payDay: 14, closeDay: 31, autoPay: false);
+      }
       Future<String> use(String what, String amount, [TransactionKind kind = TransactionKind.expense]) => repo.saveTransaction(
           TxnDraft(day: LocalDay.today().addingDays(-6), kind: kind, amount: d(amount), accountId: card, content: what));
       lunch = await use('점심', '12000');
@@ -410,6 +444,13 @@ void main() {
       expect(find.text('현금 · KRW'), findsWidgets);
       await tester.tap(find.text('월급통장 · KRW').last);
       await tester.pumpAndSettle();
+      expect(tester.widget<TextButton>(find.widgetWithText(TextButton, '저장')).onPressed, isNull, reason: '결제일도 정해야 한다');
+      for (final (key, day) in [('payDay', '14일'), ('closeDay', '12일')]) {
+        await tester.tap(find.byKey(Key('accountEditor.$key')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(day).last);
+        await tester.pumpAndSettle();
+      }
       await tester.tap(find.text('저장'));
       await tester.pumpAndSettle();
       expect(repo.paymentOf[card], bank);

@@ -163,13 +163,19 @@ class NetWorth {
 
 /// 계좌 잔액. 잔액은 계좌 통화로 계산하고, 총자산은 '오늘 환율'로 환산한다.
 abstract final class BalanceCalculator {
+  /// [drawsFrom] 체크카드 id → 연결된 은행 계좌 id. 그 카드의 거래는 은행 잔액에서 바로 더하고 뺀다.
   static Map<String, Decimal> balances({
     required List<AccountRecord> accounts,
     required Iterable<TransactionRecord> transactions,
     LocalDay? through,
+    Map<String, String> drawsFrom = const {},
   }) {
     final result = {for (final a in accounts) a.id: a.openingBalance};
-    void add(String id, Decimal value) => result[id] = (result[id] ?? Decimal.zero) + value;
+    void add(String account, Decimal value) {
+      final id = drawsFrom[account] ?? account;
+      result[id] = (result[id] ?? Decimal.zero) + value;
+    }
+
     for (final record in transactions) {
       if (through != null && record.day > through) continue;
       switch (record.kind) {

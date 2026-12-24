@@ -1,0 +1,30 @@
+Tiền riêng theo ý mình, tiền chung cùng nhau.
+
+MoneyBook bắt đầu với sổ chi tiêu của riêng bạn. Khi cần, hãy mời gia đình hay người thương vào một sổ chung riêng — còn tài khoản cá nhân thì chỉ mình bạn xem. Một người có thể dùng nhiều sổ.
+
+■ Một mình hay cùng nhau
+· Cùng gia đình: thẻ và tiền mặt của cả hai vợ chồng gộp vào một sổ.
+· Quỹ du lịch: cùng ghi chi phí chuyến đi, tiền nhiều nước được cộng theo tỷ giá đúng ngày.
+
+■ Ghi nhanh, tự sắp xếp
+· Nhập một dòng: chỉ cần gõ "cà phê 50.000đ", số tiền và nội dung được điền sẵn.
+· Dán tin nhắn thẻ, ngân hàng: dán nhiều tin nhắn giao dịch cùng lúc — tự tìm tài khoản và bỏ trùng.
+· Chụp hóa đơn: tự điền ngày, số tiền, cửa hàng. Chữ được đọc ngay trên máy.
+· Nhiều loại tiền: mỗi tài khoản một loại tiền, thống kê theo tỷ giá ngày giao dịch.
+· Ngân sách và thống kê: báo khi vượt ngân sách theo danh mục, báo cáo tháng và năm.
+· Chi phí cố định: bảo hiểm, tiền nhà, tiền tiêu vặt — chỉ cần đăng ký một lần.
+· Đính kèm ảnh: lưu đến 10 ảnh mỗi giao dịch.
+· Nhập, xuất Excel: nhập sổ cũ từ Excel, CSV và xuất bất cứ lúc nào.
+
+■ Chuyện tiền nhà mình, chỉ nhà mình biết
+· Không quảng cáo cá nhân hóa. Không dùng dữ liệu của bạn cho quảng cáo.
+· Chỉ người được mời mới xem được sổ. Tài khoản cá nhân có thể ẩn cả với gia đình.
+· Có thể dùng chỉ trên máy này mà không cần đăng nhập.
+
+■ Cùng một sổ ở mọi nơi
+Một tài khoản, cùng một sổ trên điện thoại và máy tính bảng. Khoản gia đình ghi cũng hiện ngay cho mọi người.
+
+Hỗ trợ tiếng Hàn, Anh, Việt, Trung giản thể, Nhật, Thái, Indonesia, Nga, Tây Ban Nha, Bồ Đào Nha, Thổ Nhĩ Kỳ và Pháp. Chỉ đọc được tin nhắn thẻ, ngân hàng định dạng Hàn Quốc và Việt Nam.
+
+Chính sách quyền riêng tư: https://moneybookplus.com/vi/privacy/
+Điều khoản: https://moneybookplus.com/vi/terms/

@@ -1,0 +1,31 @@
+Kendi paran, kendi tarzınla. Ortak para, hep birlikte.
+
+MoneyBook, yalnızca sana ait bir bütçe defteriyle başlar. Gerektiğinde aileni veya partnerini ayrı bir ortak deftere davet et — kişisel hesaplarını ise yalnızca sen görürsün. Bir kişi birden çok bütçe defteri arasında geçiş yapabilir.
+
+■ Tek başına ya da birlikte
+· Ailenle: İki eşin kartları ve nakdi tek bir defterde toplanır.
+· Tatil bütçesi: Tatil harcamalarını birlikte kaydedin; farklı para birimleri o günün kuruyla toplanır.
+
+■ Hızlı kaydet, düzeni sana bırak
+· Tek satırda giriş: "kahve 60 TL" yaz; tutar ve açıklama kendiliğinden dolar.
+· Kart ve banka SMS'lerini yapıştır: Onay, iptal veya transfer SMS'lerini toplu yapıştır — hesaplar eşleştirilir, tekrarlar atlanır. (Şu an yalnızca Kore ve Vietnam kart/banka SMS formatları okunur; Türk bankalarının SMS'leri desteklenmez.)
+· Fiş tara: Tarih, toplam ve mağaza dolar. Metin cihazında okunur.
+· İade bekleniyor: Geri alacağın harcamayı işaretle; iade gelince listeden silerek bakiyeni eşitle.
+· Çok sayıda para birimi: Her hesaba kendi para birimini ver — lira, dolar, euro — toplamlar harcadığın günün kuruyla hesaplanır.
+· Bütçeler ve raporlar: Bir kategori bütçeyi aşınca uyarı al; paranın nereye gittiğini aylık ve yıllık raporlarda gör.
+· Düzenli ödemeler: Sigorta, kira, harçlık gibi her ay çıkan parayı bir kez ayarla.
+· Fotoğraflar: İşlem başına 10 fotoğrafa kadar sakla.
+· Excel ile içe ve dışa aktar: Eski kayıtlarını Excel veya CSV'den getir, istediğin zaman dışa aktar.
+
+■ Paranız sizin aranızda kalır
+· Kişiselleştirilmiş reklam yok. Kayıtların asla reklam için kullanılmaz.
+· Bir bütçe defterini yalnızca davet ettiğin kişiler görebilir. Kişisel hesaplar aileden bile gizlenebilir.
+· Giriş yapmadan yalnızca bu cihazda da kullanabilirsin.
+
+■ Her yerde aynı bütçe defteri
+Tek kullanıcı hesabıyla telefonda ve tablette aynı bütçe defteri. Ailenin eklediği kayıtlar herkese anında görünür.
+
+Desteklenen diller: Korece, İngilizce, Vietnamca, Basitleştirilmiş Çince, Japonca, Tayca, Endonezce, Rusça, İspanyolca, Portekizce, Türkçe ve Fransızca. Kart ve banka SMS'lerinde yalnızca Kore ve Vietnam formatları okunur.
+
+Gizlilik Politikası (İngilizce): https://moneybookplus.com/en/privacy/
+Kullanım Koşulları (İngilizce): https://moneybookplus.com/en/terms/

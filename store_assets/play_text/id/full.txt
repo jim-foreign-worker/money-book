@@ -1,0 +1,30 @@
+Uangku, caraku. Uang kita, bersama.
+
+MoneyBook dimulai sebagai buku keuangan milik Anda sendiri. Saat perlu, undang keluarga atau pasangan ke buku keuangan bersama yang terpisah — dompet pribadi Anda tetap hanya terlihat oleh Anda. Satu orang bisa berpindah di antara beberapa buku keuangan.
+
+■ Sendiri atau bersama
+· Bersama keluarga: kartu dan uang tunai suami dan istri terkumpul di satu buku keuangan.
+· Kas liburan: catat biaya liburan bersama, dan pengeluaran dalam berbagai mata uang dijumlahkan dengan kurs hari itu.
+
+■ Cepat dicatat, rapi dengan sendirinya
+· Input satu baris: cukup ketik "kopi Rp25.000", jumlah dan keterangannya langsung terisi.
+· Tempel SMS kartu dan bank: tempel banyak SMS persetujuan, pembatalan, atau mutasi sekaligus — dompetnya dicocokkan dan duplikatnya dilewati. Saat ini hanya format SMS bank dan kartu Korea dan Vietnam yang bisa dibaca; SMS bank Indonesia belum didukung.
+· Foto struk: tanggal, total, dan nama toko langsung terisi. Teks dibaca di perangkat Anda.
+· Banyak mata uang: atur mata uang untuk tiap dompet, dan total dihitung dengan kurs pada hari transaksi.
+· Anggaran dan laporan: dapat peringatan saat kategori melebihi anggaran, dan lihat ke mana uang pergi lewat laporan bulanan dan tahunan.
+· Transaksi rutin: daftarkan sekali saja uang yang keluar tiap bulan, seperti asuransi, sewa, atau uang saku.
+· Foto: simpan hingga 10 foto per transaksi.
+· Pindah lewat Excel: bawa catatan lama dari Excel atau CSV, dan ekspor kapan saja.
+
+■ Urusan uang keluarga tetap di keluarga
+· Tanpa iklan yang dipersonalisasi. Catatan Anda tidak pernah dipakai untuk iklan.
+· Hanya orang yang Anda undang yang bisa melihat buku keuangan. Dompet pribadi bisa disembunyikan, bahkan dari keluarga.
+· Anda juga bisa memakainya di perangkat ini saja, tanpa masuk akun.
+
+■ Buku keuangan yang sama di mana saja
+Satu akun, buku keuangan yang sama di ponsel dan tablet. Catatan dari keluarga langsung terlihat oleh semua.
+
+Tersedia dalam bahasa Korea, Inggris, Vietnam, Tionghoa Sederhana, Jepang, Thai, Indonesia, Rusia, Spanyol, Portugis, Turki, dan Prancis. SMS kartu dan bank yang bisa dibaca hanya format Korea dan Vietnam.
+
+Kebijakan privasi: https://moneybookplus.com/en/privacy/
+Ketentuan: https://moneybookplus.com/en/terms/

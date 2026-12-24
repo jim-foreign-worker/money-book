@@ -1,0 +1,31 @@
+Votre argent, à votre façon. L'argent commun, ensemble.
+
+MoneyBook commence comme un carnet de comptes rien qu'à vous. Au besoin, invitez votre famille ou votre partenaire dans un carnet partagé distinct, tout en gardant vos comptes personnels pour vous seul. Une même personne peut passer d'un carnet à l'autre.
+
+■ Seul ou ensemble
+· En famille : les cartes et les espèces des deux conjoints s'additionnent dans un seul carnet.
+· Voyages : notez ensemble les dépenses du voyage ; les montants en devises différentes sont additionnés au taux du jour.
+
+■ Saisie rapide, classement automatique
+· Saisie en une ligne : tapez « café 3 € » et le montant et le libellé sont remplis.
+· SMS de carte et de banque : collez d'un coup plusieurs SMS d'autorisation, d'annulation ou de mouvement bancaire ; les comptes sont reconnus et les doublons ignorés. Seuls les SMS de banques et de cartes coréennes et vietnamiennes sont lus pour l'instant (les SMS des banques françaises ou d'autres pays ne sont pas pris en charge).
+· Scan de tickets : la date, le total et le magasin sont remplis. Le texte est lu sur votre appareil.
+· Remboursement attendu : marquez une dépense qui vous sera remboursée, puis supprimez-la de la liste une fois le remboursement reçu pour que votre solde soit juste.
+· Plusieurs devises : donnez à chaque compte sa devise ; les totaux utilisent le taux du jour de la dépense.
+· Budgets et bilans : soyez averti quand une catégorie dépasse son budget, et voyez où est passé l'argent dans les bilans mensuels et annuels.
+· Opérations récurrentes : enregistrez une seule fois les dépenses mensuelles, comme l'assurance, le loyer ou l'argent de poche.
+· Photos : jusqu'à 10 photos par opération.
+· Import et export Excel : importez vos anciennes données depuis Excel ou CSV, et exportez à tout moment.
+
+■ Votre argent reste entre vous
+· Pas de publicité personnalisée. Vos données ne servent jamais à la publicité.
+· Seules les personnes que vous invitez voient un carnet. Les comptes personnels peuvent être cachés même à la famille.
+· Vous pouvez aussi l'utiliser sur un seul appareil, sans vous connecter.
+
+■ Le même carnet partout
+Un seul compte, le même carnet sur téléphone et tablette. Ce que votre famille note apparaît aussitôt pour tous.
+
+Disponible en coréen, anglais, vietnamien, chinois simplifié, japonais, thaï, indonésien, russe, espagnol, portugais, turc et français. Seuls les SMS de carte et de banque aux formats coréen et vietnamien sont lus.
+
+Politique de confidentialité : https://moneybookplus.com/en/privacy/
+Conditions d'utilisation : https://moneybookplus.com/en/terms/

@@ -157,7 +157,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | 홈페이지 빌드용 | GitHub 저장소 변수 `MB_SUPABASE_URL`, `MB_SUPABASE_KEY` (공개 키) |
 | Windows 운영 빌드 | GitHub 저장소 비밀값 `PROD_*` |
 | iOS 운영 빌드 | Xcode Cloud 환경 변수 (`MB_ADMOB_IOS_APP_ID`, `MB_ADMOB_IOS_BANNER` 등) |
-| 심사관 로그인 | Supabase secrets `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_CODE_UNTIL`. 지금 값은 2026-12-31T15:00Z 이후 저절로 꺼진다. 다음 심사 때 `supabase secrets set REVIEW_CODE=<12자 이상>` 로 사용자가 직접 넣는다 |
+| 심사관 로그인 | Supabase secrets `REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_CODE_UNTIL`. 지금 값(12-24 교체)은 2027-03-31T15:00Z 이후 저절로 꺼진다. App Store 심사 메모에는 예전 코드가 있으니 iOS 다음 제출 때 바꾼다. 다음 심사 때 `supabase secrets set REVIEW_CODE=<12자 이상>` 로 사용자가 직접 넣는다 |
 | Apple 로그인 시크릿(JWT) | `tool/apple_client_secret.py` 로 만들어 Supabase 에 넣는다. **개발·운영 모두 2027-06-12 만료**이므로 그 전에 다시 만든다 |
 | Android 업로드 키 | `~/.money-book/upload-keystore.jks`. 비밀번호는 사용자 비밀번호 관리자에 있다 |
 | Sparkle 업데이트 서명 키(EdDSA) | 소유자 맥 키체인. 백업은 끝났다 |
@@ -220,7 +220,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 ### iOS 1.0.2 제출 전에
 - ASC 앱 개인정보 보호의 **언어별 처리방침 주소**를 넣는다. ko 는 그대로, vi 는 `/vi/privacy/`, 페이지가 없는 언어는 `/en/privacy/`. 정본은 STORE_LISTING §4-4.
 - 6.9" 대형 스크린샷(ja·tr·fr, `store_assets/final/ios-6.9`)을 올린다.
-- REVIEW_CODE 와 REVIEW_CODE_UNTIL 을 다시 넣는다(사용자가 직접).
+- 심사 메모의 코드를 새 REVIEW_CODE(12-24 교체, 2027-03-31T15:00Z 까지)로 바꿔 적는다(사용자가 직접).
 - 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
 
 ### Windows

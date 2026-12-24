@@ -117,7 +117,7 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 - **2026-12-14 운영 반영**: 분석 마이그레이션 2개(`20261212000002`·`…03`, 13개월 삭제 예약 확인), `review-login` 함수, 비밀값 REVIEW_EMAIL·REVIEW_CODE(심사용 `+review` 주소), Google·Apple 로그인 켜기와 시크릿. 운영 SMTP 는 이미 Resend(smtp.resend.com). `revenuecat-webhook` 은 인앱 결제가 없는 첫 출시라 배포하지 않음. 반영 뒤 `supabase config diff` 의 선언 항목 차이 0.
   - 함정: `supabase secrets set` 은 터미널이 아니면 `--yes` 가 있어야 한다(없으면 아무것도 안 바꾸고 끝남). `db push` 는 `--remote` 가 없으면 로컬을 본다.
 - **2026-12-17 운영 반영**: `20261218000000_refund_pending`(거래에 환급 예정 칸, 기본값 false). iOS 1.0.1 출시 전에 넣음. 1.0 앱은 이 칸을 쓰지 않아 영향 없음.
-- **2026-12-17 심사 코드 만료**: `review-login` 이 `REVIEW_CODE_UNTIL`(ISO 시각) 뒤로는 거절한다. 개발·운영 함수 배포, 운영 값 2026-12-31T15:00:00Z(한국 1월 1일 0시, 1.0.1 심사용). 다음 제출 때는 REVIEW_CODE 와 이 값을 함께 다시 넣는다.
+- **2026-12-17 심사 코드 만료**: `review-login` 이 `REVIEW_CODE_UNTIL`(ISO 시각) 뒤로는 거절한다. 개발·운영 함수 배포, 운영 값 2026-12-31T15:00:00Z(한국 1월 1일 0시, 1.0.1 심사용). 다음 제출 때는 REVIEW_CODE 와 이 값을 함께 다시 넣는다. 2026-12-24 운영 코드를 바꾸고 만료를 2027-03-31T15:00:00Z 로 늘렸다(Play 심사용).
 - 서버 반영 순서: **개발 서버에 마이그레이션·설정 → 개발용 앱으로 시험 → 운영 서버 → 운영 앱**. 개발 서버에는 `tool/supabase-dev.sh config push --yes`·`tool/supabase-dev.sh db push` 로 반영합니다. 운영 연결(`supabase/.temp`)은 건드리지 않고, `supabase` 폴더 복사본을 개발 서버(`flutter_app/cloud.dev.json`의 주소)에 연결해 씁니다. 개발용 앱 로그인 주소(`com.moneybookplus.app.dev://login-callback`)는 이 복사본에만 더해져 개발 서버에만 들어갑니다. 운영 `config.jsonc`에 직접 넣지 않습니다.
 - 개발 Supabase 도 **SMTP를 연결해야** 메일 문구(`config push`)가 들어갑니다. 무료 요금제는 기본 메일 서버로 메일 문구를 바꿀 수 없습니다.
 

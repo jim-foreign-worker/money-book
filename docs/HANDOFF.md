@@ -25,7 +25,7 @@
 | **iOS** | **1.0.1 출시 중** (App Store id `6847142923`) | 12-18 판매를 중단했다가 12-19 재개(174개국, 중국 본토 제외). 12-20 한국·일본·영국 등에서 다시 검색됨. 1.0.2 버전 칸은 "제출 준비 중" |
 | **macOS** | **1.0.2(3) 직접 배포 중** (DMG + Sparkle 자동 업데이트) | GitHub Releases `mac-v1.0.2-3`, 공증 완료. App Store 맥 버전은 없음 |
 | **Windows** | 준비 완료, **Microsoft Store 계정 확인 대기** | 회사 계정(Studio417) 실사 대기. 자료는 `docs/WINDOWS_STORE.md` |
-| **Android** | 출시 전 (준비 중) | Google Play **조직 계정** 확인 완료(12-24). Play Console 에 앱을 만들고 문구·이미지·선언 대부분을 넣었다(심사 전송 전). 남은 설정은 `docs/PLAY_STORE.md` §5 |
+| **Android** | 출시 전 (준비 중) | Google Play **조직 계정** 확인 완료(12-24). Play Console 에 앱을 만들고 앱 설정 12개를 모두 마쳤다(심사 전송 전). 남은 일은 `docs/PLAY_STORE.md` §5 |
 | EU 27개국 | 판매 불가 | 계정의 DSA "거래자" 정보를 Apple 이 12-14부터 심사 중. 앱 쪽 신고는 끝났다 |
 
 ### 광고 (AdMob, 12-20 기준)
@@ -228,7 +228,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 계정 주소의 "시/도" 칸이 "41" 로 들어갔다. 실사에서 반려되면 Gyeonggi-do 로 고친다.
 
 ### Android
-- 타깃 연령층은 13세 이상으로 결정(12-24, PLAY_STORE §4). 앱 만들기·문구·이미지 끝 → 남은 선언(PLAY_STORE §5) → 내부 테스트 → 심사 제출 → AdMob Android 앱에 스토어 연결. 자세한 내용은 PLAY_STORE.md.
+- 타깃 연령층은 13세 이상으로 결정(12-24, PLAY_STORE §4). 앱 설정 끝 → 내부 테스트 → 심사 제출 → AdMob Android 앱에 스토어 연결. 자세한 내용은 PLAY_STORE.md.
 
 ### 나중에
 - Supabase 매일 백업 스크립트(`supabase db dump`).

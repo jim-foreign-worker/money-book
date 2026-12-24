@@ -228,7 +228,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 계정 주소의 "시/도" 칸이 "41" 로 들어갔다. 실사에서 반려되면 Gyeonggi-do 로 고친다.
 
 ### Android
-- 타깃 연령층은 13세 이상으로 결정(12-24, PLAY_STORE §4). 앱 설정·내부 테스트 출시 끝 → 테스터 등록·폰 확인 → 심사 제출 → AdMob Android 앱에 스토어 연결. 자세한 내용은 PLAY_STORE.md.
+- 타깃 연령층은 13세 이상으로 결정(12-24, PLAY_STORE §4). 앱 설정·내부 테스트 출시·테스터 등록 끝 → 폰 확인 → 심사 제출 → AdMob Android 앱에 스토어 연결. 자세한 내용은 PLAY_STORE.md.
 
 ### 나중에
 - Supabase 매일 백업 스크립트(`supabase db dump`).

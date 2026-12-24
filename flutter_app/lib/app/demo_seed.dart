@@ -9,7 +9,7 @@ import '../services/spreadsheet_service.dart';
 
 /// 홈페이지·스토어 스크린샷용 예시 데이터. 디버그 빌드에서 `--dart-define=MB_DEMO_DATA=<기기 안 경로>` 를 줄 때만,
 /// 거래가 하나도 없으면 그 파일(CSV·엑셀, 쉼표로 여러 개)을 차례로 가져온다. 출시 빌드에서는 아무것도 하지 않는다.
-/// 첫 파일과 같은 이름의 `.accounts.json`([{name, kind, opening}])이 있으면 계좌 종류·시작 잔액도 맞춘다.
+/// 첫 파일과 같은 이름의 `.accounts.json`([{name, kind, opening, payment, payDay, closeDay}])이 있으면 계좌 종류·시작 잔액도 맞춘다.
 /// 예시 파일은 tool/demo_data/make_demo.py 가 만든다.
 const _demoData = String.fromEnvironment('MB_DEMO_DATA');
 
@@ -34,6 +34,13 @@ Future<void> seedDemoIfRequested(LedgerRepository repo) async {
     for (final a in accounts) {
       await tx.execute('UPDATE accounts SET kind = ?, opening_balance = ? WHERE household_id = ? AND name = ?',
           [a['kind'], '${a['opening']}', repo.householdId, a['name']]);
+      // 카드: 결제 계좌(이름)·결제일·마감일. 없으면 자산 화면에 "정하세요" 안내가 뜬다.
+      if (a['payment'] != null) {
+        await tx.execute(
+            'UPDATE accounts SET payment_account_id = (SELECT id FROM accounts WHERE household_id = ? AND name = ?), pay_day = ?, close_day = ? '
+            'WHERE household_id = ? AND name = ?',
+            [repo.householdId, a['payment'], a['payDay'], a['closeDay'], repo.householdId, a['name']]);
+      }
     }
   });
 }

@@ -103,5 +103,8 @@ for lang in ('ko', 'en', 'vi', 'id', 'es', 'ja', 'tr', 'fr'):
         for day, kind, krw, account, category, text in rows:
             w.writerow([day.isoformat(), kind, convert(krw, lang), CURRENCY[lang], names[account], cat(category, lang), text])
     accounts = [{'name': names[k], 'kind': kind, 'opening': convert(opening, lang)} for k, (kind, opening) in ACCOUNTS.items()]
+    for account in accounts:
+        if account['kind'] == 'creditCard':
+            account.update(payment=names['bank'], payDay=14, closeDay=31)
     (OUT / f'demo_{lang}.accounts.json').write_text(json.dumps(accounts, ensure_ascii=False, indent=1), encoding='utf-8')
     print(lang, len(rows), 'rows')

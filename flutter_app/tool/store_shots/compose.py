@@ -1,10 +1,13 @@
 """스토어 스크린샷 꾸미기: 원본 화면 위에 제목·부제를 얹은 이미지를 만든다.
 
-    python3 tool/store_shots/compose.py <원본 폴더> <출력 폴더> <iphone|ipad> [언어]
+    python3 tool/store_shots/compose.py <원본 폴더> <출력 폴더> <iphone|ipad|android|windows> [언어]
+    python3 tool/store_shots/compose.py play <출력 폴더>
 
 언어를 빼면 한국어(ko). 한국어는 파일 이름(확장자 뺀 것)이 CAPTIONS 의 키와 같아야 하고(예: 01_거래.png),
 다른 언어는 파일 이름 앞 두 자리(01~04)로 문구를 찾는다(예: en/01.png).
 크기: iPhone 6.9" 1320×2868, iPad 13" 2064×2752 (App Store Connect 가 받는 크기).
+android: Google Play 휴대폰용 1080×1920(긴 변이 짧은 변의 2배를 넘으면 안 된다). 원본은 안드로이드 에뮬레이터 화면.
+play: Google Play 아이콘(512×512)과 언어별 대표 이미지(1024×500).
 windows: Microsoft Store 용 1920×1080 가로. iPad 원본(같은 Flutter 화면)을 쓰되 맨 위 iPadOS 상태 표시줄은 잘라낸다.
 """
 import sys
@@ -13,7 +16,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-SIZES = {'iphone': (1320, 2868), 'ipad': (2064, 2752), 'windows': (1920, 1080)}
+SIZES = {'iphone': (1320, 2868), 'ipad': (2064, 2752), 'android': (1080, 1920), 'windows': (1920, 1080)}
 IPAD_STATUS_BAR = 48  # iPad 13" 원본(2배)의 상태 표시줄 높이(px)
 BG_TOP, BG_BOTTOM = (0, 107, 94), (0, 77, 68)  # 앱 대표색(짙은 청록)
 FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
@@ -118,19 +121,20 @@ def compose(src, title, sub, kind):
     W, H = SIZES[kind]
     canvas = gradient(W, H).convert('RGBA')
     d = ImageDraw.Draw(canvas)
-    s = W / 1320 if kind == 'iphone' else W / 1650
+    phone = kind in ('iphone', 'android')
+    s = W / 1320 if phone else W / 1650
     tf = fitted(title, round(96 * s), True, W * 0.9)
     sf = fitted(sub, round(54 * s), False, W * 0.9)
-    top = round(150 * s)
+    top = round((150 if kind != 'android' else 100) * s)
     d.text((W / 2, top), title, font=tf, fill='white', anchor='mt')
     d.text((W / 2, top + round(140 * s)), sub, font=sf, fill=(220, 240, 236), anchor='mt')
 
     shot = Image.open(src).convert('RGB')
     area_top = top + round(290 * s)
-    max_w, max_h = W * (0.80 if kind == 'iphone' else 0.84), H - area_top - round(40 * s)
+    max_w, max_h = W * (0.80 if phone else 0.84), H - area_top - round(40 * s)
     k = min(max_w / shot.width, max_h / shot.height)
     shot = shot.resize((round(shot.width * k), round(shot.height * k)), Image.LANCZOS)
-    shot = rounded(shot, round((70 if kind == 'iphone' else 40) * s))
+    shot = rounded(shot, round((70 if phone else 40) * s))
     x = (W - shot.width) // 2
     shadow = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([x, area_top + 20, x + shot.width, area_top + 20 + shot.height],
@@ -164,8 +168,43 @@ def compose_windows(src, title, sub):
     return canvas.convert('RGB')
 
 
+APP_NAME = {
+    'ko': '머니북 플러스',
+}
+
+
+def play_graphics(out_dir):
+    """아이콘 512×512(모서리는 Play 가 둥글게 자른다)와 언어별 대표 이미지 1024×500."""
+    global LANG
+    out_dir.mkdir(parents=True, exist_ok=True)
+    icon = Image.open(Path(__file__).parents[1] / 'app_icon' / 'icon_full.png').convert('RGB')
+    icon.resize((512, 512), Image.LANCZOS).save(out_dir / 'icon_512.png')
+    for LANG in ['ko', *LOCALIZED]:
+        W, H = 1024, 500
+        title, sub = CAPTIONS['01_거래'] if LANG == 'ko' else LOCALIZED[LANG]['01']
+        canvas = gradient(W, H).convert('RGBA')
+        size = 260
+        art = rounded(icon.resize((size, size), Image.LANCZOS), 58)
+        x, y = 90, (H - size) // 2
+        shadow = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+        ImageDraw.Draw(shadow).rounded_rectangle([x, y + 10, x + size, y + 10 + size], 58, fill=(0, 0, 0, 100))
+        canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(16)))
+        canvas.alpha_composite(art, (x, y))
+        d = ImageDraw.Draw(canvas)
+        left, text_w = x + size + 60, W - (x + size + 60) - 70
+        name = APP_NAME.get(LANG, 'MoneyBook Plus')
+        d.text((left, 172), name, font=fitted(name, 40, True, text_w), fill=(190, 226, 219), anchor='ls')
+        d.text((left, 258), title, font=fitted(title, 64, True, text_w), fill='white', anchor='ls')
+        d.text((left, 322), sub, font=fitted(sub, 34, False, text_w), fill=(220, 240, 236), anchor='ls')
+        canvas.convert('RGB').save(out_dir / f'feature_{LANG}.png')
+        print('만듦:', out_dir / f'feature_{LANG}.png')
+
+
 def main():
     global LANG
+    if sys.argv[1] == 'play':
+        play_graphics(Path(sys.argv[2]))
+        return
     src_dir, out_dir, kind = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     LANG = sys.argv[4] if len(sys.argv) > 4 else 'ko'
     captions = CAPTIONS if LANG == 'ko' else LOCALIZED[LANG]

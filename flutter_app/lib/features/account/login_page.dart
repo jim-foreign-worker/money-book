@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -34,6 +37,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   bool _busy = false;
   String? _error;
 
+  /// 같은 이메일로 다시 보내려면 기다려야 하는 시간(서버 auth.email.max_frequency 와 같다).
+  static const _resendWait = Duration(seconds: 60);
+  String? _sentTo;
+  DateTime? _resendAt;
+  Timer? _resendTimer;
+  /// 다시 보낸 뒤: 예전 메일의 코드를 넣지 않게 안내한다.
+  bool _resent = false;
+
   @override
   void initState() {
     super.initState();
@@ -51,6 +62,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   void dispose() {
+    _resendTimer?.cancel();
     _email.dispose();
     _code.dispose();
     _invite.dispose();
@@ -82,6 +94,24 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   CloudService get _cloud => ref.read(cloudProvider)!;
 
+  /// 지금 이메일로 다시 보낼 수 있을 때까지 남은 초. 시각으로 재서, 메일 앱에 다녀와도 맞는다.
+  int get _waitSeconds {
+    final at = _resendAt;
+    if (at == null || _email.text.trim() != _sentTo) return 0;
+    final left = at.difference(clock.now()).inMilliseconds;
+    return left <= 0 ? 0 : (left / 1000).ceil();
+  }
+
+  void _startResendWait(String email) {
+    _sentTo = email;
+    _resendAt = clock.now().add(_resendWait);
+    _resendTimer?.cancel();
+    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!clock.now().isBefore(_resendAt!)) timer.cancel();
+      setState(() {});
+    });
+  }
+
   Future<void> _sendCode() => _run(stage: 'send', () async {
         final email = _email.text.trim();
         if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) throw const CloudException('이메일 주소를 확인해 주세요');
@@ -91,8 +121,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         if (!mounted) return;
         setState(() {
           if (sent) {
+            _resent = _codeSent;
             _codeSent = true;
+            _code.clear();
+            _startResendWait(email);
           } else {
+            _codeSent = false;
             _newAccount = true;
             _agreed = false;
           }
@@ -144,7 +178,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final cloud = ref.watch(cloudProvider)!;
     final theme = Theme.of(context);
     final error = _error ?? session.message;
-    final canSend = _canSendCode && !_busy;
+    final wait = _waitSeconds;
+    final canSend = _canSendCode && !_busy && wait == 0;
     final canProvider = _canUseProvider && !_busy;
 
     return Scaffold(
@@ -211,9 +246,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 controller: _email,
                 enabled: !_codeSent,
                 // 이메일을 바꾸면 새 가입인지 다시 알아본다.
-                onChanged: (_) {
-                  if (_newAccount) setState(() => _newAccount = false);
-                },
+                onChanged: (_) => setState(() => _newAccount = false),
                 keyboardType: TextInputType.emailAddress,
                 autofillHints: const [AutofillHints.email],
                 decoration: InputDecoration(labelText: tr(context, '이메일'), border: const OutlineInputBorder()),
@@ -228,7 +261,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 FilledButton(
                   key: const ValueKey('login.sendCode'),
                   onPressed: canSend ? _sendCode : null,
-                  child: Text(tr(context, _needsConsent ? '동의하고 가입 코드 받기' : '이메일로 로그인 코드 받기')),
+                  child: Text(wait > 0
+                      ? tr(context, '코드 다시 보내기 (%lld초)', [wait])
+                      : tr(context, _needsConsent ? '동의하고 가입 코드 받기' : '이메일로 로그인 코드 받기')),
                 ),
               ] else ...[
                 Text(tr(context, '메일로 보낸 6자리 코드를 넣어 주세요. 메일의 링크를 눌러도 로그인됩니다.'), style: theme.textTheme.bodySmall),
@@ -242,9 +277,27 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
                 const SizedBox(height: 8),
                 FilledButton(key: const ValueKey('login.verify'), onPressed: _busy ? null : _verify, child: Text(tr(context, '로그인'))),
+                if (_resent)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(tr(context, '새 코드를 보냈습니다. 가장 최근에 받은 메일의 코드를 넣어 주세요.'),
+                        style: theme.textTheme.bodySmall),
+                  ),
                 TextButton(
-                  onPressed: _busy ? null : () => setState(() => _codeSent = false),
-                  child: Text(tr(context, '다른 이메일 쓰기 · 다시 보내기')),
+                  key: const ValueKey('login.resend'),
+                  onPressed: canSend ? _sendCode : null,
+                  child: Text(wait > 0 ? tr(context, '코드 다시 보내기 (%lld초)', [wait]) : tr(context, '코드 다시 보내기')),
+                ),
+                TextButton(
+                  key: const ValueKey('login.otherEmail'),
+                  onPressed: _busy
+                      ? null
+                      : () => setState(() {
+                            _codeSent = false;
+                            _resent = false;
+                            _error = null;
+                          }),
+                  child: Text(tr(context, '다른 이메일 쓰기')),
                 ),
               ],
 

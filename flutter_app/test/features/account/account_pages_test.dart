@@ -66,6 +66,43 @@ void main() {
     expect(cloud.calls, ['sendEmailCode:me@example.com', 'verify:me@example.com:123456']);
   });
 
+  testWidgets('코드 다시 보내기는 60초 뒤에 열리고, 누르면 바로 보낸다', (tester) async {
+    final cloud = FakeCloud()..registered = {'me@example.com', 'other@example.com'};
+    await _pump(tester, cloud, const LoginPage(firstRun: true));
+    TextButton resend() => tester.widget(find.byKey(const ValueKey('login.resend')));
+    FilledButton send() => tester.widget(find.byKey(const ValueKey('login.sendCode')));
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'me@example.com');
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pump();
+    await tester.pump();
+    expect(resend().onPressed, isNull);
+    expect(find.text('코드 다시 보내기 (60초)'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 20));
+    expect(find.text('코드 다시 보내기 (40초)'), findsOneWidget);
+
+    // 이메일 칸으로 돌아가도 같은 주소는 기다려야 하고, 다른 주소는 바로 보낼 수 있다.
+    await tester.tap(find.byKey(const ValueKey('login.otherEmail')));
+    await tester.pump();
+    expect(send().onPressed, isNull);
+    await tester.enterText(find.byKey(const ValueKey('login.email')), 'other@example.com');
+    await tester.pump();
+    expect(send().onPressed, isNotNull);
+    await tester.tap(find.byKey(const ValueKey('login.sendCode')));
+    await tester.pumpAndSettle();
+    expect(cloud.calls.last, 'sendEmailCode:other@example.com');
+
+    await tester.enterText(find.byKey(const ValueKey('login.code')), '111111');
+    await tester.pump(const Duration(seconds: 61));
+    expect(find.text('코드 다시 보내기'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('login.resend')));
+    await tester.pump();
+    await tester.pump();
+    expect(cloud.calls.where((c) => c == 'sendEmailCode:other@example.com'), hasLength(2));
+    expect(find.text('새 코드를 보냈습니다. 가장 최근에 받은 메일의 코드를 넣어 주세요.'), findsOneWidget);
+    expect(find.text('111111'), findsNothing);
+    expect(resend().onPressed, isNull);
+  });
+
   testWidgets('가입한 계정이 없는 이메일은 동의해야 가입 코드를 보낸다', (tester) async {
     final cloud = FakeCloud();
     await _pump(tester, cloud, const LoginPage(firstRun: true));

@@ -75,7 +75,7 @@ flutter_app/            ★ 지금의 앱 (Android·iOS·macOS·Windows). 새 �
   tool/env.sh           ★ 개발/운영 빌드는 반드시 이 스크립트로
   tool/mac_release.sh   Mac DMG 빌드·공증·배포
   tool/store_shots/     스토어 스크린샷 합성
-  test/                 테스트 403개 (flutter test)
+  test/                 테스트 404개 (flutter test)
 supabase/               서버 정본: migrations, functions(review-login, storage-cleanup, revenuecat-webhook),
                         config.jsonc, templates(인증 메일 12개 언어), powersync(동기화 규칙), tests
 website/                홈페이지 (build.py → GitHub Actions pages.yml 이 배포)
@@ -111,7 +111,7 @@ App/, Packages/, project.yml   첫 SwiftUI+iCloud 앱 (보관용, 더 이상 개
 
 ```bash
 cd flutter_app
-flutter test                                   # 테스트 403개
+flutter test                                   # 테스트 404개
 flutter analyze                                # info 6개는 원래 있음
 tool/env.sh dev run -d <기기>                  # 개발 서버에 붙는 "머니북 DEV"
 tool/env.sh dev build ios --simulator --debug  # 시뮬레이터용 개발 빌드
@@ -230,7 +230,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - ASC 앱 개인정보 보호의 **언어별 처리방침 주소**를 넣는다. ko 는 그대로, vi 는 `/vi/privacy/`, 페이지가 없는 언어는 `/en/privacy/`. 정본은 STORE_LISTING §4-4.
 - 6.9" 대형 스크린샷(ja·tr·fr, `store_assets/final/ios-6.9`)을 올린다.
 - 심사 메모의 코드를 새 REVIEW_CODE(12-24 교체, 2027-03-31T15:00Z 까지)로 바꿔 적는다(사용자가 직접).
-- 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
+- 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b), 로그인 코드 「다시 보내기」가 바로 보내고 60초 남은 시간을 보여 줌(12-25). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
 
 ### Windows
 - Partner Center 회사 계정 확인 → 앱 이름 예약 → 제품 ID 세 값을 pubspec `msix_config` 에 넣기 → Windows PC 에서 시험 설치 → 제출 → 홈페이지 Windows 버튼을 스토어 주소로 바꾸기(website/build.py DOWNLOADS). 자세한 내용은 WINDOWS_STORE.md.

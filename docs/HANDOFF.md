@@ -128,7 +128,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 
 | 대상 | 방법 |
 |---|---|
-| **iOS** | pubspec 의 버전과 빌드 번호를 올리고 커밋·푸시 → ASC 웹의 Xcode Cloud 메뉴에서 워크플로 "Default"(main, 수동 시작)를 실행 → TestFlight → 버전 페이지에서 심사 제출. 심사 전에 **REVIEW_CODE 를 다시 켠다**(§6) |
+| **iOS** | pubspec 의 버전과 빌드 번호를 올리고 커밋·푸시 → ASC 웹의 Xcode Cloud 메뉴에서 워크플로 "Default"(main, 수동 시작)를 실행 → TestFlight 의 「내부 테스터」 그룹에 **빌드를 직접 넣는다**(그룹은 "모든 빌드"로 돼 있지만 Xcode Cloud 빌드 6~8번이 자동으로 들어가지 않았다. 12-25 확인. API: `POST /v1/betaGroups/<그룹>/relationships/builds`, 빌드의 `internalBuildState` 가 `IN_BETA_TESTING` 이면 테스터에게 보인다) → 버전 페이지에서 심사 제출. 심사 전에 **REVIEW_CODE 를 다시 켠다**(§6) |
 | **macOS** | 빌드 번호를 올리고 `flutter_app/tool/mac_release.sh build` → `publish` 실행. gh 명령은 `GH_TOKEN=$(gh auth token --user jim-foreign-worker)` 가 필요하다 → appcast 를 커밋·푸시. 서명은 Developer ID(팀 BDKHSJ35T5, 2028-01 만료), 공증은 키체인 프로필 `moneybook-notary` |
 | **Android** | 빌드 번호를 올리고(3은 이미 씀) `env.sh dev build apk --release` 로 출시 방식 시험 → `env.sh prod build appbundle --release` → Play Console 내부 테스트에 올려 확인 → 같은 파일을 라이브러리에서 골라 프로덕션 버전 작성 → 사용자 승인 뒤 게시 개요에서 심사 전송. AAB 는 저장소에 올리지 않는다 |
 | **Windows** | GitHub Actions `windows-build.yml` (운영 비밀값 PROD_* 사용). MSIX 신원 값은 스토어 이름 예약 뒤에 채운다 |
@@ -230,7 +230,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - ASC 앱 개인정보 보호의 **언어별 처리방침 주소**를 넣는다. ko 는 그대로, vi 는 `/vi/privacy/`, 페이지가 없는 언어는 `/en/privacy/`. 정본은 STORE_LISTING §4-4.
 - 6.9" 대형 스크린샷(ja·tr·fr, `store_assets/final/ios-6.9`)을 올린다.
 - 심사 메모의 코드를 새 REVIEW_CODE(12-24 교체, 2027-03-31T15:00Z 까지)로 바꿔 적는다(사용자가 직접).
-- 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b), 로그인 코드 「다시 보내기」가 바로 보내고 60초 남은 시간을 보여 줌(12-25), 설정 맨 아래 「가계부 초기화」(주인만, 거래만/계좌·예산까지. 분류·직접 넣은 환율은 남고, 다른 구성원의 개인 계좌와 이체한 공동 계좌는 서버가 삭제를 거부하므로 남김). TestFlight 1.0.2(7)에는 초기화가 없다. 심사 제출은 사용자가 개선사항을 더 넣은 뒤에 한다(12-25). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
+- 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b), 로그인 코드 「다시 보내기」가 바로 보내고 60초 남은 시간을 보여 줌(12-25), 설정 맨 아래 「가계부 초기화」(주인만, 거래만/계좌·예산까지. 분류·직접 넣은 환율은 남고, 다른 구성원의 개인 계좌와 이체한 공동 계좌는 서버가 삭제를 거부하므로 남김). TestFlight 1.0.2(8)에 모두 들어 있다(12-25 내부 테스터에 배포). 심사 제출은 사용자가 개선사항을 더 넣은 뒤에 한다(12-25). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
 
 ### Windows
 - Partner Center 회사 계정 확인 → 앱 이름 예약 → 제품 ID 세 값을 pubspec `msix_config` 에 넣기 → Windows PC 에서 시험 설치 → 제출 → 홈페이지 Windows 버튼을 스토어 주소로 바꾸기(website/build.py DOWNLOADS). 자세한 내용은 WINDOWS_STORE.md.

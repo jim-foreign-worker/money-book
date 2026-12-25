@@ -773,7 +773,7 @@ App Store Connect의 「앱 개인정보 보호」에서 모든 언어가 한국
 | 진단 › 성능 데이터 (광고 SDK) | 예 | 아니요 | 아니요 | 타사 광고 |
 | 사용 데이터 › 제품 상호 작용 (사용 통계, 우리 서버) | 예 | 아니요 | 아니요 | 분석 |
 
-App Store Connect 에 위 10개 그대로 입력함(2026-12-14, 「게시」 버튼은 아직 안 누름).
+App Store Connect 에 위 10개 그대로 입력함(2026-12-14). 앱은 12-17 에 출시됐다.
 그 밖(정확한 위치, 연락처, 검색 기록, 구매 내역 등): 수집 안 함. 「추적」 질문은 모두 아니요(비맞춤 광고, ATT 없음).
 ※ 로그인 없이 쓰면 가계부 데이터는 서버로 가지 않는다(광고 SDK 가 위 광고용 정보만 보낸다). 영수증 글자 인식은 기기 안에서 한다.
 
@@ -830,7 +830,7 @@ No in-app purchases in this version.
 
 ## 8. 준비물 체크
 
-- [ ] 스크린샷: iPhone 6.9", iPad 13", Android 휴대폰, (Mac). 데모 데이터: `tool/demo_data/make_demo.py`
-- [ ] 지원 URL: https://moneybookplus.com/ · 개인정보 처리방침 URL · 계정 삭제 URL
-- [ ] 운영 review-login 배포 + 운영 비밀 값(새 +review 주소, 새 코드)
-- [ ] Play 가족 정책 확인 항목(6절)
+- [x] 스크린샷: iPhone, iPad 13", Android 휴대폰. 남은 것은 1.0.2 에 올릴 iPhone 6.9" ja·tr·fr. 데모 데이터: `tool/demo_data/make_demo.py`
+- [x] 지원 URL: https://moneybookplus.com/ · 개인정보 처리방침 URL · 계정 삭제 URL
+- [x] 운영 review-login 배포 + 운영 비밀 값(12-24 코드 교체. App Store 심사 메모의 코드는 다음 제출 때 바꾼다)
+- [ ] Play 가족 정책 확인 항목(6절) — 13세 미만을 넣을 때만

@@ -830,7 +830,7 @@ No in-app purchases in this version.
 
 ## 8. 준비물 체크
 
-- [x] 스크린샷: iPhone, iPad 13", Android 휴대폰. 남은 것은 1.0.2 에 올릴 iPhone 6.9" ja·tr·fr. 데모 데이터: `tool/demo_data/make_demo.py`
+- [x] 스크린샷: iPhone, iPad 13", Android 휴대폰. iPhone 6.9" ja·tr·fr 는 1.0.2 에 올림(12-25). 데모 데이터: `tool/demo_data/make_demo.py`
 - [x] 지원 URL: https://moneybookplus.com/ · 개인정보 처리방침 URL · 계정 삭제 URL
-- [x] 운영 review-login 배포 + 운영 비밀 값(12-24 코드 교체. App Store 심사 메모의 코드는 다음 제출 때 바꾼다)
+- [x] 운영 review-login 배포 + 운영 비밀 값(12-24 코드 교체. App Store 심사 정보의 코드는 12-25 에 바꿈)
 - [ ] Play 가족 정책 확인 항목(6절) — 13세 미만을 넣을 때만

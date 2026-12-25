@@ -288,6 +288,21 @@ class ImportBatch {
   final int remaining;
 }
 
+/// 되돌릴 수 있는 가계부 초기화 하나.
+class ResetBackup {
+  ResetBackup(Row r)
+      : id = r['id'] as String,
+        transactionCount = r['transaction_count'] as int? ?? 0,
+        createdAt = DateTime.tryParse(_str(r['created_at'])) ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
+  final String id;
+  final int transactionCount;
+  final DateTime createdAt;
+
+  /// 이 기간이 지나면 되돌릴 수 없다.
+  static const keep = Duration(days: 30);
+  DateTime get until => createdAt.add(keep);
+}
+
 /// 서버가 받지 않은 변경 하나(이 기기에만 남는다). 화면의 값은 서버 값으로 돌아갔다.
 class RejectedUpload {
   RejectedUpload(Row r)

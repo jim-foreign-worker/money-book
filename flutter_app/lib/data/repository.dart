@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:decimal/decimal.dart';
+import 'package:path/path.dart' as p;
 import 'package:powersync/powersync.dart';
 import 'package:powersync/sqlite_async.dart' show SqliteWriteContext;
 import 'package:uuid/uuid.dart';
@@ -10,6 +12,7 @@ import '../core/decimal_text.dart';
 import '../core/local_day.dart';
 import '../core/records.dart';
 import 'models.dart';
+import 'schema.dart';
 
 const _uuid = Uuid();
 String newId() => _uuid.v4();
@@ -677,58 +680,244 @@ class LedgerRepository {
   ///
   /// 서버가 받아 주는 것만 지운다(가계부 주인만 부른다). 다른 구성원의 개인 계좌 거래는 남고, 그 거래가 이체 상대로 쓰는
   /// 공동 계좌도 남긴다(지우면 상대 계좌 없는 이체가 돼 서버가 거부한다).
+  ///
+  /// 지운 행은 같은 트랜잭션에서 reset_backups 에 남긴다([restoreReset]). 사진 파일은 되돌릴 수 있게 지우지 않고 둔다.
   Future<void> resetLedger({required bool everything, String Function(String ko) name = _same}) async {
+    await purgeResetBackups();
     final mine = [householdId, userId];
+    await db.writeTransaction((tx) async {
+      final saved = <String, Object?>{};
+      Future<void> keep(String table, String where, List<Object?> args) async =>
+          saved[table] = [for (final r in await tx.getAll('SELECT * FROM $table WHERE $where', args)) {...r}];
+      Future<void> remove(String table, String where, List<Object?> args) async {
+        await keep(table, where, args);
+        await tx.execute('DELETE FROM $table WHERE $where', args);
+      }
+
+      const doomed = 'household_id = ? AND account_id IN ($_editableAccounts)';
+      const ofDoomed = 'transaction_id IN (SELECT id FROM transactions WHERE $doomed)';
+      await remove('attachment_files', 'id IN (SELECT id FROM attachments WHERE $ofDoomed)', [householdId, ...mine]);
+      await remove('attachments', ofDoomed, [householdId, ...mine]);
+      await remove('transactions', doomed, [householdId, ...mine]);
+      await remove(
+          'import_batches',
+          'household_id = ? AND id NOT IN (SELECT import_batch_id FROM transactions WHERE import_batch_id IS NOT NULL)',
+          [householdId]);
+      if (everything) {
+        await remove('recurring_rules', 'household_id = ? AND (account_id IS NULL OR account_id IN ($_editableAccounts))',
+            [householdId, ...mine]);
+        await remove('budgets', 'household_id = ?', [householdId]);
+        const gone = 'id IN ($_editableAccounts) '
+            'AND id NOT IN (SELECT counter_account_id FROM transactions WHERE counter_account_id IS NOT NULL)';
+        await keep('accounts', gone, mine);
+        final accounts = [for (final r in saved['accounts'] as List) (r as Map)['id'] as String];
+        // 남는 계좌가 지울 계좌를 결제 계좌로 가리키지 않게 먼저 푼다.
+        final links = <String, String>{};
+        for (final id in accounts) {
+          const linked = 'payment_account_id = ? AND id IN ($_editableAccounts)';
+          for (final r in await tx.getAll('SELECT id FROM accounts WHERE $linked', [id, ...mine])) {
+            links[r['id'] as String] = id;
+          }
+          await tx.execute('UPDATE accounts SET payment_account_id = NULL, updated_at = ? WHERE $linked', [_now(), id, ...mine]);
+        }
+        saved['payment_links'] = links;
+        for (final id in accounts) {
+          await tx.execute('DELETE FROM accounts WHERE id = ?', [id]);
+        }
+        await remove('account_groups',
+            'household_id = ? AND id NOT IN (SELECT group_id FROM accounts WHERE group_id IS NOT NULL)', [householdId]);
+        if (await tx.getOptional('$_editableAccounts LIMIT 1', mine) == null) {
+          final base = (await tx.get('SELECT base_currency FROM households WHERE id = ?', [householdId]))['base_currency'];
+          final now = _now(), id = newId();
+          await tx.execute(
+            'INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
+            "VALUES (?, ?, ?, 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
+            [id, householdId, name('현금'), base, userId, now, now],
+          );
+          saved['new_account'] = {'id': id, 'updated_at': now};
+        }
+      }
+      // 지운 것이 없으면(이미 빈 가계부) 되돌릴 것도 없다.
+      if (saved.entries.any((e) => e.value is List && (e.value as List).isNotEmpty)) {
+        await tx.execute('INSERT INTO reset_backups (id, household_id, transaction_count, data, created_at) VALUES (?, ?, ?, ?, ?)',
+            [newId(), householdId, (saved['transactions'] as List).length, jsonEncode(saved), _now()]);
+      }
+    });
+  }
+
+  /// 되돌릴 수 있는 초기화(최근 것부터). 지운 내용은 크므로 읽지 않는다.
+  Stream<List<ResetBackup>> watchResetBackups() => db
+      .watch('SELECT id, transaction_count, created_at FROM reset_backups WHERE household_id = ? ORDER BY created_at DESC',
+          parameters: [householdId])
+      .map((rs) => rs.map(ResetBackup.new).where((b) => b.until.isAfter(DateTime.now())).toList());
+
+  /// 기한이 지난 초기화 보관분과 그 사진 파일을 지운다.
+  Future<void> purgeResetBackups({DateTime? now}) async {
+    final limit = (now ?? DateTime.now()).toUtc().subtract(ResetBackup.keep);
     final files = <String>[];
     await db.writeTransaction((tx) async {
-      const doomed = 'SELECT id FROM transactions WHERE household_id = ? AND account_id IN ($_editableAccounts)';
-      for (final r in await tx.getAll(
-          'SELECT f.id, f.image_path, f.thumb_path FROM attachment_files f JOIN attachments a ON a.id = f.id '
-          'WHERE a.transaction_id IN ($doomed)',
-          [householdId, ...mine])) {
-        files.addAll([r['image_path'] as String?, r['thumb_path'] as String?].nonNulls);
-        await tx.execute('DELETE FROM attachment_files WHERE id = ?', [r['id']]);
-      }
-      await tx.execute('DELETE FROM attachments WHERE transaction_id IN ($doomed)', [householdId, ...mine]);
-      await tx.execute('DELETE FROM transactions WHERE household_id = ? AND account_id IN ($_editableAccounts)', [householdId, ...mine]);
-      await tx.execute(
-          'DELETE FROM import_batches WHERE household_id = ? AND id NOT IN '
-          '(SELECT import_batch_id FROM transactions WHERE import_batch_id IS NOT NULL)',
-          [householdId]);
-      if (!everything) return;
-
-      await tx.execute(
-          'DELETE FROM recurring_rules WHERE household_id = ? AND (account_id IS NULL OR account_id IN ($_editableAccounts))',
-          [householdId, ...mine]);
-      await tx.execute('DELETE FROM budgets WHERE household_id = ?', [householdId]);
-      final accounts = [
-        for (final r in await tx.getAll(
-            '$_editableAccounts AND id NOT IN (SELECT counter_account_id FROM transactions WHERE counter_account_id IS NOT NULL)', mine))
-          r['id'] as String,
-      ];
-      for (final id in accounts) {
-        // 남는 계좌가 지울 계좌를 결제 계좌로 가리키지 않게 먼저 푼다.
-        await tx.execute(
-            'UPDATE accounts SET payment_account_id = NULL, updated_at = ? WHERE payment_account_id = ? AND id IN ($_editableAccounts)',
-            [_now(), id, ...mine]);
-      }
-      for (final id in accounts) {
-        await tx.execute('DELETE FROM accounts WHERE id = ?', [id]);
-      }
-      await tx.execute(
-          'DELETE FROM account_groups WHERE household_id = ? AND id NOT IN (SELECT group_id FROM accounts WHERE group_id IS NOT NULL)',
-          [householdId]);
-      if (await tx.getOptional('$_editableAccounts LIMIT 1', mine) == null) {
-        final base = (await tx.get('SELECT base_currency FROM households WHERE id = ?', [householdId]))['base_currency'];
-        final now = _now();
-        await tx.execute(
-          'INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
-          "VALUES (?, ?, ?, 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
-          [newId(), householdId, name('현금'), base, userId, now, now],
-        );
+      for (final r in await tx.getAll('SELECT id, data, created_at FROM reset_backups')) {
+        final at = DateTime.tryParse(r['created_at'] as String? ?? '');
+        if (at != null && at.isAfter(limit)) continue;
+        files.addAll(_savedFiles((jsonDecode(r['data'] as String) as Map)['attachment_files'] as List? ?? const []));
+        await tx.execute('DELETE FROM reset_backups WHERE id = ?', [r['id']]);
       }
     });
     await _deleteLocalFiles(files);
+  }
+
+  static Iterable<String> _savedFiles(List<Object?> rows) =>
+      rows.cast<Map<String, dynamic>>().expand((r) => [r['image_path'] as String?, r['thumb_path'] as String?].nonNulls);
+
+  /// 초기화를 되돌린다: 지운 행을 같은 id 로 다시 넣는다. 초기화한 뒤에 넣은 기록은 건드리지 않는다.
+  /// 되돌린 거래 수와, 되돌리지 못한 거래 수를 돌려준다.
+  ///
+  /// 서버 규칙에 맞춘다: 새 행의 주인·입력한 사람은 나여야 하고, 고칠 수 없는 계좌(다른 구성원의 개인 계좌)로 가는 이체는 넣을 수 없다.
+  /// 서버는 지운 사진 파일을 한 시간 안에 없애므로, 이 기기에 파일이 있는 사진만 새 id·새 경로로 다시 올린다.
+  /// [photoFolder]: 앱 업데이트로 앱 폴더 경로가 바뀌었을 때 같은 이름의 파일을 찾을 곳.
+  Future<({int restored, int skipped})> restoreReset(String backupId, {String? photoFolder}) async {
+    final unused = <String>[];
+    final result = await db.writeTransaction((tx) async {
+      final backup = await tx.getOptional('SELECT data FROM reset_backups WHERE id = ? AND household_id = ?', [backupId, householdId]);
+      if (backup == null) return (restored: 0, skipped: 0);
+      final saved = jsonDecode(backup['data'] as String) as Map<String, dynamic>;
+      List<Map<String, dynamic>> rows(String table) => [...(saved[table] as List? ?? const []).cast<Map<String, dynamic>>()];
+      Future<Set<String>> ids(String sql, List<Object?> args) async => {for (final r in await tx.getAll(sql, args)) r['id'] as String};
+      Future<Set<String>> all(String table) => ids('SELECT id FROM $table WHERE household_id = ?', [householdId]);
+      Future<void> insert(String table, Map<String, Object?> row) async {
+        final columns = [
+          'id',
+          for (final c in schema.tables.firstWhere((t) => t.name == table).columns)
+            if (row.containsKey(c.name)) c.name,
+        ];
+        await tx.execute('INSERT INTO $table (${columns.join(', ')}) VALUES (${List.filled(columns.length, '?').join(', ')})',
+            [for (final c in columns) row[c]]);
+      }
+
+      Object? known(Object? id, Set<String> set) => set.contains(id) ? id : null;
+
+      final groups = await all('account_groups');
+      for (final r in rows('account_groups')) {
+        if (groups.add(r['id'] as String)) await insert('account_groups', r);
+      }
+      // 결제 계좌는 계좌를 모두 넣은 뒤에 잇는다(서버가 가리키는 계좌를 먼저 찾는다).
+      final accounts = await all('accounts');
+      final links = {...(saved['payment_links'] as Map? ?? const {}).cast<String, String>()};
+      for (final r in rows('accounts')) {
+        final id = r['id'] as String;
+        if (!accounts.add(id)) continue;
+        if (r['payment_account_id'] case final String to) links[id] = to;
+        await insert('accounts', {...r, 'owner_id': userId, 'payment_account_id': null, 'group_id': known(r['group_id'], groups)});
+      }
+      for (final MapEntry(key: id, value: to) in links.entries) {
+        if (!accounts.contains(id) || !accounts.contains(to)) continue;
+        await tx.execute('UPDATE accounts SET payment_account_id = ?, updated_at = ? WHERE id = ? AND payment_account_id IS NULL',
+            [to, _now(), id]);
+      }
+      final editable = await ids(_editableAccounts, [householdId, userId]);
+      final categories = await all('categories');
+
+      final batches = await all('import_batches');
+      for (final r in rows('import_batches')) {
+        if (batches.add(r['id'] as String)) await insert('import_batches', {...r, 'created_by': userId});
+      }
+      final rules = await all('recurring_rules');
+      for (final r in rows('recurring_rules')) {
+        final account = r['account_id'];
+        if (rules.contains(r['id']) || (account != null && !editable.contains(account))) continue;
+        await insert('recurring_rules', {...r, 'category_id': known(r['category_id'], categories)});
+      }
+      // 초기화한 뒤 같은 분류·달에 새로 정한 예산이 있으면 그것을 둔다.
+      final budgets = {
+        for (final r in await tx.getAll('SELECT category_id, year_month_key FROM budgets WHERE household_id = ?', [householdId]))
+          (r['category_id'], r['year_month_key']),
+      };
+      for (final r in rows('budgets')) {
+        final category = r['category_id'];
+        if (category != null && !categories.contains(category)) continue;
+        if (budgets.add((category, r['year_month_key']))) await insert('budgets', r);
+      }
+
+      final present = await all('transactions');
+      final keys = {
+        for (final r in await tx.getAll(
+            'SELECT recurring_key FROM transactions WHERE household_id = ? AND recurring_key IS NOT NULL', [householdId]))
+          r['recurring_key'],
+      };
+      final wanted = <String, Map<String, dynamic>>{};
+      var skipped = 0;
+      for (final r in rows('transactions')) {
+        final counter = r['counter_account_id'];
+        if (present.contains(r['id']) || (r['recurring_key'] != null && keys.contains(r['recurring_key']))) continue;
+        if (!editable.contains(r['account_id']) || (counter != null && !editable.contains(counter))) {
+          skipped++;
+          continue;
+        }
+        wanted[r['id'] as String] = r;
+      }
+      // 다른 거래를 가리키는 거래(선결제한 내역 → 이체, 수수료 → 이체)는 가리키는 거래 뒤에 넣는다.
+      final placed = <String>{};
+      Future<void> place(String id) async {
+        final r = wanted[id];
+        if (r == null || !placed.add(id)) return;
+        for (final to in [r['settled_by'], r['fee_for']]) {
+          if (to is String) await place(to);
+        }
+        await insert('transactions', {
+          ...r,
+          'category_id': known(r['category_id'], categories),
+          'import_batch_id': known(r['import_batch_id'], batches),
+          'settled_by': known(r['settled_by'], present),
+          'fee_for': known(r['fee_for'], present),
+          'created_by': userId,
+        });
+        present.add(id);
+      }
+
+      for (final id in wanted.keys) {
+        await place(id);
+      }
+
+      final files = {for (final r in rows('attachment_files')) r['id']: r};
+      String? find(Object? path) {
+        if (path is! String) return null;
+        if (File(path).existsSync()) return path;
+        final moved = photoFolder == null ? null : p.join(photoFolder, p.basename(path));
+        return moved != null && File(moved).existsSync() ? moved : null;
+      }
+
+      for (final r in rows('attachments')) {
+        final file = files[r['id']];
+        final image = find(file?['image_path']), thumb = find(file?['thumb_path']);
+        final transaction = r['transaction_id'];
+        if (image == null || !placed.contains(transaction)) {
+          unused.addAll([image, thumb].nonNulls);
+          continue;
+        }
+        final id = newId();
+        await insert('attachments', {
+          ...r,
+          'id': id,
+          'storage_path': '$householdId/$transaction/$id.jpg',
+          'thumb_path': thumb == null ? '' : '$householdId/$transaction/${id}_thumb.jpg',
+        });
+        await tx.execute('INSERT INTO attachment_files (id, image_path, thumb_path) VALUES (?, ?, ?)', [id, image, thumb]);
+      }
+
+      // 초기화가 만든 빈 현금 계좌를 그대로 두었으면 치운다.
+      if (saved['new_account'] case {'id': final String id, 'updated_at': final String at}) {
+        await tx.execute(
+            'DELETE FROM accounts WHERE id = ? AND updated_at = ? '
+            'AND NOT EXISTS (SELECT 1 FROM transactions WHERE account_id = ? OR counter_account_id = ?) '
+            'AND NOT EXISTS (SELECT 1 FROM recurring_rules WHERE account_id = ?) '
+            'AND NOT EXISTS (SELECT 1 FROM accounts WHERE payment_account_id = ?)',
+            [id, at, id, id, id, id]);
+      }
+      await tx.execute('DELETE FROM reset_backups WHERE id = ?', [backupId]);
+      return (restored: placed.length, skipped: skipped);
+    });
+    await _deleteLocalFiles(unused);
+    return result;
   }
 
   /// 업로드 되돌리기: 그 업로드로 들어온 거래를 모두 지운다.

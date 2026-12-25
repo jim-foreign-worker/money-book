@@ -83,7 +83,7 @@ void main() {
       expect(await repo.resettableTransactionCount(), 2);
       await repo.resetLedger(everything: false);
       expect([await count('transactions'), await count('attachments'), await count('attachment_files')], [0, 0, 0]);
-      expect(await File('${dir.path}/a.jpg').exists(), isFalse);
+      expect(await File('${dir.path}/a.jpg').exists(), isTrue); // 되돌릴 수 있게 남긴다
       expect([await count('accounts'), await count('budgets'), await count('recurring_rules'), await count('exchange_rates')], [2, 1, 1, 1]);
     });
 
@@ -111,6 +111,98 @@ void main() {
       await repo.resetLedger(everything: true);
       expect((await db.getAll('SELECT id FROM transactions')).map((r) => r['id']), [kids]);
       expect((await repo.watchAccounts().first).map((a) => a.id).toSet(), {shared, private});
+    });
+
+    // 되돌린 뒤 비교: 바뀌는 것이 당연한 열(수정 시각, 사진의 새 id·경로)은 뺀다.
+    Future<Map<String, List<String>>> dump() async => {
+          for (final t in ['accounts', 'account_groups', 'transactions', 'budgets', 'recurring_rules', 'import_batches', 'attachments'])
+            t: [
+              for (final r in await db.getAll('SELECT * FROM $t'))
+                ({...r}..removeWhere((k, _) => k == 'updated_at' || (t == 'attachments' && ['id', 'storage_path', 'thumb_path'].contains(k))))
+                    .toString(),
+            ]..sort(),
+        };
+
+    for (final everything in [false, true]) {
+      test('되돌리기: 초기화 전과 똑같아진다(everything: $everything)', () async {
+        final bank = await account('은행');
+        final card = await account('카드', kind: AccountKind.creditCard);
+        await repo.setPaymentAccount(card, bank);
+        await fill(bank);
+        final group = await repo.saveGroup(name: '묶음');
+        await db.execute('UPDATE accounts SET group_id = ? WHERE id = ?', [group, bank]);
+        // 선결제: 카드 내역 → 이체, 수수료 → 이체
+        final bill = await spend(card), pay = await spend(bank, kind: TransactionKind.transfer, counter: card), fee = await spend(bank);
+        await db.execute('UPDATE transactions SET settled_by = ? WHERE id = ?', [pay, bill]);
+        await db.execute('UPDATE transactions SET fee_for = ? WHERE id = ?', [pay, fee]);
+        final before = await dump();
+        await repo.resetLedger(everything: everything);
+        expect(await dump(), isNot(before));
+        final backup = (await repo.watchResetBackups().first).single;
+        expect(backup.transactionCount, 5);
+        expect(await repo.restoreReset(backup.id), (restored: 5, skipped: 0));
+        expect(await dump(), before);
+        expect(await repo.watchResetBackups().first, isEmpty);
+        expect(await repo.restoreReset(backup.id), (restored: 0, skipped: 0)); // 두 번 눌러도 겹치지 않는다
+        expect(await dump(), before);
+        // 사진은 새 이름으로 다시 올린다(서버가 옛 파일을 지운다).
+        final photo = await db.get('SELECT f.image_path, f.uploaded, a.id, a.storage_path FROM attachment_files f JOIN attachments a ON a.id = f.id');
+        expect([photo['image_path'], photo['uploaded']], ['${dir.path}/a.jpg', null]);
+        expect(photo['storage_path'], contains(photo['id']));
+      });
+    }
+
+    test('되돌리기: 초기화한 뒤 넣은 기록·예산은 그대로 둔다', () async {
+      final bank = await account('은행');
+      await fill(bank);
+      await repo.resetLedger(everything: true);
+      final category = (await repo.watchCategories().first).first.id;
+      final cash = (await repo.watchAccounts().first).single.id;
+      final later = await spend(cash);
+      await repo.setBudget(categoryId: category, amount: Decimal.fromInt(777));
+      await repo.restoreReset((await repo.watchResetBackups().first).single.id);
+      expect((await db.getAll('SELECT id FROM transactions')).map((r) => r['id']), contains(later));
+      expect(await count('transactions'), 3);
+      expect(await count('accounts'), 3); // 현금(새것, 씀)·현금(옛것)·은행
+      expect((await repo.budgets()).single.amount, Decimal.fromInt(777));
+    });
+
+    test('되돌리기: 가족이 입력한 것은 내 것으로, 남의 개인 계좌로 간 이체는 건너뛴다', () async {
+      final shared = await account('공동 통장'), private = await account('아이 통장');
+      await db.execute("UPDATE accounts SET visibility = 'private', owner_id = 'kid' WHERE id = ?", [private]);
+      await db.execute("UPDATE accounts SET owner_id = 'mom' WHERE id = ?", [shared]);
+      final byMom = await spend(shared);
+      await db.execute("UPDATE transactions SET created_by = 'mom'");
+      await spend(shared, kind: TransactionKind.transfer, counter: private);
+      await repo.resetLedger(everything: true);
+      final backup = (await repo.watchResetBackups().first).single;
+      expect(await repo.restoreReset(backup.id), (restored: 1, skipped: 1));
+      final row = await db.get('SELECT id, created_by FROM transactions');
+      expect([row['id'], row['created_by']], [byMom, repo.userId]);
+      expect((await db.get('SELECT owner_id FROM accounts WHERE id = ?', [shared]))['owner_id'], repo.userId);
+    });
+
+    test('되돌리기 보관: 30일이 지나면 사진 파일까지 지운다, 빈 가계부는 남기지 않는다', () async {
+      final bank = await account('은행');
+      await fill(bank);
+      await repo.resetLedger(everything: false);
+      await repo.resetLedger(everything: false); // 지울 것이 없었다
+      expect(await repo.watchResetBackups().first, hasLength(1));
+      await repo.purgeResetBackups(now: DateTime.now().add(const Duration(days: 29)));
+      expect(await count('reset_backups'), 1);
+      await repo.purgeResetBackups(now: DateTime.now().add(const Duration(days: 31)));
+      expect(await count('reset_backups'), 0);
+      expect(await File('${dir.path}/a.jpg').exists(), isFalse);
+    });
+
+    test('되돌리기: 앱 폴더가 옮겨져도 같은 이름의 사진을 찾는다', () async {
+      final bank = await account('은행');
+      await fill(bank);
+      await repo.resetLedger(everything: false);
+      final moved = await Directory('${dir.path}/moved').create();
+      await File('${dir.path}/a.jpg').rename('${moved.path}/a.jpg');
+      await repo.restoreReset((await repo.watchResetBackups().first).single.id, photoFolder: moved.path);
+      expect((await db.get('SELECT image_path FROM attachment_files'))['image_path'], '${moved.path}/a.jpg');
     });
 
     test('다른 가계부는 건드리지 않는다', () async {

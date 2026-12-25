@@ -162,4 +162,11 @@ const schema = Schema([
     Column.text('message'),
     Column.text('created_at'),
   ]),
+  // 가계부 초기화로 지운 기록(이 기기에만, 30일). data: 표 이름 → 지운 행들(JSON). 로그아웃하면 함께 지워진다.
+  Table.localOnly('reset_backups', [
+    Column.text('household_id'),
+    Column.integer('transaction_count'),
+    Column.text('data'),
+    Column.text('created_at'),
+  ]),
 ]);

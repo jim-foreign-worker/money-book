@@ -115,6 +115,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
       final repo = ref.read(repositoryProvider);
       await generateDueRecurring(repo);
       await generateCardPayments(repo);
+      await repo.purgeResetBackups();
       final prefs = await SharedPreferences.getInstance();
       final today = LocalDay.today().dayNumber;
       if (prefs.getInt('lastRateSyncDay') != today) {

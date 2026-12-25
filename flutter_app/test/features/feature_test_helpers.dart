@@ -52,6 +52,9 @@ Map<String, Object?> _accountRow(Account a) => {
 
 sql.Row _row(Map<String, Object?> m) => sql.ResultSet(m.keys.toList(), null, [m.values.toList()]).first;
 
+ResetBackup testResetBackup({required String id, required int count, required String at}) =>
+    ResetBackup(_row({'id': id, 'transaction_count': count, 'created_at': at}));
+
 /// 위젯 테스트용 메모리 저장소. 화면이 쓰는 메서드만 구현한다.
 class FakeRepo implements LedgerRepository {
   FakeRepo({this.base = CurrencyCode.krw}) {
@@ -371,6 +374,9 @@ class FakeRepo implements LedgerRepository {
     settledBy.removeWhere((_, v) => gone.contains(v));
     _changed();
   }
+
+  @override
+  Future<void> purgeResetBackups({DateTime? now}) async {}
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

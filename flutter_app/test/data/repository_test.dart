@@ -55,6 +55,78 @@ void main() {
     expect(await repo.watchTransactions(day, day).first, isEmpty);
   });
 
+  group('가계부 초기화', () {
+    final day = LocalDay.of(2026, 12, 5)!;
+    Future<String> account(String name, {AccountKind kind = AccountKind.bank}) =>
+        repo.saveAccount(name: name, kind: kind, currency: CurrencyCode.krw, openingBalance: Decimal.fromInt(1000));
+    Future<String> spend(String accountId, {TransactionKind kind = TransactionKind.expense, String? counter}) => repo.saveTransaction(TxnDraft(
+        day: day, kind: kind, amount: Decimal.fromInt(500), accountId: accountId, counterAccountId: counter, content: '기록'));
+    Future<int> count(String table) async => (await db.get('SELECT COUNT(*) AS n FROM $table'))['n'] as int;
+    Future<void> fill(String bank) async {
+      final cash = (await repo.watchAccounts().first).firstWhere((a) => a.name == '현금').id;
+      final t = await spend(cash);
+      await spend(bank, kind: TransactionKind.transfer, counter: cash);
+      await repo.addAttachment(transactionId: t, imagePath: '${dir.path}/a.jpg', thumbPath: '${dir.path}/a_t.jpg');
+      await File('${dir.path}/a.jpg').writeAsString('x');
+      final category = (await repo.watchCategories().first).first.id;
+      await repo.setBudget(categoryId: category, amount: Decimal.fromInt(10000));
+      await db.execute(
+          'INSERT INTO recurring_rules (id, household_id, account_id, content, kind, amount, day_of_month, start_day_number, is_active) '
+          "VALUES (uuid(), ?, ?, '월세', 'expense', '100', 1, ?, 1)",
+          [repo.householdId, bank, day.dayNumber]);
+      await repo.setManualRate(day: day, base: CurrencyCode.usd, quote: CurrencyCode.krw, rate: Decimal.fromInt(1400));
+    }
+
+    test('거래만: 거래·첨부만 지우고 계좌·예산·고정 지출은 남긴다', () async {
+      final bank = await account('은행');
+      await fill(bank);
+      expect(await repo.resettableTransactionCount(), 2);
+      await repo.resetLedger(everything: false);
+      expect([await count('transactions'), await count('attachments'), await count('attachment_files')], [0, 0, 0]);
+      expect(await File('${dir.path}/a.jpg').exists(), isFalse);
+      expect([await count('accounts'), await count('budgets'), await count('recurring_rules'), await count('exchange_rates')], [2, 1, 1, 1]);
+    });
+
+    test('모두: 현금 계좌 하나로 돌아가고 분류와 직접 넣은 환율은 남는다', () async {
+      final categories = await count('categories');
+      final bank = await account('은행');
+      final card = await account('카드', kind: AccountKind.creditCard);
+      await repo.setPaymentAccount(card, bank);
+      await fill(bank);
+      await repo.saveGroup(name: '묶음');
+      await repo.resetLedger(everything: true);
+      final left = (await repo.watchAccounts().first).single;
+      expect([left.name, left.kind, left.openingBalance], ['현금', AccountKind.cash, Decimal.zero]);
+      expect([await count('transactions'), await count('budgets'), await count('recurring_rules'), await count('account_groups')], [0, 0, 0, 0]);
+      expect([await count('categories'), await count('exchange_rates')], [categories, 1]);
+    });
+
+    test('다른 구성원의 개인 계좌 거래와 그 이체 상대 공동 계좌는 남긴다', () async {
+      final shared = await account('공동 통장');
+      final private = await account('아이 통장');
+      await db.execute("UPDATE accounts SET visibility = 'private', owner_id = 'kid' WHERE id = ?", [private]);
+      await spend(shared);
+      final kids = await spend(private, kind: TransactionKind.transfer, counter: shared);
+      expect(await repo.resettableTransactionCount(), 1);
+      await repo.resetLedger(everything: true);
+      expect((await db.getAll('SELECT id FROM transactions')).map((r) => r['id']), [kids]);
+      expect((await repo.watchAccounts().first).map((a) => a.id).toSet(), {shared, private});
+    });
+
+    test('다른 가계부는 건드리지 않는다', () async {
+      final cash = (await repo.watchAccounts().first).single.id;
+      await db.execute("INSERT INTO households (id, name, base_currency, owner_id) VALUES ('h2', '여행', 'KRW', 'local')");
+      await db.execute("INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id) "
+          "VALUES ('a2', 'h2', '여행 통장', 'bank', 'KRW', '0', 'shared', 'local')");
+      final other = LedgerRepository(db, 'h2');
+      await other.saveTransaction(TxnDraft(day: day, kind: TransactionKind.expense, amount: Decimal.one, accountId: 'a2', content: '여행'));
+      await spend(cash);
+      await repo.resetLedger(everything: true);
+      expect((await db.getAll('SELECT household_id FROM transactions')).map((r) => r['household_id']), ['h2']);
+      expect((await other.watchAccounts().first).single.id, 'a2');
+    });
+  });
+
   test('환급 예정: 지출에만 표시, 목록은 오래된 것부터, 풀거나 지우면 빠진다', () async {
     final cash = (await repo.watchAccounts().first).single;
     final d1 = LocalDay.of(2026, 12, 1)!, d2 = LocalDay.of(2026, 12, 3)!;

@@ -662,6 +662,75 @@ class LedgerRepository {
           parameters: [householdId])
       .map((rs) => rs.map(ImportBatch.new).toList());
 
+  // ───────── 가계부 초기화 ─────────
+
+  /// 내가 고칠 수 있는 계좌(서버 can_edit_account 와 같다): 공동 계좌와 내 개인 계좌.
+  static const _editableAccounts = "SELECT id FROM accounts WHERE household_id = ? AND (visibility = 'shared' OR owner_id = ?)";
+
+  /// 초기화하면 지워질 거래 수.
+  Future<int> resettableTransactionCount() async => (await db.get(
+      'SELECT COUNT(*) AS n FROM transactions WHERE household_id = ? AND account_id IN ($_editableAccounts)',
+      [householdId, householdId, userId]))['n'] as int;
+
+  /// 가계부 초기화: 거래·첨부 사진·업로드 기록을 지운다. [everything] 이면 고정 지출·예산·계좌까지 지우고
+  /// 쓸 계좌가 없으면 현금 계좌 하나를 만든다. 분류와 직접 넣은 환율은 남긴다.
+  ///
+  /// 서버가 받아 주는 것만 지운다(가계부 주인만 부른다). 다른 구성원의 개인 계좌 거래는 남고, 그 거래가 이체 상대로 쓰는
+  /// 공동 계좌도 남긴다(지우면 상대 계좌 없는 이체가 돼 서버가 거부한다).
+  Future<void> resetLedger({required bool everything, String Function(String ko) name = _same}) async {
+    final mine = [householdId, userId];
+    final files = <String>[];
+    await db.writeTransaction((tx) async {
+      const doomed = 'SELECT id FROM transactions WHERE household_id = ? AND account_id IN ($_editableAccounts)';
+      for (final r in await tx.getAll(
+          'SELECT f.id, f.image_path, f.thumb_path FROM attachment_files f JOIN attachments a ON a.id = f.id '
+          'WHERE a.transaction_id IN ($doomed)',
+          [householdId, ...mine])) {
+        files.addAll([r['image_path'] as String?, r['thumb_path'] as String?].nonNulls);
+        await tx.execute('DELETE FROM attachment_files WHERE id = ?', [r['id']]);
+      }
+      await tx.execute('DELETE FROM attachments WHERE transaction_id IN ($doomed)', [householdId, ...mine]);
+      await tx.execute('DELETE FROM transactions WHERE household_id = ? AND account_id IN ($_editableAccounts)', [householdId, ...mine]);
+      await tx.execute(
+          'DELETE FROM import_batches WHERE household_id = ? AND id NOT IN '
+          '(SELECT import_batch_id FROM transactions WHERE import_batch_id IS NOT NULL)',
+          [householdId]);
+      if (!everything) return;
+
+      await tx.execute(
+          'DELETE FROM recurring_rules WHERE household_id = ? AND (account_id IS NULL OR account_id IN ($_editableAccounts))',
+          [householdId, ...mine]);
+      await tx.execute('DELETE FROM budgets WHERE household_id = ?', [householdId]);
+      final accounts = [
+        for (final r in await tx.getAll(
+            '$_editableAccounts AND id NOT IN (SELECT counter_account_id FROM transactions WHERE counter_account_id IS NOT NULL)', mine))
+          r['id'] as String,
+      ];
+      for (final id in accounts) {
+        // 남는 계좌가 지울 계좌를 결제 계좌로 가리키지 않게 먼저 푼다.
+        await tx.execute(
+            'UPDATE accounts SET payment_account_id = NULL, updated_at = ? WHERE payment_account_id = ? AND id IN ($_editableAccounts)',
+            [_now(), id, ...mine]);
+      }
+      for (final id in accounts) {
+        await tx.execute('DELETE FROM accounts WHERE id = ?', [id]);
+      }
+      await tx.execute(
+          'DELETE FROM account_groups WHERE household_id = ? AND id NOT IN (SELECT group_id FROM accounts WHERE group_id IS NOT NULL)',
+          [householdId]);
+      if (await tx.getOptional('$_editableAccounts LIMIT 1', mine) == null) {
+        final base = (await tx.get('SELECT base_currency FROM households WHERE id = ?', [householdId]))['base_currency'];
+        final now = _now();
+        await tx.execute(
+          'INSERT INTO accounts (id, household_id, name, kind, currency, opening_balance, visibility, owner_id, is_hidden, sort_order, created_at, updated_at) '
+          "VALUES (?, ?, ?, 'cash', ?, '0', 'shared', ?, 0, 0, ?, ?)",
+          [newId(), householdId, name('현금'), base, userId, now, now],
+        );
+      }
+    });
+    await _deleteLocalFiles(files);
+  }
+
   /// 업로드 되돌리기: 그 업로드로 들어온 거래를 모두 지운다.
   Future<void> undoImportBatch(String id) async {
     final files = <String>[];

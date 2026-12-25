@@ -7,6 +7,7 @@ import 'package:money_book/app/session.dart';
 import 'package:money_book/data/providers.dart';
 import 'package:money_book/features/account/family_page.dart';
 import 'package:money_book/features/account/login_page.dart';
+import 'package:money_book/features/settings/settings_page.dart';
 import 'package:money_book/services/cloud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -236,6 +237,16 @@ void main() {
     await _pump(tester, cloud, const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'admin');
     expect(find.byKey(const ValueKey('family.transfer.p2')), findsNothing);
   });
+
+  for (final (role, shown) in [('owner', true), ('admin', false), ('member', false), ('child', false), (null, false)]) {
+    testWidgets('가계부 초기화는 주인에게만 보인다($role)', (tester) async {
+      await _pump(tester, FakeCloud(), const SettingsPage(), user: const CloudUser(id: 'me', email: 'me@example.com'), role: role);
+      await tester.drag(find.byType(ListView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(find.text('앱 정보'), findsOneWidget);
+      expect(find.byKey(const ValueKey('settings.reset')), shown ? findsOneWidget : findsNothing);
+    });
+  }
 
   testWidgets('구성원(member)에게는 초대 메뉴가 없다', (tester) async {
     await _pump(tester, FakeCloud(), const FamilyPage(), user: const CloudUser(id: 'u1'), role: 'member');

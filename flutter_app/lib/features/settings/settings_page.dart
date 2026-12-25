@@ -21,6 +21,7 @@ import 'categories_page.dart';
 import 'message_automation_help_page.dart';
 import 'received_messages_page.dart';
 import 'recurring_page.dart';
+import 'reset_ledger_page.dart';
 import 'settings_common.dart';
 
 /// 설정. Swift SettingsView 대응.
@@ -106,6 +107,17 @@ class SettingsPage extends ConsumerWidget {
             applicationName: tr(context, '머니북'),
             child: Text(tr(context, '앱 정보')),
           ),
+          // 함께 쓰는 가계부는 주인만 초기화한다. 로그인 전에는 이 기기의 내 가계부다.
+          if (ref.watch(cloudProvider) == null ||
+              ref.watch(sessionProvider).user == null ||
+              ref.watch(myRoleProvider).value == 'owner')
+            ListTile(
+              key: const ValueKey('settings.reset'),
+              leading: Icon(Icons.restart_alt, color: Theme.of(context).colorScheme.error),
+              title: Text(tr(context, '가계부 초기화'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => push(const ResetLedgerPage()),
+            ),
         ]),
       ),
     );

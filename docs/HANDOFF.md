@@ -1,6 +1,6 @@
 # 머니북 플러스 인수인계 문서
 
-> 2026-12-20 기준. 다른 개발자, 다른 프로젝트, 다른 Claude 계정이 이어서 작업할 수 있도록 지금까지의 작업을 모두 정리했다.
+> 2026-12-25 기준. 다른 개발자, 다른 프로젝트, 다른 Claude 계정이 이어서 작업할 수 있도록 지금까지의 작업을 모두 정리했다.
 > **이 문서를 먼저 읽고**, 자세한 내용은 아래 "문서 지도"에 있는 개별 문서를 본다.
 > 문서끼리 내용이 다르면 **날짜가 늦은 쪽**이 맞다. 같은 날짜라면 이 문서가 맞다.
 
@@ -25,19 +25,19 @@
 | **iOS** | **1.0.1 출시 중** (App Store id `6847142923`) | 12-18 판매를 중단했다가 12-19 재개(174개국, 중국 본토 제외). 12-20 한국·일본·영국 등에서 다시 검색됨. 1.0.2 버전 칸은 "제출 준비 중" |
 | **macOS** | **1.0.2(3) 직접 배포 중** (DMG + Sparkle 자동 업데이트) | GitHub Releases `mac-v1.0.2-3`, 공증 완료. App Store 맥 버전은 없음 |
 | **Windows** | 준비 완료, **Microsoft Store 계정 확인 대기** | 회사 계정(Studio417) 실사 대기. 자료는 `docs/WINDOWS_STORE.md` |
-| **Android** | 출시 전 (준비 중) | Google Play **조직 계정** 확인 완료(12-24). Play Console 에 앱을 만들고 앱 설정 12개를 마치고 1.0.2(3)을 내부 테스트로 출시했다(심사 전송 전). 남은 일은 `docs/PLAY_STORE.md` §5 |
-| EU 27개국 | 판매 불가 | 계정의 DSA "거래자" 정보를 Apple 이 12-14부터 심사 중. 앱 쪽 신고는 끝났다 |
+| **Android** | **1.0.2(3) 정식 출시 심사 중** (12-24 제출, 12-25 09:34 하노이 시간 확인) | Google Play **조직 계정**(Studio417). 승인되면 바로 모든 국가에 공개된다. 기록은 `docs/PLAY_STORE.md` §5 |
+| EU 27개국 (App Store) | **노출됨** (12-25 조회) | 27개국 모두 App Store 조회에 앱이 나온다. 12-21 에는 독일에 없었다. DSA 거래자 심사가 끝난 것으로 보이지만 ASC 화면으로는 아직 확인하지 않았다 |
 
-### 광고 (AdMob, 12-20 기준)
+### 광고 (AdMob, 12-25 기준)
 
 | 항목 | 상태 |
 |---|---|
 | 게시자 ID | `pub-5328329108399877`. 계정 유형은 **개인**(바꿀 수 없음). app-ads.txt 정상 |
-| 계정 인증 | 진행 중 (Google 안내는 보통 24시간, 길게는 2주) |
-| iOS 앱 | "준비 중 · 검토 중". 거절은 아니다. App Store(6847142923)에 연결돼 있음 |
-| Android 앱 | "검토 필요". Play 출시 후 스토어를 연결해야 한다 |
-| 정책 위반 | 없음 |
-| 수익 | $0 (아직 광고가 나가지 않음) |
+| 계정 승인 | **승인되지 않음(두 번째)**. 12-25 에 열면 "최종 승인 대기 중: 계정이 승인되지 않았습니다" 화면만 나온다. 적힌 항목은 "AdMob 프로그램 정책 준수" 하나이고 구체적인 사유는 없다. 12-17 에도 같은 화면이 나와 다시 제출했었다. **다시 제출하기 전에는 앱 목록·보고서를 볼 수 없다** |
+| iOS 앱 | 마지막 확인(12-21) "준비 중 · 검토 중". App Store(6847142923)에 연결돼 있음 |
+| Android 앱 | 마지막 확인(12-21) "검토 필요". Play 출시 후 스토어를 연결해야 한다. 12-24 스토어판 시험에서 광고는 no fill(코드 3) |
+| 정책 위반 | 마지막 확인(12-21) 정책 센터에 문제 없음 |
+| 수익 | $0, 광고 요청 0건 (마지막 확인 12-21) |
 | PC 앱(Mac·Windows) | AdMob 이 PC 를 지원하지 않아 **자체 광고 칸**을 쓴다. 내용은 `website/src/ads/house.json` 이고, 지금은 앱 홍보 2종 |
 
 ---
@@ -51,6 +51,7 @@
 | `docs/CROSS_PLATFORM.md` | 4개 플랫폼 설계 정본: 셀링 포인트, 데이터 모델, 역할(가족·자녀), 동기화, 보안 |
 | `docs/SERVER_SETUP.md` | Supabase·PowerSync 설정, 개발/운영 분리, 심사관 로그인, Xcode Cloud, Android 서명, AdMob, RevenueCat 켜는 순서 |
 | `docs/STORE_LISTING.md` | 12개 언어 스토어 문구(이름·부제·키워드·설명). §4-4 언어별 개인정보처리방침 주소 |
+| `docs/PLAY_STORE.md` | Google Play 앱 값, 올린 자료, 설문 답, 날짜별 진행 기록, 콘솔 요령 |
 | `docs/WINDOWS_STORE.md` | Microsoft Store 계정, 빌드, 제출 값, 남은 일 |
 | `docs/MARKETING_PLAN.md` | 마케팅 첫 타깃(국제결혼 가정·해외 한국인), 예산 |
 | `docs/APP_REVIEW_REPLY_2026-12-15.md` | 첫 심사(Guideline 2.1) 회신 원문 |
@@ -74,13 +75,13 @@ flutter_app/            ★ 지금의 앱 (Android·iOS·macOS·Windows). 새 �
   tool/env.sh           ★ 개발/운영 빌드는 반드시 이 스크립트로
   tool/mac_release.sh   Mac DMG 빌드·공증·배포
   tool/store_shots/     스토어 스크린샷 합성
-  test/                 테스트 395개 (flutter test)
+  test/                 테스트 403개 (flutter test)
 supabase/               서버 정본: migrations, functions(review-login, storage-cleanup, revenuecat-webhook),
                         config.jsonc, templates(인증 메일 12개 언어), powersync(동기화 규칙), tests
 website/                홈페이지 (build.py → GitHub Actions pages.yml 이 배포)
   src/ads/house.json    PC 앱 자체 광고 내용 (푸시하면 바뀐다)
   src/mac/appcast.xml   Sparkle 업데이트 목록
-store_assets/           스토어 스크린샷 (final/ios-6.3, ios-6.9, ipad-13, windows)
+store_assets/           스토어 자료 (final/ios-6.3, ios-6.9, ipad-13, windows, android, play / play_text: Play 문구 12개 언어)
 tool/                   apple_client_secret.py, email_langs.py, supabase-dev.sh
 .github/workflows/      pages.yml(홈페이지), windows-build.yml(Windows 빌드·설치 파일·MSIX)
 App/, Packages/, project.yml   첫 SwiftUI+iCloud 앱 (보관용, 더 이상 개발하지 않음)
@@ -110,7 +111,7 @@ App/, Packages/, project.yml   첫 SwiftUI+iCloud 앱 (보관용, 더 이상 개
 
 ```bash
 cd flutter_app
-flutter test                                   # 테스트 395개
+flutter test                                   # 테스트 403개
 flutter analyze                                # info 6개는 원래 있음
 tool/env.sh dev run -d <기기>                  # 개발 서버에 붙는 "머니북 DEV"
 tool/env.sh dev build ios --simulator --debug  # 시뮬레이터용 개발 빌드
@@ -129,6 +130,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 |---|---|
 | **iOS** | pubspec 의 버전과 빌드 번호를 올리고 커밋·푸시 → ASC 웹의 Xcode Cloud 메뉴에서 워크플로 "Default"(main, 수동 시작)를 실행 → TestFlight → 버전 페이지에서 심사 제출. 심사 전에 **REVIEW_CODE 를 다시 켠다**(§6) |
 | **macOS** | 빌드 번호를 올리고 `flutter_app/tool/mac_release.sh build` → `publish` 실행. gh 명령은 `GH_TOKEN=$(gh auth token --user jim-foreign-worker)` 가 필요하다 → appcast 를 커밋·푸시. 서명은 Developer ID(팀 BDKHSJ35T5, 2028-01 만료), 공증은 키체인 프로필 `moneybook-notary` |
+| **Android** | 빌드 번호를 올리고(3은 이미 씀) `env.sh dev build apk --release` 로 출시 방식 시험 → `env.sh prod build appbundle --release` → Play Console 내부 테스트에 올려 확인 → 같은 파일을 라이브러리에서 골라 프로덕션 버전 작성 → 사용자 승인 뒤 게시 개요에서 심사 전송. AAB 는 저장소에 올리지 않는다 |
 | **Windows** | GitHub Actions `windows-build.yml` (운영 비밀값 PROD_* 사용). MSIX 신원 값은 스토어 이름 예약 뒤에 채운다 |
 | **홈페이지** | main 에 푸시하면 pages.yml 이 배포한다. 가끔 "No artifacts named github-pages" 로 실패하는데, `gh run rerun` 하면 된다 |
 | **서버** | `supabase/` 가 정본이다. 개발 서버는 `tool/supabase-dev.sh`(복사본 `--workdir` 에 link)로 넣는다. 운영은 일괄 반영 때 `supabase db push` / `functions deploy` / `config push` |
@@ -183,6 +185,10 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | 12-18 | 사용자 요청으로 iOS 판매 중단(174개국 해제, 앱 삭제 아님) |
 | 12-19 | 판매 재개(174개국, 중국 본토는 ICP 신고가 필요해 원래대로 제외). AdMob 점검 |
 | 12-20 | 스토어 재노출 확인(kr·jp·gb·ca·au·vn 검색됨, 미국 검색은 반영 중, 페이지는 열림). AdMob 재점검. **이 인수인계 문서와 기획서 3종을 저장소에 넣음** |
+| 12-21 | 미국 App Store 검색에도 1.0.1 이 나옴(판매 재개 반영 끝). AdMob 재점검: 계정 인증 진행 중, iOS 앱 검토 중 |
+| 12-23 | **카드 연결 계좌 필수**(체크카드는 은행에서 바로 차감, 신용카드는 결제일 대금에서 선결제 반영), 자산 순서 위/아래 이동(78bee0b) |
+| 12-24 | Google Play 조직 계정 확인 완료(전화번호 인증 포함). **안드로이드 출시 빌드 버그 2건 수정**: 켜자마자 멈춤(6abaad5), 영수증 인식 실패(dbbb70c). 운영 AAB 1.0.2(3) 제작. Play 앱 생성, 스토어 문구 12개 언어·이미지, 앱 설정 12개. 운영 서버 심사 코드 교체(2027-03-31T15:00Z 까지). 내부 테스트 출시 → 에뮬레이터에서 스토어판 확인(Google 로그인·동기화·영수증 인식 정상) → **정식 출시 심사 제출** |
+| 12-25 | App Store 가 EU 27개국에서도 조회됨. Play 는 심사 중. **AdMob 계정이 다시 "승인되지 않음"** 으로 나옴(§0 광고 표). 문서 전체 업데이트 |
 
 ---
 
@@ -191,13 +197,15 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 첫 출시는 **앱 안 구매 없이** 낸다. 광고는 처음부터 넣는다. 유료 예정 기능은 모두 무료로 열고, 사용자가 늘면 일부를 Plus 로 바꾼다. 홈페이지 FAQ 에 **"Plus 기능은 2027년 6월까지 무료"**라고 약속했다. 유료로 바꿀 때 기존 가족을 계속 허용할지는 그때 먼저 정한다.
 - 로그인하지 않은 사용자(나이를 모름)에게도 비맞춤 광고를 보인다.
 - 기존 SwiftUI 앱(iCloud) 데이터 가져오기는 **하지 않는다**(엑셀 업로드로 대신한다).
-- App Store 는 개인 계정으로 출시했고, 나중에 사업자로 전환한다. Google Play 는 D-U-N-S 를 받은 뒤 조직 계정으로 낸다.
+- App Store 는 개인 계정으로 출시했고, 나중에 사업자로 전환한다. Google Play 는 Studio417 조직 계정으로 낸다(12-24 확인 완료).
 - Windows 는 Microsoft Store 로 낸다. 서명 없는 직접 다운로드는 SmartScreen 경고 때문에 쓰지 않는다.
 - PC 앱 광고는 자체 광고 칸이다. 나중에 제휴 광고로 바꿀 수 있게 만들었다.
 - 카드 선결제는 기록만 하고 실제 돈은 옮기지 않는다.
 - Supabase 는 처음엔 무료 플랜으로 간다. 사용자가 늘거나 유료 광고를 시작하기 전에 Pro 로 올린다.
 - 마케팅 첫 타깃은 국제결혼 가정 전체와 해외 한국인, 유료 광고는 하루 1만 원.
-- 중국 본토에는 팔지 않는다(ICP 신고 필요).
+- 중국 본토에는 팔지 않는다(ICP 신고 필요). 이것은 App Store 기준이고, Google Play 는 "모든 국가"로 정했다(12-24).
+- Google Play 첫 출시는 **13세 이상**만 대상으로 한다(12-24). 13세 미만을 넣으려면 나이 확인 화면과 아동용 광고 처리를 먼저 만든다(PLAY_STORE §4).
+- Play 의 AI 애셋 선언은 아이콘과 대표 이미지에 표시한다(12-24).
 
 ---
 
@@ -211,9 +219,9 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 ## 9. 남은 일
 
 ### 바로 할 일
-1. **App Store 미국 검색 노출 확인**: `curl "https://itunes.apple.com/lookup?id=6847142923&country=us"` 의 resultCount 가 1 인지 본다. 판매 재개는 반영까지 최대 24시간 걸린다.
-2. **AdMob**: iOS 앱 검토와 계정 인증 결과를 기다린다. 거절되면 앱 화면에서 검토를 다시 요청한다.
-3. **EU**: ASC "가격 및 사용 가능 여부"에서 EU 27개국이 풀렸는지 확인한다(DSA 거래자 심사).
+1. **Google Play 심사 결과 확인**: Play Console → 게시 개요. Google 안내로는 보통 7일 이내. 승인되면 스토어의 등급·"인앱 구매" 표시를 보고, 거절되면 사유부터 확인한다.
+2. **AdMob 계정 승인(막혀 있음)**: AdMob 계정 메일로 온 Google 안내에 사유가 있는지 먼저 본다 → 정책 확인란에 동의하고 "다시 제출"(정책 동의라 **사용자 승인 필요**) → 승인되면 iOS 앱 검토 상태를 보고, Play 출시 뒤 Android 앱에 스토어를 연결한다. 승인 전에는 광고가 정상적으로 나가지 않는다고 보고, 광고 코드를 먼저 고치지 않는다.
+3. **EU**: 스토어에는 27개국 모두 나온다(12-25). ASC 에서 DSA 거래자 심사가 완료로 바뀌었는지만 확인한다.
 4. **Mac Sparkle 업데이트 확인**: 1.0.1 → 1.0.2 가 자동으로 올라오는지 사용자가 본다.
 5. **터치감 실기기 확인**: 진동 세기, 밀어서 지우기 느낌, 되돌리기 4초가 충분한지, 날짜 전환 180ms. 다음 TestFlight 때 본다.
 
@@ -221,14 +229,18 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - ASC 앱 개인정보 보호의 **언어별 처리방침 주소**를 넣는다. ko 는 그대로, vi 는 `/vi/privacy/`, 페이지가 없는 언어는 `/en/privacy/`. 정본은 STORE_LISTING §4-4.
 - 6.9" 대형 스크린샷(ja·tr·fr, `store_assets/final/ios-6.9`)을 올린다.
 - 심사 메모의 코드를 새 REVIEW_CODE(12-24 교체, 2027-03-31T15:00Z 까지)로 바꿔 적는다(사용자가 직접).
-- 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
+- 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b). 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
 
 ### Windows
 - Partner Center 회사 계정 확인 → 앱 이름 예약 → 제품 ID 세 값을 pubspec `msix_config` 에 넣기 → Windows PC 에서 시험 설치 → 제출 → 홈페이지 Windows 버튼을 스토어 주소로 바꾸기(website/build.py DOWNLOADS). 자세한 내용은 WINDOWS_STORE.md.
 - 계정 주소의 "시/도" 칸이 "41" 로 들어갔다. 실사에서 반려되면 Gyeonggi-do 로 고친다.
 
 ### Android
-- 타깃 연령층은 13세 이상으로 결정(12-24, PLAY_STORE §4). 앱 설정·내부 테스트 출시·에뮬레이터 확인 끝, **12-24 정식 출시 심사 제출** → 결과 확인 → AdMob Android 앱에 스토어 연결. 자세한 내용은 PLAY_STORE.md.
+- **12-24 정식 출시 심사 제출**, 결과 대기 → 스토어 표시 확인 → AdMob Android 앱에 스토어 연결 → 홈페이지 Android 다운로드 버튼을 스토어 주소로 연결. 자세한 내용은 PLAY_STORE.md.
+- 실제 폰 확인(카메라 촬영, 기종 차이)은 아직 못 했다.
+- 서드 파티 앱 스토어(미국) 등록정보 공유를 그대로 둘지는 사용자 결정 대기. 지금은 기본값(공유).
+- 구독을 켜면 Play 콘텐츠 등급 설문을 다시 하고, 데이터 보안에 구매 내역을 더한다.
+- 개선 후보: 로그인 만료 안내, 부채 표시, 영수증 오류 창에 개발용 오류 내용이 그대로 보임, 영어 화면의 입력 예시가 "Coffee 4,000".
 
 ### 나중에
 - Supabase 매일 백업 스크립트(`supabase db dump`).
@@ -254,6 +266,9 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - ASC 스크린샷은 먼저 "자산 보관함"에 올리고, 버전 페이지에서 "자산 둘러보기"로 붙인다. 심사 중인 버전에는 올릴 수 없다.
 - ASC 판매 국가에서 "전체"를 누르면 중국 본토까지 175개국이 선택된다. 중국 본토는 해제한다.
 - Supabase 무료 플랜은 자체 SMTP 가 없으면 메일 문구 변경(config push)이 거부된다.
+- **안드로이드 출시 빌드(R8)에서만 나는 버그**가 있다. 디버그 빌드가 되더라도 `env.sh dev build apk --release` 로 꼭 시험한다. `gradle.properties` 의 `android.r8.strictFullModeForKeepRules=false` 를 지우면 켜자마자 멈춘다.
+- Google 로그인 동의 화면에서 몇 분 머물면 요청이 만료돼 앱이 아니라 홈페이지로 간다(`bad_oauth_state`). 앱에서 로그인을 다시 시작하면 된다.
+- 에뮬레이터 `MoneyBook_API_35` 에는 12-24 시험 때 로그인한 Google 계정과 스토어판 앱이 남아 있을 수 있다. 실제 가계부이므로 거래를 넣거나 지우지 않는다.
 - gh 활성 계정이 `jim-foreignworker` 이면 이 저장소에 권한이 없다. `--user jim-foreign-worker` 토큰을 쓴다.
 
 ---

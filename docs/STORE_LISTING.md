@@ -802,7 +802,8 @@ App Store Connect 에 위 10개 그대로 입력함(2026-12-14, 「게시」 버
   - [ ] 광고: 비맞춤만, 광고 등급 G(전체), 자녀 계정 화면에는 광고 없음. 로그인하지 않고 쓰는 사람(나이 모름)에게도 같은 비맞춤·G 광고를 보인다(2026-12-11 결정, 나중에 바꿀 수 있음). 심사에서 지적되면 아동용 처리(tagForChildDirectedTreatment)나 로그인 전 광고 끄기를 검토.
   - [x] 기기 식별자(광고 ID)를 받지 않는다: AndroidManifest 에서 AD_ID 권한을 `tools:node="remove"` 로 뺐다(광고 SDK 가 넣는 것까지).
   - [x] 홈페이지에 `app-ads.txt` 를 올린다. → `website/build.py` 가 만들어 올린다(게시자 ID 가 바뀌면 거기서 고친다).
-  - [ ] Play Console 「타깃층 및 콘텐츠」 설문, 가족 정책 선언서 작성.
+  - [x] Play Console 「타깃층 및 콘텐츠」 설문: 13세 이상으로 저장(12-24).
+  - [ ] 가족 정책 선언서(13세 미만을 넣을 때만).
   - App Store 는 따로 고를 칸이 없다. "어린이용(Kids) 카테고리"에는 넣지 않는다(넣으면 별도 규정).
 - 카테고리: 금융(Finance). 보조 카테고리(App Store): 생산성.
 
@@ -816,7 +817,7 @@ App Store Connect 에 위 10개 그대로 입력함(2026-12-14, 「게시」 버
 Sign-in (the account is created on first sign-in):
 1. Enter the email below and tap "Email me a sign-in code"
    (or "Agree and get sign-up code" if shown).
-2. Ignore the email. Type the 16-digit review code below into "Sign-in code" and tap "Sign in".
+2. Ignore the email. Type the review code below into "Sign-in code" and tap "Sign in".
 Email: <운영 REVIEW_EMAIL>
 Code: <운영 REVIEW_CODE>
 

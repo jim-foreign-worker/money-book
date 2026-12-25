@@ -164,6 +164,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | Android 업로드 키 | `~/.money-book/upload-keystore.jks`. 비밀번호는 사용자 비밀번호 관리자에 있다 |
 | Sparkle 업데이트 서명 키(EdDSA) | 소유자 맥 키체인. 백업은 끝났다 |
 | Mac 공증 | 키체인 프로필 `moneybook-notary` |
+| App Store Connect API 키 (앱 관리 권한) | 소유자 맥 `~/.appstoreconnect/private_keys/` 의 `.p8` 과 `config.json`(키 ID·Issuer ID). 12-25 앱·버전·빌드·Xcode Cloud 읽기 확인. 같은 팀의 `notarytool` 키는 Mac 공증용으로 보이니 폐기하지 않는다. 이 키로 같은 계정의 다른 앱도 보이므로 머니북 앱만 다룬다 |
 | SMTP 키 등 | Supabase 대시보드에만 있다 |
 
 ---

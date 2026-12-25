@@ -75,7 +75,7 @@ flutter_app/            ★ 지금의 앱 (Android·iOS·macOS·Windows). 새 �
   tool/env.sh           ★ 개발/운영 빌드는 반드시 이 스크립트로
   tool/mac_release.sh   Mac DMG 빌드·공증·배포
   tool/store_shots/     스토어 스크린샷 합성
-  test/                 테스트 421개 (flutter test)
+  test/                 테스트 422개 (flutter test)
 supabase/               서버 정본: migrations, functions(review-login, storage-cleanup, revenuecat-webhook),
                         config.jsonc, templates(인증 메일 12개 언어), powersync(동기화 규칙), tests
 website/                홈페이지 (build.py → GitHub Actions pages.yml 이 배포)
@@ -111,7 +111,7 @@ App/, Packages/, project.yml   첫 SwiftUI+iCloud 앱 (보관용, 더 이상 개
 
 ```bash
 cd flutter_app
-flutter test                                   # 테스트 421개
+flutter test                                   # 테스트 422개
 flutter analyze                                # info 6개는 원래 있음
 tool/env.sh dev run -d <기기>                  # 개발 서버에 붙는 "머니북 DEV"
 tool/env.sh dev build ios --simulator --debug  # 시뮬레이터용 개발 빌드
@@ -232,6 +232,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - (12-25 완료) 앱 심사 정보의 암호 칸을 새 REVIEW_CODE(12-24 교체, 2027-03-31T15:00Z 까지)로 사용자가 직접 바꿨다.
 - 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b), 로그인 코드 「다시 보내기」가 바로 보내고 60초 남은 시간을 보여 줌(12-25), 설정 맨 아래 「가계부 초기화」(주인만, 거래만/계좌·예산까지. 분류·직접 넣은 환율은 남고, 다른 구성원의 개인 계좌와 이체한 공동 계좌는 서버가 삭제를 거부하므로 남김). TestFlight 1.0.2(8)에 모두 들어 있다(12-25 내부 테스터에 배포). 빌드 8은 12-25 에 제출했다가 사용자 요청으로 취소했다. 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.
 - **초기화 되돌리기**(12-25, 빌드 9부터): 초기화로 지운 행을 이 기기의 `reset_backups`(localOnly)에 30일 두고 같은 화면에서 되돌린다. 서버 변경 없음. 로그아웃·앱 삭제·다른 기기에서는 되돌릴 수 없다. 서버 규칙 때문에 되돌린 거래·계좌의 입력한 사람·주인은 되돌린 사람이 되고, 다른 구성원의 개인 계좌로 간 이체는 건너뛴다. 서버가 지운 사진 파일을 한 시간 안에 없애므로 사진은 새 id 로 다시 올린다. 개발 서버에서 두 방식 모두 초기화 → 되돌리기 뒤 서버 행이 전과 같음을 확인(거래 120건·사진 1장, 시뮬레이터). 구성원이 둘 이상인 가계부는 단위 테스트로만 확인했다.
+- **iOS 사진이 안 보이던 버그 수정**(12-25, 빌드 9에는 없음): 사진 경로를 절대 경로로 저장하는데 iOS 는 앱을 다시 설치·업데이트하면 앱 폴더 경로가 바뀔 수 있다. 시뮬레이터에서 다시 설치한 뒤 사진 칸이 비는 것을 확인했다. 앱을 열 때 `repairPhotoPaths` 가 지금 폴더의 같은 이름 파일로 잇는다(단위 테스트로 확인, 고친 앱으로는 아직 확인 전).
 - 다시 제출하기 전에: 새 빌드 만들기(승인) → 내부 테스터 그룹에 넣기 → 1.0.2 버전에 새 빌드 연결 → 새로운 기능 문구에 되돌리기 추가 → 제출(승인).
 
 ### Windows

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_book/core/currency_code.dart';
+import 'package:money_book/data/providers.dart';
 import 'package:money_book/data/repository.dart';
 import 'package:money_book/data/schema.dart';
 import 'package:money_book/services/cloud.dart';
@@ -170,5 +171,26 @@ void main() {
     cloud.calls.clear();
     await sync.runOnce();
     expect(cloud.calls, isEmpty);
+  });
+
+  test('앱 폴더 경로가 바뀌면 옛 경로의 사진을 새 폴더에서 찾는다', () async {
+    final folder = Directory('${dir.path}/new/attachments')..createSync(recursive: true);
+    File('${folder.path}/a.jpg').writeAsBytesSync([1]);
+    File('${folder.path}/a_thumb.jpg').writeAsBytesSync([2]);
+    final here = await photoFile('b.jpg', [3]);
+    Future<void> add(String id, String image, String? thumb) =>
+        db.execute('INSERT INTO attachment_files (id, image_path, thumb_path, uploaded) VALUES (?, ?, ?, 0)', [id, image, thumb]);
+    await add('moved', '/old/attachments/a.jpg', '/old/attachments/a_thumb.jpg');
+    await add('here', here, null); // 옛 자리에 그대로 있는 파일은 건드리지 않는다
+    await add('lost', '/old/attachments/c.jpg', null); // 어디에도 없으면 그대로 둔다
+
+    await repairPhotoPaths(db, folder.path);
+
+    final rows = {for (final r in await db.getAll('SELECT * FROM attachment_files')) r['id']: r};
+    expect(rows['moved']!['image_path'], '${folder.path}/a.jpg');
+    expect(rows['moved']!['thumb_path'], '${folder.path}/a_thumb.jpg');
+    expect(rows['moved']!['uploaded'], 0);
+    expect(rows['here']!['image_path'], here);
+    expect(rows['lost']!['image_path'], '/old/attachments/c.jpg');
   });
 }

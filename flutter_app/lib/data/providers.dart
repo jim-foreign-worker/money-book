@@ -22,7 +22,26 @@ Future<PowerSyncDatabase> openDatabase({String? directory}) async {
   await Directory(dir).create(recursive: true);
   final db = PowerSyncDatabase(schema: schema, path: p.join(dir, CloudConfig.isDev ? 'moneybook-dev.db' : 'moneybook.db'));
   await db.initialize();
+  await repairPhotoPaths(db, p.join(dir, 'attachments'));
   return db;
+}
+
+/// iOS 는 앱을 업데이트하면 앱 폴더 경로가 바뀔 수 있다. 옛 경로로 적힌 사진을 지금 폴더의 같은 이름 파일로 잇는다.
+/// 사진 동기화보다 먼저 해야 한다: 파일이 없다고 보면 올리지 않고 넘어간다.
+Future<void> repairPhotoPaths(PowerSyncDatabase db, String folder) async {
+  final rows = await db.getAll('SELECT id, image_path, thumb_path FROM attachment_files');
+  String? repaired(String? path) {
+    if (path == null || p.dirname(path) == folder) return path;
+    final moved = p.join(folder, p.basename(path));
+    return !File(path).existsSync() && File(moved).existsSync() ? moved : path;
+  }
+
+  for (final r in rows) {
+    final oldImage = r['image_path'] as String?, oldThumb = r['thumb_path'] as String?;
+    final image = repaired(oldImage), thumb = repaired(oldThumb);
+    if (image == oldImage && thumb == oldThumb) continue;
+    await db.execute('UPDATE attachment_files SET image_path = ?, thumb_path = ? WHERE id = ?', [image, thumb, r['id']]);
+  }
 }
 
 /// 기기 안 DB 를 열고 기본값을 만든다(로그인 없이 쓰는 가계부, 테스트용).

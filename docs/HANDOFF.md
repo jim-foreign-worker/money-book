@@ -240,6 +240,11 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - **해외 결제**(12-26, 빌드 11 뒤, 스토어에 없음): 원화 카드로 외화를 결제하면 외화 금액을 함께 적는다. 잔액·통계는 늘 `amount`(카드 통화)로만 계산하고, 청구 전에는 거래일 환율로 채운 예상 금액이다. 거래 화면의 「청구 전 해외 결제」에서 청구 금액을 넣으면 확정된다. 계좌를 직접 골랐거나 그 통화 계좌가 없을 때 통화를 바꾸면 해외 결제로 본다(`transaction_editor.dart` 의 `foreignOf`).
   - ⚠️ **운영 서버에 `20261226000000_foreign_payment.sql` 을 앱보다 먼저 넣어야 한다.** 없으면 새 앱의 거래 저장이 서버에서 거부된다. 개발 서버에는 12-26 에 넣었고 운영에는 아직 넣지 않았다(사용자 승인 필요). TestFlight 빌드도 운영 서버를 쓰므로 같은 순서다.
   - 서버 SQL 테스트(`card_test.sql` 에 추가)는 이 Mac 에 도커가 없어 돌리지 못했다. DEV 앱으로 동기화 시험도 남아 있다.
+- **새 버전 안내·강제 업데이트**(12-26, 빌드 11 뒤, 스토어에 없음): 앱이 켜질 때와 돌아올 때(한 시간에 한 번) 홈페이지의 `/app/version.json`(정본 `website/src/app/version.json`)을 읽는다. 코드는 `services/app_update.dart`, `app/update_gate.dart`.
+  - 앱 버전 < `latest`: 닫을 수 있는 안내(「나중에」를 누르면 그 버전은 다시 안 뜸). 앱 버전 < `minimum`: 닫을 수 없는 화면. 둘 다 `url`(스토어)을 연다.
+  - **스토어에 실제로 나온 뒤에** 그 플랫폼의 `latest` 를 올려 푸시한다. `minimum` 을 올리면 사용자의 앱이 막히므로 **매번 사용자 승인**을 받는다. `minimum` 이 `latest` 보다 크면 앱이 무시한다.
+  - Android 는 공개된 뒤, Windows 는 스토어에 나온 뒤 항목을 더한다. Mac 은 Sparkle 이 안내하므로 강제할 때만 뜬다.
+  - 이 기능이 없는 1.0.3(11) 이하에는 뜨지 않는다. 개발 시험은 `--dart-define=MB_UPDATE_FEED=…` 로 다른 파일을 읽게 한다.
 
 ### Windows
 - Partner Center 회사 계정 확인 → 앱 이름 예약 → 제품 ID 세 값을 pubspec `msix_config` 에 넣기 → Windows PC 에서 시험 설치 → 제출 → 홈페이지 Windows 버튼을 스토어 주소로 바꾸기(website/build.py DOWNLOADS). 자세한 내용은 WINDOWS_STORE.md.

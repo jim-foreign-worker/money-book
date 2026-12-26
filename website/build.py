@@ -162,6 +162,8 @@ def main():
     # Mac 앱 자동 업데이트 목록(Sparkle appcast). flutter_app/tool/mac_release.sh publish 가 갱신한다.
     # PC 앱(Mac·Windows)의 자체 광고 칸 내용. 앱이 시작할 때 읽는다(flutter_app/lib/services/house_ads.dart).
     shutil.copytree(SRC / 'ads', OUT / 'ads', dirs_exist_ok=True)
+    # 앱의 새 버전 안내·강제 업데이트(flutter_app/lib/services/app_update.dart).
+    shutil.copytree(SRC / 'app', OUT / 'app', dirs_exist_ok=True)
     if (SRC / 'mac').is_dir():
         shutil.copytree(SRC / 'mac', OUT / 'mac', dirs_exist_ok=True)
     icons(assets)

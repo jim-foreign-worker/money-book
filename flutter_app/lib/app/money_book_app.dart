@@ -10,6 +10,7 @@ import 'home_shell.dart';
 import 'plus.dart';
 import '../services/analytics.dart';
 import 'session.dart';
+import 'update_gate.dart';
 
 class MoneyBookApp extends ConsumerWidget {
   const MoneyBookApp({super.key});
@@ -32,7 +33,11 @@ class MoneyBookApp extends ConsumerWidget {
       localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: AppLocalizations.supportedLocales,
       // 개발용 앱은 운영 앱과 헷갈리지 않게 모든 화면 모서리에 DEV 띠를 붙인다.
-      builder: CloudConfig.isDev ? (context, child) => Banner(message: 'DEV', location: BannerLocation.topEnd, child: child!) : null,
+      // 새 버전 안내(UpdateGate)는 로그인 화면을 포함한 모든 화면 위에 뜬다.
+      builder: (context, child) {
+        final gate = UpdateGate(child: child!);
+        return CloudConfig.isDev ? Banner(message: 'DEV', location: BannerLocation.topEnd, child: gate) : gate;
+      },
       home: const SessionGate(),
     );
   }

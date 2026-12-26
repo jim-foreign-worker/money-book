@@ -92,6 +92,8 @@ final recurringRulesProvider = StreamProvider<List<RecurringRule>>((ref) => ref.
 final ratesProvider = StreamProvider<List<RateRow>>((ref) => ref.watch(repositoryProvider).watchRates());
 final pendingCancellationsProvider =
     StreamProvider<List<Txn>>((ref) => ref.watch(repositoryProvider).watchPendingCancellations());
+/// 카드사 청구 금액이 아직 안 나온 해외 결제.
+final billingPendingProvider = StreamProvider<List<Txn>>((ref) => ref.watch(repositoryProvider).watchBillingPending());
 final refundPendingProvider = StreamProvider<List<Txn>>((ref) => ref.watch(repositoryProvider).watchRefundPending());
 final messageTransactionsProvider = StreamProvider<List<Txn>>((ref) => ref.watch(repositoryProvider).watchMessageTransactions());
 final rejectedUploadsProvider = StreamProvider<List<RejectedUpload>>((ref) => ref.watch(repositoryProvider).watchRejectedUploads());

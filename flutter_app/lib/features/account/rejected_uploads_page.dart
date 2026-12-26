@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/currency_code.dart';
 import '../../core/decimal_text.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
@@ -195,6 +196,11 @@ class _RejectedTile extends ConsumerWidget {
       kind: TransactionKind.fromName(d['kind'] as String?) ?? TransactionKind.expense,
       day: d['day_number'] is int ? LocalDay.fromDayNumber(d['day_number'] as int) : null,
       amount: DecimalText.decode(d['amount'] as String?),
+      original: switch ((DecimalText.decode(d['original_amount'] as String?), CurrencyCode.tryParse((d['original_currency'] as String?) ?? ''))) {
+        (final a?, final c?) => Money(a, c),
+        _ => null,
+      },
+      billingPending: d['billing_pending'] == 1,
       content: (d['content'] as String?) ?? '',
       memo: (d['memo'] as String?) ?? '',
       accountId: d['account_id'] as String?,

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:money_book/core/money.dart';
 import 'package:money_book/core/currency_code.dart';
 import 'package:money_book/core/local_day.dart';
 import 'package:money_book/core/records.dart';
@@ -217,6 +218,30 @@ void main() {
       expect((await db.getAll('SELECT household_id FROM transactions')).map((r) => r['household_id']), ['h2']);
       expect((await other.watchAccounts().first).single.id, 'a2');
     });
+  });
+
+  test('해외 결제: 외화와 청구 전 표시를 저장하고, 청구 금액으로 확정한다', () async {
+    final cash = (await repo.watchAccounts().first).single;
+    final day = LocalDay.of(2026, 12, 1)!, usd = Money(Decimal.parse('50.25'), CurrencyCode.usd);
+    TxnDraft draft({TransactionKind kind = TransactionKind.expense, Money? original, String? to}) => TxnDraft(
+        day: day, kind: kind, amount: Decimal.parse('69000'), accountId: cash.id, counterAccountId: to, original: original, billingPending: true);
+    final id = await repo.saveTransaction(draft(original: usd));
+    final plain = await repo.saveTransaction(draft());
+    expect((await repo.transaction(plain))!.billingPending, isFalse, reason: '외화가 없으면 청구 전도 없다');
+    final saved = (await repo.watchBillingPending().first).single;
+    expect((saved.id, saved.original, saved.amount), (id, usd, Decimal.parse('69000')));
+
+    await repo.confirmBilling(id, Decimal.parse('70430'));
+    expect(await repo.watchBillingPending().first, isEmpty);
+    final done = (await repo.transaction(id))!;
+    expect((done.amount, done.original, done.billingPending), (Decimal.parse('70430'), usd, false));
+
+    // 이체로 바꾸면 외화 기록은 남지 않는다.
+    final other = await repo.saveAccount(
+        name: '통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: Decimal.zero);
+    await repo.saveTransaction(draft(kind: TransactionKind.transfer, original: usd, to: other), id: id);
+    expect((await repo.db.get('SELECT original_amount, original_currency, billing_pending FROM transactions WHERE id = ?', [id])).values,
+        [null, null, 0]);
   });
 
   test('환급 예정: 지출에만 표시, 목록은 오래된 것부터, 풀거나 지우면 빠진다', () async {

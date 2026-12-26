@@ -19,6 +19,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
 import '../settings/budget_page.dart';
+import '../settings/settings_common.dart';
 
 /// 거래 화면 위쪽 탭: 일일 · 달력 · 월별 · 요약.
 enum LedgerTab {
@@ -219,6 +220,7 @@ class TransactionRow extends ConsumerWidget {
           const SizedBox(width: 8),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             AmountText(Money(item.amount, currency), kind: item.kind),
+            if (item.original != null) ForeignAmountText(item: item),
             if (item.kind == TransactionKind.transfer &&
                 item.incomingAmount != null &&
                 counter != null &&

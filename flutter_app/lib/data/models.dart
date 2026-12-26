@@ -7,6 +7,7 @@ import '../core/currency_code.dart';
 import '../core/decimal_text.dart';
 import '../core/ledger/card_billing.dart';
 import '../core/local_day.dart';
+import '../core/money.dart';
 import '../core/records.dart';
 
 // 화면에서 쓰는 값 객체. DB 행(Row)에서 읽는다. 쓰기는 LedgerRepository 가 SQL 로 한다.
@@ -31,6 +32,12 @@ enum AccountKind {
 
   bool get isLiability => this == creditCard || this == overdraft || this == loan;
   bool get isCard => this == creditCard || this == checkCard || this == prepaidCard;
+}
+
+/// 해외 결제의 외화 금액. 이체이거나 값이 온전하지 않으면 null.
+Money? _original(Row r) {
+  final amount = _decOrNull(r['original_amount']), currency = CurrencyCode.tryParse(_str(r['original_currency']));
+  return amount == null || currency == null || r['kind'] == 'transfer' ? null : Money(amount, currency);
 }
 
 class Household {
@@ -142,6 +149,8 @@ class Txn {
         quotedRateUnit = r['quoted_rate_unit'] == null ? null : CurrencyCode.tryParse(r['quoted_rate_unit'] as String),
         feeFor = r['fee_for'] as String?,
         refundPending = r['kind'] == 'expense' && _bool(r['refund_pending']),
+        original = _original(r),
+        billingPending = _original(r) != null && _bool(r['billing_pending']),
         createdAt = _str(r['created_at']),
         attachmentCount = r['attachment_count'] as int? ?? 0;
   final String id;
@@ -172,6 +181,12 @@ class Txn {
 
   /// 돈은 나갔지만 나중에 돌려받을 지출(환급 예정). 돌려받으면 지우고, 못 받으면 표시만 푼다. 지출에서만 참.
   final bool refundPending;
+
+  /// 해외 결제: 실제로 결제한 외화 금액(기록용). 잔액·통계는 [amount](계좌 통화)로만 계산한다. 이체에는 없다.
+  final Money? original;
+
+  /// [amount] 가 아직 환율로 계산한 예상 금액인가(카드사 청구 전). 해외 결제에서만 참.
+  final bool billingPending;
   final String createdAt;
 
   /// 목록 쿼리에서만 채운다.

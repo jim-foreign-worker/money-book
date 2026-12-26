@@ -9,6 +9,7 @@ import '../../core/local_day.dart';
 import '../../core/messages/card_message_parser.dart';
 import '../../core/money.dart';
 import '../../core/receipt/receipt_parser.dart';
+import '../../core/rates/exchange_rate_table.dart';
 import '../../core/records.dart';
 import '../../data/account_usage.dart';
 import '../../data/ledger_snapshot.dart';
@@ -18,6 +19,7 @@ import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../services/photo_tools.dart';
+import '../../services/rate_sync.dart';
 import '../../services/receipt_scanner.dart';
 import '../../services/analytics.dart';
 import '../../ui/components.dart';
@@ -36,6 +38,8 @@ class TransactionPrefill {
     this.memo = '',
     this.accountId,
     this.sourceMessage = '',
+    this.original,
+    this.billingPending = false,
   });
 
   /// 카드·은행 문자에서. 원래 승인을 못 찾은 승인 취소는 수입으로 넣는다.
@@ -59,6 +63,10 @@ class TransactionPrefill {
   String content;
   String memo;
   String? accountId;
+
+  /// 해외 결제: 결제한 외화 금액. [amount] 는 계좌 통화 금액이다.
+  Money? original;
+  bool billingPending;
 
   /// 카드·은행 문자 원문.
   String sourceMessage;
@@ -128,6 +136,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   /// 계좌가 정해져 왔거나 직접 골랐는가(아니면 구분을 바꿀 때 자주 쓰는 계좌로 다시 고른다).
   bool accountChosen = false;
+
+  /// 직접 고른(또는 입력줄·영수증에서 온) 통화. 계좌의 통화와 다르면 해외 결제다([foreignOf]).
+  CurrencyCode? currencyPick;
+
+  /// 해외 결제: 계좌 통화로 청구되는 금액, 환율로 채웠는가(직접 고치면 false), 아직 예상 금액인가.
+  final billedController = TextEditingController();
+  bool billedFromRate = true;
+  bool billingPending = false;
+  (CurrencyCode?, CurrencyCode?) _foreignPair = (null, null);
   String? counterAccountId;
   String? categoryId;
   bool repeatMonthly = false;
@@ -149,7 +166,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   @override
   void dispose() {
     amountFocus.dispose();
-    for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController]) {
+    for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController, billedController]) {
       c.dispose();
     }
     super.dispose();
@@ -167,6 +184,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     final item = widget.item;
     if (item == null) {
       CurrencyCode? currency;
+      Money? original;
+      var pending = false;
       final prefill = widget.prefill;
       if (prefill != null) {
         kind = prefill.kind;
@@ -177,6 +196,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           accountChosen = true;
         }
         currency = prefill.currency;
+        original = prefill.original;
+        pending = prefill.billingPending;
         contentController.text = prefill.content;
         memoController.text = prefill.memo;
         sourceMessage = prefill.sourceMessage;
@@ -193,6 +214,13 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       }
       // 그 통화의 계좌가 없으면 통화와 상관없이 자주 쓰는 계좌.
       accountId ??= _frequent(snap, currency) ?? _frequent(snap, null);
+      // 통화가 다른 계좌면 해외 결제로 본다(예: 원화 카드뿐인데 "커피 5달러").
+      currencyPick = currency;
+      if (original != null) {
+        _loadOriginal(snap, original, amount ?? Decimal.zero, pending);
+      } else {
+        _syncForeign(snap);
+      }
       return;
     }
     kind = item.kind;
@@ -208,6 +236,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     tagsController.text = item.tags.join(', ');
     sourceMessage = item.sourceMessage;
     refundPending = item.refundPending;
+    if (item.original != null) _loadOriginal(snap, item.original!, item.amount, item.billingPending);
     if (item.quotedRate != null) {
       rateController.text = AmountSeparators.of(context).format(item.quotedRate!);
       rateUnit = item.quotedRateUnit;
@@ -224,6 +253,98 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     ref.read(repositoryProvider).watchAttachments(item.id).first.then((list) {
       if (mounted) setState(() => photos = [for (final a in list) EditorPhoto(existing: a, isReceipt: a.isReceipt)]);
     });
+  }
+
+  // ───────── 해외 결제 ─────────
+
+  /// 계좌와 다른 통화로 결제하는 중이면 그 통화. 이체는 두 계좌의 통화로 정해지므로 없다.
+  CurrencyCode? foreignOf(LedgerSnapshot snap) {
+    final account = snap.accountById[accountId];
+    return kind == TransactionKind.transfer || account == null || currencyPick == account.currency ? null : currencyPick;
+  }
+
+  Decimal? get billed => AmountSeparators.of(context).parse(billedController.text)?.abs();
+
+  /// 장부에 적는 금액(계좌 통화). 해외 결제면 청구 금액.
+  Decimal? ledgerAmount(LedgerSnapshot snap) => foreignOf(snap) == null ? amount : billed;
+
+  void _loadOriginal(LedgerSnapshot snap, Money original, Decimal billedAmount, bool pending) {
+    currencyPick = original.currency;
+    amountController.text = AmountSeparators.of(context).format(original.amount);
+    billedController.text = AmountSeparators.of(context).format(billedAmount);
+    billingPending = pending;
+    billedFromRate = pending;
+    _foreignPair = (foreignOf(snap), snap.accountById[accountId]?.currency);
+  }
+
+  /// 통화·계좌·구분이 바뀐 뒤: 통화 짝이 달라졌으면 청구 금액을 새로 계산한다.
+  void _syncForeign(LedgerSnapshot snap) {
+    final foreign = foreignOf(snap), currency = snap.accountById[accountId]?.currency;
+    if (_foreignPair != (foreign, currency)) {
+      _foreignPair = (foreign, currency);
+      billedController.clear();
+      billedFromRate = true;
+      billingPending = foreign != null;
+      if (foreign != null && snap.rateTable.rate(from: foreign, to: currency!, on: day) == null) {
+        // 처음 쓰는 통화: 환율을 받아 온다. 받으면 화면이 다시 그려지며 채워지고, 못 받으면 직접 넣는다.
+        syncRates(ref.read(repositoryProvider), extra: {foreign}).then((_) {}, onError: (_) {});
+      }
+    }
+    _fillBilled(snap);
+  }
+
+  /// 거래일 환율로 청구 예상 금액을 채운다(직접 고친 금액은 건드리지 않는다).
+  void _fillBilled(LedgerSnapshot snap) {
+    final foreign = foreignOf(snap), account = snap.accountById[accountId], a = amount;
+    if (foreign == null || account == null || !billedFromRate) return;
+    final value = a == null ? null : snap.rateTable.convert(Money(a, foreign), to: account.currency, on: day)?.converted.amount;
+    billedController.text = value == null ? '' : AmountSeparators.of(context).format(value.round(scale: account.currency.minorUnits));
+  }
+
+  /// 해외 결제의 청구 금액 줄과 청구 전 표시.
+  List<Widget> _foreignFields(BuildContext context, LedgerSnapshot snap, Account account, CurrencyCode foreign) {
+    final a = amount, b = billed, theme = Theme.of(context);
+    final note = a == null || a <= Decimal.zero
+        ? null
+        : b == null || b <= Decimal.zero
+            ? tr(context, '환율이 없어 계산하지 못했습니다. 청구 금액을 직접 넣어 주세요.')
+            : tr(context, '환율 1 %@ = %@ %@', [foreign.code, formatRate(context, decimalDivide(b, a)), account.currency.code]);
+    return [
+      _row(context, tr(context, billingPending ? '청구 예상' : '청구 금액'), TextField(
+        key: const Key('editor.billed'),
+        controller: billedController,
+        style: _valueStyle(context),
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
+        decoration: _decoration(
+          suffixIcon: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Center(widthFactor: 1, child: Text(account.currency.code, style: theme.textTheme.titleSmall)),
+          ),
+        ),
+        // 직접 넣으면 실제 청구 금액으로 본다(아래 스위치로 되돌릴 수 있다).
+        onChanged: (_) => setState(() {
+          billedFromRate = false;
+          billingPending = false;
+        }),
+      )),
+      if (note != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Text(note, key: const Key('editor.foreignRate'), style: theme.textTheme.bodySmall),
+          ),
+        ),
+      SwitchListTile(
+        key: const Key('editor.billingPending'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(tr(context, '청구 전')),
+        subtitle: Text(tr(context, '예상 금액으로 계산해 두고, 카드사 청구 금액이 나오면 고칩니다.')),
+        value: billingPending,
+        onChanged: (v) => setState(() => billingPending = v),
+      ),
+    ];
   }
 
   Decimal? get amount => AmountSeparators.of(context).parse(amountController.text)?.abs();
@@ -286,6 +407,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     final amount = this.amount;
     if (amount == null || amount <= Decimal.zero) return tr(context, '금액을 입력하세요.');
     if (snap.accountById[accountId] == null) return tr(context, '계좌를 선택하세요.');
+    if ((ledgerAmount(snap) ?? Decimal.zero) <= Decimal.zero) return tr(context, '청구 금액을 입력하세요.');
     if (kind == TransactionKind.transfer) {
       final counter = snap.accountById[counterAccountId];
       if (counter == null) return tr(context, '입금 계좌를 선택하세요.');
@@ -307,7 +429,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   /// 지출이 예산을 넘으면 먼저 묻는다(저장은 막지 않는다). 예산이 없으면 바로 저장.
   Future<void> _trySave(LedgerSnapshot snap) async {
-    final amount = this.amount, account = snap.accountById[accountId];
+    final amount = ledgerAmount(snap), account = snap.accountById[accountId];
     if (amount == null || account == null || saving) return;
     if (kind == TransactionKind.expense) {
       final warnings = await budgetOverruns(ref.read(repositoryProvider), snap,
@@ -325,7 +447,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   }
 
   Future<void> _save(LedgerSnapshot snap) async {
-    final amount = this.amount!, repo = ref.read(repositoryProvider);
+    final amount = ledgerAmount(snap)!, foreign = foreignOf(snap), repo = ref.read(repositoryProvider);
     setState(() => saving = true);
     try {
       final isTransfer = kind == TransactionKind.transfer;
@@ -348,6 +470,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         recurringKey: widget.item?.recurringKey,
         importBatchId: widget.item?.importBatchId,
         refundPending: kind == TransactionKind.expense && refundPending,
+        original: foreign == null ? null : Money(this.amount!, foreign),
+        billingPending: foreign != null && billingPending,
       );
       final id = await repo.saveTransaction(draft, id: widget.item?.id);
       if (widget.item == null) Analytics.instance.track('transaction_added', {'source': _source});
@@ -531,7 +655,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   }
 
   /// "2026년 12월 26일 (토)". 다른 칸의 값과 같은 자리·크기로 보여 준다.
-  Widget _dateField(BuildContext context) => _row(
+  Widget _dateField(BuildContext context, LedgerSnapshot snap) => _row(
         context,
         tr(context, '날짜'),
         InkWell(
@@ -543,7 +667,11 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
               firstDate: DateTime(1970),
               lastDate: DateTime(2100),
             );
-            if (picked != null) setState(() => day = LocalDay.fromDateTime(picked));
+            if (picked == null) return;
+            setState(() {
+              day = LocalDay.fromDateTime(picked);
+              _fillBilled(snap);
+            });
           },
           child: InputDecorator(
             decoration: _decoration(
@@ -576,22 +704,40 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   /// 쓰는 통화: 기준 통화가 맨 앞, 그다음 자산 화면 순서.
   List<CurrencyCode> _currencies(LedgerSnapshot snap, Account? account) {
-    final used = <CurrencyCode>{for (final a in snap.accounts) if (!a.isHidden) a.currency, ?account?.currency};
+    final used = <CurrencyCode>{for (final a in snap.accounts) if (!a.isHidden) a.currency, ?account?.currency, ?foreignOf(snap)};
     return [if (used.contains(snap.baseCurrency)) snap.baseCurrency, ...used.where((c) => c != snap.baseCurrency)];
   }
 
-  /// 통화를 바꾸면 그 통화에서 자주 쓰는 계좌로 바뀐다.
-  void _setCurrency(LedgerSnapshot snap, CurrencyCode currency) {
-    if (currency == snap.accountById[accountId]?.currency) return;
-    setState(() {
-      accountId = _frequent(snap, currency) ?? accountId;
-      if (counterAccountId == accountId) counterAccountId = null;
-    });
+  /// 통화를 바꾼다. 계좌를 직접 골랐으면 계좌는 두고 해외 결제로 보고, 아니면 그 통화에서 자주 쓰는 계좌로 바꾼다
+  /// (그 통화 계좌가 없으면 역시 해외 결제). 이체는 늘 계좌를 바꾼다.
+  void _setCurrency(LedgerSnapshot snap, CurrencyCode currency) => setState(() {
+        currencyPick = currency;
+        if (currency != snap.accountById[accountId]?.currency && (!accountChosen || kind == TransactionKind.transfer)) {
+          accountId = _frequent(snap, currency) ?? accountId;
+          if (counterAccountId == accountId) counterAccountId = null;
+        }
+        _syncForeign(snap);
+      });
+
+  /// 가진 계좌에 없는 통화(해외 결제) 고르기.
+  Future<void> _pickOtherCurrency(LedgerSnapshot snap) async {
+    final shown = _currencies(snap, snap.accountById[accountId]);
+    final picked = await showDialog<CurrencyCode>(
+      context: context,
+      builder: (c) => SimpleDialog(title: Text(tr(c, '다른 통화')), children: [
+        for (final code in CurrencyCode.common.where((x) => !shown.contains(x)))
+          SimpleDialogOption(onPressed: () => Navigator.pop(c, code), child: Text(_currencyLabel(code))),
+      ]),
+    );
+    if (picked == null || !mounted) return;
+    _setCurrency(snap, picked);
+    amountFocus.requestFocus();
   }
 
   /// 금액을 넣는 동안 키보드 바로 위에 붙는 줄: 쓰는 통화와 키보드 닫기(숫자 키보드에는 닫는 버튼이 없다).
   Widget _currencyBar(BuildContext context, LedgerSnapshot snap, Account? account) {
     final scheme = Theme.of(context).colorScheme;
+    final current = foreignOf(snap) ?? account?.currency;
     return TextFieldTapRegion(
       child: Material(
         key: const Key('editor.currencyBar'),
@@ -604,7 +750,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 for (final c in _currencies(snap, account))
                   Semantics(
                     button: true,
-                    selected: c == account?.currency,
+                    selected: c == current,
                     child: InkWell(
                       key: ValueKey('editor.currencyBar.${c.code}'),
                       canRequestFocus: false,
@@ -616,14 +762,20 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                         alignment: Alignment.center,
                         constraints: const BoxConstraints(minWidth: 72),
                         padding: const EdgeInsets.symmetric(horizontal: 14),
-                        color: c == account?.currency ? scheme.primary : null,
+                        color: c == current ? scheme.primary : null,
                         child: Text(
                           _currencyLabel(c),
                           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              color: c == account?.currency ? scheme.onPrimary : scheme.onSurface),
+                              color: c == current ? scheme.onPrimary : scheme.onSurface),
                         ),
                       ),
                     ),
+                  ),
+                if (kind != TransactionKind.transfer)
+                  TextButton(
+                    key: const Key('editor.currencyBar.other'),
+                    onPressed: () => _pickOtherCurrency(snap),
+                    child: Text(tr(context, '다른 통화')),
                   ),
               ]),
             ),
@@ -648,22 +800,29 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   Widget _currencyButton(BuildContext context, LedgerSnapshot snap, Account? account) {
     final style = Theme.of(context).textTheme.titleSmall;
     final currencies = _currencies(snap, account);
-    if (currencies.length < 2) {
+    final current = foreignOf(snap) ?? account?.currency;
+    if (currencies.length < 2 && kind == TransactionKind.transfer) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Center(widthFactor: 1, child: Text(account?.currency.code ?? '', style: style)),
+        child: Center(widthFactor: 1, child: Text(current?.code ?? '', style: style)),
       );
     }
-    return PopupMenuButton<CurrencyCode>(
+    return PopupMenuButton<String>(
       key: const Key('editor.currency'),
       tooltip: tr(context, '통화'),
-      initialValue: account?.currency,
-      onSelected: (c) => _setCurrency(snap, c),
-      itemBuilder: (_) => [for (final c in currencies) PopupMenuItem(value: c, child: Text(c.code))],
+      initialValue: current?.code,
+      onSelected: (c) {
+        final picked = CurrencyCode.tryParse(c);
+        picked == null ? _pickOtherCurrency(snap) : _setCurrency(snap, picked);
+      },
+      itemBuilder: (_) => [
+        for (final c in currencies) PopupMenuItem(value: c.code, child: Text(c.code)),
+        if (kind != TransactionKind.transfer) PopupMenuItem(value: 'other', child: Text(tr(context, '다른 통화'))),
+      ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(account?.currency.code ?? tr(context, '통화'), style: style),
+          Text(current?.code ?? tr(context, '통화'), style: style),
           const Icon(Icons.arrow_drop_down),
         ]),
       ),
@@ -684,6 +843,14 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         final account = snap.accountById[accountId];
         final counter = snap.accountById[counterAccountId];
         final options = categoryOptions(snap);
+        final foreign = foreignOf(snap);
+        // 환율이 나중에 도착하면 비어 있던 청구 예상 금액을 채운다.
+        if (foreign != null && account != null && billedFromRate && billedController.text.isEmpty && (amount ?? Decimal.zero) > Decimal.zero &&
+            snap.rateTable.rate(from: foreign, to: account.currency, on: day) != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) setState(() => _fillBilled(snap));
+          });
+        }
         return Scaffold(
           appBar: AppBar(
             title: Text(tr(context, widget.item == null ? '거래 추가' : '거래 수정')),
@@ -714,16 +881,20 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                     accountId = _frequent(snap, account?.currency) ?? accountId;
                     if (counterAccountId == accountId) counterAccountId = null;
                   }
+                  _syncForeign(snap);
                 }),
               ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(children: [
-                _dateField(context),
+                _dateField(context, snap),
                 _accountField(snap, kind == TransactionKind.transfer ? tr(context, '출금 계좌') : _accountLabel(context), accountId, (v) {
                   accountId = v;
                   accountChosen = true;
+                  // 카드는 골라 둔 통화를 이어 간다(달러를 고르고 원화 카드를 고르면 해외 결제). 다른 계좌는 그 계좌의 통화로.
+                  if (!(snap.accountById[v]?.kind.isCard ?? false)) currencyPick = null;
+                  _syncForeign(snap);
                 }),
                 if (kind == TransactionKind.transfer)
                   _accountField(snap, tr(context, '입금 계좌'), counterAccountId, (v) => counterAccountId = v),
@@ -736,8 +907,12 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                   decoration: _decoration(suffixIcon: _currencyButton(context, snap, account)),
-                  onChanged: (_) => setState(() => fillIncomingFromRate(snap)),
+                  onChanged: (_) => setState(() {
+                    fillIncomingFromRate(snap);
+                    _fillBilled(snap);
+                  }),
                 )),
+                if (foreign != null && account != null) ..._foreignFields(context, snap, account, foreign),
                 if (kind == TransactionKind.transfer) ...[
                   if (needsIncomingAmount(snap) && counter != null && account != null) ..._rateFields(context, snap, account, counter),
                   if (needsIncomingAmount(snap) && counter != null)

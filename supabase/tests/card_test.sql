@@ -50,4 +50,12 @@ select pg_temp.expect((select refund_pending from transactions where id = '18000
 update transactions set refund_pending = true where id = '19000000-0000-0000-0000-000000000001';
 reset role;
 select pg_temp.expect((select not refund_pending from transactions where id = '19000000-0000-0000-0000-000000000001'), '남의 가계부 거래는 표시하지 못한다');
+-- 해외 결제: 이전 앱처럼 칸 없이 넣으면 비어 있고, 금액과 통화는 함께 있어야 한다.
+select pg_temp.expect((select original_amount is null and not billing_pending from transactions where id = '18000000-0000-0000-0000-000000000001'), '해외 결제 기본값은 없음');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'e5e5e5e5-0000-0000-0000-000000000000', false);
+update transactions set original_amount = 50, original_currency = 'USD', billing_pending = true where id = '18000000-0000-0000-0000-000000000001';
+select pg_temp.expect((select original_amount = 50 and billing_pending from transactions where id = '18000000-0000-0000-0000-000000000001'), '외화 금액과 청구 전 표시를 적는다');
+select pg_temp.expect_fail($$update transactions set original_currency = null where id = '18000000-0000-0000-0000-000000000001'$$, '외화 금액만 있고 통화가 없음');
+reset role;
 select 'ALL CARD TESTS PASSED';

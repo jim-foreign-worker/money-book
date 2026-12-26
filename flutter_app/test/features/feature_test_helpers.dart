@@ -240,6 +240,9 @@ class FakeRepo implements LedgerRepository {
       'source_message': '',
       'pending_cancel_message': '',
       'refund_pending': t.kind == TransactionKind.expense && t.refundPending ? 1 : 0,
+      'original_amount': t.kind == TransactionKind.transfer || t.original == null ? null : DecimalText.encode(t.original!.amount),
+      'original_currency': t.kind == TransactionKind.transfer ? null : t.original?.currency.code,
+      'billing_pending': t.kind != TransactionKind.transfer && t.original != null && t.billingPending ? 1 : 0,
       'created_at': '',
       'attachment_count': 0,
     }));
@@ -248,6 +251,17 @@ class FakeRepo implements LedgerRepository {
       ..add(txn);
     _changed();
     return txn.id;
+  }
+
+  @override
+  Stream<List<Txn>> watchBillingPending() => _watch(() => [for (final t in txns) if (t.billingPending) t]);
+
+  @override
+  Future<void> confirmBilling(String id, Decimal amount) async {
+    final t = txns.firstWhere((x) => x.id == id);
+    await saveTransaction(
+        TxnDraft(day: t.day, kind: t.kind, amount: amount, accountId: t.accountId, categoryId: t.categoryId, content: t.content, original: t.original),
+        id: id);
   }
 
   @override

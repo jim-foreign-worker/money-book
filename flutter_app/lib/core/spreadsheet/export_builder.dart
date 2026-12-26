@@ -22,6 +22,8 @@ class ExportRow {
     this.quotedRate,
     this.quotedRateUnit,
     this.isTransferFee = false,
+    this.original,
+    this.billingPending = false,
   });
 
   final TransactionRecord record;
@@ -37,17 +39,23 @@ class ExportRow {
 
   /// 이체에 딸린 수수료 지출인가.
   final bool isTransferFee;
+
+  /// 해외 결제: 실제로 결제한 외화 금액과, 금액이 청구 전 예상인지.
+  final Money? original;
+  final bool billingPending;
 }
 
 /// 엑셀 다운로드(F14). 앞 12열은 업로드 템플릿과 같아서 내려받은 파일을 그대로 다시 올릴 수 있다.
-/// 뒤에 환산 열(기준 통화, 환산 금액, 적용 환율, 환율 기준일)과 환전 기록 열(고시 환율, 고시 환율 단위, 이체 수수료)을 붙인다.
+/// 뒤에 환산 열(기준 통화, 환산 금액, 적용 환율, 환율 기준일)과 환전 기록 열(고시 환율, 고시 환율 단위, 이체 수수료),
+/// 해외 결제 열(외화 결제액, 외화 통화, 청구 전)을 붙인다.
 /// 뒤의 열은 다시 올릴 때 읽지 않는다(수수료 행은 보통 지출로 들어온다).
 abstract final class ExportBuilder {
   static const conversionHeaders = ['기준 통화', '환산 금액', '적용 환율', '환율 기준일'];
   static const exchangeHeaders = ['고시 환율', '고시 환율 단위', '이체 수수료'];
+  static const foreignHeaders = ['외화 결제액', '외화 통화', '청구 전'];
 
   static List<String> get header =>
-      [...ImportField.templateFields.map((f) => f.title), ...conversionHeaders, ...exchangeHeaders];
+      [...ImportField.templateFields.map((f) => f.title), ...conversionHeaders, ...exchangeHeaders, ...foreignHeaders];
 
   static List<List<SheetCell>> table({
     required List<ExportRow> rows,
@@ -85,6 +93,9 @@ abstract final class ExportBuilder {
         row.quotedRate != null ? SheetCell.number(row.quotedRate!) : SheetCell.empty,
         row.quotedRate != null && row.quotedRateUnit != null ? SheetCell.text(row.quotedRateUnit!.code) : SheetCell.empty,
         row.isTransferFee ? const SheetCell.text('예') : SheetCell.empty,
+        row.original != null ? SheetCell.number(row.original!.amount) : SheetCell.empty,
+        row.original != null ? SheetCell.text(row.original!.currency.code) : SheetCell.empty,
+        row.billingPending ? const SheetCell.text('예') : SheetCell.empty,
       ]);
     }
     return table;

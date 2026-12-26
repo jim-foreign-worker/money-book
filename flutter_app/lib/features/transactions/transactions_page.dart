@@ -15,6 +15,7 @@ import '../../l10n/tr.dart';
 import '../../services/receipt_scanner.dart';
 import '../../ui/components.dart';
 import '../settings/pending_cancellations_page.dart';
+import 'billing_pending_page.dart';
 import 'refund_pending_page.dart';
 import 'attachments.dart';
 import 'ledger_tabs.dart';
@@ -253,6 +254,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     final allItems = ref.watch(allTransactionsProvider);
     final pending = ref.watch(pendingCancellationsProvider).value ?? const [];
     final refunds = ref.watch(refundPendingProvider).value ?? const [];
+    final billings = ref.watch(billingPendingProvider).value ?? const [];
     final budgets = ref.watch(budgetsProvider).value ?? const [];
     final snapValue = ref.watch(snapshotProvider);
 
@@ -318,7 +320,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           body: Column(children: [
             Expanded(
               child: switch ((snapValue, allItems)) {
-                (AsyncData(value: final snap), AsyncData(value: final items)) => _body(context, snap, items, pending, refunds, budgets),
+                (AsyncData(value: final snap), AsyncData(value: final items)) => _body(context, snap, items, pending, refunds, billings, budgets),
                 (AsyncError(:final error), _) || (_, AsyncError(:final error)) => Center(child: Text('$error')),
                 _ => const Center(child: CircularProgressIndicator()),
               },
@@ -337,7 +339,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     );
   }
 
-  Widget _body(BuildContext context, LedgerSnapshot snap, List<Txn> items, List<Txn> pending, List<Txn> refunds, List<Budget> budgets) {
+  Widget _body(BuildContext context, LedgerSnapshot snap, List<Txn> items, List<Txn> pending, List<Txn> refunds, List<Txn> billings,
+      List<Budget> budgets) {
     final range = tab == LedgerTab.monthly ? DayRange(YearMonth(month.year, 1).firstDay, YearMonth(month.year, 12).lastDay) : DayRange.month(month);
     final matching =
         items.where((t) => !dismissed.contains(t.id) && filter.matches(t, snap) && _matchesSearch(t, snap)).toList();
@@ -356,6 +359,14 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ),
         SectionFooter(tr(context, '단축어로 받은 승인 취소 문자입니다. 확인해야 원래 거래를 지웁니다.')),
       ],
+      if (billings.isNotEmpty && !widget._single)
+        ListTile(
+          key: const Key('ledger.billingPending'),
+          leading: const Icon(Icons.hourglass_bottom, color: Colors.indigo),
+          title: Text(tr(context, '청구 전 해외 결제 %lld건', [billings.length])),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const BillingPendingPage())),
+        ),
       if (refunds.isNotEmpty && !widget._single)
         ListTile(
           key: const Key('ledger.refundPending'),

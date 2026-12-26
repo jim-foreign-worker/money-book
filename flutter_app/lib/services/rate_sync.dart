@@ -27,21 +27,26 @@ Future<void> syncRatesIfDue(LedgerRepository repo, {bool force = false}) async {
 }
 
 /// 환율 자동 갱신(F24). 거래가 있는 가장 이른 날부터 오늘까지, 통화별로 아직 받지 않은 구간만 요청한다.
+/// 통화는 기준 통화, 계좌 통화, 해외 결제에 쓴 통화와 [extra].
 /// 한 출처가 실패해도 다른 출처의 환율은 저장한다. 하나도 못 받았고 오류가 있었으면 그 오류를 던진다.
 Future<RateSyncResult> syncRates(
   LedgerRepository repo, {
   List<ExchangeRateProvider>? providers,
   LocalDay? today,
+  Set<CurrencyCode> extra = const {},
 }) async {
   final db = repo.db;
   final now = today ?? LocalDay.today();
   final sources = providers ?? defaultRateProviders();
 
-  final remaining = <CurrencyCode>{};
+  final remaining = <CurrencyCode>{...extra};
   final household = await db.getOptional('SELECT base_currency FROM households WHERE id = ?', [repo.householdId]);
   final base = CurrencyCode.tryParse((household?['base_currency'] as String?) ?? '');
   if (base != null) remaining.add(base);
-  for (final r in await db.getAll('SELECT DISTINCT currency FROM accounts WHERE household_id = ?', [repo.householdId])) {
+  for (final r in await db.getAll(
+      'SELECT currency FROM accounts WHERE household_id = ? '
+      'UNION SELECT original_currency FROM transactions WHERE household_id = ? AND original_currency IS NOT NULL',
+      [repo.householdId, repo.householdId])) {
     final c = CurrencyCode.tryParse((r['currency'] as String?) ?? '');
     if (c != null) remaining.add(c);
   }

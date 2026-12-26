@@ -135,8 +135,27 @@ class SettingsTxnRow extends StatelessWidget {
         ]),
       ),
       const SizedBox(width: 8),
-      AmountText(Money(item.amount, snap.currencyOf(item)), kind: item.kind),
+      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        AmountText(Money(item.amount, snap.currencyOf(item)), kind: item.kind),
+        if (item.original != null) ForeignAmountText(item: item),
+      ]),
     ]);
+  }
+}
+
+/// 해외 결제의 외화 금액(금액 아래 작은 글씨). 청구 전이면 "$50.00 · 청구 전".
+class ForeignAmountText extends StatelessWidget {
+  const ForeignAmountText({super.key, required this.item});
+
+  final Txn item;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Text(
+      [formatMoney(context, item.original!), if (item.billingPending) tr(context, '청구 전')].join(' · '),
+      style: theme.textTheme.bodySmall?.copyWith(color: item.billingPending ? Colors.indigo : theme.colorScheme.outline),
+    );
   }
 }
 

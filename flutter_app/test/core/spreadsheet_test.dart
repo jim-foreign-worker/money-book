@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:money_book/core/money.dart';
 import 'package:money_book/core/currency_code.dart';
 import 'package:money_book/core/local_day.dart';
 import 'package:money_book/core/rates/exchange_rate_table.dart';
@@ -354,6 +355,7 @@ void main() {
                 id: 'tx-3', day: day('2023-12-01'), kind: TransactionKind.expense, amount: d('1'),
                 currency: usd, accountId: usdAccount.id),
             accountName: usdAccount.name, isTransferFee: true,
+            original: Money(d('7.5'), krw), billingPending: true,
           ),
         ];
 
@@ -373,6 +375,9 @@ void main() {
       expect(table[1][18], const SheetCell.text('예'));
       expect(table[3][16], SheetCell.empty);
       expect(table[3][18], SheetCell.empty);
+      // 해외 결제: 외화 금액, 통화, 청구 전
+      expect(table[1].sublist(19), [SheetCell.number(d('7.5')), const SheetCell.text('KRW'), const SheetCell.text('예')]);
+      expect(table[3].sublist(19), [SheetCell.empty, SheetCell.empty, SheetCell.empty]);
     });
 
     test('exportedFileImportsBack', () {

@@ -10,6 +10,7 @@ import 'package:uuid/uuid.dart';
 import '../core/currency_code.dart';
 import '../core/decimal_text.dart';
 import '../core/local_day.dart';
+import '../core/money.dart';
 import '../core/records.dart';
 import 'models.dart';
 import 'schema.dart';
@@ -44,6 +45,8 @@ class TxnDraft {
     this.quotedRate,
     this.quotedRateUnit,
     this.refundPending = false,
+    this.original,
+    this.billingPending = false,
   });
 
   LocalDay day;
@@ -66,6 +69,12 @@ class TxnDraft {
 
   /// 환급 예정(지출에서만 저장된다).
   bool refundPending;
+
+  /// 해외 결제: 실제로 결제한 외화 금액(이체에는 저장하지 않는다). [amount] 는 계좌 통화 금액.
+  Money? original;
+
+  /// [amount] 가 카드사 청구 전 예상 금액인가([original] 이 있을 때만 저장된다).
+  bool billingPending;
 }
 
 /// 가계부 데이터 읽기·쓰기. 화면은 watch* 스트림을 구독한다.
@@ -305,6 +314,17 @@ class LedgerRepository {
           parameters: [householdId])
       .map((rs) => rs.map(Txn.new).toList());
 
+  /// 카드사 청구 금액이 아직 안 나온 해외 결제(오래된 것부터).
+  Stream<List<Txn>> watchBillingPending() => db
+      .watch("$_txnSelect WHERE t.household_id = ? AND t.kind <> 'transfer' AND t.billing_pending = 1 AND t.original_amount IS NOT NULL "
+          'ORDER BY t.day_number, t.created_at',
+          parameters: [householdId])
+      .map((rs) => rs.map(Txn.new).toList());
+
+  /// 해외 결제의 청구 금액(계좌 통화)을 확정한다. 외화 금액은 기록으로 남는다.
+  Future<void> confirmBilling(String id, Decimal amount) => db.execute(
+      'UPDATE transactions SET amount = ?, billing_pending = 0, updated_at = ? WHERE id = ?', [DecimalText.encode(amount), _now(), id]);
+
   /// 환급 예정 표시를 켜거나 끈다(지출에만).
   Future<void> setRefundPending(String id, bool pending) => db.execute(
       "UPDATE transactions SET refund_pending = ?, updated_at = ? WHERE id = ? AND (kind = 'expense' OR ? = 0)",
@@ -325,24 +345,29 @@ class LedgerRepository {
     final rate = hasRate ? DecimalText.encode(d.quotedRate!) : null;
     final rateUnit = hasRate ? d.quotedRateUnit!.code : null;
     final refund = _b(kind == TransactionKind.expense && d.refundPending);
+    final original = kind == TransactionKind.transfer ? null : d.original;
+    final originalAmount = original == null ? null : DecimalText.encode(original.amount);
+    final billing = _b(original != null && d.billingPending);
     final exec = tx?.execute ?? db.execute;
     if (id == null) {
       final t = insertId ?? newId();
       await exec(
         'INSERT INTO transactions (id, household_id, account_id, counter_account_id, category_id, import_batch_id, day_number, kind, amount, '
         "incoming_amount, content, memo, tags, recurring_key, source_message, pending_cancel_message, quoted_rate, quoted_rate_unit, "
-        'refund_pending, created_by, created_at, updated_at) '
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?)",
+        'refund_pending, original_amount, original_currency, billing_pending, created_by, created_at, updated_at) '
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [t, householdId, d.accountId, counter, category, d.importBatchId, d.day.dayNumber, kind.name, DecimalText.encode(d.amount),
-          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, rate, rateUnit, refund, userId, now, now],
+          incoming, d.content, d.memo, d.tags.join(','), d.recurringKey, d.sourceMessage, rate, rateUnit, refund,
+          originalAmount, original?.currency.code, billing, userId, now, now],
       );
       return t;
     }
     await exec(
       'UPDATE transactions SET account_id = ?, counter_account_id = ?, category_id = ?, day_number = ?, kind = ?, amount = ?, '
-      'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, refund_pending = ?, updated_at = ? WHERE id = ?',
+      'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, refund_pending = ?, '
+      'original_amount = ?, original_currency = ?, billing_pending = ?, updated_at = ? WHERE id = ?',
       [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
-        d.tags.join(','), rate, rateUnit, refund, now, id],
+        d.tags.join(','), rate, rateUnit, refund, originalAmount, original?.currency.code, billing, now, id],
     );
     // 이체가 아니게 되면 딸린 수수료도 지운다(서버는 이체를 지울 때만 함께 지운다).
     if (kind != TransactionKind.transfer) {

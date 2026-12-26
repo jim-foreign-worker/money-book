@@ -251,6 +251,8 @@ class SpreadsheetService {
         quotedRate: t.quotedRate,
         quotedRateUnit: t.quotedRateUnit,
         isTransferFee: t.feeFor != null,
+        original: t.original,
+        billingPending: t.billingPending,
       ));
     }
     return switch (format) {

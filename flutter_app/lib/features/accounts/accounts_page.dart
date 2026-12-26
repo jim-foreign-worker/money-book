@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/currency_code.dart';
@@ -8,6 +9,7 @@ import '../../core/ledger/statistics.dart';
 import '../../core/local_day.dart';
 import '../../core/money.dart';
 import '../../core/records.dart';
+import '../../data/account_usage.dart';
 import '../../data/card_bills.dart';
 import '../../data/ledger_snapshot.dart';
 import '../../data/models.dart';
@@ -94,7 +96,8 @@ class AccountsPage extends ConsumerStatefulWidget {
 }
 
 class _AccountsPageState extends ConsumerState<AccountsPage> {
-  bool _showHidden = true;
+  /// 맨 아래 '숨긴 자산' 묶음을 펼쳤는가.
+  bool _showHidden = false;
 
   /// 편집 모드: 계좌 삭제·순서 변경·숨기기.
   bool _editing = false;
@@ -106,6 +109,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
   Widget build(BuildContext context) {
     final txns = ref.watch(allTransactionsProvider);
     final groups = ref.watch(groupsProvider).value ?? const <AccountGroup>[];
+    final rules = ref.watch(recurringRulesProvider);
     return Scaffold(
       appBar: AppBar(
         leading: _editing
@@ -154,7 +158,14 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           // 체크카드 거래가 빠지는 은행도 쓰는 계좌다(지우거나 통화를 바꾸면 잔액이 틀어진다).
           used.addAll([for (final a in snap.accounts) if (used.contains(a.id)) ?snap.debitAccountOf(a)?.id]);
           final bills = {for (final b in cardBillOutlooks(snap, all, balances, LocalDay.today())) b.card.id: b};
-          final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used, bills);
+          // 고정 지출을 아직 못 읽었으면 권하지 않는다(쓰는 계좌를 잘못 권하지 않게).
+          final unused = !rules.hasValue
+              ? const <UnusedAccount>[]
+              : unusedAccounts(snap, all, balances,
+                  today: LocalDay.today(),
+                  userId: ref.read(repositoryProvider).userId,
+                  recurringAccountIds: {for (final r in rules.value ?? const <RecurringRule>[]) if (r.isActive) ?r.accountId});
+          final content = _editing ? _editList(snap, groups, used) : _list(context, snap, groups, balances, used, bills, unused);
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: content),
@@ -181,7 +192,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
   }
 
   Widget _list(BuildContext context, LedgerSnapshot snap, List<AccountGroup> groups, Map<String, Decimal> balances,
-      Set<String> used, Map<String, CardBillOutlook> bills) {
+      Set<String> used, Map<String, CardBillOutlook> bills, List<UnusedAccount> unused) {
     final today = LocalDay.today();
     final base = snap.baseCurrency;
     NetWorth worthOf(Iterable<Account> list) => BalanceCalculator.netWorth(
@@ -192,10 +203,11 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
           on: today,
         );
 
-    // 총자산은 숨긴 계좌도 포함한다(Swift 와 같음). 숨긴 계좌는 흐리게 보이거나 메뉴로 감출 수 있다.
+    // 총자산은 숨긴 계좌도 포함한다(Swift 와 같음). 숨긴 계좌는 맨 아래 묶음에 접어 둔다.
     final worth = worthOf(snap.accounts);
     final liabilities = snap.accounts.where((a) => a.kind.isLiability).toList();
-    final visible = snap.accounts.where((a) => _showHidden || !a.isHidden).toList();
+    final visible = snap.accounts.where((a) => !a.isHidden).toList();
+    final hidden = snap.accounts.where((a) => a.isHidden).toList();
     final theme = Theme.of(context);
 
     final sections = <(Widget header, List<Account> members)>[];
@@ -249,6 +261,28 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
             _row(context, snap, account, balances[account.id] ?? account.openingBalance, used,
                 inCustomGroup: sectionOf(account, groups) is CustomSection, bill: bills[account.id]),
         ],
+        if (unused.isNotEmpty || hidden.isNotEmpty) const Divider(height: 32),
+        if (unused.isNotEmpty)
+          ListTile(
+            key: const Key('accounts.unused'),
+            leading: const Icon(Icons.inventory_2_outlined),
+            title: Text(tr(context, '오래 안 쓴 자산 %lld개', [unused.length])),
+            subtitle: Text(tr(context, '90일 넘게 거래가 없습니다. 골라서 숨길 수 있습니다.')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _openUnused(unused),
+          ),
+        if (hidden.isNotEmpty)
+          ListTile(
+            key: const Key('accounts.hidden'),
+            leading: const Icon(Icons.visibility_off_outlined),
+            title: Text(tr(context, '숨긴 자산 %lld개', [hidden.length])),
+            trailing: Icon(_showHidden ? Icons.expand_less : Icons.expand_more),
+            onTap: () => setState(() => _showHidden = !_showHidden),
+          ),
+        if (_showHidden)
+          for (final account in hidden)
+            _row(context, snap, account, balances[account.id] ?? account.openingBalance, used,
+                inCustomGroup: true, bill: bills[account.id]),
       ],
     );
   }
@@ -514,6 +548,16 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
       isHidden: a.isHidden,
     );
     if (!needsPaymentAccount(kind) && a.paymentAccountId != null) await repo.setPaymentAccount(a.id, null);
+  }
+
+  /// 오래 안 쓴 계좌를 골라 한꺼번에 숨긴다.
+  Future<void> _openUnused(List<UnusedAccount> unused) async {
+    final chosen = await showFormPage<List<Account>>(context, (_) => UnusedAccountsPage(unused: unused));
+    if (chosen == null || chosen.isEmpty) return;
+    for (final a in chosen) {
+      await _setHidden(a, true);
+    }
+    if (mounted) showMessage(context, tr(context, '숨겼습니다. 자산 화면 맨 아래에서 다시 볼 수 있습니다.'));
   }
 
   Future<void> _setHidden(Account a, bool hidden) => ref.read(repositoryProvider).saveAccount(
@@ -1089,4 +1133,51 @@ Future<String?> askGroupName(BuildContext context, String title, String initial)
   );
   final name = result?.trim();
   return name == null || name.isEmpty ? null : name;
+}
+
+/// 오래 안 쓴 계좌 고르기. 잔액이 0인 것만 미리 고른다(저축·보험처럼 거래 없이 두는 계좌가 숨지 않게).
+/// 고른 계좌 목록을 돌려준다.
+class UnusedAccountsPage extends StatefulWidget {
+  const UnusedAccountsPage({super.key, required this.unused});
+
+  final List<UnusedAccount> unused;
+
+  @override
+  State<UnusedAccountsPage> createState() => _UnusedAccountsPageState();
+}
+
+class _UnusedAccountsPageState extends State<UnusedAccountsPage> {
+  late final Set<String> _chosen = {for (final u in widget.unused) if (u.balance == Decimal.zero) u.account.id};
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(
+          title: Text(tr(context, '오래 안 쓴 자산')),
+          actions: [
+            TextButton(
+              key: const Key('unused.hide'),
+              onPressed: _chosen.isEmpty
+                  ? null
+                  : () => Navigator.pop(context, [for (final u in widget.unused) if (_chosen.contains(u.account.id)) u.account]),
+              child: Text(tr(context, '숨기기')),
+            ),
+          ],
+        ),
+        body: CenteredListView(maxWidth: 640, bottom: 32, children: [
+          SectionFooter(tr(context, '숨기기는 삭제와 다릅니다. 거래와 잔액은 그대로 남고 총자산에도 포함되며, 언제든 다시 보이게 할 수 있습니다.')),
+          for (final u in widget.unused)
+            CheckboxListTile(
+              key: ValueKey('unused.${u.account.id}'),
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _chosen.contains(u.account.id),
+              onChanged: (v) => setState(() => v == true ? _chosen.add(u.account.id) : _chosen.remove(u.account.id)),
+              title: Text(u.account.name, overflow: TextOverflow.ellipsis),
+              subtitle: Text(u.lastUsed == null
+                  ? tr(context, '거래 없음')
+                  : tr(context, '마지막 거래 %@', [DateFormat.yMMMd(localeOf(context)).format(u.lastUsed!.startDate)])),
+              secondary: AmountText(Money(u.balance, u.account.currency),
+                  kind: u.balance < Decimal.zero ? TransactionKind.expense : null),
+            ),
+        ]),
+      );
 }

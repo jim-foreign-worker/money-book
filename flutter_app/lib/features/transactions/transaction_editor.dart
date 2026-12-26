@@ -10,6 +10,7 @@ import '../../core/messages/card_message_parser.dart';
 import '../../core/money.dart';
 import '../../core/receipt/receipt_parser.dart';
 import '../../core/records.dart';
+import '../../data/account_usage.dart';
 import '../../data/ledger_snapshot.dart';
 import '../../data/message_matching.dart';
 import '../../data/models.dart';
@@ -123,6 +124,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   /// 입금액을 환율로 채웠는가(직접 고치면 false: 그 뒤로는 덮어쓰지 않는다).
   bool incomingFromRate = false;
   String? accountId;
+
+  /// 계좌가 정해져 왔거나 직접 골랐는가(아니면 구분을 바꿀 때 자주 쓰는 계좌로 다시 고른다).
+  bool accountChosen = false;
   String? counterAccountId;
   String? categoryId;
   bool repeatMonthly = false;
@@ -142,13 +146,18 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     super.dispose();
   }
 
+  /// 자주 쓰는 계좌를 셀 거래(새 거래일 때만 채운다).
+  List<Txn> history = const [];
+
+  String? _frequent(LedgerSnapshot snap, CurrencyCode? currency) => frequentAccountId(snap, history,
+      kind: kind, currency: currency, today: LocalDay.today(), userId: ref.read(repositoryProvider).userId);
+
   void _load(LedgerSnapshot snap) {
     if (loaded) return;
     loaded = true;
-    final visible = snap.accounts.where((a) => !a.isHidden).toList();
     final item = widget.item;
     if (item == null) {
-      accountId = visible.firstOrNull?.id;
+      CurrencyCode? currency;
       final prefill = widget.prefill;
       if (prefill != null) {
         kind = prefill.kind;
@@ -156,9 +165,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         if (prefill.amount != null) amountController.text = AmountSeparators.of(context).format(prefill.amount!);
         if (prefill.accountId != null && snap.accountById.containsKey(prefill.accountId)) {
           accountId = prefill.accountId;
-        } else if (prefill.currency != null) {
-          accountId = visible.where((a) => a.currency == prefill.currency).firstOrNull?.id ?? accountId;
+          accountChosen = true;
         }
+        currency = prefill.currency;
         contentController.text = prefill.content;
         memoController.text = prefill.memo;
         sourceMessage = prefill.sourceMessage;
@@ -170,17 +179,18 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         kind = TransactionKind.expense;
         if (draft.day != null) day = draft.day!;
         if (draft.amount != null) amountController.text = AmountSeparators.of(context).format(draft.amount!);
-        if (draft.currency != null) {
-          accountId = visible.where((a) => a.currency == draft.currency).firstOrNull?.id ?? accountId;
-        }
+        currency = draft.currency;
         contentController.text = draft.merchant ?? '';
       }
+      // 그 통화의 계좌가 없으면 통화와 상관없이 자주 쓰는 계좌.
+      accountId ??= _frequent(snap, currency) ?? _frequent(snap, null);
       return;
     }
     kind = item.kind;
     day = item.day;
     amountController.text = AmountSeparators.of(context).format(item.amount);
     accountId = item.accountId;
+    accountChosen = true;
     counterAccountId = item.counterAccountId;
     incomingController.text = item.incomingAmount == null ? '' : AmountSeparators.of(context).format(item.incomingAmount!);
     categoryId = item.categoryId;
@@ -491,8 +501,47 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     );
   }
 
+  /// 금액 칸 오른쪽의 통화(계좌의 통화). 여러 통화를 쓰면 눌러서 바꾸고, 그 통화에서 자주 쓰는 계좌가 골라진다.
+  Widget _currencyButton(BuildContext context, LedgerSnapshot snap, Account? account) {
+    final style = Theme.of(context).textTheme.titleSmall;
+    final currencies = <CurrencyCode>{?account?.currency, for (final a in snap.accounts) if (!a.isHidden) a.currency};
+    if (currencies.length < 2) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Center(widthFactor: 1, child: Text(account?.currency.code ?? '', style: style)),
+      );
+    }
+    return PopupMenuButton<CurrencyCode>(
+      key: const Key('editor.currency'),
+      tooltip: tr(context, '통화'),
+      initialValue: account?.currency,
+      onSelected: (c) {
+        if (c == account?.currency) return;
+        setState(() {
+          accountId = _frequent(snap, c) ?? accountId;
+          if (counterAccountId == accountId) counterAccountId = null;
+        });
+      },
+      itemBuilder: (_) => [for (final c in currencies) PopupMenuItem(value: c, child: Text(c.code))],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(account?.currency.code ?? tr(context, '통화'), style: style),
+          const Icon(Icons.arrow_drop_down),
+        ]),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => SnapshotBuilder(builder: (context, snap) {
+  Widget build(BuildContext context) {
+    // 새 거래는 자주 쓰는 계좌를 고르려고 지난 거래가 올 때까지 잠깐 기다린다.
+    final past = widget.item == null ? ref.watch(allTransactionsProvider) : null;
+    if (past != null && !loaded) {
+      if (past.isLoading && !past.hasValue) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      history = past.value ?? const [];
+    }
+    return SnapshotBuilder(builder: (context, snap) {
         _load(snap);
         final message = validationMessage(context, snap);
         final account = snap.accountById[accountId];
@@ -522,6 +571,11 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 onSelectionChanged: (s) => setState(() {
                   kind = s.first;
                   if (snap.categoryById[categoryId]?.kind != kind) categoryId = null;
+                  // 계좌를 직접 고르지 않았으면 새 구분에서 자주 쓰는 계좌로(통화는 그대로).
+                  if (!accountChosen) {
+                    accountId = _frequent(snap, account?.currency) ?? accountId;
+                    if (counterAccountId == accountId) counterAccountId = null;
+                  }
                 }),
               ),
             ),
@@ -543,17 +597,22 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                     if (picked != null) setState(() => day = LocalDay.fromDateTime(picked));
                   },
                 ),
+                _accountField(snap, tr(context, kind == TransactionKind.transfer ? '출금 계좌' : '계좌'), accountId, (v) {
+                  accountId = v;
+                  accountChosen = true;
+                }),
+                if (kind == TransactionKind.transfer)
+                  _accountField(snap, tr(context, '입금 계좌'), counterAccountId, (v) => counterAccountId = v),
                 TextField(
+                  key: const Key('editor.amount'),
                   controller: amountController,
                   autofocus: widget.item == null && amountController.text.isEmpty,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
-                  decoration: InputDecoration(labelText: tr(context, '금액'), suffixText: account?.currency.code),
+                  inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
+                  decoration: InputDecoration(labelText: tr(context, '금액'), suffixIcon: _currencyButton(context, snap, account)),
                   onChanged: (_) => setState(() => fillIncomingFromRate(snap)),
                 ),
-                _accountField(snap, tr(context, kind == TransactionKind.transfer ? '출금 계좌' : '계좌'), accountId, (v) => accountId = v),
                 if (kind == TransactionKind.transfer) ...[
-                  _accountField(snap, tr(context, '입금 계좌'), counterAccountId, (v) => counterAccountId = v),
                   if (needsIncomingAmount(snap) && counter != null && account != null) ..._rateFields(context, snap, account, counter),
                   if (needsIncomingAmount(snap) && counter != null)
                     TextField(
@@ -579,6 +638,14 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                     ],
                     onChanged: (v) => setState(() => categoryId = v),
                   ),
+                TextField(controller: contentController, decoration: InputDecoration(labelText: tr(context, '내용(가맹점)'))),
+                TextField(
+                  controller: memoController,
+                  minLines: 1,
+                  maxLines: 5,
+                  decoration: InputDecoration(labelText: tr(context, '메모')),
+                ),
+                TextField(controller: tagsController, decoration: InputDecoration(labelText: tr(context, '태그(쉼표로 구분)'))),
               ]),
             ),
             if (kind == TransactionKind.expense) ...[
@@ -606,19 +673,6 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 child: SelectableText(sourceMessage, style: Theme.of(context).textTheme.bodyMedium),
               ),
             ],
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Column(children: [
-                TextField(controller: contentController, decoration: InputDecoration(labelText: tr(context, '내용(가맹점)'))),
-                TextField(
-                  controller: memoController,
-                  minLines: 1,
-                  maxLines: 5,
-                  decoration: InputDecoration(labelText: tr(context, '메모')),
-                ),
-                TextField(controller: tagsController, decoration: InputDecoration(labelText: tr(context, '태그(쉼표로 구분)'))),
-              ]),
-            ),
             if (message != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -627,6 +681,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           ]),
         );
       });
+  }
 
   /// 영수증 통화와 같은 통화의 계좌가 없을 때.
   String? _receiptAccountWarning(BuildContext context, LedgerSnapshot snap) {

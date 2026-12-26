@@ -70,7 +70,8 @@ class Account {
         paymentAccountId = r['payment_account_id'] as String?,
         payDay = r['pay_day'] as int?,
         closeDay = r['close_day'] as int?,
-        autoPayAfter = r['auto_pay_after'] as int?;
+        autoPayAfter = r['auto_pay_after'] as int?,
+        createdAt = _str(r['created_at']);
   final String id;
   final String? groupId;
   final String name;
@@ -91,6 +92,7 @@ class Account {
 
   /// 결제일 자동 기록: 이 날(day number) 뒤의 결제일부터 기록한다. null = 꺼짐.
   final int? autoPayAfter;
+  final String createdAt;
 
   CardBilling? get billing => payDay == null || closeDay == null ? null : CardBilling(payDay: payDay!, closeDay: closeDay!);
 

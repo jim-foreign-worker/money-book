@@ -33,6 +33,9 @@ void main() {
     final repo = FakeRepo();
     await repo.saveAccount(name: '옛 통장', kind: AccountKind.bank, currency: CurrencyCode.krw, openingBalance: d('0'), isHidden: true);
     await pumpPage(tester, repo, const AccountsPage());
+    expect(find.text('옛 통장'), findsNothing, reason: '맨 아래에 접혀 있다');
+    await tester.tap(find.byKey(const Key('accounts.hidden')));
+    await tester.pumpAndSettle();
     expect(find.text('옛 통장'), findsOneWidget);
     await tester.tap(find.byType(PopupMenuButton<String>));
     await tester.pumpAndSettle();

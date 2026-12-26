@@ -106,6 +106,11 @@ class FakeRepo implements LedgerRepository {
   @override
   Stream<List<Txn>> watchAllTransactions() => _watch(() => [...txns]);
 
+  final rules = <RecurringRule>[];
+
+  @override
+  Stream<List<RecurringRule>> watchRecurringRules() => _watch(() => [...rules]);
+
   @override
   Stream<List<RateRow>> watchRates() => _watch(() => [...rates]);
 

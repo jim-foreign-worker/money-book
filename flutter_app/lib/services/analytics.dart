@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 /// pubspec.yaml 의 version(빌드 번호 앞). 테스트가 둘이 같은지 본다.
-const appVersion = '1.0.2';
+const appVersion = '1.0.3';
 
 /// 사용 통계(자체 수집, supabase/migrations/20261212000002_analytics.sql).
 ///

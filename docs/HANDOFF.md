@@ -243,6 +243,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - **새 버전 안내·강제 업데이트**(12-26, 빌드 11 뒤, 스토어에 없음): 앱이 켜질 때와 돌아올 때(한 시간에 한 번) 홈페이지의 `/app/version.json`(정본 `website/src/app/version.json`)을 읽는다. 코드는 `services/app_update.dart`, `app/update_gate.dart`.
   - 앱 버전 < `latest`: 닫을 수 있는 안내(「나중에」를 누르면 그 버전은 다시 안 뜸). 앱 버전 < `minimum`: 닫을 수 없는 화면. 둘 다 `url`(스토어)을 연다.
   - **스토어에 실제로 나온 뒤에** 그 플랫폼의 `latest` 를 올려 푸시한다. `minimum` 을 올리면 사용자의 앱이 막히므로 **매번 사용자 승인**을 받는다. `minimum` 이 `latest` 보다 크면 앱이 무시한다.
+  - **날짜를 정해 강제하기**: 심사를 통과해 스토어에 나온 뒤 `"latest": "1.0.5", "minimum": "1.0.5", "minimumFrom": "2027-01-10"` 처럼 한 번에 적는다. 그날(기기 날짜 0시) 전에는 닫을 수 있는 안내, 그날부터는 닫을 수 없는 화면이다. `minimumFrom` 이 없으면 바로 강제한다. 다음에 `minimum` 을 바꿀 때는 `minimumFrom` 도 함께 고친다.
   - Android 는 공개된 뒤, Windows 는 스토어에 나온 뒤 항목을 더한다. Mac 은 Sparkle 이 안내하므로 강제할 때만 뜬다.
   - 이 기능이 없는 1.0.3(11) 이하에는 뜨지 않는다. 개발 시험은 `--dart-define=MB_UPDATE_FEED=…` 로 다른 파일을 읽게 한다.
 

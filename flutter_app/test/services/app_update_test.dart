@@ -5,11 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:money_book/services/app_update.dart';
 
 void main() {
-  String feed({Object? latest = '1.0.10', Object? minimum = '1.0.3', String url = 'https://apps.apple.com/app/id1', String platform = 'ios'}) =>
+  String feed({Object? latest = '1.0.10', Object? minimum = '1.0.3', String url = 'https://apps.apple.com/app/id1', String platform = 'ios', Object? from}) =>
       jsonEncode({
         'version': 1,
         'platforms': {
-          platform: {'latest': latest, 'minimum': minimum, 'url': url},
+          platform: {'latest': latest, 'minimum': minimum, 'url': url, 'minimumFrom': ?from},
         },
       });
   AppUpdate? ios(String body, String current, {String? dismissed}) =>
@@ -40,6 +40,19 @@ void main() {
     expect(ios('{"version":2,"platforms":{}}', '1.0.2'), isNull);
   });
 
+  test('강제 시작 날짜: 그전에는 닫을 수 있는 안내, 그날 0시부터 강제', () {
+    AppUpdate? at(DateTime now, {Object from = '2027-01-10', String? dismissed}) =>
+        AppUpdate.evaluate(feed(from: from), platform: 'ios', current: '1.0.2', dismissed: dismissed, now: now);
+    final before = DateTime(2027, 1, 9, 23, 59), start = DateTime(2027, 1, 10);
+    expect(at(before)!.required, isFalse);
+    expect(at(before, dismissed: '1.0.10'), isNull);
+    expect(at(start)!.required, isTrue);
+    expect(at(start, dismissed: '1.0.10')!.required, isTrue, reason: '안내를 닫았어도 그날부터는 강제');
+    for (final wrong in ['2027-1-10', '2027-02-30', '10/01/2027', '', 20270110]) {
+      expect(at(DateTime(2030), from: wrong)!.required, isFalse, reason: '잘못 적은 날짜 $wrong 로 막지 않는다');
+    }
+  });
+
   test('Mac 은 강제할 때만(안내는 Sparkle 이 한다)', () {
     AppUpdate? mac(String current) => AppUpdate.evaluate(feed(platform: 'macos'), platform: 'macos', current: current);
     expect(mac('1.0.3'), isNull);
@@ -50,7 +63,8 @@ void main() {
     final body = File('../website/src/app/version.json').readAsStringSync();
     final platforms = (jsonDecode(body) as Map)['platforms'] as Map<String, dynamic>;
     for (final MapEntry(key: name, value: entry) in platforms.entries) {
-      final old = AppUpdate.evaluate(body, platform: name, current: '0.0.1');
+      // 먼 날짜로 보아, 강제 시작 날짜가 적혀 있어도 형식이 맞는지 확인한다.
+      final old = AppUpdate.evaluate(body, platform: name, current: '0.0.1', now: DateTime(2100));
       expect(old?.required, isTrue, reason: '$name: latest·minimum·url 이 읽히고 minimum <= latest');
       expect(AppUpdate.evaluate(body, platform: name, current: entry['latest'] as String), isNull);
     }

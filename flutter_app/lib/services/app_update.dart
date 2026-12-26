@@ -9,8 +9,9 @@ import 'analytics.dart' show appVersion;
 
 /// 새 버전 안내. 홈페이지의 [feedUrl](website/src/app/version.json)을 읽어 이 앱의 버전과 견준다.
 ///
-/// - 형식(version 1): {"version":1,"platforms":{"ios":{"latest":"1.0.3","minimum":"1.0.0","url":"https://…"}}}
+/// - 형식(version 1): {"version":1,"platforms":{"ios":{"latest":"1.0.3","minimum":"1.0.0","minimumFrom":"2027-01-10","url":"https://…"}}}
 /// - 이 앱 < minimum → 강제 업데이트(닫을 수 없음). 이 앱 < latest → 안내(닫을 수 있음, 버전마다 한 번).
+/// - minimumFrom(선택, YYYY-MM-DD): 기기 날짜로 이날부터 강제하고, 그전에는 닫을 수 있는 안내만 한다. 날짜를 잘못 적으면 강제하지 않는다.
 /// - 플랫폼이 없으면 안내하지 않는다. latest 는 스토어에 실제로 나온 뒤에 올린다.
 /// - minimum 이 latest 보다 크면(잘못 적음) 강제하지 않는다: 받을 수 없는 버전을 요구하며 앱을 막지 않게.
 class AppUpdate {
@@ -52,13 +53,14 @@ class AppUpdate {
   static Future<void> dismiss(String version) async =>
       (await SharedPreferences.getInstance()).setString(_dismissedKey, version);
 
-  static AppUpdate? evaluate(String body, {required String platform, required String current, String? dismissed}) {
+  static AppUpdate? evaluate(String body, {required String platform, required String current, String? dismissed, DateTime? now}) {
     final entry = _platforms(body)?[platform];
     if (entry is! Map) return null;
     final latest = entry['latest'], minimum = entry['minimum'], url = Uri.tryParse('${entry['url']}');
     final l = _parts(latest), c = _parts(current), m = _parts(minimum);
     if (l == null || c == null || url == null || url.scheme != 'https' || _compare(c, l) >= 0) return null;
-    final required = m != null && _compare(c, m) < 0 && _compare(m, l) <= 0;
+    final required =
+        m != null && _compare(c, m) < 0 && _compare(m, l) <= 0 && _started(entry['minimumFrom'], now ?? DateTime.now());
     // Mac 앱은 스스로 새 버전을 알린다(Sparkle). 겹치지 않게 강제할 때만 보인다.
     if (!required && (dismissed == latest || platform == 'macos')) return null;
     return AppUpdate(latest: latest as String, url: url, required: required);
@@ -73,6 +75,15 @@ class AppUpdate {
     } catch (_) {
       return null;
     }
+  }
+
+  /// 강제를 시작할 날이 되었는가. 날짜가 없으면 바로.
+  static bool _started(Object? from, DateTime now) {
+    if (from == null) return true;
+    if (from is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(from)) return false;
+    final day = DateTime.tryParse(from);
+    // 2027-02-30 처럼 없는 날짜는 다음 달로 넘어가므로 다시 적어 견준다.
+    return day != null && day.toIso8601String().startsWith(from) && !now.isBefore(day);
   }
 
   /// "1.0.3" → [1, 0, 3]. 형식이 다르면 null.

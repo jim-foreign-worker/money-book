@@ -108,6 +108,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   TransactionKind kind = TransactionKind.expense;
   LocalDay day = LocalDay.today();
   final amountController = TextEditingController();
+  final amountFocus = FocusNode();
   final incomingController = TextEditingController();
   final contentController = TextEditingController();
   final memoController = TextEditingController();
@@ -139,7 +140,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   bool saving = false;
 
   @override
+  void initState() {
+    super.initState();
+    // 금액 칸에 있을 때만 키보드 위에 통화 줄을 보인다.
+    amountFocus.addListener(() => setState(() {}));
+  }
+
+  @override
   void dispose() {
+    amountFocus.dispose();
     for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController]) {
       c.dispose();
     }
@@ -404,15 +413,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     final unit = rateUnitFor(snap, from, to);
     final other = unit == from.currency ? to.currency : from.currency;
     return [
-      TextField(
+      _row(context, tr(context, '은행 고시 환율 (선택)'), TextField(
         key: const Key('editor.rate'),
+        style: _valueStyle(context),
         controller: rateController,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
-        decoration: InputDecoration(
-          labelText: tr(context, '은행 고시 환율 (선택)'),
-          prefixText: '1 ${unit.code} = ',
-          suffixText: other.code,
+        decoration: _decoration(
+          prefix: '1 ${unit.code} = ',
+          suffix: other.code,
           suffixIcon: IconButton(
             key: const Key('editor.rateFlip'),
             tooltip: tr(context, '환율 방향 바꾸기'),
@@ -427,7 +436,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           ),
         ),
         onChanged: (_) => setState(() => fillIncomingFromRate(snap, force: true)),
-      ),
+      )),
     ];
   }
 
@@ -462,14 +471,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     final fromCounter = feeFromCounter && to != null;
     final feeAccount = fromCounter ? to : from;
     return [
-      TextField(
+      _row(context, tr(context, '수수료 (선택)'), TextField(
         key: const Key('editor.fee'),
+        style: _valueStyle(context),
         controller: feeController,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
-        decoration: InputDecoration(labelText: tr(context, '수수료 (선택)'), suffixText: feeAccount.currency.code),
+        decoration: _decoration(suffix: feeAccount.currency.code),
         onChanged: (_) => setState(() {}),
-      ),
+      )),
       if (to != null && (fee ?? Decimal.zero) > Decimal.zero)
         Padding(
           padding: const EdgeInsets.only(top: 8),
@@ -486,25 +496,158 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     ];
   }
 
+  /// 한국어에서는 화면 이름과 같은 '자산'으로 부른다. 다른 언어의 '자산'은 칸 이름으로 어색해 '계좌' 번역을 쓴다.
+  String _accountLabel(BuildContext context) => localeOf(context).startsWith('ko') ? '자산' : tr(context, '계좌');
+
+  /// 값 글자(모든 칸이 같다).
+  TextStyle? _valueStyle(BuildContext context) => Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 17);
+
+  /// 값 칸의 모양(모든 칸이 같다). 이름은 [_row] 가 왼쪽에 쓴다.
+  InputDecoration _decoration({String? hint, String? prefix, String? suffix, Widget? suffixIcon}) => InputDecoration(
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 14),
+        hintText: hint,
+        prefixText: prefix,
+        suffixText: suffix,
+        suffixIcon: suffixIcon,
+        suffixIconConstraints: const BoxConstraints(minHeight: 44),
+      );
+
+  /// 입력 한 줄: 왼쪽에 이름, 오른쪽에 값. 이름 너비가 같아 값이 한 줄로 맞는다.
+  Widget _row(BuildContext context, String label, Widget field) {
+    final theme = Theme.of(context);
+    return Row(children: [
+      SizedBox(
+        width: MediaQuery.textScalerOf(context).scale(88).clamp(88, 150).toDouble(),
+        child: ExcludeSemantics(
+          child: Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
+        ),
+      ),
+      Expanded(child: Semantics(label: label, child: field)),
+    ]);
+  }
+
+  /// "2026년 12월 26일 (토)". 다른 칸의 값과 같은 자리·크기로 보여 준다.
+  Widget _dateField(BuildContext context) => _row(
+        context,
+        tr(context, '날짜'),
+        InkWell(
+          key: const Key('editor.date'),
+          onTap: () async {
+            final picked = await showDatePicker(
+              context: context,
+              initialDate: day.startDate,
+              firstDate: DateTime(1970),
+              lastDate: DateTime(2100),
+            );
+            if (picked != null) setState(() => day = LocalDay.fromDateTime(picked));
+          },
+          child: InputDecorator(
+            decoration: _decoration(
+              suffixIcon: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Icon(Icons.calendar_today_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
+            child: Text(DateFormat.yMMMEd(localeOf(context)).format(day.startDate),
+                style: _valueStyle(context)?.copyWith(fontWeight: FontWeight.w600)),
+          ),
+        ),
+      );
+
   Widget _accountField(LedgerSnapshot snap, String label, String? value, ValueChanged<String?> onChanged) {
     final visible = snap.accounts.where((a) => !a.isHidden || a.id == value).toList();
-    return DropdownButtonFormField<String?>(
+    return _row(context, label, DropdownButtonFormField<String?>(
       key: ValueKey('$label$value'),
       initialValue: visible.any((a) => a.id == value) ? value : null,
       isExpanded: true,
-      decoration: InputDecoration(labelText: label),
+      style: _valueStyle(context),
+      decoration: _decoration(),
       items: [
         DropdownMenuItem(value: null, child: Text(tr(context, '선택'))),
         for (final a in visible) DropdownMenuItem(value: a.id, child: Text('${a.name} (${a.currency.code})')),
       ],
       onChanged: (v) => setState(() => onChanged(v)),
+    ));
+  }
+
+  /// 쓰는 통화: 기준 통화가 맨 앞, 그다음 자산 화면 순서.
+  List<CurrencyCode> _currencies(LedgerSnapshot snap, Account? account) {
+    final used = <CurrencyCode>{for (final a in snap.accounts) if (!a.isHidden) a.currency, ?account?.currency};
+    return [if (used.contains(snap.baseCurrency)) snap.baseCurrency, ...used.where((c) => c != snap.baseCurrency)];
+  }
+
+  /// 통화를 바꾸면 그 통화에서 자주 쓰는 계좌로 바뀐다.
+  void _setCurrency(LedgerSnapshot snap, CurrencyCode currency) {
+    if (currency == snap.accountById[accountId]?.currency) return;
+    setState(() {
+      accountId = _frequent(snap, currency) ?? accountId;
+      if (counterAccountId == accountId) counterAccountId = null;
+    });
+  }
+
+  /// 금액을 넣는 동안 키보드 바로 위에 붙는 줄: 쓰는 통화와 키보드 닫기(숫자 키보드에는 닫는 버튼이 없다).
+  Widget _currencyBar(BuildContext context, LedgerSnapshot snap, Account? account) {
+    final scheme = Theme.of(context).colorScheme;
+    return TextFieldTapRegion(
+      child: Material(
+        key: const Key('editor.currencyBar'),
+        color: scheme.surfaceContainerHighest,
+        child: SizedBox(
+          height: MediaQuery.textScalerOf(context).scale(48).clamp(48, 72).toDouble(),
+          child: Row(children: [
+            Expanded(
+              child: ListView(scrollDirection: Axis.horizontal, children: [
+                for (final c in _currencies(snap, account))
+                  Semantics(
+                    button: true,
+                    selected: c == account?.currency,
+                    child: InkWell(
+                      key: ValueKey('editor.currencyBar.${c.code}'),
+                      canRequestFocus: false,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        _setCurrency(snap, c);
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        constraints: const BoxConstraints(minWidth: 72),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        color: c == account?.currency ? scheme.primary : null,
+                        child: Text(
+                          _currencyLabel(c),
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              color: c == account?.currency ? scheme.onPrimary : scheme.onSurface),
+                        ),
+                      ),
+                    ),
+                  ),
+              ]),
+            ),
+            IconButton(
+              tooltip: tr(context, '완료'),
+              icon: const Icon(Icons.keyboard_hide_outlined),
+              onPressed: amountFocus.unfocus,
+            ),
+          ]),
+        ),
+      ),
     );
+  }
+
+  /// "₩ KRW". 기호가 따로 없는 통화는 코드만.
+  static String _currencyLabel(CurrencyCode c) {
+    final symbol = NumberFormat.simpleCurrency(name: c.code).currencySymbol;
+    return symbol == c.code ? c.code : '$symbol ${c.code}';
   }
 
   /// 금액 칸 오른쪽의 통화(계좌의 통화). 여러 통화를 쓰면 눌러서 바꾸고, 그 통화에서 자주 쓰는 계좌가 골라진다.
   Widget _currencyButton(BuildContext context, LedgerSnapshot snap, Account? account) {
     final style = Theme.of(context).textTheme.titleSmall;
-    final currencies = <CurrencyCode>{?account?.currency, for (final a in snap.accounts) if (!a.isHidden) a.currency};
+    final currencies = _currencies(snap, account);
     if (currencies.length < 2) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -515,13 +658,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       key: const Key('editor.currency'),
       tooltip: tr(context, '통화'),
       initialValue: account?.currency,
-      onSelected: (c) {
-        if (c == account?.currency) return;
-        setState(() {
-          accountId = _frequent(snap, c) ?? accountId;
-          if (counterAccountId == accountId) counterAccountId = null;
-        });
-      },
+      onSelected: (c) => _setCurrency(snap, c),
       itemBuilder: (_) => [for (final c in currencies) PopupMenuItem(value: c, child: Text(c.code))],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -559,7 +696,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
               ),
             ],
           ),
-          body: CenteredListView(maxWidth: 640, bottom: 32, children: [
+          body: Column(children: [
+            Expanded(child: CenteredListView(maxWidth: 640, bottom: 32, children: [
             if (widget.scan != null) ReceiptSection(scan: widget.scan!, accountWarning: _receiptAccountWarning(context, snap)),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -582,70 +720,77 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(children: [
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.event),
-                  title: Text(tr(context, '날짜')),
-                  trailing: Text(dayTitle(context, day)),
-                  onTap: () async {
-                    final picked = await showDatePicker(
-                      context: context,
-                      initialDate: day.startDate,
-                      firstDate: DateTime(1970),
-                      lastDate: DateTime(2100),
-                    );
-                    if (picked != null) setState(() => day = LocalDay.fromDateTime(picked));
-                  },
-                ),
-                _accountField(snap, tr(context, kind == TransactionKind.transfer ? '출금 계좌' : '계좌'), accountId, (v) {
+                _dateField(context),
+                _accountField(snap, kind == TransactionKind.transfer ? tr(context, '출금 계좌') : _accountLabel(context), accountId, (v) {
                   accountId = v;
                   accountChosen = true;
                 }),
                 if (kind == TransactionKind.transfer)
                   _accountField(snap, tr(context, '입금 계좌'), counterAccountId, (v) => counterAccountId = v),
-                TextField(
+                _row(context, tr(context, '금액'), TextField(
                   key: const Key('editor.amount'),
                   controller: amountController,
+                  focusNode: amountFocus,
+                  style: _valueStyle(context),
                   autofocus: widget.item == null && amountController.text.isEmpty,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
-                  decoration: InputDecoration(labelText: tr(context, '금액'), suffixIcon: _currencyButton(context, snap, account)),
+                  decoration: _decoration(suffixIcon: _currencyButton(context, snap, account)),
                   onChanged: (_) => setState(() => fillIncomingFromRate(snap)),
-                ),
+                )),
                 if (kind == TransactionKind.transfer) ...[
                   if (needsIncomingAmount(snap) && counter != null && account != null) ..._rateFields(context, snap, account, counter),
                   if (needsIncomingAmount(snap) && counter != null)
-                    TextField(
+                    _row(context, tr(context, '입금액'), TextField(
                       key: const Key('editor.incoming'),
+                      style: _valueStyle(context),
                       controller: incomingController,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
-                      decoration: InputDecoration(labelText: tr(context, '입금액'), suffixText: counter.currency.code),
+                      inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
+                      decoration: _decoration(suffix: counter.currency.code),
                       onChanged: (_) => setState(() => incomingFromRate = false),
-                    ),
+                    )),
                   if (needsIncomingAmount(snap) && counter != null && account != null) _rateSummary(context, snap, account, counter),
                   if (account != null) ..._feeFields(context, account, counter),
                 ] else
-                  DropdownButtonFormField<String?>(
+                  _row(context, tr(context, '분류'), DropdownButtonFormField<String?>(
+                    style: _valueStyle(context),
                     key: ValueKey('category$kind$categoryId'),
                     initialValue: options.any((c) => c.id == categoryId) ? categoryId : null,
                     isExpanded: true,
-                    decoration: InputDecoration(labelText: tr(context, '분류')),
+                    decoration: _decoration(),
                     items: [
                       DropdownMenuItem(value: null, child: Text(tr(context, '미분류'))),
                       for (final c in options)
                         DropdownMenuItem(value: c.id, child: Text(c.parentId == null ? c.name : '   · ${c.name}')),
                     ],
                     onChanged: (v) => setState(() => categoryId = v),
-                  ),
-                TextField(controller: contentController, decoration: InputDecoration(labelText: tr(context, '내용(가맹점)'))),
-                TextField(
+                  )),
+                _row(context, tr(context, '내용'), TextField(
+                  key: const Key('editor.content'),
+                  controller: contentController,
+                  style: _valueStyle(context),
+                  decoration: _decoration(),
+                )),
+              ]),
+            ),
+            // 꼭 넣는 칸과 골라 넣는 칸을 나눈다.
+            Container(height: 8, margin: const EdgeInsets.only(top: 20, bottom: 4), color: Theme.of(context).colorScheme.surfaceContainerHighest),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(children: [
+                _row(context, tr(context, '메모'), TextField(
                   controller: memoController,
                   minLines: 1,
                   maxLines: 5,
-                  decoration: InputDecoration(labelText: tr(context, '메모')),
-                ),
-                TextField(controller: tagsController, decoration: InputDecoration(labelText: tr(context, '태그(쉼표로 구분)'))),
+                  style: _valueStyle(context),
+                  decoration: _decoration(),
+                )),
+                _row(context, tr(context, '태그'), TextField(
+                  controller: tagsController,
+                  style: _valueStyle(context),
+                  decoration: _decoration(hint: tr(context, '쉼표로 구분')),
+                )),
               ]),
             ),
             if (kind == TransactionKind.expense) ...[
@@ -678,6 +823,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: Text(message, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.red)),
               ),
+            ])),
+            if (amountFocus.hasFocus && MediaQuery.viewInsetsOf(context).bottom > 0) _currencyBar(context, snap, account),
           ]),
         );
       });

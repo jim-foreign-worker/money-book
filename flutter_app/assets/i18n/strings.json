@@ -10317,5 +10317,31 @@
   "pt": "Última transação: %@",
   "tr": "Son işlem: %@",
   "fr": "Dernière opération : %@"
+ },
+ "내용": {
+  "en": "Description",
+  "vi": "Nội dung",
+  "zh": "内容",
+  "ja": "内容",
+  "th": "รายละเอียด",
+  "id": "Keterangan",
+  "ru": "Описание",
+  "es": "Descripción",
+  "pt": "Descrição",
+  "tr": "Açıklama",
+  "fr": "Libellé"
+ },
+ "쉼표로 구분": {
+  "en": "Comma-separated",
+  "vi": "Phân cách bằng dấu phẩy",
+  "zh": "用逗号分隔",
+  "ja": "カンマ区切り",
+  "th": "คั่นด้วยจุลภาค",
+  "id": "Pisahkan dengan koma",
+  "ru": "Через запятую",
+  "es": "Separadas por comas",
+  "pt": "Separadas por vírgula",
+  "tr": "Virgülle ayırın",
+  "fr": "Séparées par des virgules"
  }
 }

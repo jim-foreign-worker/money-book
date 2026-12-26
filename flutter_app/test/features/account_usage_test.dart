@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_book/core/currency_code.dart';
 import 'package:money_book/core/local_day.dart';
@@ -61,6 +62,32 @@ void main() {
     expect(krw, isNot(vnd));
   });
 
+  testWidgets('금액을 넣는 동안 키보드 위에 쓰는 통화가 나오고, 누르면 통화와 계좌가 바뀐다', (tester) async {
+    final (repo, krw: _, :vnd, salary: _) = await ledger();
+    await pumpPage(tester, repo, const TransactionEditorPage(), size: tall);
+    const bar = Key('editor.currencyBar');
+    expect(find.byKey(bar), findsNothing, reason: '키보드가 없으면 나오지 않는다');
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+    expect(find.byKey(bar), findsOneWidget);
+    expect(tester.getBottomLeft(find.byKey(bar)).dy, tall.height - 300);
+    expect(find.text('₩ KRW'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('editor.amount')), '50000');
+    await tester.tap(find.text('₫ VND'));
+    await tester.pumpAndSettle();
+    expect(find.text('동 통장 (VND)'), findsOneWidget);
+    expect(find.byKey(bar), findsOneWidget, reason: '키보드가 닫히지 않는다');
+    expect(find.text('50,000'), findsOneWidget, reason: '넣은 금액은 그대로');
+
+    await tester.showKeyboard(find.byKey(const Key('editor.content')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(bar), findsNothing, reason: '금액 칸을 떠나면 사라진다');
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+    expect(repo.txns.last.accountId, vnd);
+  });
+
   testWidgets('입력줄에서 온 통화에 맞는 자주 쓰는 계좌를 고른다', (tester) async {
     final (repo, krw: _, :vnd, salary: _) = await ledger();
     await pumpPage(tester, repo, TransactionEditorPage(prefill: TransactionPrefill(currency: CurrencyCode.vnd)), size: tall);
@@ -99,10 +126,17 @@ void main() {
     expect(repo.txns.last.accountId, now);
   });
 
-  testWidgets('위에서부터 날짜·계좌·금액·분류·내용 순서다', (tester) async {
+  testWidgets('위에서부터 날짜·자산·금액·분류·내용 순서다', (tester) async {
     await pumpPage(tester, FakeRepo(), const TransactionEditorPage(), size: tall);
-    final tops = [for (final label in ['날짜', '계좌', '금액', '분류', '내용(가맹점)', '메모', '환급 예정']) tester.getTopLeft(find.text(label).first).dy];
+    // 테스트 화면의 언어는 영어로 잡혀서 한국어에서만 '자산'인 칸이 '계좌'로 나온다.
+    final tops = [for (final label in ['날짜', '계좌', '금액', '분류', '내용', '메모', '환급 예정']) tester.getTopLeft(find.text(label).first).dy];
     expect(tops, [...tops]..sort());
+    // 이름은 왼쪽 한 줄, 값 칸은 모두 같은 자리에서 시작한다.
+    final lefts = {for (final label in ['날짜', '계좌', '금액', '분류', '내용', '메모', '태그']) tester.getTopLeft(find.text(label).first).dx};
+    expect(lefts, hasLength(1));
+    final fields = {for (final key in ['editor.date', 'editor.amount', 'editor.content']) tester.getTopLeft(find.byKey(Key(key))).dx};
+    expect(fields, hasLength(1));
+    expect(find.text(DateFormat.yMMMEd('en_US').format(today.startDate)), findsOneWidget);
   });
 
   testWidgets('오래 안 쓴 자산을 골라 숨기고, 거래와 총자산은 그대로다', (tester) async {

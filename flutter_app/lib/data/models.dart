@@ -151,6 +151,7 @@ class Txn {
         refundPending = r['kind'] == 'expense' && _bool(r['refund_pending']),
         original = _original(r),
         billingPending = _original(r) != null && _bool(r['billing_pending']),
+        createdBy = _str(r['created_by']),
         createdAt = _str(r['created_at']),
         attachmentCount = r['attachment_count'] as int? ?? 0;
   final String id;
@@ -187,6 +188,9 @@ class Txn {
 
   /// [amount] 가 아직 환율로 계산한 예상 금액인가(카드사 청구 전). 해외 결제에서만 참.
   final bool billingPending;
+
+  /// 입력한 사람(로그인 전이면 'local').
+  final String createdBy;
   final String createdAt;
 
   /// 목록 쿼리에서만 채운다.

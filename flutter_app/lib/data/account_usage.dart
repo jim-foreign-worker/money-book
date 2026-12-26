@@ -11,6 +11,7 @@ const accountUsageWindowDays = 90;
 
 /// 새 거래에 미리 넣을 자주 쓰는 계좌. [currency] 를 주면 그 통화 계좌에서만 고르고, 없으면 null.
 /// 최근 90일에 같은 구분(지출·수입·이체)으로 가장 많이 쓴 계좌 → 전체 기간 같은 구분 → 전체 기간 모든 구분 → 화면 순서 첫 계좌.
+/// 함께 쓰는 가계부에서는 기간마다 내가 입력한 거래를 먼저 보고, 없을 때만 가족의 거래까지 센다.
 /// 자동으로 기록된 거래(고정 지출, 이체 수수료)는 사용자가 고른 것이 아니라서 세지 않는다.
 String? frequentAccountId(
   LedgerSnapshot snap,
@@ -26,9 +27,13 @@ String? frequentAccountId(
   if (candidates.isEmpty) return null;
   final manual = items.where((t) => t.recurringKey == null && t.feeFor == null).toList();
   bool recent(Txn t) => t.day <= today && t.day.dayNumber > today.dayNumber - accountUsageWindowDays;
+  bool mine(Txn t) => t.createdBy == userId;
   for (final test in <bool Function(Txn)>[
+    (t) => mine(t) && t.kind == kind && recent(t),
+    (t) => mine(t) && t.kind == kind,
     (t) => t.kind == kind && recent(t),
     (t) => t.kind == kind,
+    mine,
     (t) => true,
   ]) {
     final count = <String, int>{}, last = <String, int>{};

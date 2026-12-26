@@ -47,4 +47,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(log, ['commit']);
   });
+
+  testWidgets('안내가 떠 있는 동안 앱을 떠나면 바로 확정하고 되돌리기를 치운다', (tester) async {
+    final log = <String>[];
+    await _show(tester, log);
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    expect(log, ['commit']);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.text('삭제했습니다'), findsNothing);
+    expect(log, ['commit'], reason: '한 번만 지운다');
+  });
+
+  testWidgets('PC 에서는 다른 창으로 옮겨 가도 되돌릴 수 있고, 앱을 끝내면 확정한다', (tester) async {
+    final log = <String>[];
+    await _show(tester, log);
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    expect(log, isEmpty);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.binding.handleRequestAppExit();
+    expect(log, ['commit']);
+    await tester.pumpAndSettle();
+  }, variant: TargetPlatformVariant.desktop());
 }

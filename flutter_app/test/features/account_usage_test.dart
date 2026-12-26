@@ -62,6 +62,20 @@ void main() {
     expect(krw, isNot(vnd));
   });
 
+  testWidgets('가족이 더 많이 쓴 계좌보다 내가 자주 쓰는 계좌를 먼저 고르고, 내 거래가 없으면 가족의 것을 따른다', (tester) async {
+    final repo = FakeRepo();
+    final family = await account(repo, '가족 카드', CurrencyCode.krw);
+    final own = await account(repo, '내 카드', CurrencyCode.krw);
+    repo.author = 'spouse';
+    await spend(repo, family, 6);
+    await pumpPage(tester, repo, const TransactionEditorPage(key: ValueKey(1)), size: tall);
+    expect(find.text('가족 카드 (KRW)'), findsOneWidget);
+    repo.author = 'me';
+    await spend(repo, own, 2);
+    await pumpPage(tester, repo, const TransactionEditorPage(key: ValueKey(2)), size: tall);
+    expect(find.text('내 카드 (KRW)'), findsOneWidget);
+  });
+
   testWidgets('금액을 넣는 동안 키보드 위에 쓰는 통화가 나오고, 누르면 통화와 계좌가 바뀐다', (tester) async {
     final (repo, krw: _, :vnd, salary: _) = await ledger();
     await pumpPage(tester, repo, const TransactionEditorPage(), size: tall);

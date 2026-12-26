@@ -42,29 +42,40 @@ class MessageMatching {
     return items.any((item) {
       if (original.isNotEmpty && normalize(item.sourceMessage) == original) return true;
       if (original.isNotEmpty && normalize(item.pendingCancelMessage) == original) return true;
+      if (_isForeign(item, draft)) return item.day == day && item.kind == kind && _sameMerchant(item, draft);
       if (accountId == null) return false;
       return item.day == day && item.amount == draft.amount && item.kind == kind && item.accountId == accountId;
     });
   }
 
+  /// 문자의 외화 금액으로 결제한 해외 결제 거래인가. 거래의 금액·계좌는 카드 통화라서 문자의 금액·계좌와 견줄 수 없다.
+  static bool _isForeign(Txn t, MessageDraft draft) => t.original == Money(draft.amount, draft.currency);
+
+  static bool _sameMerchant(Txn t, MessageDraft draft) {
+    final merchant = normalize(draft.merchant ?? '');
+    return merchant.isNotEmpty && normalize(t.content).contains(merchant);
+  }
+
   /// 승인 취소에 맞는 원래 승인 거래: 같은 금액·통화의 지출, 취소일 이전 60일 안.
   /// 계좌를 알면 같은 계좌, 모르면 가맹점 이름이 같아야 한다(엉뚱한 거래를 지우지 않게).
+  /// 해외 결제는 결제한 외화 금액으로 견주고, 계좌를 알아도 가맹점 이름이 같아야 한다(문자의 통화로 찾은 계좌는 그 카드가 아니다).
   /// 가맹점 이름이 같은 것 → 최근 것 순으로 고른다.
   static Txn? approval(MessageDraft draft, LocalDay day, String? accountId, List<Txn> items,
       {required Map<String, Account> accounts, Set<String> excluding = const {}}) {
     if (draft.kind != MessageDraftKind.cancel) return null;
     final low = day.dayNumber - cancellationLookbackDays;
-    final merchant = draft.merchant == null ? '' : normalize(draft.merchant!);
-    bool sameMerchant(Txn t) => merchant.isNotEmpty && normalize(t.content).contains(merchant);
+    bool sameMerchant(Txn t) => _sameMerchant(t, draft);
     final matches = items.where((t) =>
         t.kind == TransactionKind.expense &&
-        t.amount == draft.amount &&
-        accounts[t.accountId]?.currency == draft.currency &&
         t.day.dayNumber <= day.dayNumber &&
         t.day.dayNumber >= low &&
         !excluding.contains(t.id) &&
         t.pendingCancelMessage.isEmpty &&
-        (accountId != null ? t.accountId == accountId : sameMerchant(t)));
+        (_isForeign(t, draft)
+            ? sameMerchant(t)
+            : t.amount == draft.amount &&
+                accounts[t.accountId]?.currency == draft.currency &&
+                (accountId != null ? t.accountId == accountId : sameMerchant(t))));
     Txn? best;
     for (final t in matches) {
       if (best == null) {

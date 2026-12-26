@@ -579,5 +579,46 @@ void main() {
       await repo.setCardBilling(card, payDay: 14, closeDay: 31, autoPay: false);
       expect((await db.get('SELECT auto_pay_after FROM accounts WHERE id = ?', [card]))['auto_pay_after'], isNull);
     });
+
+    group('예상 금액으로 자동 기록한 뒤 청구 금액을 확정하면', () {
+      final day = LocalDay.of(2026, 11, 3)!;
+      TxnDraft dollars(String amount, {bool pending = true}) => TxnDraft(
+          day: day, kind: TransactionKind.expense, amount: Decimal.parse(amount), accountId: card,
+          original: Money(Decimal.fromInt(50), CurrencyCode.usd), billingPending: pending);
+      late String foreign;
+      setUp(() async {
+        foreign = await repo.saveTransaction(dollars('66738'));
+        await charge(2026, 11, 4, '10000');
+        await enable(since: LocalDay.of(2026, 11, 20)!);
+        await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!);
+        expect(await recorded(), ['76738']);
+      });
+
+      test('이체도 차액만큼 맞는다(한 번만)', () async {
+        await repo.confirmBilling(foreign, Decimal.parse('70430'));
+        expect(await recorded(), ['80430']);
+        await repo.confirmBilling(foreign, Decimal.parse('70430'));
+        expect(await recorded(), ['80430']);
+      });
+
+      test('거래를 고쳐서 확정해도 맞는다', () async {
+        await repo.saveTransaction(dollars('60000', pending: false), id: foreign);
+        expect(await recorded(), ['70000']);
+      });
+
+      test('이미 실제 대금으로 고친 이체는 건드리지 않는다', () async {
+        await db.execute("UPDATE transactions SET amount = '80430' WHERE recurring_key LIKE 'card:%'");
+        await repo.confirmBilling(foreign, Decimal.parse('70430'));
+        expect(await recorded(), ['80430']);
+      });
+
+      test('손으로 갚은 선결제는 건드리지 않는다', () async {
+        final id = await repo.saveTransaction(dollars('66738'));
+        final pay = await repo.prepayCard(
+            cardId: card, paymentAccountId: bank, day: day, cardAmount: Decimal.parse('66738'), chargeIds: [id]);
+        await repo.confirmBilling(id, Decimal.parse('70430'));
+        expect((await repo.transaction(pay))!.amount, Decimal.parse('66738'));
+      });
+    });
   });
 }

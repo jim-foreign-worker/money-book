@@ -322,8 +322,35 @@ class LedgerRepository {
       .map((rs) => rs.map(Txn.new).toList());
 
   /// 해외 결제의 청구 금액(계좌 통화)을 확정한다. 외화 금액은 기록으로 남는다.
-  Future<void> confirmBilling(String id, Decimal amount) => db.execute(
-      'UPDATE transactions SET amount = ?, billing_pending = 0, updated_at = ? WHERE id = ?', [DecimalText.encode(amount), _now(), id]);
+  Future<void> confirmBilling(String id, Decimal amount) => db.writeTransaction((tx) async {
+        await _adjustAutoPayment(tx, id, amount);
+        await tx.execute('UPDATE transactions SET amount = ?, billing_pending = 0, updated_at = ? WHERE id = ?',
+            [DecimalText.encode(amount), _now(), id]);
+      });
+
+  /// 예상 금액으로 카드 대금이 이미 자동 기록된 해외 결제의 금액을 [amount] 로 바꾸기 직전에, 그 자동 이체도 차액만큼 맞춘다.
+  /// 손으로 갚은 선결제와, 사용자가 이미 실제 대금으로 고친 이체는 건드리지 않는다.
+  Future<void> _adjustAutoPayment(SqliteWriteContext tx, String id, Decimal amount) async {
+    final row = await tx.getOptional('SELECT * FROM transactions WHERE id = ?', [id]);
+    if (row == null) return;
+    final charge = Txn(row);
+    if (!charge.billingPending || charge.settledBy == null || charge.amount == amount) return;
+    final payRow = await tx.getOptional(
+        "SELECT * FROM transactions WHERE id = ? AND kind = 'transfer' AND recurring_key LIKE 'card:%' AND account_id IN ($_editableAccounts)",
+        [charge.settledBy, householdId, userId]);
+    if (payRow == null) return;
+    final pay = Txn(payRow);
+    Decimal signed(Txn t, Decimal value) => t.kind == TransactionKind.income ? -value : value;
+    final before = (await tx.getAll('SELECT * FROM transactions WHERE settled_by = ?', [pay.id]))
+        .map(Txn.new)
+        .fold(Decimal.zero, (sum, t) => sum + signed(t, t.amount));
+    final delta = signed(charge, amount - charge.amount);
+    // 자동 기록은 내역 합계를 넘지 않는다. 넘거나 새 합계와 이미 같으면 사용자가 고친 것이다.
+    if (pay.amount > before || pay.amount == before + delta) return;
+    final next = pay.amount + delta;
+    if (next <= Decimal.zero) return;
+    await tx.execute('UPDATE transactions SET amount = ?, updated_at = ? WHERE id = ?', [DecimalText.encode(next), _now(), pay.id]);
+  }
 
   /// 환급 예정 표시를 켜거나 끈다(지출에만).
   Future<void> setRefundPending(String id, bool pending) => db.execute(
@@ -362,13 +389,19 @@ class LedgerRepository {
       );
       return t;
     }
-    await exec(
-      'UPDATE transactions SET account_id = ?, counter_account_id = ?, category_id = ?, day_number = ?, kind = ?, amount = ?, '
-      'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, refund_pending = ?, '
-      'original_amount = ?, original_currency = ?, billing_pending = ?, updated_at = ? WHERE id = ?',
-      [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
-        d.tags.join(','), rate, rateUnit, refund, originalAmount, original?.currency.code, billing, now, id],
-    );
+    Future<void> update(SqliteWriteContext c) async {
+      final old = await c.getOptional('SELECT account_id, kind FROM transactions WHERE id = ?', [id]);
+      if (old?['account_id'] == d.accountId && old?['kind'] == kind.name) await _adjustAutoPayment(c, id, d.amount);
+      await c.execute(
+        'UPDATE transactions SET account_id = ?, counter_account_id = ?, category_id = ?, day_number = ?, kind = ?, amount = ?, '
+        'incoming_amount = ?, content = ?, memo = ?, tags = ?, quoted_rate = ?, quoted_rate_unit = ?, refund_pending = ?, '
+        'original_amount = ?, original_currency = ?, billing_pending = ?, updated_at = ? WHERE id = ?',
+        [d.accountId, counter, category, d.day.dayNumber, kind.name, DecimalText.encode(d.amount), incoming, d.content, d.memo,
+          d.tags.join(','), rate, rateUnit, refund, originalAmount, original?.currency.code, billing, now, id],
+      );
+    }
+
+    await (tx != null ? update(tx) : db.writeTransaction(update));
     // 이체가 아니게 되면 딸린 수수료도 지운다(서버는 이체를 지울 때만 함께 지운다).
     if (kind != TransactionKind.transfer) {
       for (final fee in await (tx?.getAll ?? db.getAll)('SELECT id FROM transactions WHERE fee_for = ?', [id])) {

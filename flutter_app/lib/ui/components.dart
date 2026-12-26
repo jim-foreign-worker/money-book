@@ -1,4 +1,8 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show AppExitResponse;
+
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -248,10 +252,41 @@ void showMessage(BuildContext context, String text) =>
 
 /// 지운 뒤 잠깐(4초) 되돌릴 수 있는 안내. 되돌리기를 누르면 [onUndo], 누르지 않고 사라지면 [onCommit].
 /// 다른 안내가 이 안내를 밀어내도 [onCommit] 이 불린다(지우기를 이어서 해도 앞의 것이 확정된다).
+/// 앱을 떠날 때도 바로 확정한다: 안내가 떠 있는 동안 앱이 종료되면 지운 것이 되살아나기 때문이다.
 /// [onCommit] 은 화면이 닫힌 뒤에도 불릴 수 있으니 BuildContext·ref 를 쓰지 말고 미리 잡아 둔 값만 쓴다.
-void showUndoMessage(BuildContext context, String text, {required VoidCallback onUndo, required VoidCallback onCommit}) {
+void showUndoMessage(BuildContext context, String text, {required VoidCallback onUndo, required FutureOr<void> Function() onCommit}) {
   final messenger = ScaffoldMessenger.of(context);
-  var undone = false;
+  late final AppLifecycleListener lifecycle;
+  var done = false;
+  // 확정과 되돌리기 중 먼저 온 것 하나만 한다.
+  bool finish() {
+    if (done) return false;
+    done = true;
+    lifecycle.dispose();
+    return true;
+  }
+
+  Future<void> commit() async {
+    if (finish()) await onCommit();
+  }
+
+  // 이 안내가 떠 있는 동안에만 듣는다. 확정했으면 되돌리기 버튼도 함께 치운다.
+  Future<void> leave() {
+    final saved = commit();
+    if (messenger.mounted) messenger.removeCurrentSnackBar();
+    return saved;
+  }
+
+  // 휴대폰은 앱 전환 화면(inactive)에서 바로 종료할 수 있다. PC 는 창을 옮겨 다니기만 해도 inactive 라 숨기거나 끝낼 때만 본다.
+  final phone = defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android;
+  lifecycle = AppLifecycleListener(
+    onInactive: phone ? () => unawaited(leave()) : null,
+    onHide: () => unawaited(leave()),
+    onExitRequested: () async {
+      await leave();
+      return AppExitResponse.exit;
+    },
+  );
   messenger.hideCurrentSnackBar();
   messenger
       .showSnackBar(SnackBar(
@@ -262,14 +297,13 @@ void showUndoMessage(BuildContext context, String text, {required VoidCallback o
         action: SnackBarAction(
           label: tr(context, '되돌리기'),
           onPressed: () {
-            undone = true;
-            onUndo();
+            if (finish()) onUndo();
           },
         ),
       ))
       .closed
       .then((_) {
-    if (!undone) onCommit();
+    unawaited(commit());
   });
 }
 

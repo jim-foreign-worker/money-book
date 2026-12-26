@@ -74,6 +74,9 @@ class FakeRepo implements LedgerRepository {
   final groups = <AccountGroup>[];
   final categories = <Category>[];
   final txns = <Txn>[];
+
+  /// 다음에 저장하는 거래를 입력한 사람.
+  String author = 'me';
   final rates = <RateRow>[];
   final rejected = <RejectedUpload>[];
   final _changes = StreamController<void>.broadcast();
@@ -243,6 +246,7 @@ class FakeRepo implements LedgerRepository {
       'original_amount': t.kind == TransactionKind.transfer || t.original == null ? null : DecimalText.encode(t.original!.amount),
       'original_currency': t.kind == TransactionKind.transfer ? null : t.original?.currency.code,
       'billing_pending': t.kind != TransactionKind.transfer && t.original != null && t.billingPending ? 1 : 0,
+      'created_by': author,
       'created_at': '',
       'attachment_count': 0,
     }));

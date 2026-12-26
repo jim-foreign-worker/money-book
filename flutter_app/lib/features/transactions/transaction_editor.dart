@@ -293,6 +293,23 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     _fillBilled(snap);
   }
 
+  /// 계좌나 구분을 바꾼 뒤: 해외 결제가 풀리면 금액 칸의 외화 숫자를 새 계좌의 통화로 저장하지 않게 청구 금액으로 바꾼다.
+  /// 새 계좌가 그 외화 계좌면 숫자를 그대로 두고, 둘 다 아닌 통화면 비워서 다시 넣게 한다.
+  void _accountOrKindChanged(LedgerSnapshot snap) {
+    final account = snap.accountById[accountId];
+    if (account == null) return; // 계좌를 다시 고를 때까지 외화·청구 금액을 기억해 둔다
+    final (was, ledger) = _foreignPair;
+    if (was != null && foreignOf(snap) == null) {
+      if (account.currency == ledger) {
+        amountController.text = billedController.text;
+      } else if (account.currency != was) {
+        amountController.clear();
+      }
+      currencyPick = null;
+    }
+    _syncForeign(snap);
+  }
+
   /// 거래일 환율로 청구 예상 금액을 채운다(직접 고친 금액은 건드리지 않는다).
   void _fillBilled(LedgerSnapshot snap) {
     final foreign = foreignOf(snap), account = snap.accountById[accountId], a = amount;
@@ -881,7 +898,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                     accountId = _frequent(snap, account?.currency) ?? accountId;
                     if (counterAccountId == accountId) counterAccountId = null;
                   }
-                  _syncForeign(snap);
+                  _accountOrKindChanged(snap);
                 }),
               ),
             ),
@@ -893,8 +910,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   accountId = v;
                   accountChosen = true;
                   // 카드는 골라 둔 통화를 이어 간다(달러를 고르고 원화 카드를 고르면 해외 결제). 다른 계좌는 그 계좌의 통화로.
-                  if (!(snap.accountById[v]?.kind.isCard ?? false)) currencyPick = null;
-                  _syncForeign(snap);
+                  if (snap.accountById[v]?.kind.isCard == false) currencyPick = null;
+                  _accountOrKindChanged(snap);
                 }),
                 if (kind == TransactionKind.transfer)
                   _accountField(snap, tr(context, '입금 계좌'), counterAccountId, (v) => counterAccountId = v),

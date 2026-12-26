@@ -125,4 +125,49 @@ void main() {
     expect(find.text('청구 전인 해외 결제가 없습니다'), findsOneWidget);
     expect((repo.txns.single.amount, repo.txns.single.original), (d('70430'), usd50));
   });
+
+  Future<void> openConfirmed(WidgetTester tester, FakeRepo repo, String card) async {
+    await repo.saveTransaction(
+        TxnDraft(day: today, kind: TransactionKind.expense, amount: d('70430'), accountId: card, original: usd50));
+    await pumpPage(tester, repo, TransactionEditorPage(item: repo.txns.single), size: tall);
+  }
+
+  String amount(WidgetTester tester) => tester.widget<TextField>(find.byKey(const Key('editor.amount'))).controller!.text;
+
+  testWidgets('해외 결제의 계좌를 원화 통장으로 바꾸면 외화 숫자가 아니라 청구 금액으로 저장된다', (tester) async {
+    final (repo, card, _) = await ledger();
+    await openConfirmed(tester, repo, card);
+    await choose(tester, find.text('신용카드 (KRW)'), '현금 (KRW)');
+    expect(amount(tester), '70,430');
+    await save(tester);
+    expect((repo.txns.single.amount, repo.txns.single.original), (d('70430'), null));
+  });
+
+  testWidgets('계좌를 비웠다가 다시 골라도 청구 금액을 잃지 않는다', (tester) async {
+    final (repo, card, _) = await ledger();
+    await openConfirmed(tester, repo, card);
+    await choose(tester, find.text('신용카드 (KRW)'), '선택');
+    await choose(tester, find.text('선택').first, '현금 (KRW)');
+    expect(amount(tester), '70,430');
+  });
+
+  testWidgets('그 외화 통장으로 바꾸면 외화 금액 그대로', (tester) async {
+    final (repo, card, dollars) = await ledger();
+    await openConfirmed(tester, repo, card);
+    await choose(tester, find.text('신용카드 (KRW)'), '달러 통장 (USD)');
+    await save(tester);
+    expect((repo.txns.single.accountId, repo.txns.single.amount, repo.txns.single.original), (dollars, d('50'), null));
+  });
+
+  testWidgets('이체로 바꾸면 청구 금액이 되고, 지출로 되돌려도 외화로 보지 않는다', (tester) async {
+    final (repo, card, _) = await ledger();
+    await openConfirmed(tester, repo, card);
+    await tester.tap(find.text('이체'));
+    await tester.pumpAndSettle();
+    expect(amount(tester), '70,430');
+    await tester.tap(find.text('지출'));
+    await tester.pumpAndSettle();
+    expect(amount(tester), '70,430');
+    expect(find.byKey(const Key('editor.billed')), findsNothing);
+  });
 }

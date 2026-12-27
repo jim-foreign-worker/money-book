@@ -23,7 +23,7 @@ NOTARY_PROFILE=moneybook-notary
 BUNDLE_ID=com.moneybookplus.app
 FEED_URL=https://moneybookplus.com/mac/appcast.xml
 GH_REPO=jim-foreign-worker/money-book
-DMG_NAME=MoneyBook.dmg            # 홈페이지 링크는 releases/latest/download/MoneyBook.dmg 로 늘 최신을 가리킨다
+DMG_NAME=MoneyBook.dmg            # 홈페이지는 배포할 때 appcast 의 가장 새 버전을 가져가 /download/MoneyBook.dmg 로 준다
 OUT="$APP_ROOT/build/mac_release"
 APPCAST="$REPO_ROOT/website/src/mac/appcast.xml"
 

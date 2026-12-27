@@ -81,6 +81,7 @@ supabase/               서버 정본: migrations, functions(review-login, stora
 website/                홈페이지 (build.py → GitHub Actions pages.yml 이 배포)
   src/ads/house.json    PC 앱 자체 광고 내용 (푸시하면 바뀐다)
   src/mac/appcast.xml   Sparkle 업데이트 목록
+  fetch_mac_dmg.py      배포 때 최신 DMG 를 /download/MoneyBook.dmg 로 함께 올림(GitHub Pages 전송량은 한 달 약 100GB 권장)
 store_assets/           스토어 자료 (final/ios-6.3, ios-6.9, ipad-13, windows, android, play / play_text: Play 문구 12개 언어)
 tool/                   apple_client_secret.py, email_langs.py, supabase-dev.sh
 .github/workflows/      pages.yml(홈페이지), windows-build.yml(Windows 빌드·설치 파일·MSIX)

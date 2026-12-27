@@ -85,12 +85,10 @@ cmd_build() {
   codesign --verify --deep --strict --verbose=1 "$app"
 
   echo "== 4/5 DMG"
-  local stage="$OUT/dmg"
-  mkdir -p "$stage"
-  ditto "$app" "$stage/MoneyBook.app"
-  ln -s /Applications "$stage/Applications"
-  hdiutil create -quiet -volname "MoneyBook" -srcfolder "$stage" -fs HFS+ -format UDZO "$OUT/$DMG_NAME"
-  rm -rf "$stage"
+  # 설치 창 모양(배경·아이콘 자리)은 tool/dmg/settings.py. dmgbuild 는 처음 한 번 build/ 아래에만 설치한다.
+  local venv="$APP_ROOT/build/dmg_venv"
+  [ -x "$venv/bin/dmgbuild" ] || { python3 -m venv "$venv"; "$venv/bin/pip" install -q dmgbuild==1.6.5; }
+  "$venv/bin/dmgbuild" -s tool/dmg/settings.py -D app="$app" -D background=tool/dmg/background.tiff MoneyBook "$OUT/$DMG_NAME"
   codesign --timestamp --sign "$IDENTITY" "$OUT/$DMG_NAME"
 
   echo "== 5/5 Apple 공증(몇 분 걸린다)"

@@ -88,7 +88,10 @@ cmd_build() {
   # 설치 창 모양(배경·아이콘 자리)은 tool/dmg/settings.py. dmgbuild 는 처음 한 번 build/ 아래에만 설치한다.
   local venv="$APP_ROOT/build/dmg_venv"
   [ -x "$venv/bin/dmgbuild" ] || { python3 -m venv "$venv"; "$venv/bin/pip" install -q dmgbuild==1.6.5; }
-  "$venv/bin/dmgbuild" -s tool/dmg/settings.py -D app="$app" -D background=tool/dmg/background.tiff MoneyBook "$OUT/$DMG_NAME"
+  # 같은 이름의 창이 열려 있으면 배경 위치가 '이름 1' 로 잘못 들어가 다른 Mac 에서 배경이 안 나올 수 있다.
+  local volume="MoneyBook $VERSION"
+  [ ! -e "/Volumes/$volume" ] || { echo "'$volume' 설치 창이 열려 있습니다. 꺼낸 뒤 다시 돌리세요." >&2; exit 73; }
+  "$venv/bin/dmgbuild" -s tool/dmg/settings.py -D app="$app" -D background=tool/dmg/background.tiff "$volume" "$OUT/$DMG_NAME"
   codesign --timestamp --sign "$IDENTITY" "$OUT/$DMG_NAME"
 
   echo "== 5/5 Apple 공증(몇 분 걸린다)"

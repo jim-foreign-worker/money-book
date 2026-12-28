@@ -1,5 +1,7 @@
+import CoreSpotlight
 import Flutter
 import UIKit
+import UniformTypeIdentifiers
 import UserNotifications
 import Vision
 
@@ -18,6 +20,9 @@ import Vision
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ReceiptOCR") {
       ReceiptOCR.register(with: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppSearchIndex") {
+      AppSearchIndex.register(with: registrar.messenger())
     }
   }
 }
@@ -63,5 +68,35 @@ enum ReceiptOCR {
       let box = observation.boundingBox  // 왼쪽 아래 원점
       return ["text": text, "left": box.minX, "top": 1 - box.maxY, "right": box.maxX, "bottom": 1 - box.minY]
     }
+  }
+}
+
+/// 기기 검색(Spotlight)에 앱을 찾는 말(가계부·용돈기입장 등)을 등록한다. Dart 쪽 AppSearch 가 부른다.
+/// 누르면 앱이 열릴 뿐이고, 거래 같은 개인 기록은 넣지 않는다. 같은 id 라 다시 등록하면 바뀐다.
+enum AppSearchIndex {
+  static func register(with messenger: FlutterBinaryMessenger) {
+    FlutterMethodChannel(name: "moneybook/search", binaryMessenger: messenger).setMethodCallHandler { call, result in
+      guard call.method == "register",
+            let keywords = (call.arguments as? [String: Any])?["keywords"] as? [String] else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      index(keywords: keywords) { error in
+        DispatchQueue.main.async {
+          result(error.map { FlutterError(code: "indexFailed", message: $0.localizedDescription, details: nil) })
+        }
+      }
+    }
+  }
+
+  static func index(keywords: [String], done: @escaping (Error?) -> Void) {
+    guard CSSearchableIndex.isIndexingAvailable() else { return done(nil) }
+    let info = CSSearchableItemAttributeSet(contentType: .content)
+    info.title = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+    info.contentDescription = keywords.joined(separator: " · ")
+    info.keywords = keywords
+    let item = CSSearchableItem(uniqueIdentifier: "app", domainIdentifier: "app", attributeSet: info)
+    item.expirationDate = .distantFuture  // 정하지 않으면 한 달 뒤 사라진다
+    CSSearchableIndex.default().indexSearchableItems([item], completionHandler: done)
   }
 }

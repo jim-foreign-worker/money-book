@@ -16,6 +16,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../services/rate_sync.dart';
 import '../../ui/components.dart';
+import '../../ui/day_picker.dart';
 import '../../ui/amount_input.dart';
 
 /// home_shell 과 같은 키(하루 한 번 자동 갱신한 날의 day_number).
@@ -242,13 +243,8 @@ class _ManualRateEditorState extends ConsumerState<ManualRateEditor> {
           title: Text(tr(context, '고시일')),
           trailing: Text(DateFormat.yMMMd(localeOf(context)).format(_day.startDate)),
           onTap: () async {
-            final picked = await showDatePicker(
-              context: context,
-              initialDate: _day.startDate,
-              firstDate: DateTime(1990),
-              lastDate: DateTime(2100),
-            );
-            if (picked != null) setState(() => _day = LocalDay.fromDateTime(picked));
+            final picked = await pickDay(context, _day, firstYear: 1990);
+            if (picked != null && mounted) setState(() => _day = picked);
           },
         ),
         gap,

@@ -758,6 +758,7 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 
 ### ko
 
+· 빠른 입력: 자산·분류를 이름으로 찾고, 전에 쓴 내용과 분류가 자동완성됩니다. 저장하고 바로 이어서 적을 수 있습니다.
 · 해외 결제: 원화 카드로 외화를 결제하면 외화 금액을 함께 적고, 나중에 카드사 청구 금액으로 확정할 수 있습니다.
 · 새 거래에 자주 쓰는 계좌가 통화별로 자동 선택됩니다.
 · 거래 입력 화면을 다듬었습니다. 날짜가 더 크게 보이고, 키보드 위에서 통화를 바꿀 수 있습니다.
@@ -767,15 +768,16 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 
 ### en
 
+· Faster entry: search accounts and categories, autocomplete, and save and add another.
 · Foreign payments: record the amount in the other currency, then confirm it with what your card company bills.
 · New transactions pick the account you use most for that currency.
 · Cleaner entry screen: a larger date, and a currency switcher above the keyboard.
 · See accounts you haven't used in a while and hide them together.
 · Location and device details are removed from attached photos.
-· Small fixes and improvements.
 
 ### vi
 
+· Nhập nhanh hơn: tìm tài khoản, danh mục theo tên, tự gợi ý nội dung, lưu và nhập tiếp.
 · Thanh toán ngoại tệ: ghi cả số tiền ngoại tệ, rồi chốt lại theo số tiền thẻ thực thu.
 · Giao dịch mới tự chọn tài khoản bạn hay dùng nhất theo từng loại tiền.
 · Màn hình nhập gọn hơn: ngày lớn hơn, đổi loại tiền ngay trên bàn phím.
@@ -785,6 +787,7 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 
 ### zh
 
+· 记账更快：可按名称查找账户和分类，自动补全内容，保存后继续记账。
 · 外币支付：可同时记录外币金额，之后再按发卡行的实际账单金额确认。
 · 新建交易时，会按币种自动选择您最常用的账户。
 · 优化了记账界面：日期更醒目，可在键盘上方切换币种。
@@ -794,6 +797,7 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 
 ### ja
 
+· 入力をすばやく：口座と分類を名前で検索、内容を自動補完、保存して続けて入力できます。
 · 海外決済：外貨の金額も一緒に記録し、あとでカード会社の請求額で確定できます。
 · 新しい取引では、通貨ごとによく使う口座が自動で選ばれます。
 · 入力画面を見やすくしました。日付が大きくなり、キーボードの上で通貨を切り替えられます。
@@ -803,6 +807,7 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 
 ### th
 
+· บันทึกเร็วขึ้น: ค้นหากระเป๋าเงินและหมวดหมู่ เติมข้อความอัตโนมัติ และบันทึกต่อเนื่องได้
 · การชำระเงินต่างประเทศ: บันทึกยอดเงินสกุลต่างประเทศไว้ด้วย แล้วยืนยันภายหลังตามยอดที่บัตรเรียกเก็บจริง
 · รายการใหม่จะเลือกกระเป๋าเงินที่ใช้บ่อยที่สุดตามสกุลเงินให้อัตโนมัติ
 · หน้าบันทึกดูง่ายขึ้น วันที่ใหญ่ขึ้น และเปลี่ยนสกุลเงินเหนือแป้นพิมพ์ได้
@@ -812,54 +817,54 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 
 ### id
 
+· Lebih cepat: cari akun dan kategori, isi otomatis, simpan lalu tambah lagi.
 · Pembayaran valas: catat juga jumlah dalam mata uang asing, lalu pastikan dengan jumlah yang ditagih kartu.
 · Transaksi baru otomatis memilih dompet yang paling sering dipakai untuk mata uang itu.
 · Layar input lebih rapi: tanggal lebih besar, dan mata uang bisa diganti di atas keyboard.
 · Lihat dompet yang lama tidak dipakai dan sembunyikan sekaligus.
 · Lokasi dan info perangkat dihapus dari foto lampiran.
-· Perbaikan kecil dan peningkatan.
 
 ### ru
 
+· Быстрый ввод: поиск счетов и категорий, автоподстановка, запись подряд.
 · Платежи в валюте: записывайте сумму в валюте, а потом подтверждайте её суммой, которую списал банк.
 · Для новой операции сразу выбирается счёт, которым вы чаще пользуетесь в этой валюте.
 · Удобнее ввод: дата крупнее, а валюту можно сменить над клавиатурой.
 · Счета, которыми вы давно не пользовались, можно скрыть все сразу.
 · Из прикреплённых фото удаляются место съёмки и данные устройства.
-· Мелкие исправления и улучшения.
 
 ### es
 
+· Registro más rápido: busca cuentas y categorías, autocompletado y varios seguidos.
 · Pagos en divisas: anota también el importe en la otra moneda y confírmalo con lo que te cobre la tarjeta.
 · Los movimientos nuevos eligen la cuenta que más usas en cada moneda.
 · Registro más claro: fecha más grande y cambio de moneda sobre el teclado.
 · Consulta las cuentas que llevas tiempo sin usar y ocúltalas a la vez.
 · Se eliminan la ubicación y los datos del dispositivo de las fotos adjuntas.
-· Pequeñas correcciones y mejoras.
 
 ### pt
 
+· Registro mais rápido: busque contas e categorias, autocompletar e vários seguidos.
 · Pagamentos em moeda estrangeira: anote também o valor na outra moeda e confirme com o que o cartão cobrar.
 · Novas transações já escolhem a conta que você mais usa em cada moeda.
 · Registro mais claro: data maior e troca de moeda acima do teclado.
 · Veja as contas que você não usa há tempos e oculte todas de uma vez.
 · A localização e os dados do aparelho são removidos das fotos anexadas.
-· Pequenas correções e melhorias.
 
 ### tr
 
+· Daha hızlı giriş: hesap ve kategori arama, otomatik tamamlama, art arda kayıt.
 · Döviz ödemeleri: yabancı para tutarını da kaydet, sonra kartına yansıyan tutarla kesinleştir.
 · Yeni işlemlerde her para birimi için en çok kullandığın hesap otomatik seçilir.
 · Daha sade giriş ekranı: tarih daha büyük, para birimini klavyenin üstünden değiştirebilirsin.
 · Uzun süredir kullanmadığın hesapları görüp tek seferde gizleyebilirsin.
 · Ekli fotoğraflardan konum ve cihaz bilgileri silinir.
-· Küçük düzeltmeler ve iyileştirmeler.
 
 ### fr
 
+· Saisie rapide : recherche de comptes et catégories, saisie auto, ajout en série.
 · Paiements en devises : notez aussi le montant en devise, puis confirmez-le avec le montant débité.
 · Les nouvelles opérations choisissent le compte que vous utilisez le plus pour chaque devise.
-· Saisie plus claire : date plus grande et choix de la devise au-dessus du clavier.
 · Repérez les comptes inutilisés depuis longtemps et masquez-les en une fois.
 · Le lieu de prise de vue et les données de l'appareil sont retirés des photos jointes.
 · Petites corrections et améliorations.

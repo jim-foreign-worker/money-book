@@ -12,6 +12,7 @@ import '../core/decimal_text.dart';
 import '../core/local_day.dart';
 import '../core/money.dart';
 import '../core/records.dart';
+import 'card_bills.dart' show amountDue;
 import 'models.dart';
 import 'schema.dart';
 
@@ -328,8 +329,9 @@ class LedgerRepository {
             [DecimalText.encode(amount), _now(), id]);
       });
 
-  /// 예상 금액으로 카드 대금이 이미 자동 기록된 해외 결제의 금액을 [amount] 로 바꾸기 직전에, 그 자동 이체도 차액만큼 맞춘다.
-  /// 손으로 갚은 선결제와, 사용자가 이미 실제 대금으로 고친 이체는 건드리지 않는다.
+  /// 예상 금액으로 카드 대금이 이미 자동 기록된 해외 결제의 금액을 [amount] 로 바꾸기 직전에, 그 자동 이체도 맞춘다.
+  /// 손으로 갚은 선결제와, 사용자가 실제 대금으로 고친 이체는 건드리지 않는다. 고치지 않은 이체인지는 금액으로 안다:
+  /// 갚은 내역의 합계와 같거나, 선결제를 뺀 대금([amountDue])과 같으면 자동으로 적은 그대로다.
   Future<void> _adjustAutoPayment(SqliteWriteContext tx, String id, Decimal amount) async {
     final row = await tx.getOptional('SELECT * FROM transactions WHERE id = ?', [id]);
     if (row == null) return;
@@ -345,9 +347,27 @@ class LedgerRepository {
         .map(Txn.new)
         .fold(Decimal.zero, (sum, t) => sum + signed(t, t.amount));
     final delta = signed(charge, amount - charge.amount);
-    // 자동 기록은 내역 합계를 넘지 않는다. 넘거나 새 합계와 이미 같으면 사용자가 고친 것이다.
-    if (pay.amount > before || pay.amount == before + delta) return;
-    final next = pay.amount + delta;
+    final Decimal next;
+    if (pay.amount == before) {
+      next = before + delta;
+    } else {
+      final cardId = pay.counterAccountId;
+      final cardRow = await tx.getOptional('SELECT * FROM accounts WHERE id = ?', [cardId]);
+      final card = cardRow == null ? null : Account(cardRow);
+      // 자동 기록의 키는 'card:<카드>:<결제일>' 이다(이체 날짜는 사용자가 고칠 수 있다). 결제일 설정이 바뀌었으면 알 수 없다.
+      final payDay = int.tryParse((pay.recurringKey ?? '').split(':').last);
+      final statement = payDay == null
+          ? null
+          : card?.billing?.statementsDue(after: LocalDay.fromDayNumber(payDay - 1), through: LocalDay.fromDayNumber(payDay)).firstOrNull;
+      if (card == null || statement == null) return;
+      Future<Decimal> due() async => amountDue(
+          card, statement, (await tx.getAll('SELECT * FROM transactions WHERE account_id = ? OR counter_account_id = ?', [cardId, cardId])).map(Txn.new),
+          redoing: pay.id);
+      if (pay.amount != await due()) return;
+      // 새 금액으로 다시 계산한다(부르는 쪽이 곧바로 같은 금액을 저장한다).
+      await tx.execute('UPDATE transactions SET amount = ? WHERE id = ?', [DecimalText.encode(amount), id]);
+      next = await due();
+    }
     if (next <= Decimal.zero) return;
     await tx.execute('UPDATE transactions SET amount = ?, updated_at = ? WHERE id = ?', [DecimalText.encode(next), _now(), pay.id]);
   }

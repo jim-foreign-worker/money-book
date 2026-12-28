@@ -328,4 +328,11 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 
 7. **1.0.4 마무리 수정**(12-28, 코드만): 개인정보 파일에 "이름", 영수증 오류 문구, 영어 입력 예시, 되돌리기 안내를 입력줄 위로, 큰 글씨에서 요약 숫자·아래 탭·달 선택·거래 금액(`test/features/large_text_test.dart`, 거래 화면만 확인). 요청 제한용 IP 기록을 한 시간마다 지우는 `20261228000002_analytics_rate_cleanup_cron.sql` 은 개발·운영 서버에 모두 넣었다(운영은 12-28 사용자 승인). 운영에는 먼저 만든 RevenueCat 마이그레이션 두 개(`20261228000000`·`20261228000001`)가 아직 빠져 있다. 번호가 앞서므로 나중에 넣을 때 `supabase db push` 에 `--include-all` 이 필요하다.
 
+8. **1.0.4 빠른 입력**(12-28, 코드만. 빌드·기기 시험 전):
+   - 자산·분류 고르기는 `ui/search_picker.dart`(이름·초성 검색, 화살표·Enter). 고정 지출, 잔액 맞추기, 카드 선결제, 명세서 대조 화면도 같다. 글자 맞추기는 `core/text_search.dart`.
+   - 내용 자동완성은 `ui/suggest_field.dart` + `data/content_suggestions.dart`. 전에 쓴 내용이면 그때 가장 많이 쓴 분류도 고른다. 직접 고른 분류는 바꾸지 않는다.
+   - 「저장하고 계속 입력」은 구분·날짜·자산·통화만 남기고 비운다. 날짜는 누르면 바로 정해진다(`ui/day_picker.dart`). 입력줄에 글이 있으면 + 단추가 Enter 와 같다. "저장했습니다"는 제목 줄 자리에 작게 뜬다(`ui/top_notice.dart`).
+   - iPhone·Mac Spotlight 에 "가계부·용돈기입장" 같은 말을 등록한다(`services/app_search.dart`, 네이티브 `AppSearchIndex`). Swift 는 문법 검사만 했다. **1.0.4 를 빌드하면 기기에서 확인한다.** Android·Windows 는 앱 이름으로만 찾아 넣지 않았다.
+   - 코드리뷰(12-28) 4건도 함께 고쳤다. RevenueCat 쪽은 개발 서버에만 반영했다: `20261228000003`, 함수 `revenuecat-webhook`·`revenuecat-cleanup`. 운영에는 구독을 켜기 전 `20261228000000`·`…01`·`…03` 과 함수 둘을 같이 넣는다(`--include-all`).
+
 바꾸지 않는 주소: `stableId`, `house.json`, `version.json`, 로그인 리디렉션, `/account/`, `/admin/`, `app-ads.txt`.

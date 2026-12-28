@@ -29,11 +29,11 @@ class CardBillOutlook {
   final Decimal? shortfall;
 }
 
-/// 카드에서 기간 안의, 아직 갚지 않은 사용 내역의 합(지출 − 환불·캐시백).
-Decimal unpaidInStatement(Account card, CardStatement s, Iterable<Txn> txns) {
+/// 카드에서 기간 안의, 아직 갚지 않은 사용 내역의 합(지출 − 환불·캐시백). [redoing] 은 [amountDue] 와 같다.
+Decimal unpaidInStatement(Account card, CardStatement s, Iterable<Txn> txns, {String? redoing}) {
   var total = Decimal.zero;
   for (final t in txns) {
-    if (t.accountId != card.id || t.settledBy != null || !s.covers(t.day)) continue;
+    if (t.accountId != card.id || t.settledBy != redoing || !s.covers(t.day)) continue;
     if (t.kind == TransactionKind.expense) total += t.amount;
     if (t.kind == TransactionKind.income) total -= t.amount;
   }
@@ -46,14 +46,18 @@ Decimal unpaidInStatement(Account card, CardStatement s, Iterable<Txn> txns) {
 /// 어느 내역의 것인지 모르므로 두 가지로 본다: (1) 지난 결제일 뒤 ~ 이번 결제일에 들어온 이체를 뺀 금액,
 /// (2) 카드에 실제로 남은 빚을 넘지 않는 금액. 지난 대금을 하루이틀 늦게 적었거나(1이 틀림) 시작 잔액을
 /// 넣지 않은(2가 틀림) 카드에서 대금이 사라지지 않게 둘 중 큰 쪽을 쓴다. [txns] 에는 이 카드의 모든 거래가 있어야 한다.
-Decimal amountDue(Account card, CardStatement s, Iterable<Txn> txns) {
-  final total = unpaidInStatement(card, s, txns);
+///
+/// [redoing]: 이미 기록한 자동 이체의 id. 그 이체를 기록하기 직전으로 되돌려 금액을 다시 계산한다
+/// (그 이체는 없던 것으로, 그 이체로 갚은 내역은 안 갚은 것으로, 그 뒤에 늦게 적은 이 기간의 내역은 빼고 본다).
+Decimal amountDue(Account card, CardStatement s, Iterable<Txn> txns, {String? redoing}) {
+  final total = unpaidInStatement(card, s, txns, redoing: redoing);
   if (total <= Decimal.zero) return total;
   final previousPay = card.billing!.payDateIn(s.payDate.yearMonth.previous);
   final settling = {for (final t in txns) ?t.settledBy};
   var prepaid = Decimal.zero;
   var owed = -card.openingBalance;
   for (final t in txns) {
+    if (redoing != null && (t.id == redoing || (t.settledBy == null && t.kind != TransactionKind.transfer && s.covers(t.day)))) continue;
     if (t.kind == TransactionKind.transfer) {
       if (t.day > s.payDate) continue;
       if (t.accountId == card.id) owed += t.amount;

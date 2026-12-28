@@ -11,6 +11,8 @@ import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/day_picker.dart';
+import '../../ui/search_picker.dart';
 import '../../ui/amount_input.dart';
 
 /// 휴대폰은 전체 화면, 넓은 화면(≥ 720)은 대화상자로 연다.
@@ -133,13 +135,13 @@ class _BalanceAdjustPageState extends ConsumerState<BalanceAdjustPage> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: DropdownButtonFormField<String?>(
-                key: ValueKey('category-$kind'),
-                initialValue: topLevel.any((c) => c.id == _categoryId) ? _categoryId : null,
+              child: SearchPickerField(
+                title: tr(context, '분류'),
+                value: _categoryId,
                 decoration: InputDecoration(labelText: tr(context, '분류')),
-                items: [
-                  DropdownMenuItem<String?>(value: null, child: Text(tr(context, '미분류'))),
-                  for (final c in topLevel) DropdownMenuItem<String?>(value: c.id, child: Text(c.name)),
+                options: [
+                  PickerOption(null, tr(context, '미분류')),
+                  for (final c in topLevel) PickerOption(c.id, c.name),
                 ],
                 onChanged: (v) => setState(() {
                   _categoryId = v;
@@ -154,13 +156,8 @@ class _BalanceAdjustPageState extends ConsumerState<BalanceAdjustPage> {
   }
 
   Future<void> _pickDay() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _day.startDate,
-      firstDate: DateTime(1990),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) setState(() => _day = LocalDay.fromDateTime(picked));
+    final picked = await pickDay(context, _day, firstYear: 1990);
+    if (picked != null && mounted) setState(() => _day = picked);
   }
 
   Future<void> _ask(Decimal difference) async {

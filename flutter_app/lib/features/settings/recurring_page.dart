@@ -13,6 +13,8 @@ import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/day_picker.dart';
+import '../../ui/search_picker.dart';
 import '../../ui/amount_input.dart';
 import 'settings_common.dart';
 
@@ -268,24 +270,24 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
               onChanged: (d) => setState(() => _dayOfMonth = d ?? _dayOfMonth),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String?>(
-              key: ValueKey('account-$_accountId'),
-              initialValue: _accountId,
+            SearchPickerField(
+              title: tr(context, '계좌'),
+              value: _accountId,
               decoration: InputDecoration(labelText: tr(context, '계좌')),
-              items: [
-                DropdownMenuItem<String?>(value: null, child: Text(tr(context, '선택'))),
-                for (final a in accounts) DropdownMenuItem<String?>(value: a.id, child: Text('${a.name} (${a.currency.code})')),
+              options: [
+                PickerOption(null, tr(context, '선택')),
+                for (final a in accounts) PickerOption(a.id, '${a.name} (${a.currency.code})'),
               ],
               onChanged: (v) => setState(() => _accountId = v),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String?>(
-              key: ValueKey('category-$_kind-$_categoryId'),
-              initialValue: categories.any((c) => c.id == _categoryId) ? _categoryId : null,
+            SearchPickerField(
+              title: tr(context, '분류'),
+              value: _categoryId,
               decoration: InputDecoration(labelText: tr(context, '분류')),
-              items: [
-                DropdownMenuItem<String?>(value: null, child: Text(tr(context, '미분류'))),
-                for (final c in categories) DropdownMenuItem<String?>(value: c.id, child: Text(c.name)),
+              options: [
+                PickerOption(null, tr(context, '미분류')),
+                for (final c in categories) PickerOption(c.id, c.name),
               ],
               onChanged: (v) => setState(() => _categoryId = v),
             ),
@@ -343,13 +345,8 @@ class _RecurringRuleEditorPageState extends ConsumerState<RecurringRuleEditorPag
         title: Text(label),
         trailing: Text(_mediumDate(context, value)),
         onTap: () async {
-          final picked = await showDatePicker(
-            context: context,
-            initialDate: value.startDate,
-            firstDate: DateTime(2000),
-            lastDate: DateTime(2100),
-          );
-          if (picked != null) onChanged(LocalDay.fromDateTime(picked));
+          final picked = await pickDay(context, value, firstYear: 2000);
+          if (picked != null && mounted) onChanged(picked);
         },
       );
 

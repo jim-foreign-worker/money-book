@@ -16,6 +16,7 @@ import '../../data/repository.dart';
 import '../../l10n/tr.dart';
 import '../../services/spreadsheet_service.dart';
 import '../../ui/components.dart';
+import '../../ui/search_picker.dart';
 import 'merchant_rules_page.dart';
 import 'reconcile_report.dart';
 import 'spreadsheet_l10n.dart';
@@ -86,14 +87,13 @@ class _ReconcilePageState extends ConsumerState<ReconcilePage> {
     return [
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-        child: DropdownButtonFormField<String?>(
-          initialValue: account?.id,
-          isExpanded: true,
+        child: SearchPickerField(
+          title: tr(context, '계좌'),
+          value: account?.id,
           decoration: InputDecoration(labelText: tr(context, '계좌')),
-          items: [
-            DropdownMenuItem<String?>(value: null, child: Text(tr(context, '선택'))),
-            for (final a in visible)
-              DropdownMenuItem<String?>(value: a.id, child: Text(tr(context, '%@ (%@)', [a.name, a.currency.code]), overflow: TextOverflow.ellipsis)),
+          options: [
+            PickerOption(null, tr(context, '선택')),
+            for (final a in visible) PickerOption(a.id, tr(context, '%@ (%@)', [a.name, a.currency.code])),
           ],
           onChanged: _selectAccount,
         ),

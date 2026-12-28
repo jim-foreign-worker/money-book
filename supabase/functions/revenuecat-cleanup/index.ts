@@ -7,10 +7,16 @@ import { deleteCustomer } from './logic.ts';
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 });
   const secretKey = Deno.env.get('REVENUECAT_SECRET_KEY') ?? '';
-  if (!secretKey) return Response.json({ error: 'not configured' }, { status: 503 });
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false },
   });
+  if (!secretKey) {
+    // 구독을 켜기 전에는 RevenueCat 에 보낸 정보가 없다. 회원 번호만 쌓이지 않게 30일이 지난 줄을 버린다.
+    const old = new Date(Date.now() - 30 * 86400_000).toISOString();
+    const { error } = await db.from('rc_delete_queue').delete().lt('queued_at', old);
+    if (error) console.log('revenuecat cleanup: purge failed', error.code ?? '');
+    return Response.json({ error: 'not configured' }, { status: 503 });
+  }
   const { data, error } = await db.from('rc_delete_queue').select('user_id').order('queued_at').limit(100);
   if (error) return Response.json({ error: 'read failed' }, { status: 500 });
   let deleted = 0;

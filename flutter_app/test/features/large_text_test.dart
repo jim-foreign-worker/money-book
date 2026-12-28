@@ -6,6 +6,7 @@ import 'package:money_book/core/ledger/budget_check.dart';
 import 'package:money_book/core/local_day.dart';
 import 'package:money_book/core/records.dart';
 import 'package:money_book/data/repository.dart';
+import 'package:money_book/features/statistics/statistics_page.dart';
 import 'package:money_book/features/transactions/ledger_tabs.dart';
 import 'package:money_book/features/transactions/transactions_page.dart';
 import 'package:money_book/ui/components.dart';
@@ -59,6 +60,13 @@ void main() {
         ];
         expect(cells[1].left - cells[0].right, greaterThanOrEqualTo(11));
       }
+    });
+
+    testWidgets('글자 $scale배: 통계 화면의 달·연도 단추가 화면 안에 있다', (tester) async {
+      largeText(tester, scale);
+      await pumpPage(tester, await ledger(), const StatisticsPage(), size: const Size(375, 800));
+      expect(tester.getRect(find.byIcon(Icons.chevron_right).first).right, lessThanOrEqualTo(375));
+      expect(tester.getRect(find.byIcon(Icons.chevron_left).first).left, greaterThan(0));
     });
 
     testWidgets('글자 $scale배: 예산 줄이 넘치지 않는다', (tester) async {

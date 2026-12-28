@@ -10646,5 +10646,57 @@
   "pt": "Mais tarde",
   "tr": "Daha sonra",
   "fr": "Plus tard"
+ },
+ "입력한 글 지우기": {
+  "en": "Clear",
+  "vi": "Xóa nội dung đã nhập",
+  "zh": "清除输入",
+  "ja": "入力を消去",
+  "th": "ล้างข้อความ",
+  "id": "Hapus teks",
+  "ru": "Очистить",
+  "es": "Borrar texto",
+  "pt": "Limpar texto",
+  "tr": "Metni temizle",
+  "fr": "Effacer le texte"
+ },
+ "찾는 이름이 없습니다": {
+  "en": "No matches",
+  "vi": "Không tìm thấy",
+  "zh": "没有匹配项",
+  "ja": "見つかりません",
+  "th": "ไม่พบรายการ",
+  "id": "Tidak ditemukan",
+  "ru": "Ничего не найдено",
+  "es": "Sin resultados",
+  "pt": "Nenhum resultado",
+  "tr": "Sonuç yok",
+  "fr": "Aucun résultat"
+ },
+ "저장하고 계속 입력": {
+  "en": "Save and add another",
+  "vi": "Lưu và nhập tiếp",
+  "zh": "保存并继续记账",
+  "ja": "保存して続けて入力",
+  "th": "บันทึกและเพิ่มรายการต่อ",
+  "id": "Simpan dan tambah lagi",
+  "ru": "Сохранить и добавить ещё",
+  "es": "Guardar y añadir otra",
+  "pt": "Salvar e adicionar outra",
+  "tr": "Kaydet ve yenisini ekle",
+  "fr": "Enregistrer et en ajouter une autre"
+ },
+ "가계부, 용돈기입장, 지출 관리, 돈 관리, 예산, 자산": {
+  "en": "budget, expense tracker, spending, ledger, money manager, finance",
+  "vi": "sổ thu chi, quản lý chi tiêu, tiền bạc, ngân sách, tài chính",
+  "zh": "记账, 账本, 支出, 预算, 理财",
+  "ja": "家計簿, お小遣い帳, 支出管理, 予算, お金",
+  "th": "บัญชีรายรับรายจ่าย, รายจ่าย, งบประมาณ, การเงิน",
+  "id": "catatan keuangan, pengeluaran, anggaran, uang",
+  "ru": "бюджет, расходы, учёт расходов, деньги, финансы",
+  "es": "presupuesto, gastos, control de gastos, dinero, finanzas",
+  "pt": "orçamento, gastos, controle de gastos, dinheiro, finanças",
+  "tr": "bütçe, harcama, gider takibi, para, finans",
+  "fr": "budget, dépenses, suivi des dépenses, argent, finances"
  }
 }

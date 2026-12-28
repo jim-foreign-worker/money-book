@@ -59,10 +59,13 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
       appBar: AppBar(
         title: Text(tr(context, '통계')),
         actions: [
-          if (_period == StatsPeriod.month)
-            MonthPicker(month: _month, onChanged: (m) => setState(() => _month = m))
-          else
-            YearPicker(year: _year, onChanged: (y) => setState(() => _year = y)),
+          // AppBar 의 actions 는 폭 제한이 없다: 큰 글씨에서 다음 달 단추가 화면 밖으로 밀리지 않게 막대의 폭을 정한다.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.7),
+            child: _period == StatsPeriod.month
+                ? MonthPicker(month: _month, onChanged: (m) => setState(() => _month = m))
+                : YearPicker(year: _year, onChanged: (y) => setState(() => _year = y)),
+          ),
           const SizedBox(width: 8),
         ],
       ),
@@ -179,7 +182,7 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
           ListTile(
             dense: true,
             title: Text(DateFormat.MMMM(localeOf(context)).format(point.month.firstDay.startDate)),
-            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            trailing: _fit(context, Row(mainAxisSize: MainAxisSize.min, children: [
               AmountText(Money(point.income, base), kind: TransactionKind.income, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(width: 12),
               ConstrainedBox(
@@ -189,7 +192,7 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
                   child: AmountText(Money(point.expense, base), kind: TransactionKind.expense),
                 ),
               ),
-            ]),
+            ])),
           ),
     ];
 
@@ -228,7 +231,13 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
     ];
   }
 
-  Widget _line(BuildContext context, String label, Widget value) => ListTile(dense: true, title: Text(label), trailing: value);
+  Widget _line(BuildContext context, String label, Widget value) => ListTile(dense: true, title: Text(label), trailing: _fit(context, value));
+
+  /// 큰 글씨의 긴 금액이 줄을 다 차지해 이름이 사라지지 않게, 줄의 60%를 넘으면 줄여서 보여 준다.
+  Widget _fit(BuildContext context, Widget value) => ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.6),
+        child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: value),
+      );
 
   Widget _categoryRow(BuildContext context, CategoryTotal item, Color color, CurrencyCode base) {
     final name = item.name == '미분류' ? tr(context, '미분류') : item.name;
@@ -237,7 +246,7 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
       leading: Container(width: 12, height: 12, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
       minLeadingWidth: 12,
       title: Text(name),
-      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+      trailing: _fit(context, Row(mainAxisSize: MainAxisSize.min, children: [
         Text(_percent(context, item.share),
             style: TextStyle(
                 color: Theme.of(context).colorScheme.outline, fontFeatures: const [FontFeature.tabularFigures()])),
@@ -245,7 +254,7 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
           constraints: const BoxConstraints(minWidth: 110),
           child: Align(alignment: Alignment.centerRight, child: AmountText(Money(item.amount, base))),
         ),
-      ]),
+      ])),
     );
   }
 

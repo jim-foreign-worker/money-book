@@ -14,6 +14,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../services/receipt_scanner.dart';
 import '../../ui/components.dart';
+import '../../ui/top_notice.dart';
 import '../settings/pending_cancellations_page.dart';
 import 'billing_pending_page.dart';
 import 'refund_pending_page.dart';
@@ -103,12 +104,15 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
 
   /// 입력 화면. 저장했으면 true(지웠거나 그냥 닫았으면 아니다). 저장하면 짧게 알린다(어디 들어갔는지 확인할 수 있게).
   Future<bool> _openEditor({Txn? item, TransactionPrefill? prefill, ReceiptScan? scan}) async {
+    // '저장하고 계속 입력'으로 적다가 그냥 닫아도 저장한 것이다(그때의 알림은 입력 화면이 띄웠다).
+    var any = false;
     final saved = await Navigator.push(
       context,
-      MaterialPageRoute<bool>(builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan), fullscreenDialog: true),
+      MaterialPageRoute<bool>(
+          builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan, onSaved: () => any = true), fullscreenDialog: true),
     );
-    if (saved == true && mounted) showMessage(context, tr(context, '저장했습니다'));
-    return saved == true;
+    if (saved == true && mounted) showTopNotice(context, tr(context, '저장했습니다'));
+    return any;
   }
 
   /// 밀어서 지우기: 바로 숨기고 4초 동안 되돌릴 수 있게 한 뒤 실제로 지운다.
@@ -209,6 +213,13 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
       fill.content = text;
     }
     if (await _openEditor(prefill: fill) && mounted && quickController.text.trim() == text) quickController.clear();
+  }
+
+  /// + 단추: 입력줄에 쓴 글이 있으면 그 내용으로(Enter 와 같다), 없으면 빈 입력 화면.
+  Future<void> _addPressed() async {
+    quickFocus.unfocus();
+    if (quickController.text.trim().isNotEmpty) return _submitQuick();
+    await _openEditor(prefill: TransactionPrefill(day: defaultDay));
   }
 
   /// 복사해 둔 카드 문자: 한 건이면 바로 입력 화면, 여러 건이면 모아서 붙여넣기 화면.
@@ -337,7 +348,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               onSubmit: _submitQuick,
               onPaste: _pasteFromClipboard,
               onBulk: () => _openPaste(''),
-              onAdd: () => _openEditor(prefill: TransactionPrefill(day: defaultDay)),
+              onAdd: _addPressed,
             ),
           ]),
         ),

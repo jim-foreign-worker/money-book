@@ -12,6 +12,7 @@ import '../../core/receipt/receipt_parser.dart';
 import '../../core/rates/exchange_rate_table.dart';
 import '../../core/records.dart';
 import '../../data/account_usage.dart';
+import '../../data/content_suggestions.dart';
 import '../../data/ledger_snapshot.dart';
 import '../../data/message_matching.dart';
 import '../../data/models.dart';
@@ -24,6 +25,10 @@ import '../../services/receipt_scanner.dart';
 import '../../services/analytics.dart';
 import '../../ui/components.dart';
 import '../../ui/amount_input.dart';
+import '../../ui/day_picker.dart';
+import '../../ui/search_picker.dart';
+import '../../ui/suggest_field.dart';
+import '../../ui/top_notice.dart';
 import '../settings/recurring_page.dart';
 import 'attachments.dart';
 
@@ -91,13 +96,16 @@ String budgetWarningText(BuildContext context, List<BudgetWarning> warnings) => 
 
 /// 거래 추가·수정. Swift TransactionEditorView 대응.
 class TransactionEditorPage extends ConsumerStatefulWidget {
-  const TransactionEditorPage({super.key, this.item, this.prefill, this.scan});
+  const TransactionEditorPage({super.key, this.item, this.prefill, this.scan, this.onSaved});
 
   final Txn? item;
   final TransactionPrefill? prefill;
 
   /// 영수증에서 읽은 값으로 새 거래를 채울 때.
   final ReceiptScan? scan;
+
+  /// 저장할 때마다 부른다. '저장하고 계속 입력'은 화면을 닫지 않으므로, 하나라도 저장했는지는 이것으로 안다.
+  final VoidCallback? onSaved;
 
   @override
   ConsumerState<TransactionEditorPage> createState() => _TransactionEditorPageState();
@@ -107,6 +115,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   /// 사용 통계용 입력 경로: 영수증 · 카드 문자 · 입력줄(금액·내용이 채워져 옴) · 직접(+ 버튼).
   String get _source {
     final p = widget.prefill;
+    if (continued) return 'manual';
     if (widget.scan != null) return 'receipt';
     if (sourceMessage.isNotEmpty) return 'message';
     if (p != null && (p.amount != null || p.content.isNotEmpty)) return 'quick';
@@ -147,6 +156,15 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   (CurrencyCode?, CurrencyCode?) _foreignPair = (null, null);
   String? counterAccountId;
   String? categoryId;
+
+  /// 분류를 직접 골랐는가(아니면 내용에 맞춰 전에 쓴 분류를 고른다).
+  bool categoryChosen = false;
+
+  /// 지금 분류를 정해 준 내용.
+  String? categoryFrom;
+
+  /// '저장하고 계속 입력'으로 이어서 적는 중인가(영수증·빠른 입력에서 온 값은 첫 거래의 것이다).
+  bool continued = false;
   bool repeatMonthly = false;
 
   /// 환급 예정(지출만): 돈은 나갔지만 나중에 돌려받을 지출.
@@ -174,6 +192,33 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   /// 자주 쓰는 계좌를 셀 거래(새 거래일 때만 채운다).
   List<Txn> history = const [];
+
+  ContentSuggestions? _suggestions;
+  (List<Txn>, TransactionKind)? _suggestionsOf;
+
+  /// 지난 거래의 내용과 분류(거래가 바뀌거나 구분을 바꿀 때만 다시 모은다).
+  ContentSuggestions suggestions(LedgerSnapshot snap) {
+    final items = ref.read(allTransactionsProvider).value ?? const <Txn>[];
+    final now = (items, kind);
+    if (_suggestions == null || !identical(_suggestionsOf?.$1, items) || _suggestionsOf?.$2 != kind) {
+      _suggestionsOf = now;
+      _suggestions = ContentSuggestions(items, kind, hasCategory: (id) => snap.categoryById[id]?.kind == kind);
+    }
+    return _suggestions!;
+  }
+
+  /// 전에 쓴 내용이면 그때의 분류를 고른다. 뒤에 말을 덧붙이는 동안은 그대로 두고, 다른 말이 되면 되돌린다.
+  void _matchCategory(LedgerSnapshot snap) {
+    if (categoryChosen || kind == TransactionKind.transfer) return;
+    final content = contentController.text.trim(), known = suggestions(snap).categoryOf(content);
+    if (known != null) {
+      categoryId = known;
+      categoryFrom = content;
+    } else if (categoryFrom != null && !content.startsWith(categoryFrom!)) {
+      categoryId = null;
+      categoryFrom = null;
+    }
+  }
 
   String? _frequent(LedgerSnapshot snap, CurrencyCode? currency) => frequentAccountId(snap, history,
       kind: kind, currency: currency, today: LocalDay.today(), userId: ref.read(repositoryProvider).userId);
@@ -221,6 +266,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       } else {
         _syncForeign(snap);
       }
+      _matchCategory(snap);
       return;
     }
     kind = item.kind;
@@ -231,6 +277,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     counterAccountId = item.counterAccountId;
     incomingController.text = item.incomingAmount == null ? '' : AmountSeparators.of(context).format(item.incomingAmount!);
     categoryId = item.categoryId;
+    categoryChosen = item.categoryId != null;
     contentController.text = item.content;
     memoController.text = item.memo;
     tagsController.text = item.tags.join(', ');
@@ -445,7 +492,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       ];
 
   /// 지출이 예산을 넘으면 먼저 묻는다(저장은 막지 않는다). 예산이 없으면 바로 저장.
-  Future<void> _trySave(LedgerSnapshot snap) async {
+  /// [keepOpen]: 저장한 뒤 화면을 닫지 않고 같은 날짜·자산으로 다음 거래를 적는다.
+  Future<void> _trySave(LedgerSnapshot snap, {bool keepOpen = false}) async {
     final amount = ledgerAmount(snap), account = snap.accountById[accountId];
     if (amount == null || account == null || saving) return;
     if (kind == TransactionKind.expense) {
@@ -460,10 +508,10 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         if (!go) return;
       }
     }
-    await _save(snap);
+    await _save(snap, keepOpen: keepOpen);
   }
 
-  Future<void> _save(LedgerSnapshot snap) async {
+  Future<void> _save(LedgerSnapshot snap, {required bool keepOpen}) async {
     final amount = ledgerAmount(snap)!, foreign = foreignOf(snap), repo = ref.read(repositoryProvider);
     setState(() => saving = true);
     try {
@@ -502,6 +550,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
             content: tr(context, cross ? '환전 수수료' : '이체 수수료'));
       }
       await _savePhotos(repo, id);
+      widget.onSaved?.call();
       if (!mounted) return;
       if (widget.item == null && repeatMonthly && !isTransfer) {
         final saved = await repo.transaction(id);
@@ -510,10 +559,36 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       }
       if (!mounted) return;
       HapticFeedback.lightImpact();
-      Navigator.pop(context, true);
+      if (!keepOpen) {
+        Navigator.pop(context, true);
+        return;
+      }
+      showTopNotice(context, tr(context, '저장했습니다'));
+      setState(() => _startNext(snap));
+      amountFocus.requestFocus();
     } finally {
       if (mounted) setState(() => saving = false);
     }
+  }
+
+  /// 다음 거래를 적을 준비: 구분·날짜·자산·통화는 두고 나머지를 비운다.
+  void _startNext(LedgerSnapshot snap) {
+    continued = true;
+    accountChosen = true;
+    for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController, billedController]) {
+      c.clear();
+    }
+    rateUnit = null;
+    incomingFromRate = false;
+    billedFromRate = true;
+    billingPending = foreignOf(snap) != null;
+    categoryId = null;
+    categoryChosen = false;
+    categoryFrom = null;
+    repeatMonthly = false;
+    refundPending = false;
+    photos = [];
+    sourceMessage = '';
   }
 
   Future<void> _savePhotos(LedgerRepository repo, String transactionId) async {
@@ -678,15 +753,10 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         InkWell(
           key: const Key('editor.date'),
           onTap: () async {
-            final picked = await showDatePicker(
-              context: context,
-              initialDate: day.startDate,
-              firstDate: DateTime(1970),
-              lastDate: DateTime(2100),
-            );
-            if (picked == null) return;
+            final picked = await pickDay(context, day);
+            if (picked == null || !mounted) return;
             setState(() {
-              day = LocalDay.fromDateTime(picked);
+              day = picked;
               _fillBilled(snap);
             });
           },
@@ -705,15 +775,14 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
   Widget _accountField(LedgerSnapshot snap, String label, String? value, ValueChanged<String?> onChanged) {
     final visible = snap.accounts.where((a) => !a.isHidden || a.id == value).toList();
-    return _row(context, label, DropdownButtonFormField<String?>(
-      key: ValueKey('$label$value'),
-      initialValue: visible.any((a) => a.id == value) ? value : null,
-      isExpanded: true,
+    return _row(context, label, SearchPickerField(
+      title: label,
+      value: value,
       style: _valueStyle(context),
       decoration: _decoration(),
-      items: [
-        DropdownMenuItem(value: null, child: Text(tr(context, '선택'))),
-        for (final a in visible) DropdownMenuItem(value: a.id, child: Text('${a.name} (${a.currency.code})')),
+      options: [
+        PickerOption(null, tr(context, '선택')),
+        for (final a in visible) PickerOption(a.id, '${a.name} (${a.currency.code})'),
       ],
       onChanged: (v) => setState(() => onChanged(v)),
     ));
@@ -849,8 +918,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   @override
   Widget build(BuildContext context) {
     // 새 거래는 자주 쓰는 계좌를 고르려고 지난 거래가 올 때까지 잠깐 기다린다.
-    final past = widget.item == null ? ref.watch(allTransactionsProvider) : null;
-    if (past != null && !loaded) {
+    // 고칠 때도 내용 자동완성에 쓰지만, 기다리지는 않는다.
+    final past = ref.watch(allTransactionsProvider);
+    if (widget.item == null && !loaded) {
       if (past.isLoading && !past.hasValue) return const Scaffold(body: Center(child: CircularProgressIndicator()));
       history = past.value ?? const [];
     }
@@ -882,7 +952,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           ),
           body: Column(children: [
             Expanded(child: CenteredListView(maxWidth: 640, bottom: 32, children: [
-            if (widget.scan != null) ReceiptSection(scan: widget.scan!, accountWarning: _receiptAccountWarning(context, snap)),
+            if (widget.scan != null && !continued) ReceiptSection(scan: widget.scan!, accountWarning: _receiptAccountWarning(context, snap)),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: SegmentedButton<TransactionKind>(
@@ -892,7 +962,12 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 selected: {kind},
                 onSelectionChanged: (s) => setState(() {
                   kind = s.first;
-                  if (snap.categoryById[categoryId]?.kind != kind) categoryId = null;
+                  if (snap.categoryById[categoryId]?.kind != kind) {
+                    categoryId = null;
+                    categoryChosen = false;
+                    categoryFrom = null;
+                    _matchCategory(snap);
+                  }
                   // 계좌를 직접 고르지 않았으면 새 구분에서 자주 쓰는 계좌로(통화는 그대로).
                   if (!accountChosen) {
                     accountId = _frequent(snap, account?.currency) ?? accountId;
@@ -945,25 +1020,44 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   if (needsIncomingAmount(snap) && counter != null && account != null) _rateSummary(context, snap, account, counter),
                   if (account != null) ..._feeFields(context, account, counter),
                 ] else
-                  _row(context, tr(context, '분류'), DropdownButtonFormField<String?>(
+                  _row(context, tr(context, '분류'), SearchPickerField(
+                    key: const Key('editor.category'),
+                    title: tr(context, '분류'),
+                    value: categoryId,
                     style: _valueStyle(context),
-                    key: ValueKey('category$kind$categoryId'),
-                    initialValue: options.any((c) => c.id == categoryId) ? categoryId : null,
-                    isExpanded: true,
                     decoration: _decoration(),
-                    items: [
-                      DropdownMenuItem(value: null, child: Text(tr(context, '미분류'))),
-                      for (final c in options)
-                        DropdownMenuItem(value: c.id, child: Text(c.parentId == null ? c.name : '   · ${c.name}')),
+                    options: [
+                      PickerOption(null, tr(context, '미분류')),
+                      for (final c in options) PickerOption(c.id, c.name, parent: snap.categoryById[c.parentId]?.name),
                     ],
-                    onChanged: (v) => setState(() => categoryId = v),
+                    onChanged: (v) => setState(() {
+                      categoryId = v;
+                      categoryChosen = true;
+                    }),
                   )),
-                _row(context, tr(context, '내용'), TextField(
-                  key: const Key('editor.content'),
+                _row(context, tr(context, '내용'), SuggestField<ContentSuggestion>(
+                  fieldKey: const Key('editor.content'),
                   controller: contentController,
+                  optionsFor: (text) => suggestions(snap).matching(text),
+                  labelOf: (s) => s.content,
+                  detailOf: (s) => snap.categoryById[s.categoryId]?.name,
+                  onChanged: (_) => setState(() => _matchCategory(snap)),
                   style: _valueStyle(context),
                   decoration: _decoration(),
                 )),
+                if (widget.item == null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        key: const Key('editor.saveAndContinue'),
+                        onPressed: message != null || saving ? null : () => _trySave(snap, keepOpen: true),
+                        icon: const Icon(Icons.playlist_add_check),
+                        label: Text(tr(context, '저장하고 계속 입력')),
+                      ),
+                    ),
+                  ),
               ]),
             ),
             // 꼭 넣는 칸과 골라 넣는 칸을 나눈다.

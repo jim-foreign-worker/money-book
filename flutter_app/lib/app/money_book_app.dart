@@ -9,6 +9,7 @@ import '../features/account/login_page.dart';
 import 'home_shell.dart';
 import 'plus.dart';
 import '../services/analytics.dart';
+import '../services/app_search.dart';
 import 'session.dart';
 import 'update_gate.dart';
 
@@ -21,6 +22,7 @@ class MoneyBookApp extends ConsumerWidget {
     ref.watch(billingAccountSyncProvider);
     final Locale shownLocale = ref.watch(languageProvider).locale ?? ref.watch(deviceLocaleProvider);
     Analytics.instance.lang = shownLocale.languageCode;
+    AppSearch.register(shownLocale.languageCode); // 언어가 바뀔 때만 다시 등록한다
     final seed = Colors.teal;
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

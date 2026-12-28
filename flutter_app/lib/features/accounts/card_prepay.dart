@@ -13,6 +13,8 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../ui/components.dart';
+import '../../ui/day_picker.dart';
+import '../../ui/search_picker.dart';
 import '../../ui/amount_input.dart';
 import 'balance_adjust.dart' show showFormPage;
 
@@ -175,15 +177,13 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: DropdownButtonFormField<String>(
+                child: SearchPickerField(
                   key: ValueKey('cardPrepay.payment.${payment?.id}'),
-                  initialValue: payment?.id,
-                  isExpanded: true,
+                  title: tr(context, '결제 계좌'),
+                  value: payment?.id,
                   decoration: InputDecoration(labelText: tr(context, '결제 계좌')),
-                  hint: Text(tr(context, '대금이 빠져나가는 계좌를 고르세요')),
-                  items: [
-                    for (final a in choices) DropdownMenuItem(value: a.id, child: Text('${a.name} · ${a.currency.code}', overflow: TextOverflow.ellipsis)),
-                  ],
+                  hint: tr(context, '대금이 빠져나가는 계좌를 고르세요'),
+                  options: [for (final a in choices) PickerOption(a.id, '${a.name} · ${a.currency.code}')],
                   onChanged: _pickPayment,
                 ),
               ),
@@ -319,8 +319,8 @@ class _CardPrepayPageState extends ConsumerState<CardPrepayPage> {
   }
 
   Future<void> _pickDay() async {
-    final picked = await showDatePicker(context: context, initialDate: _day.startDate, firstDate: DateTime(1990), lastDate: DateTime(2100));
-    if (picked != null) setState(() => _day = LocalDay.fromDateTime(picked));
+    final picked = await pickDay(context, _day, firstYear: 1990);
+    if (picked != null && mounted) setState(() => _day = picked);
   }
 
   Future<void> _save(List<Txn> charges, Decimal amount, Decimal? paid) async {
@@ -389,14 +389,14 @@ class PaymentAccountField extends ConsumerWidget {
             .where((a) => currency == null || a.currency == currency)
             .toList();
     final current = choices.any((a) => a.id == value) ? value : null;
-    return DropdownButtonFormField<String?>(
+    return SearchPickerField(
       key: ValueKey('accountEditor.payment.$current'),
-      initialValue: current,
-      isExpanded: true,
+      title: label ?? tr(context, '결제 계좌'),
+      value: current,
       decoration: InputDecoration(labelText: label ?? tr(context, '결제 계좌')),
-      items: [
-        DropdownMenuItem<String?>(value: null, child: Text(tr(context, '정하지 않음'))),
-        for (final a in choices) DropdownMenuItem<String?>(value: a.id, child: Text('${a.name} · ${a.currency.code}', overflow: TextOverflow.ellipsis)),
+      options: [
+        PickerOption(null, tr(context, '정하지 않음')),
+        for (final a in choices) PickerOption(a.id, '${a.name} · ${a.currency.code}'),
       ],
       onChanged: onChanged,
     );

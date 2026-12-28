@@ -612,6 +612,12 @@ void main() {
         expect(await recorded(), ['80430']);
       });
 
+      test('합계보다 작게 고친 이체도 건드리지 않는다(여러 건을 차례로 확정해도)', () async {
+        await db.execute("UPDATE transactions SET amount = '76000' WHERE recurring_key LIKE 'card:%'");
+        await repo.confirmBilling(foreign, Decimal.parse('66000'));
+        expect(await recorded(), ['76000']);
+      });
+
       test('손으로 갚은 선결제는 건드리지 않는다', () async {
         final id = await repo.saveTransaction(dollars('66738'));
         final pay = await repo.prepayCard(
@@ -619,6 +625,22 @@ void main() {
         await repo.confirmBilling(id, Decimal.parse('70430'));
         expect((await repo.transaction(pay))!.amount, Decimal.parse('66738'));
       });
+    });
+
+    test('금액만 선결제한 카드: 합계보다 작은 자동 이체도 청구 금액을 확정하면 맞고, 늦게 적은 내역은 섞이지 않는다', () async {
+      TxnDraft dollars(String amount) => TxnDraft(
+          day: LocalDay.of(2026, 11, 3)!, kind: TransactionKind.expense, amount: Decimal.parse(amount), accountId: card,
+          original: Money(Decimal.fromInt(50), CurrencyCode.usd), billingPending: true);
+      final foreign = await repo.saveTransaction(dollars('60000'));
+      await charge(2026, 11, 4, '10000');
+      await enable(since: LocalDay.of(2026, 11, 20)!);
+      await repo.saveTransaction(TxnDraft(
+          day: LocalDay.of(2026, 11, 25)!, kind: TransactionKind.transfer, amount: Decimal.parse('30000'), accountId: bank, counterAccountId: card));
+      await generateCardPayments(repo, today: LocalDay.of(2026, 12, 14)!);
+      expect(await recorded(), ['40000']);
+      await charge(2026, 11, 5, '5000'); // 자동 기록 뒤에 늦게 적은 내역
+      await repo.confirmBilling(foreign, Decimal.parse('63000'));
+      expect(await recorded(), ['43000']);
     });
   });
 }

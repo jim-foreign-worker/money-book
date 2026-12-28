@@ -10,6 +10,7 @@
 // - RevenueCat 이 부르므로 JWT 확인은 끈다(config.jsonc functions.revenuecat-webhook.verify_jwt). 대신 위 헤더로 확인한다.
 // - 실패하면 500 → RevenueCat 이 몇 번 다시 보낸다. 우리와 상관없는 사용자(익명 ID 등)는 200 으로 넘긴다.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { deleteCustomer } from '../revenuecat-cleanup/logic.ts';
 import { itemsFromSubscriber, same, userIds } from './logic.ts';
 
 const MIN_AUTH = 24;
@@ -58,7 +59,15 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'db' }, { status: 500 });
     }
     if (data === true) applied++;
-    else await db.from('rc_delete_queue').upsert({ user_id: id });  // 조회하는 사이에 탈퇴했다: 되살아났을 수 있으니 다시 지운다
+    // 조회하는 사이에 탈퇴했다: 되살아났을 수 있으니 바로 지우고, 안 되면 삭제 대기 목록에 다시 적는다.
+    // (500 으로 다시 받아도 그때는 없는 회원이라 위에서 건너뛴다. 그래서 여기서 끝내야 한다.)
+    else if (!(await deleteCustomer(id, secretKey))) {
+      const { error: queue } = await db.from('rc_delete_queue').upsert({ user_id: id }, { ignoreDuplicates: true });
+      if (queue) {
+        console.log('revenuecat webhook: delete queue failed', queue.code ?? '');
+        return Response.json({ error: 'db' }, { status: 500 });
+      }
+    }
   }
   console.log('revenuecat webhook:', type, 'applied', applied, 'of', ids.length);
   return Response.json({ ok: true, type, users: applied });

@@ -101,13 +101,23 @@ List<Widget> dailySections(
         Container(
           color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-          child: Row(children: [
-            Expanded(child: Text(dayTitle(context, day), style: caption)),
-            if (summary.income > Decimal.zero) AmountText(Money(summary.income, base), kind: TransactionKind.income, style: caption),
-            if (summary.income > Decimal.zero && summary.expense > Decimal.zero) const SizedBox(width: 8),
-            if (summary.expense > Decimal.zero)
-              AmountText(Money(summary.expense, base), kind: TransactionKind.expense, style: caption),
-          ]),
+          // 큰 글씨에서는 금액이 날짜 아래 줄로 내려가고, 그래도 길면 줄여서 보여 준다.
+          child: SizedBox(
+            width: double.infinity,
+            child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: 8, children: [
+              Text(dayTitle(context, day), style: caption),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (summary.income > Decimal.zero)
+                    AmountText(Money(summary.income, base), kind: TransactionKind.income, style: caption),
+                  if (summary.income > Decimal.zero && summary.expense > Decimal.zero) const SizedBox(width: 8),
+                  if (summary.expense > Decimal.zero)
+                    AmountText(Money(summary.expense, base), kind: TransactionKind.expense, style: caption),
+                ]),
+              ),
+            ]),
+          ),
         ),
         for (final item in group)
           Dismissible(
@@ -218,16 +228,24 @@ class TransactionRow extends ConsumerWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            AmountText(Money(item.amount, currency), kind: item.kind),
-            if (item.original != null) ForeignAmountText(item: item),
-            if (item.kind == TransactionKind.transfer &&
-                item.incomingAmount != null &&
-                counter != null &&
-                counter.currency != currency)
-              Text('→ ${formatMoney(context, Money(item.incomingAmount!, counter.currency))}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
-          ]),
+          // 큰 글씨에서 금액이 화면 밖으로 넘치거나 내용을 밀어내지 않게 화면 폭의 45%까지만 쓴다.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                AmountText(Money(item.amount, currency), kind: item.kind),
+                if (item.original != null) ForeignAmountText(item: item),
+                if (item.kind == TransactionKind.transfer &&
+                    item.incomingAmount != null &&
+                    counter != null &&
+                    counter.currency != currency)
+                  Text('→ ${formatMoney(context, Money(item.incomingAmount!, counter.currency))}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary)),
+              ]),
+            ),
+          ),
         ]),
       ),
     );
@@ -353,13 +371,21 @@ List<Widget> monthlySection(BuildContext context, LedgerSnapshot snap, int year,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(children: [
-              SizedBox(width: 72, child: Text(monthShort(context, month))),
-              const Spacer(),
-              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                AmountText(Money(summary.income, base), kind: TransactionKind.income, style: caption),
-                AmountText(Money(summary.expense, base), kind: TransactionKind.expense, style: caption),
-                AmountText(Money(summary.net, base), style: caption?.copyWith(fontWeight: FontWeight.bold)),
-              ]),
+              SizedBox(
+                width: MediaQuery.textScalerOf(context).scale(72).clamp(72, 140).toDouble(),
+                child: Text(monthShort(context, month)),
+              ),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                    AmountText(Money(summary.income, base), kind: TransactionKind.income, style: caption),
+                    AmountText(Money(summary.expense, base), kind: TransactionKind.expense, style: caption),
+                    AmountText(Money(summary.net, base), style: caption?.copyWith(fontWeight: FontWeight.bold)),
+                  ]),
+                ),
+              ),
             ]),
           ),
         ),
@@ -471,11 +497,9 @@ class BudgetProgressRow extends StatelessWidget {
         const SizedBox(height: 4),
         LinearProgressIndicator(value: check.ratio.clamp(0, 1), color: color, backgroundColor: color.withValues(alpha: 0.15)),
         const SizedBox(height: 4),
-        Row(children: [
-          Expanded(
-            child: Text('${formatMoney(context, Money(check.spent, currency))} / ${formatMoney(context, Money(check.budget, currency))}',
-                style: caption),
-          ),
+        Wrap(alignment: WrapAlignment.spaceBetween, spacing: 8, children: [
+          Text('${formatMoney(context, Money(check.spent, currency))} / ${formatMoney(context, Money(check.budget, currency))}',
+              style: caption),
           if (check.level == BudgetLevel.over)
             Text(tr(context, '%@ 초과', [formatMoney(context, Money(-check.remaining, currency))]),
                 style: caption?.copyWith(color: Colors.red))
@@ -506,7 +530,8 @@ class SummaryCells extends StatelessWidget {
             ),
           ]),
         );
-    return Row(children: [
+    // 칸 사이를 띄운다: 큰 글씨나 긴 금액이 칸을 꽉 채워도 옆 숫자와 붙지 않게.
+    return Row(spacing: 12, children: [
       cell('수입', summary.income, TransactionKind.income),
       cell('지출', summary.expense, TransactionKind.expense),
       cell('합계', summary.net, null),

@@ -140,16 +140,22 @@ class _PeriodPicker extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       if (wide) const SizedBox(width: _todayWidth),
       IconButton(tooltip: tr(context, '이전 달'), icon: const Icon(Icons.chevron_left), onPressed: onPrevious),
-      Tooltip(
-        message: isCurrent ? '' : todayLabel,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(8),
-          onTap: isCurrent ? null : onToday,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 110),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+      // 큰 글씨에서는 제목을 자리에 맞춰 줄인다(옆 단추가 화면 밖으로 밀리지 않게).
+      Flexible(
+        child: Tooltip(
+          message: isCurrent ? '' : todayLabel,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: isCurrent ? null : onToday,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 110),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(title, maxLines: 1, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+                ),
+              ),
             ),
           ),
         ),
@@ -253,8 +259,10 @@ void showMessage(BuildContext context, String text) =>
 /// 지운 뒤 잠깐(4초) 되돌릴 수 있는 안내. 되돌리기를 누르면 [onUndo], 누르지 않고 사라지면 [onCommit].
 /// 다른 안내가 이 안내를 밀어내도 [onCommit] 이 불린다(지우기를 이어서 해도 앞의 것이 확정된다).
 /// 앱을 떠날 때도 바로 확정한다: 안내가 떠 있는 동안 앱이 종료되면 지운 것이 되살아나기 때문이다.
+/// [above] 는 화면 아래 입력줄처럼 가리지 말아야 할 것의 높이다(그만큼 위에 띄운다).
 /// [onCommit] 은 화면이 닫힌 뒤에도 불릴 수 있으니 BuildContext·ref 를 쓰지 말고 미리 잡아 둔 값만 쓴다.
-void showUndoMessage(BuildContext context, String text, {required VoidCallback onUndo, required FutureOr<void> Function() onCommit}) {
+void showUndoMessage(BuildContext context, String text,
+    {required VoidCallback onUndo, required FutureOr<void> Function() onCommit, double above = 0}) {
   final messenger = ScaffoldMessenger.of(context);
   late final AppLifecycleListener lifecycle;
   var done = false;
@@ -294,6 +302,8 @@ void showUndoMessage(BuildContext context, String text, {required VoidCallback o
         duration: const Duration(seconds: 4),
         // 되돌리기 버튼이 있는 안내는 기본으로 계속 떠 있다. 시간이 지나면 사라지고 지우기가 확정돼야 한다.
         persist: false,
+        behavior: above > 0 ? SnackBarBehavior.floating : null,
+        margin: above > 0 ? EdgeInsets.fromLTRB(12, 0, 12, above + 8) : null,
         action: SnackBarAction(
           label: tr(context, '되돌리기'),
           onPressed: () {

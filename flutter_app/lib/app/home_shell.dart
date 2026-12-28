@@ -209,15 +209,38 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: _withAd(ad, NavigationBar(
+      bottomNavigationBar: _withAd(ad, FittedTabLabels(
+        labels: [for (final p in pages) p.$3],
+        child: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
           for (final (icon, selected, label, page) in pages)
             NavigationDestination(icon: _badged(icon, dot(page)), selectedIcon: _badged(selected, dot(page)), label: label),
         ],
-      )),
+      ))),
     );
+  }
+}
+
+/// 아래 탭 이름이 칸보다 길어 두 줄로 갈라지지 않게, 가장 긴 이름이 한 줄에 들어갈 만큼만 글자를 키운다.
+class FittedTabLabels extends StatelessWidget {
+  const FittedTabLabels({super.key, required this.labels, required this.child});
+
+  final List<String> labels;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600);
+    var longest = 1.0;
+    for (final label in labels) {
+      final painter = TextPainter(text: TextSpan(text: label, style: style), textDirection: Directionality.of(context))..layout();
+      if (painter.width > longest) longest = painter.width;
+      painter.dispose();
+    }
+    final room = MediaQuery.sizeOf(context).width / labels.length - 4;
+    return MediaQuery.withClampedTextScaling(maxScaleFactor: (room / longest).clamp(0.8, 3.0).toDouble(), minScaleFactor: 0, child: child);
   }
 }
 

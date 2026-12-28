@@ -53,6 +53,9 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   final searchController = TextEditingController();
   final quickFocus = FocusNode();
 
+  /// 되돌리기 안내를 입력줄 위에 띄우려고 높이를 잰다.
+  final quickBarKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -119,6 +122,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     showUndoMessage(
       context,
       tr(context, '삭제했습니다'),
+      above: quickBarKey.currentContext?.size?.height ?? 0,
       onUndo: () {
         if (mounted) setState(() => dismissed.remove(item.id));
       },
@@ -234,7 +238,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     } on ReceiptScanException {
       if (mounted) _scanError(tr(context, '사진을 열 수 없습니다.'));
     } catch (e) {
-      if (mounted) _scanError('$e');
+      debugPrint('receipt scan failed: $e');
+      if (mounted) _scanError(tr(context, '다시 시도하거나 거래를 직접 입력해 주세요. 카메라나 사진 권한이 꺼져 있는지도 확인해 주세요.'));
     } finally {
       if (mounted) setState(() => scanning = false);
     }
@@ -326,6 +331,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               },
             ),
             _QuickEntryBar(
+              key: quickBarKey,
               controller: quickController,
               focusNode: quickFocus,
               onSubmit: _submitQuick,
@@ -487,6 +493,7 @@ const ledgerMaxWidth = 760.0;
 /// 화면 아래 입력줄: "커피 4,000원" 입력 · 문자 붙여넣기 · 모아서 붙여넣기 · 추가.
 class _QuickEntryBar extends StatelessWidget {
   const _QuickEntryBar({
+    super.key,
     required this.controller,
     required this.focusNode,
     required this.onSubmit,

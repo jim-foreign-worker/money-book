@@ -5453,7 +5453,7 @@
   "fr": "Le serveur n'a pas accepté les modifications ci-dessous : elles n'ont pas atteint vos autres appareils, et cet appareil est revenu aux valeurs du serveur. Ressaisissez ce dont vous avez encore besoin et effacez ce que vous avez vérifié."
  },
  "아래 입력줄에 \"커피 4,000원\"처럼 적거나 + 버튼을 누르세요.": {
-  "en": "Type something like \"Coffee 4,000\" in the bar below, or tap +.",
+  "en": "Type something like \"Coffee $4\" in the bar below, or tap +.",
   "vi": "Nhập như \"Cà phê 40.000đ\" ở thanh bên dưới hoặc nhấn +.",
   "zh": "在下方输入栏输入“咖啡 25元”之类的内容，或点 + 按钮。",
   "ja": "下の入力欄に「コーヒー 500円」のように書くか、+ボタンをタップしてください。",
@@ -5867,6 +5867,19 @@
   "pt": "Preenchemos os valores lidos no recibo. Confira antes de salvar.",
   "tr": "Fişten okunan değerler dolduruldu. Kaydetmeden önce kontrol et.",
   "fr": "Valeurs lues sur le ticket remplies. Vérifiez avant d'enregistrer."
+ },
+ "다시 시도하거나 거래를 직접 입력해 주세요. 카메라나 사진 권한이 꺼져 있는지도 확인해 주세요.": {
+  "en": "Try again or enter the transaction yourself. Also check that camera and photo access is turned on.",
+  "vi": "Hãy thử lại hoặc tự nhập giao dịch. Kiểm tra xem quyền dùng máy ảnh và ảnh đã bật chưa.",
+  "zh": "请重试或手动输入交易，并检查相机和照片权限是否已开启。",
+  "ja": "もう一度試すか、取引を直接入力してください。カメラと写真へのアクセスが許可されているかもご確認ください。",
+  "th": "ลองอีกครั้งหรือกรอกรายการเอง และตรวจสอบว่าเปิดสิทธิ์กล้องและรูปภาพแล้ว",
+  "id": "Coba lagi atau isi transaksinya sendiri. Periksa juga apakah izin kamera dan foto sudah aktif.",
+  "ru": "Попробуйте ещё раз или введите операцию вручную. Проверьте также, включён ли доступ к камере и фото.",
+  "es": "Inténtalo de nuevo o introduce el movimiento a mano. Comprueba también que el acceso a la cámara y a las fotos esté activado.",
+  "pt": "Tente de novo ou digite o lançamento. Verifique também se o acesso à câmera e às fotos está ativado.",
+  "tr": "Yeniden dene ya da işlemi kendin gir. Kamera ve fotoğraf izinlerinin açık olduğunu da kontrol et.",
+  "fr": "Réessayez ou saisissez l'opération vous-même. Vérifiez aussi que l'accès à l'appareil photo et aux photos est activé."
  },
  "영수증을 읽지 못했습니다": {
   "en": "Couldn't read the receipt",
@@ -8588,7 +8601,7 @@
   "fr": "Montant versé sur la carte"
  },
  "커피 4,000원": {
-  "en": "Coffee 4,000",
+  "en": "Coffee $4",
   "vi": "Cà phê 40.000đ",
   "zh": "咖啡 25元",
   "ja": "コーヒー 500円",

@@ -145,7 +145,8 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | Supabase | `avsgjthrpxohsqrnmnbw` (서울, 조직 studio417 무료) | money-book-dev (서울) | 마이그레이션은 운영·개발 모두 `20261218000000_refund_pending` 까지 같다 |
 | PowerSync | 운영 인스턴스 (JP) | `development` 인스턴스 (JP) | 개인정보처리방침에 처리 위치를 "일본"으로 적었다. 리전을 바꾸면 방침도 고쳐야 한다 |
 | 메일 | Resend, `no-reply@moneybookplus.com` (도쿄 리전, DNS 는 가비아) | 같음 | Supabase 실제 메일 한도는 시간당 30통(대시보드가 기준) |
-| 약관·방침·자주 묻는 질문·데이터 삭제 | 영어 https://studio417.com/moneybook/ , 한국어 https://studio417.com/ko/moneybook/ (아래에 `privacy/`, `terms/`, `delete/`). 베트남어는 https://moneybookplus.com/vi/ | | 앱 코드는 `lib/services/legal_links.dart`(12-28, 다음 빌드부터). 스토어·Google 동의 화면은 **아직 반영 전**. 문서 내용을 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다. moneybookplus.com 의 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다 |
+| 처리방침(모든 앱 공통) | 영어 https://studio417.com/privacy/ , 한국어 https://studio417.com/ko/privacy/ (나머지 언어는 영어) | | |
+| 약관·자주 묻는 질문·데이터 삭제 | 영어 https://studio417.com/moneybook/ , 한국어 https://studio417.com/ko/moneybook/ (아래에 `terms/`, `delete/`). 베트남어 약관은 https://moneybookplus.com/vi/terms/ | | 앱 코드는 `lib/services/legal_links.dart`(12-28, 다음 빌드부터). 스토어·Google 동의 화면은 **아직 반영 전**. 처리방침은 모든 앱 공통 문서 하나이고 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28). 약관과 데이터 삭제 안내를 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다. moneybookplus.com 의 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다 |
 | 도메인 | moneybookplus.com (가비아) | | studio417.com 은 Studio417 회사 홈페이지다(12-28부터, 전에는 moneybookplus.com 으로 넘겼다). 별도 저장소 `jim-foreign-worker/studio417-homepage`(GitHub Pages, 옛 이름 `studio417-redirect`) |
 | AdMob | 게시자 pub-5328329108399877 | 시험 광고 | 앱 ID·배너 단위 ID 는 `cloud.prod.json` 과 Xcode Cloud 환경 변수에 있다 |
 | RevenueCat | **꺼져 있음** | | 코드는 준비돼 있다(revenuecat-webhook, rc_apply, entitlements). 켜는 순서는 SERVER_SETUP §3-5 |

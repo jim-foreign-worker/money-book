@@ -145,8 +145,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | Supabase | `avsgjthrpxohsqrnmnbw` (서울, 조직 studio417 무료) | money-book-dev (서울) | 마이그레이션은 운영·개발 모두 `20261218000000_refund_pending` 까지 같다 |
 | PowerSync | 운영 인스턴스 (JP) | `development` 인스턴스 (JP) | 개인정보처리방침에 처리 위치를 "일본"으로 적었다. 리전을 바꾸면 방침도 고쳐야 한다 |
 | 메일 | Resend, `no-reply@moneybookplus.com` (도쿄 리전, DNS 는 가비아) | 같음 | Supabase 실제 메일 한도는 시간당 30통(대시보드가 기준) |
-| 처리방침(모든 앱 공통) | 영어 https://studio417.com/privacy/ , 한국어 https://studio417.com/ko/privacy/ (나머지 언어는 영어) | | |
-| 약관·자주 묻는 질문·데이터 삭제 | 영어 https://studio417.com/moneybook/ , 한국어 https://studio417.com/ko/moneybook/ (아래에 `terms/`, `delete/`). 베트남어 약관은 https://moneybookplus.com/vi/terms/ | | 앱 코드는 `lib/services/legal_links.dart`(12-28, 다음 빌드부터). 스토어·Google 동의 화면은 **아직 반영 전**. 처리방침은 모든 앱 공통 문서 하나이고 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28). 약관과 데이터 삭제 안내를 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다. moneybookplus.com 의 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다 |
+| 약관·방침·지원·삭제 문서 | 처리방침 https://studio417.com/moneybook/privacy/ , 약관 `/terms/`, 지원 `/support/#money`, 데이터 삭제 `/delete/#money`. 한국어는 `studio417.com/ko/` 아래 같은 경로, 나머지 언어는 모두 영어 | | 처리방침·약관·고객 지원·데이터 삭제 문서의 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28 확정). 이 저장소에서 문서를 따로 만들거나 고치지 않고, 앱과 다르면 문구·실제 동작·근거·제안 문구를 정리해 사용자에게 준다. 앱 코드는 `lib/services/legal_links.dart`(다음 빌드부터). 스토어는 **아직 반영 전**. 남은 순서는 아래 「문서 주소 이전」 |
 | 도메인 | moneybookplus.com (가비아) | | studio417.com 은 Studio417 회사 홈페이지다(12-28부터, 전에는 moneybookplus.com 으로 넘겼다). 별도 저장소 `jim-foreign-worker/studio417-homepage`(GitHub Pages, 옛 이름 `studio417-redirect`) |
 | AdMob | 게시자 pub-5328329108399877 | 시험 광고 | 앱 ID·배너 단위 ID 는 `cloud.prod.json` 과 Xcode Cloud 환경 변수에 있다 |
 | RevenueCat | **꺼져 있음** | | 코드는 준비돼 있다(revenuecat-webhook, rc_apply, entitlements). 켜는 순서는 SERVER_SETUP §3-5 |
@@ -268,8 +267,8 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 ### 나중에
 - Supabase 매일 백업 스크립트(`supabase db dump`).
 - 번역 원어민 검토(단축어 iOS 메뉴 이름, 태국어 분류 이름 등).
-- 약관·개인정보처리방침은 한·영·베만 있다. 나머지 언어는 영어판으로 연결된다.
-- RevenueCat(구독) 켜기: 2027-06 전. Plus 구독자에게도 광고를 없앨지는 아직 정하지 않았다.
+- 약관·개인정보처리방침은 한국어·영어만 있다. 나머지 언어는 영어판으로 연결된다.
+- RevenueCat(구독) 켜기: 2027-06 전. 켜기 전에 탈퇴할 때 RevenueCat 고객 정보도 지우게 만든다. Plus 구독자에게도 광고를 없앨지는 아직 정하지 않았다.
 - Apple 로그인 시크릿 갱신: 2027-06-12 전.
 - 큰 글씨(접근성 크기)에서 아래 탭 이름 줄바꿈, 요약 숫자 겹침 정리. 원래 있던 문제다.
 - 되돌리기 알림이 빠른 입력줄을 잠깐 가리는 문제. 원래 있던 문제다.
@@ -315,8 +314,16 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - `website/publish_site.sh` 가 홈페이지를 만들어 새 저장소에 올린다. 새 저장소는 변수 `DEPLOY` 가 on 일 때만 실제로 배포한다(지금은 꺼짐). **moneybookplus.com 은 아직 이 저장소의 pages.yml 이 배포한다.**
 - 남은 일(Google Play 심사가 끝난 뒤, 사용자 승인을 받고): ① 도메인을 새 저장소로 옮기고 DEPLOY 켜기 ② 홈페이지·약관·다운로드·업데이트 목록 확인 ③ 이 저장소의 pages.yml 끄기 ④ 이 저장소를 비공개로 전환 ⑤ Xcode Cloud·Windows 빌드 시험 ⑥ CLAUDE.md 와 문서의 "공개 저장소"·"website/ 푸시하면 바로 반영" 문구 고치기.
 
-## 옛 처리방침 주소 자동 이동 (2026-12-28, 배포 전)
+## 문서 주소 이전 (2026-12-28 사용자 확정)
 
-- 브랜치 `privacy-redirect` 에 준비했다. moneybookplus.com 의 `/privacy/` 는 studio417.com/ko/privacy/ 로, `/en/privacy/`·`/vi/privacy/` 는 studio417.com/privacy/ 로 보낸다. **main 에 합치면 바로 배포되므로 사용자 승인을 받고 합친다.**
-- **Google Play 심사를 통과한 뒤 배포한다(2026-12-28 사용자 결정).** 통과를 확인하면 이 브랜치를 main 에 합쳐 푸시하고, 옛 주소 3개가 새 방침으로 넘어가는지 확인한다. 거절되면 먼저 사용자에게 묻는다.
-- Google 로그인 동의 화면도 옛 주소를 쓴다. Google 은 처리방침이 홈페이지와 같은 도메인에 있기를 요구하므로, 다음 브랜드 인증 때 다른 도메인으로 넘어가는 것이 문제 될 수 있다.
+원칙: Google Play 심사 중에는 새 빌드 제출, 스토어 정보·답안 변경, 옛 사이트 문서 변경을 하지 않는다. 빌드·심사 제출·옛 사이트 배포·스토어 변경은 매번 사용자 승인을 받는다.
+
+1. **끝남(코드만, 빌드 안 함)**: 앱의 처리방침·약관 링크를 새 주소로 바꿈. 첨부 사진에서 촬영 위치·시각·기기 정보를 지움(`PhotoTools.withoutMetadata`, 예전 버전이 기기에 저장해 둔 사진은 서버로 올릴 때 지움). 앱에는 지원·삭제 페이지를 여는 링크가 원래 없다.
+2. **Google Play 심사가 끝난 뒤**: 위 변경을 담아 빌드하고 심사에 제출. 새 버전 안내·강제 업데이트는 이미 들어 있다(1.0.3(12)부터. 스토어의 1.0.2 에는 없어 `latest` 를 올려도 안내가 뜨지 않는다).
+3. **새 빌드가 스토어에 배포된 뒤**: ① moneybookplus.com 의 처리방침·약관·삭제 페이지(vi 포함)를 새 주소로 자동 이동 ② 스토어의 처리방침·지원·삭제 주소 변경 ③ `version.json` 의 `latest` 올리기(`minimum` 은 매번 승인) ④ 사진 위치 정보를 지우는 빌드가 배포됐다고 사용자에게 알리기(홈페이지 쪽에서 처리방침을 고친다).
+   - 브랜치 `privacy-redirect` 는 예전 지침(처리방침만, 공통 주소)대로 만든 것이라 **그대로 합치지 않는다.** 새 주소와 약관·삭제 페이지에 맞춰 다시 만든다.
+   - Google 로그인 동의 화면은 옛 주소를 쓰고, Google 은 처리방침이 홈페이지와 같은 도메인에 있기를 요구한다. 자동 이동을 켜면 다음 브랜드 인증 때 문제가 될 수 있어 켜기 전에 사용자에게 다시 알린다.
+4. **구독을 켜기 전**: 탈퇴할 때 RevenueCat 의 고객 정보도 지우게 만든다.
+5. **정해야 할 것**: 이미 서버에 올라간 사진의 위치 정보. 제안은 서버에서 사진마다 정보만 빼고 다시 저장하는 일회성 작업(화질 그대로, 개발 서버에서 먼저 시험).
+
+바꾸지 않는 주소: `stableId`, `house.json`, `version.json`, 로그인 리디렉션, `/account/`, `/admin/`, `app-ads.txt`.

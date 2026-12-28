@@ -23,9 +23,9 @@
 ## 등록 자료(제출 화면)
 - 이름 예약: App Store 와 같은 「머니북 플러스 - 똑똑한 가계부」. 이미 쓰이고 있으면 「머니북 플러스」.
 - 설명·키워드: docs/STORE_LISTING.md 의 언어별 문구를 그대로 쓴다. 영어 문구는 다른 언어 시장의 기본으로 쓴다.
-- 개인정보 처리방침: https://studio417.com/ko/privacy/ (영어 https://studio417.com/privacy/). **아직 반영 전**(제출할 때 이 주소를 넣는다).
-- 지원: 자주 묻는 질문 https://studio417.com/ko/moneybook/ (영어 https://studio417.com/moneybook/). **아직 반영 전.**
-- 처리방침은 모든 앱 공통 문서 하나이고 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28). 약관과 데이터 삭제 안내를 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다.
+- 개인정보 처리방침: https://studio417.com/ko/moneybook/privacy/ (영어 https://studio417.com/moneybook/privacy/). **아직 반영 전**(제출할 때 이 주소를 넣는다).
+- 지원: https://studio417.com/ko/support/#money (영어 https://studio417.com/support/#money). **아직 반영 전.**
+- 처리방침·약관·고객 지원·데이터 삭제 문서의 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28 확정). 이 저장소에서 문서를 따로 만들거나 고치지 않고, 앱과 다르면 문구·실제 동작·근거·제안 문구를 정리해 사용자에게 준다.
 - 연령 등급: IARC 설문(광고 있음, 사용자 간 공유 있음—가족 장부, 구매 없음).
 - 스크린샷: Windows 앱 화면 1366×768 이상, 최소 1장(4장 권장). Windows PC 에서 찍거나 Mac 앱 화면의 창 안쪽만 잘라 쓴다.
 - 가격: 무료. 시장: 전체(EU 포함).

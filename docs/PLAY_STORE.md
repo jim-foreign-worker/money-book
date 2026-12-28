@@ -15,10 +15,10 @@
 | 무료/유료 | 무료 (**출시 뒤 유료로 못 바꾼다**. 앱 안 구매는 나중에 넣을 수 있다) |
 | 패키지 이름 | `com.moneybookplus.app` (첫 업로드 뒤 못 바꾼다) |
 | 카테고리 | 금융 |
-| 개인정보 처리방침 | https://studio417.com/ko/privacy/ (영어 https://studio417.com/privacy/). **아직 반영 전** |
-| 계정 삭제 주소 | https://studio417.com/ko/moneybook/delete/ (영어 https://studio417.com/moneybook/delete/). **아직 반영 전** |
+| 개인정보 처리방침 | https://studio417.com/ko/moneybook/privacy/ (영어 https://studio417.com/moneybook/privacy/). **아직 반영 전** |
+| 계정 삭제 주소 | https://studio417.com/ko/delete/#money (영어 https://studio417.com/delete/#money). **아직 반영 전** |
 
-콘솔에는 아직 `moneybookplus.com` 주소가 들어 있다. 심사를 통과한 뒤 사용자 승인을 받고 바꾼다. 처리방침은 모든 앱 공통 문서 하나이고 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28). 약관과 데이터 삭제 안내를 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다.
+콘솔에는 아직 `moneybookplus.com` 주소가 들어 있다. 새 빌드가 스토어에 배포된 뒤 사용자 승인을 받고 바꾼다(다른 스토어에서 심사 중이면 그 심사가 끝난 뒤). 처리방침·약관·고객 지원·데이터 삭제 문서의 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28 확정). 이 저장소에서 문서를 따로 만들거나 고치지 않고, 앱과 다르면 문구·실제 동작·근거·제안 문구를 정리해 사용자에게 준다.
 
 ## 2. 올릴 자료
 

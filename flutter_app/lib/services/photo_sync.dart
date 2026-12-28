@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:powersync/powersync.dart';
 
 import 'cloud.dart';
+import 'photo_tools.dart';
 
 /// 첨부 사진 파일 동기화(로그인했을 때만).
 /// - 올리기: 이 기기에서 찍은 사진 중 아직 안 올린 것. 사진 행(attachments)이 서버에 올라간 뒤에 올린다
@@ -110,7 +111,8 @@ class PhotoSync {
           if (local == null || remote == null || remote.isEmpty) continue;
           final file = File(local);
           if (!await file.exists()) continue; // 이 기기에서 파일이 사라졌다: 올릴 것이 없다
-          await cloud.uploadPhoto(remote, await file.readAsBytes());
+          // 예전 버전이 저장한 사진에는 촬영 위치가 남아 있을 수 있어, 올릴 때도 뺀다.
+          await cloud.uploadPhoto(remote, PhotoTools.withoutMetadata(await file.readAsBytes()));
         }
       } on CloudException catch (e) {
         if (e.message == CloudService.rejected) {

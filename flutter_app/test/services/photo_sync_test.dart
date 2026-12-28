@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:money_book/core/currency_code.dart';
 import 'package:money_book/data/providers.dart';
 import 'package:money_book/data/repository.dart';
@@ -75,6 +76,20 @@ void main() {
     cloud.calls.clear();
     await sync.runOnce();
     expect(cloud.calls.where((c) => c.startsWith('upload')), isEmpty, reason: '이미 올렸다');
+  });
+
+  test('예전 버전이 저장한 사진도 촬영 위치를 빼고 올린다', () async {
+    final old = img.Image(width: 8, height: 8);
+    old.exif.gpsIfd.setGpsLocation(latitude: 37.5, longitude: 127.0);
+    final bytes = img.encodeJpg(old);
+    expect(img.decodeJpg(bytes)!.exif.gpsIfd.gpsLatitude, isNotNull);
+    await repo.addAttachment(transactionId: txn, imagePath: await photoFile('o.jpg', bytes), thumbPath: await photoFile('o_t.jpg', bytes));
+    await serverAcceptsAll();
+    await sync.runOnce();
+    expect(cloud.storage, hasLength(2));
+    for (final uploaded in cloud.storage.values) {
+      expect(img.decodeJpg(uploaded)!.exif.isEmpty, isTrue);
+    }
   });
 
   test('서버가 거부한 사진은 건너뛰고 다른 사진은 올린다', () async {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 머니북 개인정보 매니페스트. 서버(Supabase)에 올리는 것: 로그인 이메일·계정 id·가계부 기록(금융 정보)·첨부한 영수증 사진.
      모두 앱 기능(동기화)에만 쓰고 추적·광고에 쓰지 않는다. 구독(RevenueCat)을 붙이면 구매 기록을 더한다.
-     공통 개인정보 처리방침(studio417.com/ko/privacy/)과 App Store Connect 의 개인정보 라벨을 이 내용과 맞춘다. -->
+     개인정보 처리방침(studio417.com/ko/moneybook/privacy/)과 App Store Connect 의 개인정보 라벨을 이 내용과 맞춘다. -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>

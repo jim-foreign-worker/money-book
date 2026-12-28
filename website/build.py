@@ -31,7 +31,7 @@ BUSINESS = {
     'owner': '유지명',       # 대표자 이름
     'reg_no': '599-36-01401',  # 사업자등록번호
     'address': '경기도 하남시 덕산로 60',  # 사업장 주소
-    'email': 'help@studio417.com',  # 문의·개인정보 요청 이메일
+    'email': 'studio417developer@gmail.com',  # 문의·개인정보 요청 이메일
     'officer': '유지명',  # 개인정보 보호책임자 이름
 }
 LEGAL_EFFECTIVE = '2026-12-12'  # 약관·방침 시행일. 내용을 바꾸면 고친다.

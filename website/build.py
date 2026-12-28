@@ -34,8 +34,13 @@ BUSINESS = {
     'email': 'studio417developer@gmail.com',  # 문의·개인정보 요청 이메일
     'officer': '유지명',  # 개인정보 보호책임자 이름
 }
-LEGAL_EFFECTIVE = '2026-12-12'  # 약관·방침 시행일. 내용을 바꾸면 고친다.
-LEGAL_PAGES = ['terms', 'privacy', 'delete-account']  # src/legal/<언어>/<이름>.html
+# 처리방침·약관·데이터 삭제 문서의 원본은 studio417-homepage 저장소에만 있다. 배포된 앱·스토어·Google 로그인 화면이
+# 옛 주소를 쓰므로 지우지 않고, 열면 새 주소로 보낸다. 한국어는 한국어, 나머지(베트남어 포함)는 영어 문서.
+LEGAL_REDIRECTS = {'terms': 'terms/', 'privacy': 'moneybook/privacy/', 'delete-account': 'delete/#money'}
+
+
+def legal_url(name, lang):
+    return 'https://studio417.com/' + ('ko/' if lang == 'ko' else '') + LEGAL_REDIRECTS[name]
 
 
 def cloud_config():
@@ -105,7 +110,7 @@ def render(template, strings, lang, page='', extra=None, langs=None):
         'lang': lang, 'root': root, 'self': home, 'langswitch': lang_links,
         'legal': home if lang in LEGAL_LANGS else root + 'en/',
         'shots': lang if (SRC / 'screens' / lang).is_dir() else 'en',
-        'hreflang': hreflang, 'downloads': '\n        '.join(cards), 'effective': LEGAL_EFFECTIVE,
+        'hreflang': hreflang, 'downloads': '\n        '.join(cards),
         'year': '2010',
         **(extra or {}),
     }
@@ -171,14 +176,24 @@ def main():
         target = OUT / path_for(lang).strip('/') / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(template, strings, lang), encoding='utf-8')
-    legal = (SRC / 'legal.html').read_text(encoding='utf-8')
-    for name in LEGAL_PAGES:
+    for name in LEGAL_REDIRECTS:
         for lang in LEGAL_LANGS:
-            body = (SRC / 'legal' / lang / f'{name}.html').read_text(encoding='utf-8')
-            page = legal.replace('{{content}}', body).replace('{{page}}', name.replace('-', '_'))
+            url = legal_url(name, lang)
+            title = html.escape(strings[f"legal.{name.replace('-', '_')}.title"][lang])
             target = OUT / path_for(lang).strip('/') / name / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(page, strings, lang, f'{name}/', langs=LEGAL_LANGS), encoding='utf-8')
+            target.write_text(f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+</head>
+<body><p><a href="{url}">{title}: {url}</a></p></body>
+</html>
+''', encoding='utf-8')
     # 계정·쿠폰 페이지
     url, key = cloud_config()
     for js in ('auth.js', 'account.js', 'admin.js'):

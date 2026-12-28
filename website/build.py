@@ -35,7 +35,11 @@ BUSINESS = {
     'officer': '유지명',  # 개인정보 보호책임자 이름
 }
 LEGAL_EFFECTIVE = '2026-12-12'  # 약관·방침 시행일. 내용을 바꾸면 고친다.
-LEGAL_PAGES = ['terms', 'privacy', 'delete-account']  # src/legal/<언어>/<이름>.html
+LEGAL_PAGES = ['terms', 'delete-account']  # src/legal/<언어>/<이름>.html
+# 처리방침은 모든 앱 공통 문서로 합쳤다(원본: studio417-homepage 저장소). 배포된 앱·스토어·Google 로그인 화면이
+# 옛 주소(/privacy/, /en/privacy/, /vi/privacy/)를 쓰므로 지우지 않고, 열면 새 주소로 보낸다.
+PRIVACY_REDIRECTS = {'ko': 'https://studio417.com/ko/privacy/', 'en': 'https://studio417.com/privacy/',
+                     'vi': 'https://studio417.com/privacy/'}
 
 
 def cloud_config():
@@ -179,6 +183,22 @@ def main():
             target = OUT / path_for(lang).strip('/') / name / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(page, strings, lang, f'{name}/', langs=LEGAL_LANGS), encoding='utf-8')
+    for lang, url in PRIVACY_REDIRECTS.items():
+        title = strings['legal.privacy.title'][lang]
+        target = OUT / path_for(lang).strip('/') / 'privacy' / 'index.html'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+</head>
+<body><p><a href="{url}">{title}: {url}</a></p></body>
+</html>
+''', encoding='utf-8')
     # 계정·쿠폰 페이지
     url, key = cloud_config()
     for js in ('auth.js', 'account.js', 'admin.js'):

@@ -1,0 +1,38 @@
+# public/ 을 GitHub Pages 로 올린다. 저장소 변수 DEPLOY 가 on 일 때만 실제로 배포하고, 아니면 점검만 한다.
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Mac 설치 파일을 홈페이지 주소(/download/MoneyBook.dmg)에서 바로 받게 한다.
+      - run: python3 fetch_mac_dmg.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+  deploy:
+    needs: build
+    if: vars.DEPLOY == 'on'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -145,7 +145,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | Supabase | `avsgjthrpxohsqrnmnbw` (서울, 조직 studio417 무료) | money-book-dev (서울) | 마이그레이션은 운영·개발 모두 `20261218000000_refund_pending` 까지 같다 |
 | PowerSync | 운영 인스턴스 (JP) | `development` 인스턴스 (JP) | 개인정보처리방침에 처리 위치를 "일본"으로 적었다. 리전을 바꾸면 방침도 고쳐야 한다 |
 | 메일 | Resend, `no-reply@moneybookplus.com` (도쿄 리전, DNS 는 가비아) | 같음 | Supabase 실제 메일 한도는 시간당 30통(대시보드가 기준) |
-| 도메인 | moneybookplus.com (가비아) | | studio417.com → moneybookplus.com 은 별도 저장소 `jim-foreign-worker/studio417-redirect`(GitHub Pages)로 넘긴다 |
+| 도메인 | moneybookplus.com (가비아) | | studio417.com 은 Studio417 회사 홈페이지다(12-28부터, 전에는 moneybookplus.com 으로 넘겼다). 별도 저장소 `jim-foreign-worker/studio417-homepage`(GitHub Pages, 옛 이름 `studio417-redirect`) |
 | AdMob | 게시자 pub-5328329108399877 | 시험 광고 | 앱 ID·배너 단위 ID 는 `cloud.prod.json` 과 Xcode Cloud 환경 변수에 있다 |
 | RevenueCat | **꺼져 있음** | | 코드는 준비돼 있다(revenuecat-webhook, rc_apply, entitlements). 켜는 순서는 SERVER_SETUP §3-5 |
 | 관리 페이지 | https://moneybookplus.com/admin/coupons/ | | 쿠폰 발급·광고 없음 토글. 관리자는 app_admins 테이블 |
@@ -305,3 +305,10 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 가비아(도메인 DNS)
 - Microsoft Partner Center (Studio417 회사 계정)
 - 개발·심사용 공용 테스트 계정 (개발 서버)
+
+## 저장소 비공개 전환 준비 (2026-12-28 시작)
+
+- 공개 저장소 `jim-foreign-worker/money-book-site` 를 만들었다. Mac 설치 파일(Releases)과 완성된 홈페이지(`public/`)만 둔다. 홈페이지 원본은 이 저장소의 `website/` 하나뿐이다.
+- 업데이트 목록(appcast)과 `mac_release.sh`, `fetch_mac_dmg.py` 는 이미 새 저장소의 Releases 를 쓴다. 이 저장소의 예전 Releases 는 옛 링크용으로 남겨 두었다.
+- `website/publish_site.sh` 가 홈페이지를 만들어 새 저장소에 올린다. 새 저장소는 변수 `DEPLOY` 가 on 일 때만 실제로 배포한다(지금은 꺼짐). **moneybookplus.com 은 아직 이 저장소의 pages.yml 이 배포한다.**
+- 남은 일(Google Play 심사가 끝난 뒤, 사용자 승인을 받고): ① 도메인을 새 저장소로 옮기고 DEPLOY 켜기 ② 홈페이지·약관·다운로드·업데이트 목록 확인 ③ 이 저장소의 pages.yml 끄기 ④ 이 저장소를 비공개로 전환 ⑤ Xcode Cloud·Windows 빌드 시험 ⑥ CLAUDE.md 와 문서의 "공개 저장소"·"website/ 푸시하면 바로 반영" 문구 고치기.

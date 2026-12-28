@@ -2,7 +2,7 @@
 # 홈페이지에서 받는 Mac 앱(DMG)을 만든다: 빌드 → Developer ID 서명 → Apple 공증 → 업데이트 목록(appcast) 갱신.
 #
 #   tool/mac_release.sh build      # DMG 를 만들고 공증까지(아무 데도 올리지 않는다)
-#   tool/mac_release.sh publish    # 만든 DMG 를 GitHub Releases 에 올리고 website/src/mac/appcast.xml 을 갱신
+#   tool/mac_release.sh publish    # 만든 DMG 를 공개 저장소(money-book-site)의 Releases 에 올리고 website/src/mac/appcast.xml 을 갱신
 #                                  # (홈페이지 반영은 그 뒤 커밋·푸시. 푸시 전에는 기존 사용자에게 업데이트 알림이 가지 않는다)
 #
 # 한 번만 준비하는 것(이 Mac 키체인에만 있다. 저장소·채팅에 올리지 않는다):
@@ -22,7 +22,7 @@ IDENTITY="Developer ID Application: Jimyeong Yu ($TEAM)"
 NOTARY_PROFILE=moneybook-notary
 BUNDLE_ID=com.moneybookplus.app
 FEED_URL=https://moneybookplus.com/mac/appcast.xml
-GH_REPO=jim-foreign-worker/money-book
+GH_REPO=jim-foreign-worker/money-book-site   # 공개 저장소(설치 파일·완성된 홈페이지). 앱 코드 저장소와 다르다
 DMG_NAME=MoneyBook.dmg            # 홈페이지는 배포할 때 appcast 의 가장 새 버전을 가져가 /download/MoneyBook.dmg 로 준다
 OUT="$APP_ROOT/build/mac_release"
 APPCAST="$REPO_ROOT/website/src/mac/appcast.xml"

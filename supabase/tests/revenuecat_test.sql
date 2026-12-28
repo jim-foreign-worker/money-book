@@ -87,4 +87,13 @@ reset role;
 
 delete from entitlements where user_id = 'c3c3c3c3-0000-0000-0000-000000000000';
 delete from premium_grants where user_id = 'c3c3c3c3-0000-0000-0000-000000000000';
+
+-- 탈퇴하면 RevenueCat 에서 지울 번호가 적히고, 앱은 그 표를 볼 수 없다.
+insert into auth.users (id, email) values ('d9d9d9d9-0000-0000-0000-000000000000', 'rc-delete@test');
+set role authenticated;
+select pg_temp.as_user('d9d9d9d9-0000-0000-0000-000000000000');
+select delete_my_account();
+select pg_temp.expect_fail($$select * from rc_delete_queue$$, '앱에서 삭제 대기 목록 보기');
+reset role;
+select pg_temp.expect(exists (select 1 from rc_delete_queue where user_id = 'd9d9d9d9-0000-0000-0000-000000000000'), '탈퇴한 번호가 삭제 대기 목록에 있음');
 select 'ALL REVENUECAT TESTS PASSED';

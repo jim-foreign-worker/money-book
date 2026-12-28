@@ -496,7 +496,9 @@
   "functions": {
     "review-login": { "verify_jwt": false },
     "storage-cleanup": { "verify_jwt": false },
-    "revenuecat-webhook": { "verify_jwt": false }
+    "revenuecat-webhook": { "verify_jwt": false },
+    "revenuecat-cleanup": { "verify_jwt": false },
+    "photo-strip": { "verify_jwt": false }
   },
 
   "edge_runtime": {

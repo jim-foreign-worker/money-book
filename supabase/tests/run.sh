@@ -26,5 +26,5 @@ run tests/analytics_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
 run tests/revenuecat_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
 run tests/photo_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
 run tests/card_test.sql 2>&1 | grep -E 'NOTICE|ERROR|PASSED'
-# RevenueCat 웹훅 계산 부분(도커 필요 없음).
-node --test tests/revenuecat_webhook_test.ts 2>&1 | grep -E 'ℹ (pass|fail)'
+# Edge Function 계산 부분(도커 필요 없음).
+node --test tests/*_test.ts 2>&1 | grep -E 'ℹ (pass|fail)'

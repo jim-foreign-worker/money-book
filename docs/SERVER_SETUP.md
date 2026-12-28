@@ -232,6 +232,8 @@ tool/env.sh prod build ios --release      # 운영 서버에 붙는 "머니북"
 | `MB_RC_GOOGLE_KEY` (`goog_…`) | `cloud.prod.json` | Android 에서 살 수 없음 |
 | `MB_RC_TEST_KEY` (`test_…`, RevenueCat Test Store) | `cloud.dev.json` 만 | 개발용 앱도 위 키를 쓴다 |
 
+   탈퇴한 회원을 RevenueCat 에서도 지우는 `revenuecat-cleanup` 도 함께 배포한다(마이그레이션 `20261228000000`·`20261228000001` 먼저).
+   탈퇴하면 번호가 `rc_delete_queue` 에 적히고 한 시간마다 지운다. 켤 때 시험 계정으로 구매 → 탈퇴 → RevenueCat 고객 목록에서 사라지는지 확인한다.
 6. 설정 화면의 「머니북 Plus」 항목을 운영에도 보이게 한다(`settings_page.dart` 의 `CloudConfig.isDev` 조건).
 7. 스토어 심사 전: 개인정보처리방침·이용약관에 구독(자동 갱신·해지 방법)을 넣고, App Store Connect 에 구독 상품 설명·스크린샷을 올린다.
 

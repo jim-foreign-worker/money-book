@@ -40,6 +40,10 @@ Deno.serve(async (req) => {
   });
   let applied = 0;
   for (const id of ids) {
+    // 탈퇴한 회원은 조회하지 않는다: RevenueCat 의 고객 조회는 없는 고객을 새로 만들어, 지운 정보가 되살아난다.
+    const { data: found, error: lookup } = await db.auth.admin.getUserById(id);
+    if (lookup && lookup.status !== 404) return Response.json({ error: 'db' }, { status: 500 });
+    if (!found?.user) continue;
     const res = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(id)}`, {
       headers: { Authorization: `Bearer ${secretKey}`, Accept: 'application/json' },
     });
@@ -54,6 +58,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'db' }, { status: 500 });
     }
     if (data === true) applied++;
+    else await db.from('rc_delete_queue').upsert({ user_id: id });  // 조회하는 사이에 탈퇴했다: 되살아났을 수 있으니 다시 지운다
   }
   console.log('revenuecat webhook:', type, 'applied', applied, 'of', ids.length);
   return Response.json({ ok: true, type, users: applied });

@@ -318,5 +318,5 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 ## 옛 처리방침 주소 자동 이동 (2026-12-28, 배포 전)
 
 - 브랜치 `privacy-redirect` 에 준비했다. moneybookplus.com 의 `/privacy/` 는 studio417.com/ko/privacy/ 로, `/en/privacy/`·`/vi/privacy/` 는 studio417.com/privacy/ 로 보낸다. **main 에 합치면 바로 배포되므로 사용자 승인을 받고 합친다.**
-- Google Play 심사가 끝난 뒤에 합치는 것을 권한다(심사에 옛 주소를 냈다).
+- **Google Play 심사를 통과한 뒤 배포한다(2026-12-28 사용자 결정).** 통과를 확인하면 이 브랜치를 main 에 합쳐 푸시하고, 옛 주소 3개가 새 방침으로 넘어가는지 확인한다. 거절되면 먼저 사용자에게 묻는다.
 - Google 로그인 동의 화면도 옛 주소를 쓴다. Google 은 처리방침이 홈페이지와 같은 도메인에 있기를 요구하므로, 다음 브랜드 인증 때 다른 도메인으로 넘어가는 것이 문제 될 수 있다.

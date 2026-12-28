@@ -10,6 +10,7 @@ import '../../app/session.dart';
 import '../../l10n/tr.dart';
 import '../../services/billing.dart';
 import '../../services/cloud.dart';
+import '../../services/legal_links.dart';
 import '../../ui/components.dart';
 import '../settings/settings_common.dart';
 import 'login_page.dart';
@@ -166,8 +167,8 @@ class _PlusPageState extends ConsumerState<PlusPage> {
   Widget _legalLinks(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Wrap(spacing: 4, children: [
-          TextButton(onPressed: () => _openLegal('terms'), child: Text(tr(context, '이용약관'))),
-          TextButton(onPressed: () => _openLegal('privacy'), child: Text(tr(context, '개인정보처리방침'))),
+          TextButton(onPressed: () => openLegal(Localizations.localeOf(context).languageCode, LegalPage.terms), child: Text(tr(context, '이용약관'))),
+          TextButton(onPressed: () => openLegal(Localizations.localeOf(context).languageCode, LegalPage.privacy), child: Text(tr(context, '개인정보처리방침'))),
         ]),
       );
 
@@ -221,13 +222,6 @@ class _PlusPageState extends ConsumerState<PlusPage> {
     } on CloudException catch (_) {}
     url ??= Platform.isAndroid ? 'https://play.google.com/store/account/subscriptions' : 'https://apps.apple.com/account/subscriptions';
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
-
-  void _openLegal(String page) {
-    final lang = Localizations.localeOf(context).languageCode;
-    // 중국어·일본어·태국어 약관은 아직 영어판.
-    final prefix = switch (lang) { 'ko' => '', 'vi' => '/vi', _ => '/en' };
-    launchUrl(Uri.parse('https://moneybookplus.com$prefix/$page/'), mode: LaunchMode.externalApplication);
   }
 }
 

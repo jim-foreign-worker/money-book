@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/session.dart';
 import '../../l10n/tr.dart';
 import '../../services/analytics.dart';
 import '../../services/cloud.dart';
+import '../../services/legal_links.dart';
 
 /// 로그인·가입(처음이면 가입). 이메일 코드(또는 메일의 링크), Google, Apple.
 /// 만 14세 미만은 부모에게 받은 자녀 초대 코드가 있어야 가입할 수 있다(법정대리인 동의).
@@ -346,8 +346,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       ]);
 
   Widget _termsLinks(BuildContext context) => Wrap(spacing: 4, children: [
-        TextButton(onPressed: () => _open('terms'), child: Text(tr(context, '이용약관'))),
-        TextButton(onPressed: () => _open('privacy'), child: Text(tr(context, '개인정보처리방침'))),
+        TextButton(onPressed: () => openLegal(Localizations.localeOf(context).languageCode, LegalPage.terms), child: Text(tr(context, '이용약관'))),
+        TextButton(onPressed: () => openLegal(Localizations.localeOf(context).languageCode, LegalPage.privacy), child: Text(tr(context, '개인정보처리방침'))),
       ]);
 
   Widget _providerButton(BuildContext context, IconData icon, String key, VoidCallback? onPressed) => Padding(
@@ -359,11 +359,4 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
         ),
       );
-
-  void _open(String page) {
-    final lang = Localizations.localeOf(context).languageCode;
-    // 중국어·일본어·태국어 약관은 아직 영어판.
-    final prefix = switch (lang) { 'ko' => '', 'vi' => '/vi', _ => '/en' };
-    launchUrl(Uri.parse('https://moneybookplus.com$prefix/$page/'), mode: LaunchMode.externalApplication);
-  }
 }

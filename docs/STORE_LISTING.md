@@ -64,8 +64,8 @@
 
 한국어·영어·베트남어·중국어(간체)·일본어·태국어·인도네시아어·러시아어·스페인어·포르투갈어·튀르키예어·프랑스어를 지원하며, 카드·은행 문자는 한국과 베트남 형식만 읽습니다.
 
-개인정보 처리방침: https://moneybookplus.com/privacy/
-이용약관: https://moneybookplus.com/terms/
+개인정보 처리방침: https://studio417.com/ko/moneybook/privacy/
+이용약관: https://studio417.com/ko/moneybook/terms/
 
 ### en
 
@@ -98,8 +98,8 @@ One account, the same budget on your phone and tablet. What your family adds sho
 
 Available in Korean, English, Vietnamese, Simplified Chinese, Japanese, Thai, Indonesian, Russian, Spanish, Portuguese, Turkish and French. Card and bank texts are read only in Korean and Vietnamese formats.
 
-Privacy policy: https://moneybookplus.com/en/privacy/
-Terms: https://moneybookplus.com/en/terms/
+Privacy policy: https://studio417.com/moneybook/privacy/
+Terms: https://studio417.com/moneybook/terms/
 
 ### vi
 
@@ -196,8 +196,8 @@ MoneyBook 从只属于你的账本开始。需要时，邀请家人、伴侣或�
 
 支持简体中文、韩语、英语、越南语、日语、泰语、印尼语、俄语、西班牙语、葡萄牙语、土耳其语和法语。银行卡和银行短信仅识别韩国和越南的格式。
 
-隐私政策（英文）：https://moneybookplus.com/en/privacy/
-用户协议（英文）：https://moneybookplus.com/en/terms/
+隐私政策（英文）：https://studio417.com/moneybook/privacy/
+用户协议（英文）：https://studio417.com/moneybook/terms/
 
 ### 일본어 (ja)
 
@@ -255,8 +255,8 @@ MoneyBookは、自分だけの家計簿から始まります。必要なとき�
 
 日本語・韓国語・英語・ベトナム語・中国語（簡体字）・タイ語・インドネシア語・ロシア語・スペイン語・ポルトガル語・トルコ語・フランス語に対応しています。カード・銀行のSMSは、韓国とベトナムの形式のみ読み取ります。
 
-プライバシーポリシー(英語):https://moneybookplus.com/en/privacy/
-利用規約(英語):https://moneybookplus.com/en/terms/
+プライバシーポリシー(英語):https://studio417.com/moneybook/privacy/
+利用規約(英語):https://studio417.com/moneybook/terms/
 
 ### 태국어 (th)
 
@@ -309,8 +309,8 @@ MoneyBook เริ่มจากบัญชีรายรับรายจ�
 
 รองรับภาษาไทย เกาหลี อังกฤษ เวียดนาม จีน (ตัวย่อ) ญี่ปุ่น อินโดนีเซีย รัสเซีย สเปน โปรตุเกส ตุรกี และฝรั่งเศส ส่วนข้อความจากบัตรและธนาคาร อ่านได้เฉพาะรูปแบบของเกาหลีและเวียดนาม
 
-นโยบายความเป็นส่วนตัว: https://moneybookplus.com/en/privacy/
-ข้อกำหนดการใช้งาน: https://moneybookplus.com/en/terms/
+นโยบายความเป็นส่วนตัว: https://studio417.com/moneybook/privacy/
+ข้อกำหนดการใช้งาน: https://studio417.com/moneybook/terms/
 
 ---
 
@@ -379,8 +379,8 @@ Satu akun, buku keuangan yang sama di ponsel dan tablet. Catatan dari keluarga l
 
 Tersedia dalam bahasa Korea, Inggris, Vietnam, Tionghoa Sederhana, Jepang, Thai, Indonesia, Rusia, Spanyol, Portugis, Turki, dan Prancis. SMS kartu dan bank yang bisa dibaca hanya format Korea dan Vietnam.
 
-Kebijakan privasi: https://moneybookplus.com/en/privacy/
-Ketentuan: https://moneybookplus.com/en/terms/
+Kebijakan privasi: https://studio417.com/moneybook/privacy/
+Ketentuan: https://studio417.com/moneybook/terms/
 
 ### 러시아어 (ru)
 
@@ -443,8 +443,8 @@ MoneyBook начинается с книги учёта только для ва
 
 Языки: корейский, английский, вьетнамский, китайский (упрощённый), японский, тайский, индонезийский, русский, испанский, португальский, турецкий и французский. SMS от карт и банков распознаются только в корейском и вьетнамском форматах.
 
-Политика конфиденциальности: https://moneybookplus.com/en/privacy/
-Условия использования: https://moneybookplus.com/en/terms/
+Политика конфиденциальности: https://studio417.com/moneybook/privacy/
+Условия использования: https://studio417.com/moneybook/terms/
 
 ### 스페인어 (es)
 
@@ -513,8 +513,8 @@ Una cuenta, el mismo libro en el teléfono y la tableta. Lo que anota tu familia
 
 Disponible en coreano, inglés, vietnamita, chino simplificado, japonés, tailandés, indonesio, ruso, español, portugués, turco y francés. Los SMS de tarjetas y bancos solo se leen en los formatos de Corea y Vietnam.
 
-Política de privacidad: https://moneybookplus.com/en/privacy/
-Términos: https://moneybookplus.com/en/terms/
+Política de privacidad: https://studio417.com/moneybook/privacy/
+Términos: https://studio417.com/moneybook/terms/
 
 ### 포르투갈어(브라질) (pt)
 
@@ -583,8 +583,8 @@ Uma conta, o mesmo livro-caixa no celular e no tablet. O que sua família anota 
 
 Disponível em coreano, inglês, vietnamita, chinês simplificado, japonês, tailandês, indonésio, russo, espanhol, português, turco e francês. O app lê SMS de cartão e banco apenas nos formatos da Coreia e do Vietnã.
 
-Política de privacidade: https://moneybookplus.com/en/privacy/
-Termos de uso: https://moneybookplus.com/en/terms/
+Política de privacidade: https://studio417.com/moneybook/privacy/
+Termos de uso: https://studio417.com/moneybook/terms/
 
 ### 튀르키예어 (tr)
 
@@ -648,8 +648,8 @@ Tek kullanıcı hesabıyla telefonda ve tablette aynı bütçe defteri. Ailenin 
 
 Desteklenen diller: Korece, İngilizce, Vietnamca, Basitleştirilmiş Çince, Japonca, Tayca, Endonezce, Rusça, İspanyolca, Portekizce, Türkçe ve Fransızca. Kart ve banka SMS'lerinde yalnızca Kore ve Vietnam formatları okunur.
 
-Gizlilik Politikası (İngilizce): https://moneybookplus.com/en/privacy/
-Kullanım Koşulları (İngilizce): https://moneybookplus.com/en/terms/
+Gizlilik Politikası (İngilizce): https://studio417.com/moneybook/privacy/
+Kullanım Koşulları (İngilizce): https://studio417.com/moneybook/terms/
 
 ### 프랑스어 (fr)
 
@@ -719,8 +719,8 @@ Un seul compte, le même carnet sur téléphone et tablette. Ce que votre famill
 
 Disponible en coréen, anglais, vietnamien, chinois simplifié, japonais, thaï, indonésien, russe, espagnol, portugais, turc et français. Seuls les SMS de carte et de banque aux formats coréen et vietnamien sont lus.
 
-Politique de confidentialité : https://moneybookplus.com/en/privacy/
-Conditions d'utilisation : https://moneybookplus.com/en/terms/
+Politique de confidentialité : https://studio417.com/moneybook/privacy/
+Conditions d'utilisation : https://studio417.com/moneybook/terms/
 
 ## 4-3. 1.0.1 업데이트 내용 (2026-12-17, ja·tr·fr)
 
@@ -742,14 +742,16 @@ Conditions d'utilisation : https://moneybookplus.com/en/terms/
 · Saisie automatique des SMS de carte : l'aide montre désormais chaque étape en images.
 · Petites corrections et améliorations.
 
-## 4-4. 다음 버전 할 일: 언어별 개인정보 처리방침 주소 (2026-12-17 확인)
+## 4-4. 언어별 개인정보 처리방침 주소 (2026-12-28 새 주소로 변경)
 
-App Store Connect의 「앱 개인정보 보호」에서 모든 언어가 한국어 페이지(`https://moneybookplus.com/privacy/`)를 가리키고 있다. 이 설정은 앱 정보라서 다음 버전을 제출할 때 함께 바꾼다.
+⚠️ **아직 반영 전.** 이 문서의 설명문과 아래 주소는 새 주소지만, 스토어에는 아직 예전 주소(`moneybookplus.com`)가 들어 있다. App Store 는 다음 버전을 제출할 때, Google Play 는 심사를 통과한 뒤 사용자 승인을 받고 바꾼다. 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다.
 
-- 한국어: `https://moneybookplus.com/privacy/` (그대로)
-- 베트남어: `https://moneybookplus.com/vi/privacy/`
-- 그 밖의 언어(영어, 스페인어 2개, 인도네시아어, 일본어, 튀르키예어, 프랑스어): `https://moneybookplus.com/en/privacy/`
-- 그 언어의 페이지가 없으면 영어로 연결한다. 2026-12-17 기준으로 홈페이지에는 en·vi 페이지만 있다. 새 언어 페이지가 생기면 그 주소로 바꾼다.
+문서 내용을 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다.
+
+- 한국어: `https://studio417.com/ko/moneybook/privacy/`
+- 베트남어: `https://moneybookplus.com/vi/privacy/` (그대로)
+- 그 밖의 언어(영어, 스페인어 2개, 인도네시아어, 일본어, 튀르키예어, 프랑스어): `https://studio417.com/moneybook/privacy/`
+- 그 언어의 페이지가 없으면 영어로 연결한다. 2026-12-28 기준으로 한국어·영어는 studio417.com, 베트남어는 moneybookplus.com 에 있다. 새 언어 페이지가 생기면 그 주소로 바꾼다.
 
 ## 5. 개인정보 답변
 
@@ -787,7 +789,7 @@ App Store Connect 에 위 10개 그대로 입력함(2026-12-14). 앱은 12-17 �
 - 「광고 포함」: **예**.
 - 선택 사항인가: 이메일·사용자 ID 는 계정을 만들 때 필수, 로그인 없이 쓰면 수집 안 함. 사진은 선택.
 - 전송 중 암호화: 예.
-- 삭제 요청: 예 — 앱 안 설정 › 계정 삭제, 웹 https://moneybookplus.com/delete-account/
+- 삭제 요청: 예 — 앱 안 설정 › 계정 삭제, 웹 https://studio417.com/ko/moneybook/delete/ (영어 https://studio417.com/moneybook/delete/, 아직 반영 전)
 
 ## 6. 연령 등급
 
@@ -831,6 +833,6 @@ No in-app purchases in this version.
 ## 8. 준비물 체크
 
 - [x] 스크린샷: iPhone, iPad 13", Android 휴대폰. iPhone 6.9" ja·tr·fr 는 1.0.2 에 올림(12-25). 데모 데이터: `tool/demo_data/make_demo.py`
-- [x] 지원 URL: https://moneybookplus.com/ · 개인정보 처리방침 URL · 계정 삭제 URL
+- [x] 지원 URL: https://moneybookplus.com/ (자주 묻는 질문 https://studio417.com/moneybook/ 으로 바꿀 후보, 아직 반영 전) · 개인정보 처리방침 URL · 계정 삭제 URL
 - [x] 운영 review-login 배포 + 운영 비밀 값(12-24 코드 교체. App Store 심사 정보의 코드는 12-25 에 바꿈)
 - [ ] Play 가족 정책 확인 항목(6절) — 13세 미만을 넣을 때만

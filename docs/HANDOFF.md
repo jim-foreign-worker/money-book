@@ -145,6 +145,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 | Supabase | `avsgjthrpxohsqrnmnbw` (서울, 조직 studio417 무료) | money-book-dev (서울) | 마이그레이션은 운영·개발 모두 `20261218000000_refund_pending` 까지 같다 |
 | PowerSync | 운영 인스턴스 (JP) | `development` 인스턴스 (JP) | 개인정보처리방침에 처리 위치를 "일본"으로 적었다. 리전을 바꾸면 방침도 고쳐야 한다 |
 | 메일 | Resend, `no-reply@moneybookplus.com` (도쿄 리전, DNS 는 가비아) | 같음 | Supabase 실제 메일 한도는 시간당 30통(대시보드가 기준) |
+| 약관·방침·자주 묻는 질문·데이터 삭제 | 영어 https://studio417.com/moneybook/ , 한국어 https://studio417.com/ko/moneybook/ (아래에 `privacy/`, `terms/`, `delete/`). 베트남어는 https://moneybookplus.com/vi/ | | 앱 코드는 `lib/services/legal_links.dart`(12-28, 다음 빌드부터). 스토어·Google 동의 화면은 **아직 반영 전**. 문서 내용을 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다. moneybookplus.com 의 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다 |
 | 도메인 | moneybookplus.com (가비아) | | studio417.com 은 Studio417 회사 홈페이지다(12-28부터, 전에는 moneybookplus.com 으로 넘겼다). 별도 저장소 `jim-foreign-worker/studio417-homepage`(GitHub Pages, 옛 이름 `studio417-redirect`) |
 | AdMob | 게시자 pub-5328329108399877 | 시험 광고 | 앱 ID·배너 단위 ID 는 `cloud.prod.json` 과 Xcode Cloud 환경 변수에 있다 |
 | RevenueCat | **꺼져 있음** | | 코드는 준비돼 있다(revenuecat-webhook, rc_apply, entitlements). 켜는 순서는 SERVER_SETUP §3-5 |
@@ -228,7 +229,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 5. **터치감 실기기 확인**: 진동 세기, 밀어서 지우기 느낌, 되돌리기 4초가 충분한지, 날짜 전환 180ms. 다음 TestFlight 때 본다.
 
 ### iOS 1.0.2 (빌드 10, 12-25 심사 제출, 결과 대기)
-- (12-25 완료) ASC 앱 개인정보 보호의 **언어별 처리방침 주소**를 넣었다. ko 는 그대로, vi 는 `/vi/privacy/`, 페이지가 없는 언어는 `/en/privacy/`. 정본은 STORE_LISTING §4-4.
+- (12-25 완료) ASC 앱 개인정보 보호의 **언어별 처리방침 주소**를 넣었다. ko 는 그대로, vi 는 `/vi/privacy/`, 페이지가 없는 언어는 `/en/privacy/`. 정본은 STORE_LISTING §4-4(12-28 에 studio417.com 주소로 바꿈, 스토어에는 아직 반영 전).
 - (12-25 완료) 6.9" 대형 스크린샷(ja·tr·fr, `store_assets/final/ios-6.9`)을 올렸다. 새로운 기능 문구 9개 언어를 1.0.2 변경에 맞게 새로 쓰고 빌드 8을 연결했다.
 - (12-25 완료) 앱 심사 정보의 암호 칸을 새 REVIEW_CODE(12-24 교체, 2027-03-31T15:00Z 까지)로 사용자가 직접 바꿨다.
 - 1.0.2 에 들어갈 앱 변경: 터치감 개선 7건(7e0f0bd), 카드 연결 계좌·자산 순서 이동(78bee0b), 로그인 코드 「다시 보내기」가 바로 보내고 60초 남은 시간을 보여 줌(12-25), 설정 맨 아래 「가계부 초기화」(주인만, 거래만/계좌·예산까지. 분류·직접 넣은 환율은 남고, 다른 구성원의 개인 계좌와 이체한 공동 계좌는 서버가 삭제를 거부하므로 남김). TestFlight 1.0.2(8)에 모두 들어 있다(12-25 내부 테스터에 배포). 빌드 8은 12-25 에 제출했다가 사용자 요청으로 취소했다. 운영 서버에 먼저 넣어야 할 마이그레이션은 지금 없다.

@@ -15,8 +15,10 @@
 | 무료/유료 | 무료 (**출시 뒤 유료로 못 바꾼다**. 앱 안 구매는 나중에 넣을 수 있다) |
 | 패키지 이름 | `com.moneybookplus.app` (첫 업로드 뒤 못 바꾼다) |
 | 카테고리 | 금융 |
-| 개인정보 처리방침 | https://moneybookplus.com/privacy/ (영어 `/en/privacy/`) |
-| 계정 삭제 주소 | https://moneybookplus.com/delete-account/ |
+| 개인정보 처리방침 | https://studio417.com/ko/moneybook/privacy/ (영어 https://studio417.com/moneybook/privacy/). **아직 반영 전** |
+| 계정 삭제 주소 | https://studio417.com/ko/moneybook/delete/ (영어 https://studio417.com/moneybook/delete/). **아직 반영 전** |
+
+콘솔에는 아직 `moneybookplus.com` 주소가 들어 있다. 심사를 통과한 뒤 사용자 승인을 받고 바꾼다. 문서 내용을 고칠 때는 이 저장소의 `website/src/legal` 과 `studio417-homepage` 저장소의 `moneybook/`, `ko/moneybook/` 을 함께 고친다.
 
 ## 2. 올릴 자료
 

@@ -44,7 +44,13 @@ Future<List<Uint8List>> pickImages(BuildContext context, {required String source
   switch (source) {
     case 'camera':
       final shot = await picker.pickImage(source: ImageSource.camera);
-      return shot == null ? [] : [await shot.readAsBytes()];
+      if (shot == null) return [];
+      final bytes = await shot.readAsBytes();
+      // 촬영한 원본은 앱의 임시 폴더에 남는다. 저장하지 않기로 한 영수증이 남지 않게 바로 지운다.
+      try {
+        await File(shot.path).delete();
+      } catch (_) {}
+      return [bytes];
     case 'photos':
       if (multiple) {
         final files = await picker.pickMultiImage();

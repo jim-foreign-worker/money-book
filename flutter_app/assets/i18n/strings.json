@@ -10698,5 +10698,31 @@
   "pt": "orçamento, gastos, controle de gastos, dinheiro, finanças",
   "tr": "bütçe, harcama, gider takibi, para, finans",
   "fr": "budget, dépenses, suivi des dépenses, argent, finances"
+ },
+ "영수증 사진도 저장": {
+  "en": "Save the receipt photo too",
+  "vi": "Lưu cả ảnh hóa đơn",
+  "zh": "同时保存收据照片",
+  "ja": "レシートの写真も保存",
+  "th": "บันทึกรูปใบเสร็จด้วย",
+  "id": "Simpan juga foto struk",
+  "ru": "Сохранить и фото чека",
+  "es": "Guardar también la foto del recibo",
+  "pt": "Salvar também a foto do recibo",
+  "tr": "Fiş fotoğrafını da kaydet",
+  "fr": "Enregistrer aussi la photo du reçu"
+ },
+ "끄면 읽은 내용만 저장하고 사진은 남기지 않습니다.": {
+  "en": "When off, only the details read from it are saved, not the photo.",
+  "vi": "Khi tắt, chỉ lưu nội dung đã đọc, không giữ lại ảnh.",
+  "zh": "关闭后只保存识别出的内容，不保留照片。",
+  "ja": "オフにすると、読み取った内容だけを保存し、写真は残しません。",
+  "th": "เมื่อปิด จะบันทึกเฉพาะข้อมูลที่อ่านได้ ไม่เก็บรูป",
+  "id": "Jika dimatikan, hanya isi yang terbaca yang disimpan, tanpa foto.",
+  "ru": "Если выключено, сохраняются только распознанные данные, без фото.",
+  "es": "Si lo desactivas, solo se guardan los datos leídos, no la foto.",
+  "pt": "Se desativado, só os dados lidos são salvos, sem a foto.",
+  "tr": "Kapalıyken yalnızca okunan bilgiler kaydedilir, fotoğraf saklanmaz.",
+  "fr": "Si désactivé, seules les informations lues sont enregistrées, pas la photo."
  }
 }

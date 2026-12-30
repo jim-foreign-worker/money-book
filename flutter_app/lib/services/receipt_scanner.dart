@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show MethodChannel;
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/local_day.dart';
 import '../core/receipt/receipt_parser.dart';
@@ -28,6 +29,15 @@ class ReceiptScanException implements Exception {
 
   /// 'unreadableImage' — 화면에서 번역한다.
   final String code;
+}
+
+/// 영수증 사진을 거래에 함께 저장할지. 마지막에 고른 대로 이 기기에 기억하고, 처음에는 저장하지 않는다.
+abstract final class ReceiptPhotoChoice {
+  static const _key = 'keepReceiptPhoto';
+
+  static Future<bool> load() async => (await SharedPreferences.getInstance()).getBool(_key) ?? false;
+
+  static Future<void> save(bool value) async => (await SharedPreferences.getInstance()).setBool(_key, value);
 }
 
 /// 기기 안에서만 글자를 읽는다(Android 는 ML Kit, iOS·Mac 은 Vision — iOS 용 ML Kit 은 한국어를 못 읽는다). 사진은 밖으로 보내지 않는다.

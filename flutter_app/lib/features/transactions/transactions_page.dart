@@ -103,13 +103,13 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   }
 
   /// 입력 화면. 저장했으면 true(지웠거나 그냥 닫았으면 아니다). 저장하면 짧게 알린다(어디 들어갔는지 확인할 수 있게).
-  Future<bool> _openEditor({Txn? item, TransactionPrefill? prefill, ReceiptScan? scan}) async {
+  Future<bool> _openEditor({Txn? item, TransactionPrefill? prefill, ReceiptScan? scan, bool keepReceiptPhoto = false}) async {
     // '저장하고 계속 입력'으로 적다가 그냥 닫아도 저장한 것이다(그때의 알림은 입력 화면이 띄웠다).
     var any = false;
     final saved = await Navigator.push(
       context,
       MaterialPageRoute<bool>(
-          builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan, onSaved: () => any = true), fullscreenDialog: true),
+          builder: (_) => TransactionEditorPage(item: item, prefill: prefill, scan: scan, keepReceiptPhoto: keepReceiptPhoto, onSaved: () => any = true), fullscreenDialog: true),
     );
     if (saved == true && mounted) showTopNotice(context, tr(context, '저장했습니다'));
     return any;
@@ -243,9 +243,10 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
       if (data.isEmpty) return;
       setState(() => scanning = true);
       final scan = await ReceiptScanner.scan(data.first);
+      final keepPhoto = await ReceiptPhotoChoice.load();
       if (!mounted) return;
       setState(() => scanning = false);
-      await _openEditor(scan: scan);
+      await _openEditor(scan: scan, keepReceiptPhoto: keepPhoto);
     } on ReceiptScanException {
       if (mounted) _scanError(tr(context, '사진을 열 수 없습니다.'));
     } catch (e) {

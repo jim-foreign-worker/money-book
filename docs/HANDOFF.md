@@ -336,4 +336,6 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
    - iPhone·Mac Spotlight 에 "가계부·용돈기입장" 같은 말을 등록한다(`services/app_search.dart`, 네이티브 `AppSearchIndex`). Swift 는 문법 검사만 했다. **1.0.4 를 빌드하면 기기에서 확인한다.** Android·Windows 는 앱 이름으로만 찾아 넣지 않았다.
    - 코드리뷰(12-28) 4건도 함께 고쳤다. RevenueCat 쪽은 개발 서버에만 반영했다: `20261228000003`, 함수 `revenuecat-webhook`·`revenuecat-cleanup`. 운영에는 구독을 켜기 전 `20261228000000`·`…01`·`…03` 과 함수 둘을 같이 넣는다(`--include-all`).
 
+9. **영수증 사진 저장 선택**(12-30, 코드만. TestFlight 1.0.4(13)에는 없다): 영수증 입력 화면의 「영수증 사진도 저장」 스위치. 처음에는 꺼져 있고 마지막 선택을 기기에 기억한다(`ReceiptPhotoChoice`). 글자를 못 읽는 기기(Windows)는 사진을 붙이는 것이 전부라 늘 붙인다. 촬영한 임시 원본도 바로 지운다. 이미 저장한 영수증 사진은 그대로다.
+
 바꾸지 않는 주소: `stableId`, `house.json`, `version.json`, 로그인 리디렉션, `/account/`, `/admin/`, `app-ads.txt`.

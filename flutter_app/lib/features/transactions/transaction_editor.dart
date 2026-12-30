@@ -96,13 +96,16 @@ String budgetWarningText(BuildContext context, List<BudgetWarning> warnings) => 
 
 /// 거래 추가·수정. Swift TransactionEditorView 대응.
 class TransactionEditorPage extends ConsumerStatefulWidget {
-  const TransactionEditorPage({super.key, this.item, this.prefill, this.scan, this.onSaved});
+  const TransactionEditorPage({super.key, this.item, this.prefill, this.scan, this.keepReceiptPhoto = false, this.onSaved});
 
   final Txn? item;
   final TransactionPrefill? prefill;
 
   /// 영수증에서 읽은 값으로 새 거래를 채울 때.
   final ReceiptScan? scan;
+
+  /// [scan] 의 사진을 저장하는 상태로 열지([ReceiptPhotoChoice]). 화면의 스위치로 바꾼다.
+  final bool keepReceiptPhoto;
 
   /// 저장할 때마다 부른다. '저장하고 계속 입력'은 화면을 닫지 않으므로, 하나라도 저장했는지는 이것으로 안다.
   final VoidCallback? onSaved;
@@ -249,7 +252,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       }
       final scan = widget.scan;
       if (scan != null) {
-        photos = [EditorPhoto(prepared: scan.photo, isReceipt: true)];
+        // 글자를 못 읽는 기기에서는 사진을 붙이는 것이 전부라 늘 붙인다.
+        if (widget.keepReceiptPhoto || !scan.ocrAvailable) photos = [EditorPhoto(prepared: scan.photo, isReceipt: true)];
         final draft = scan.draft;
         kind = TransactionKind.expense;
         if (draft.day != null) day = draft.day!;
@@ -952,7 +956,13 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           ),
           body: Column(children: [
             Expanded(child: CenteredListView(maxWidth: 640, bottom: 32, children: [
-            if (widget.scan != null && !continued) ReceiptSection(scan: widget.scan!, accountWarning: _receiptAccountWarning(context, snap)),
+            if (widget.scan != null && !continued) 
+              ReceiptSection(
+                scan: widget.scan!,
+                accountWarning: _receiptAccountWarning(context, snap),
+                keepPhoto: _keepsReceipt,
+                onKeepPhoto: _keepsReceipt || photos.length < PhotoTools.maxPhotos ? _setKeepReceipt : null,
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: SegmentedButton<TransactionKind>(
@@ -1116,6 +1126,19 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       });
   }
 
+  /// 영수증 사진이 저장할 사진에 들어 있는지. 사진 구역에서 지워도 스위치가 함께 꺼진다.
+  bool get _keepsReceipt => photos.any((p) => p.prepared != null && identical(p.prepared, widget.scan?.photo));
+
+  void _setKeepReceipt(bool keep) {
+    ReceiptPhotoChoice.save(keep);
+    final scan = widget.scan!;
+    setState(() => photos = [
+          if (keep) EditorPhoto(prepared: scan.photo, isReceipt: true),
+          for (final p in photos)
+            if (!identical(p.prepared, scan.photo)) p,
+        ]);
+  }
+
   /// 영수증 통화와 같은 통화의 계좌가 없을 때.
   String? _receiptAccountWarning(BuildContext context, LedgerSnapshot snap) {
     final currency = widget.scan?.draft.currency;
@@ -1127,10 +1150,12 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
 
 /// 입력 화면 위쪽에 붙는 '영수증에서 읽은 내용' 구역.
 class ReceiptSection extends StatelessWidget {
-  const ReceiptSection({super.key, required this.scan, required this.accountWarning});
+  const ReceiptSection({super.key, required this.scan, required this.accountWarning, required this.keepPhoto, required this.onKeepPhoto});
 
   final ReceiptScan scan;
   final String? accountWarning;
+  final bool keepPhoto;
+  final ValueChanged<bool>? onKeepPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -1170,7 +1195,14 @@ class ReceiptSection extends StatelessWidget {
           ),
         ]),
       ),
-      if (scan.ocrAvailable)
+      if (scan.ocrAvailable) ...[
+        SwitchListTile(
+          key: const Key('receipt.keepPhoto'),
+          title: Text(tr(context, '영수증 사진도 저장')),
+          subtitle: Text(tr(context, '끄면 읽은 내용만 저장하고 사진은 남기지 않습니다.')),
+          value: keepPhoto,
+          onChanged: onKeepPhoto,
+        ),
         ExpansionTile(
           title: Text(tr(context, '인식된 글자 (%lld줄)', [scan.lines.length]), style: small),
           children: [
@@ -1180,6 +1212,7 @@ class ReceiptSection extends StatelessWidget {
             ),
           ],
         ),
+      ],
     ]);
   }
 }

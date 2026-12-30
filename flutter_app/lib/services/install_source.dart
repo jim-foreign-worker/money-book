@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show TargetPlatform, debugPrint, defaultTargetPlatform;
 import 'package:flutter/services.dart';
 
@@ -31,4 +33,18 @@ Future<void> trackInstallSource() async {
   } catch (e) {
     debugPrint('install referrer failed ${e.runtimeType}'); // Play 없이 설치한 기기 등
   }
+}
+
+/// 첫 실행을 센다. 새로 설치한 기기면 설치한 경로도 읽는다. 동의를 기다리는 동안에는 아무것도 하지 않는다.
+void startAnalytics() {
+  if (Analytics.instance.firstOpened()) unawaited(trackInstallSource());
+}
+
+/// 사용 통계를 보낼지 정한다(동의 카드와 설정). 동의를 기다리던 기기가 동의하면 그때부터 센다.
+Future<void> setAnalyticsConsent(bool agree) async {
+  final waiting = Analytics.instance.undecided;
+  await Analytics.instance.setOff(!agree);
+  if (!waiting || !agree) return;
+  startAnalytics();
+  Analytics.instance.appOpened();
 }

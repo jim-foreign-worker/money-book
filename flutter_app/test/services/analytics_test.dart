@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_book/services/analytics.dart';
+import 'package:money_book/services/install_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 사용 통계: 값 없이 이름·짧은 구분값만, 자녀·끈 기기는 보내지 않는다, 못 보내면 모아 둔다.
@@ -153,6 +154,112 @@ void main() {
     expect(a.firstOpened(), isFalse);
     a.transactionAdded('manual');
     expect(a.askHeardFrom.value, isFalse);
+  });
+
+  group('동의가 필요한 곳', () {
+    var needed = true;
+    void start() {
+      a.resetForTest();
+      a.configure(prefs: prefs, send: send, platform: 'test', consentNeeded: () => needed);
+      startAnalytics();
+      a.appOpened();
+    }
+
+    setUp(() => needed = true);
+    List<Object?> names() => [for (final e in sent) e['name']];
+
+    test('답하기 전에는 보내지도 모으지도 않는다. 기기 번호도 만들지 않는다', () async {
+      start();
+      a.track('login_shown');
+      a.featureUsed('budget');
+      a.transactionAdded('manual');
+      await a.flush();
+      expect(a.askConsent.value, isTrue);
+      expect(a.askHeardFrom.value, isFalse);
+      expect(a.off, isTrue);
+      expect(sent, isEmpty);
+      expect(prefs.getKeys(), isEmpty);
+      // 다시 켜도 같다.
+      start();
+      await a.flush();
+      expect(a.askConsent.value, isTrue);
+      expect(sent, isEmpty);
+      expect(prefs.getKeys(), isEmpty);
+    });
+
+    test('동의하면 그때부터 첫 실행으로 센다', () async {
+      start();
+      await setAnalyticsConsent(true);
+      expect(a.askConsent.value, isFalse);
+      expect(a.off, isFalse);
+      await pumpEventQueue(); // 앱을 연 기록을 보내는 중이면 끝날 때까지
+      a.transactionAdded('manual');
+      expect(a.askHeardFrom.value, isTrue);
+      await a.flush();
+      expect(names(), ['first_open', 'app_open', 'transaction_added']);
+      start();
+      await a.flush();
+      expect(names(), hasLength(3));
+    });
+
+    test('거절하면 다시 묻지 않고 보내지 않는다. 나중에 설정에서 바꿀 수 있다', () async {
+      start();
+      await setAnalyticsConsent(false);
+      start();
+      a.track('import_done');
+      await a.flush();
+      expect(a.askConsent.value, isFalse);
+      expect(sent, isEmpty);
+      expect(prefs.getString('analytics.device'), isNull);
+      await setAnalyticsConsent(true);
+      a.track('import_done');
+      await a.flush();
+      expect(names(), ['import_done']);
+      await setAnalyticsConsent(false);
+      a.track('import_done');
+      await a.flush();
+      expect(names(), hasLength(1));
+    });
+
+    test('이미 쓰던 기기도 동의 전에는 보내지 않고, 모아 둔 것은 버린다', () async {
+      needed = false;
+      fail = true;
+      start();
+      await a.flush();
+      expect(prefs.getStringList('analytics.queue'), isNotEmpty);
+      fail = false;
+      needed = true;
+      start();
+      await a.flush();
+      expect(a.askConsent.value, isTrue);
+      expect(sent, isEmpty);
+      expect(prefs.getStringList('analytics.queue'), isNull);
+    });
+
+    test('전에 꺼 둔 기기에는 묻지 않는다', () async {
+      await prefs.setBool(Analytics.offKey, true);
+      start();
+      expect(a.askConsent.value, isFalse);
+      expect(a.off, isTrue);
+    });
+
+    test('다른 나라에서 쓰다 유럽으로 가면 앱을 다시 열 때 묻고, 돌아오면 전과 같다', () async {
+      needed = false;
+      start();
+      await a.flush();
+      expect(a.askConsent.value, isFalse);
+      sent.clear();
+      needed = true;
+      a.track('import_done');
+      a.appOpened();
+      await a.flush();
+      expect(a.askConsent.value, isTrue);
+      expect(sent, isEmpty);
+      needed = false;
+      a.track('import_done');
+      await a.flush();
+      expect(names(), ['import_done']);
+    });
   });
 
   test('로그인 중(hold)에는 모으기만, 자녀로 밝혀지면 버린다', () async {

@@ -9,6 +9,7 @@ import 'package:money_book/data/providers.dart';
 import 'package:money_book/features/account/family_page.dart';
 import 'package:money_book/features/account/login_page.dart';
 import 'package:money_book/features/settings/settings_page.dart';
+import 'package:money_book/features/transactions/analytics_consent_card.dart';
 import 'package:money_book/features/transactions/heard_from_card.dart';
 import 'package:money_book/services/analytics.dart';
 import 'package:money_book/services/cloud.dart';
@@ -108,6 +109,58 @@ void main() {
       await tester.pumpAndSettle();
       expect(contact, findsNothing);
       expect(find.textContaining('부모님께 말해 주세요'), findsNothing);
+    });
+  });
+
+  group('사용 통계 동의', () {
+    final card = find.byKey(const ValueKey('analyticsConsent'));
+    final no = find.byKey(const ValueKey('analyticsConsent.no')), yes = find.byKey(const ValueKey('analyticsConsent.yes'));
+    const user = CloudUser(id: 'u1', email: 'me@example.com');
+    const page = Scaffold(body: SingleChildScrollView(child: AnalyticsConsentCard()));
+    late List<Map<String, Object?>> sent;
+    Future<void> europe() async {
+      SharedPreferences.setMockInitialValues({});
+      sent = [];
+      final a = Analytics.instance..resetForTest();
+      a.configure(
+        prefs: await SharedPreferences.getInstance(),
+        send: (e) async => (sent..addAll(e)).length,
+        platform: 'test',
+        consentNeeded: () => true,
+      );
+      addTearDown(a.resetForTest);
+    }
+
+    testWidgets('동의와 거절은 같은 크기이고, 동의하면 보내기 시작한다', (tester) async {
+      await europe();
+      await _pump(tester, FakeCloud(), page, user: user, role: 'owner');
+      expect(tester.getSize(no), tester.getSize(yes));
+      expect(tester.widget(no).runtimeType, tester.widget(yes).runtimeType);
+      await tester.tap(yes);
+      await tester.pumpAndSettle();
+      expect(card, findsNothing);
+      await Analytics.instance.flush();
+      expect([for (final e in sent) e['name']], ['first_open', 'app_open', 'home_ready']);
+      await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('거절하면 사라지고 아무것도 보내지 않는다', (tester) async {
+      await europe();
+      await _pump(tester, FakeCloud(), page);
+      await tester.tap(no);
+      await tester.pumpAndSettle();
+      expect(card, findsNothing);
+      await Analytics.instance.flush();
+      expect(sent, isEmpty);
+    });
+
+    testWidgets('자녀나 역할을 모를 때는 묻지 않는다', (tester) async {
+      await europe();
+      await _pump(tester, FakeCloud(), page, user: user, role: 'child');
+      expect(card, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, FakeCloud(), page, user: user);
+      expect(card, findsNothing);
     });
   });
 

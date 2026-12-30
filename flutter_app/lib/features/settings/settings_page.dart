@@ -14,6 +14,7 @@ import '../../l10n/tr.dart';
 import '../../services/analytics.dart';
 import '../../services/cloud_config.dart';
 import '../../services/contact_link.dart';
+import '../../services/install_source.dart';
 import '../../services/mac_updater.dart';
 import '../../ui/components.dart';
 import '../spreadsheet/import_export_page.dart';
@@ -260,16 +261,20 @@ class _AnalyticsSwitch extends StatefulWidget {
 }
 
 class _AnalyticsSwitchState extends State<_AnalyticsSwitch> {
+  // 거래 화면의 동의 카드에서 답하면 여기도 바뀐다.
   @override
-  Widget build(BuildContext context) => SwitchListTile(
-        key: const ValueKey('settings.analytics'),
-        secondary: const Icon(Icons.insights_outlined),
-        title: Text(tr(context, '사용 통계 보내기')),
-        subtitle: Text(tr(context, '어떤 기능을 쓰는지만 보냅니다. 금액·메모·이메일은 보내지 않고, 내 계정과 잇지 않습니다.')),
-        value: !Analytics.instance.off,
-        onChanged: (on) async {
-          await Analytics.instance.setOff(!on);
-          if (mounted) setState(() {});
-        },
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+        valueListenable: Analytics.instance.askConsent,
+        builder: (context, _, _) => SwitchListTile(
+          key: const ValueKey('settings.analytics'),
+          secondary: const Icon(Icons.insights_outlined),
+          title: Text(tr(context, '사용 통계 보내기')),
+          subtitle: Text(tr(context, '어떤 기능을 쓰는지만 보냅니다. 금액·메모·이메일은 보내지 않고, 내 계정과 잇지 않습니다.')),
+          value: !Analytics.instance.off,
+          onChanged: (on) async {
+            await setAnalyticsConsent(on);
+            if (mounted) setState(() {});
+          },
+        ),
       );
 }

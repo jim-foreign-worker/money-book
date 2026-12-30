@@ -10854,5 +10854,57 @@
   "pt": "Sua resposta é usada só para estatísticas e não é vinculada à sua conta.",
   "tr": "Yanıtınız yalnızca istatistik için kullanılır ve hesabınızla ilişkilendirilmez.",
   "fr": "Votre réponse sert uniquement aux statistiques et n'est pas liée à votre compte."
+ },
+ "사용 통계를 보내도 될까요?": {
+  "en": "May we collect usage statistics?",
+  "vi": "Cho phép gửi thống kê sử dụng?",
+  "zh": "可以发送使用统计吗？",
+  "ja": "利用統計を送信してもよいですか？",
+  "th": "อนุญาตให้ส่งสถิติการใช้งานไหม",
+  "id": "Bolehkah kami mengumpulkan statistik penggunaan?",
+  "ru": "Можно собирать статистику использования?",
+  "es": "¿Podemos recopilar estadísticas de uso?",
+  "pt": "Podemos coletar estatísticas de uso?",
+  "tr": "Kullanım istatistikleri gönderilsin mi?",
+  "fr": "Pouvons-nous collecter des statistiques d'utilisation ?"
+ },
+ "이 기기에서 만든 무작위 번호로 구분합니다. 동의하지 않아도 모든 기능을 쓸 수 있고, 설정에서 언제든 바꿀 수 있습니다.": {
+  "en": "A random number created on this device tells devices apart. Every feature works even if you decline, and you can change this in Settings at any time.",
+  "vi": "Các thiết bị được phân biệt bằng một số ngẫu nhiên tạo trên thiết bị này. Bạn vẫn dùng được mọi tính năng nếu không đồng ý và có thể thay đổi trong Cài đặt bất cứ lúc nào.",
+  "zh": "我们用在此设备上生成的随机编号来区分设备。即使不同意，也能使用全部功能，并可随时在设置中更改。",
+  "ja": "この端末で作成したランダムな番号で区別します。同意しなくてもすべての機能を使え、設定からいつでも変更できます。",
+  "th": "เราแยกอุปกรณ์ด้วยหมายเลขสุ่มที่สร้างบนอุปกรณ์นี้ แม้ไม่ยินยอมก็ใช้ได้ทุกฟีเจอร์ และเปลี่ยนได้ทุกเมื่อในการตั้งค่า",
+  "id": "Perangkat dibedakan dengan nomor acak yang dibuat di perangkat ini. Semua fitur tetap bisa dipakai meski Anda menolak, dan ini bisa diubah kapan saja di Pengaturan.",
+  "ru": "Устройства различаются по случайному номеру, созданному на этом устройстве. Все функции доступны и без согласия, а выбор можно изменить в настройках в любое время.",
+  "es": "Los dispositivos se distinguen con un número aleatorio creado en este dispositivo. Todas las funciones siguen disponibles si no aceptas, y puedes cambiarlo en Ajustes cuando quieras.",
+  "pt": "Os dispositivos são diferenciados por um número aleatório criado neste aparelho. Todos os recursos funcionam mesmo sem o seu consentimento, e você pode mudar isso em Ajustes quando quiser.",
+  "tr": "Cihazlar, bu cihazda oluşturulan rastgele bir numarayla ayırt edilir. Kabul etmeseniz de tüm özellikler çalışır; bunu istediğiniz zaman Ayarlar’dan değiştirebilirsiniz.",
+  "fr": "Les appareils sont distingués par un numéro aléatoire créé sur cet appareil. Toutes les fonctions restent disponibles si vous refusez, et vous pouvez changer d'avis à tout moment dans les réglages."
+ },
+ "동의 안 함": {
+  "en": "Decline",
+  "vi": "Không đồng ý",
+  "zh": "不同意",
+  "ja": "同意しない",
+  "th": "ไม่ยินยอม",
+  "id": "Tolak",
+  "ru": "Не согласен",
+  "es": "No acepto",
+  "pt": "Não aceito",
+  "tr": "Kabul etmiyorum",
+  "fr": "Refuser"
+ },
+ "동의": {
+  "en": "Agree",
+  "vi": "Đồng ý",
+  "zh": "同意",
+  "ja": "同意する",
+  "th": "ยินยอม",
+  "id": "Setuju",
+  "ru": "Согласен",
+  "es": "Acepto",
+  "pt": "Aceito",
+  "tr": "Kabul ediyorum",
+  "fr": "Accepter"
  }
 }

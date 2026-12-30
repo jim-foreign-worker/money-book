@@ -13,6 +13,7 @@ import 'l10n/tr.dart';
 import 'services/cloud.dart';
 import 'services/analytics.dart';
 import 'services/cloud_config.dart';
+import 'services/consent_region.dart';
 import 'services/install_source.dart';
 
 Future<void> main() async {
@@ -24,9 +25,14 @@ Future<void> main() async {
   // 서버 주소가 빌드에 들어 있을 때만 로그인·동기화를 켠다(cloud_config.dart).
   final cloud = CloudConfig.enabled ? await SupabaseCloud.init() : null;
   // 사용 통계: 서버가 있는 빌드에서만(로그인하지 않아도 보낸다). 언어는 MoneyBookApp 이 맞춘다.
-  Analytics.instance.configure(prefs: prefs, send: cloud?.trackEvents);
+  // 유럽에서는 동의하기 전까지 아무것도 모으지 않는다(consent_region.dart).
+  Analytics.instance.configure(
+    prefs: prefs,
+    send: cloud?.trackEvents,
+    consentNeeded: () => consentRegion(WidgetsBinding.instance.platformDispatcher.locales.map((l) => l.countryCode)),
+  );
   Analytics.instance.lang = (language.locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode;
-  if (Analytics.instance.firstOpened()) unawaited(trackInstallSource());
+  startAnalytics();
   final deps = SessionDeps(db: db, cloud: cloud, prefs: prefs);
   final initial = await SessionController.start(deps);
   if (initial.repo case final repo?) await seedDemoIfRequested(repo); // 디버그 빌드에서 예시 데이터를 요청했을 때만

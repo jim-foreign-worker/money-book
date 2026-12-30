@@ -14,12 +14,15 @@ const appVersion = '1.0.5';
 /// - 사람과 잇지 않는다: 계정 id·이메일 없이 이 기기에서 만든 무작위 id 만 보낸다. 광고 id 는 쓰지 않는다.
 /// - 값은 보내지 않는다: 금액·메모·분류·계좌 이름 없이 "언제 무엇을 했는지"와 짧은 구분값(입력 경로 등)만.
 /// - 자녀 계정, 설정에서 '사용 통계 보내기'를 끈 기기는 보내지 않는다(모아 둔 것도 버린다).
+/// - 동의가 필요한 곳([configure] 의 consentNeeded)에서는 동의하기 전까지 모으지도 보내지도 않는다. 이미 쓰던 기기도 같다.
 /// - 서버에 못 보내면 기기에 모아 두었다가(최대 [_maxQueue]개) 다음에 보낸다.
 class Analytics {
   Analytics._();
   static final Analytics instance = Analytics._();
 
   static const offKey = 'analytics.off';
+  /// 보내도 되는지 직접 답한 것(카드 또는 설정). 없으면 아직 답하지 않았다.
+  static const _consentKey = 'analytics.consent';
   static const _deviceKey = 'analytics.device';
   static const _queueKey = 'analytics.queue';
   static const _lastOpenKey = 'analytics.lastOpen';
@@ -35,12 +38,18 @@ class Analytics {
   bool _child = false;
   bool _flushing = false;
   bool _held = false;
+  bool Function()? _consentNeeded;
   Timer? _timer;
 
   final _askHeardFrom = ValueNotifier(false);
 
   /// '어떻게 알게 되셨나요?'를 물을 때인지(HeardFromCard).
   ValueListenable<bool> get askHeardFrom => _askHeardFrom;
+
+  final _askConsent = ValueNotifier(false);
+
+  /// 사용 통계를 보내도 되는지 물을 때인지(AnalyticsConsentCard).
+  ValueListenable<bool> get askConsent => _askConsent;
 
   /// 지금 화면 언어(MoneyBookApp 이 맞춘다).
   String lang = '';
@@ -49,10 +58,17 @@ class Analytics {
   String? loginMethod;
 
   /// main() 이 부른다. send 가 없으면(서버 없는 빌드) 아무것도 하지 않는다.
-  void configure({required SharedPreferences prefs, Future<int> Function(List<Map<String, Object?>>)? send, String? platform}) {
+  /// consentNeeded 는 쓸 때마다 부른다: 앱을 켜 둔 채 유럽으로 가도 그때부터 동의를 받는다.
+  void configure({
+    required SharedPreferences prefs,
+    Future<int> Function(List<Map<String, Object?>>)? send,
+    String? platform,
+    bool Function()? consentNeeded,
+  }) {
     _prefs = prefs;
     _send = send;
     _platform = platform ?? _currentPlatform();
+    _consentNeeded = consentNeeded;
     _refreshAsk();
   }
 
@@ -63,27 +79,41 @@ class Analytics {
     _child = false;
     _flushing = false;
     _held = false;
+    _consentNeeded = null;
     _timer?.cancel();
     _timer = null;
     loginMethod = null;
     lang = '';
     _askHeardFrom.value = false;
+    _askConsent.value = false;
   }
 
   bool get _enabled => _prefs != null && _send != null && !_child && !off;
 
-  /// 설정의 '사용 통계 보내기'를 끈 상태.
-  bool get off => _prefs?.getBool(offKey) ?? false;
+  bool get _needsConsent => _consentNeeded?.call() ?? false;
+
+  /// 동의가 필요한데 아직 답하지 않았다. 전에 설정에서 꺼 둔 기기는 이미 거절한 것으로 보고 묻지 않는다.
+  bool get undecided => _prefs != null && _send != null && _needsConsent && _prefs!.getBool(offKey) != true && _prefs!.getBool(_consentKey) == null;
+
+  /// 보내지 않는 상태: 설정의 '사용 통계 보내기'를 껐거나, 동의가 필요한 곳에서 동의하지 않았다.
+  bool get off => (_prefs?.getBool(offKey) ?? false) || (_needsConsent && _prefs?.getBool(_consentKey) != true);
 
   Future<void> setOff(bool value) async {
     final prefs = _prefs;
     if (prefs == null) return;
     await prefs.setBool(offKey, value);
+    await prefs.setBool(_consentKey, !value);
     if (value) await prefs.remove(_queueKey);
+    if (value && _needsConsent) await prefs.remove(_deviceKey); // 동의하지 않은 기기에 구분 번호를 남겨 두지 않는다
     _refreshAsk();
   }
 
-  void _refreshAsk() => _askHeardFrom.value = _enabled && _prefs!.getString(_heardKey) == 'ask';
+  void _refreshAsk() {
+    _askHeardFrom.value = _enabled && _prefs!.getString(_heardKey) == 'ask';
+    _askConsent.value = undecided;
+    // 이 버전 전에 모아 둔 것도 동의 전에는 두지 않는다.
+    if (undecided && _prefs!.containsKey(_queueKey)) unawaited(_prefs!.remove(_queueKey));
+  }
 
   /// 자녀 계정이면 보내지 않고, 모아 둔 것도 버린다(HomeShell 이 역할을 보고 맞춘다).
   set child(bool value) {
@@ -138,7 +168,8 @@ class Analytics {
   /// 이 기기에서 처음 한 번만(첫 실행·첫 화면 등).
   void trackOnce(String name, [Map<String, String> props = const {}]) {
     final prefs = _prefs;
-    if (prefs == null || _send == null) return;
+    // 동의를 기다리는 동안에는 '이미 지났음'도 남기지 않는다: 동의하면 그때부터 센다.
+    if (prefs == null || _send == null || undecided) return;
     final key = 'analytics.once.$name';
     if (prefs.getBool(key) == true) return;
     // 꺼 둔 동안에도 '이미 지났음'으로 표시한다: 나중에 켰을 때 첫 실행으로 다시 세지 않게.
@@ -149,7 +180,7 @@ class Analytics {
   /// 첫 실행. 새로 설치한 기기에서 처음 부른 것이면 true.
   bool firstOpened() {
     final prefs = _prefs;
-    if (prefs == null || _send == null || prefs.getBool('analytics.once.first_open') == true) return false;
+    if (prefs == null || _send == null || undecided || prefs.getBool('analytics.once.first_open') == true) return false;
     unawaited(prefs.setString(_heardKey, 'wait'));
     trackOnce('first_open');
     return true;
@@ -188,7 +219,9 @@ class Analytics {
   /// 앱을 연 날 하루 한 번(재방문율). 기기 날짜 기준.
   void appOpened() {
     final prefs = _prefs;
-    if (prefs == null || !_enabled) return;
+    if (prefs == null) return;
+    _refreshAsk(); // 앱을 켜 둔 사이 시간대가 바뀌었을 수 있다
+    if (!_enabled) return;
     final today = _today;
     if (prefs.getString(_lastOpenKey) == today) return;
     unawaited(prefs.setString(_lastOpenKey, today));

@@ -10,6 +10,7 @@ import '../../core/spreadsheet/import_parser.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../l10n/tr.dart';
+import '../../services/analytics.dart';
 import '../../services/spreadsheet_service.dart';
 import '../../ui/components.dart';
 import 'import_preview_page.dart';
@@ -276,7 +277,11 @@ class _ImportExportPageState extends ConsumerState<ImportExportPage> {
                   final name = range == null
                       ? 'money-book-${LocalDay.today().iso}'
                       : 'money-book-${range.lowerBound.iso}_${range.upperBound.iso}';
-                  _deliver(tileContext, () => _service.export(format, range: range), '$name.${format.extension}', format);
+                  _deliver(tileContext, () async {
+                    final file = await _service.export(format, range: range);
+                    Analytics.instance.featureUsed('export');
+                    return file;
+                  }, '$name.${format.extension}', format);
                 },
               ),
             ),

@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show ValueListenable, ValueNotifier, debugPrint, kIsWeb;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 /// pubspec.yaml 의 version(빌드 번호 앞). 테스트가 둘이 같은지 본다.
-const appVersion = '1.0.4';
+const appVersion = '1.0.5';
 
 /// 사용 통계(자체 수집, supabase/migrations/20261212000002_analytics.sql).
 ///
@@ -23,6 +23,9 @@ class Analytics {
   static const _deviceKey = 'analytics.device';
   static const _queueKey = 'analytics.queue';
   static const _lastOpenKey = 'analytics.lastOpen';
+  static const _featurePrefix = 'analytics.feature.';
+  /// '어떻게 알게 되셨나요?' 카드: wait(새로 설치, 첫 거래 전) → ask(보여 줌) → done. 이 버전 전에 설치한 기기에는 없다(묻지 않는다).
+  static const _heardKey = 'analytics.heard';
   static const _maxQueue = 200;
   static const _batch = 50;
 
@@ -33,6 +36,11 @@ class Analytics {
   bool _flushing = false;
   bool _held = false;
   Timer? _timer;
+
+  final _askHeardFrom = ValueNotifier(false);
+
+  /// '어떻게 알게 되셨나요?'를 물을 때인지(HeardFromCard).
+  ValueListenable<bool> get askHeardFrom => _askHeardFrom;
 
   /// 지금 화면 언어(MoneyBookApp 이 맞춘다).
   String lang = '';
@@ -45,6 +53,7 @@ class Analytics {
     _prefs = prefs;
     _send = send;
     _platform = platform ?? _currentPlatform();
+    _refreshAsk();
   }
 
   /// 테스트용: 처음 상태로.
@@ -58,6 +67,7 @@ class Analytics {
     _timer = null;
     loginMethod = null;
     lang = '';
+    _askHeardFrom.value = false;
   }
 
   bool get _enabled => _prefs != null && _send != null && !_child && !off;
@@ -70,7 +80,10 @@ class Analytics {
     if (prefs == null) return;
     await prefs.setBool(offKey, value);
     if (value) await prefs.remove(_queueKey);
+    _refreshAsk();
   }
+
+  void _refreshAsk() => _askHeardFrom.value = _enabled && _prefs!.getString(_heardKey) == 'ask';
 
   /// 자녀 계정이면 보내지 않고, 모아 둔 것도 버린다(HomeShell 이 역할을 보고 맞춘다).
   set child(bool value) {
@@ -133,12 +146,50 @@ class Analytics {
     track(name, props);
   }
 
+  /// 첫 실행. 새로 설치한 기기에서 처음 부른 것이면 true.
+  bool firstOpened() {
+    final prefs = _prefs;
+    if (prefs == null || _send == null || prefs.getBool('analytics.once.first_open') == true) return false;
+    unawaited(prefs.setString(_heardKey, 'wait'));
+    trackOnce('first_open');
+    return true;
+  }
+
+  /// 새 거래를 저장했다. 새로 설치한 기기의 첫 거래면 어떻게 알게 됐는지 물을 때가 된다.
+  void transactionAdded(String source) {
+    track('transaction_added', {'source': source});
+    if (!_enabled || _prefs!.getString(_heardKey) != 'wait') return;
+    unawaited(_prefs!.setString(_heardKey, 'ask'));
+    _askHeardFrom.value = true;
+  }
+
+  /// 카드의 답(friend·search·store·community·social·other) 또는 닫기(skip). 한 번만 보낸다.
+  void answerHeardFrom(String answer) {
+    if (!_askHeardFrom.value) return;
+    unawaited(_prefs?.setString(_heardKey, 'done'));
+    _askHeardFrom.value = false;
+    track('heard_from', {'answer': answer});
+  }
+
+  /// 기능을 쓴 날 하루 한 번: budget·statistics·recurring·reconcile·export·rates·contact.
+  void featureUsed(String feature) {
+    if (!_enabled) return;
+    final key = '$_featurePrefix$feature';
+    if (_prefs!.getString(key) == _today) return;
+    unawaited(_prefs!.setString(key, _today));
+    track('feature_used', {'feature': feature});
+  }
+
+  static String get _today {
+    final now = DateTime.now();
+    return '${now.year}-${now.month}-${now.day}';
+  }
+
   /// 앱을 연 날 하루 한 번(재방문율). 기기 날짜 기준.
   void appOpened() {
     final prefs = _prefs;
     if (prefs == null || !_enabled) return;
-    final now = DateTime.now();
-    final today = '${now.year}-${now.month}-${now.day}';
+    final today = _today;
     if (prefs.getString(_lastOpenKey) == today) return;
     unawaited(prefs.setString(_lastOpenKey, today));
     track('app_open');

@@ -543,7 +543,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         billingPending: foreign != null && billingPending,
       );
       final id = await repo.saveTransaction(draft, id: widget.item?.id);
-      if (widget.item == null) Analytics.instance.track('transaction_added', {'source': _source});
+      if (widget.item == null) Analytics.instance.transactionAdded(_source);
       if (isTransfer && mounted) {
         final feeAccount = feeFromCounter ? counterAccountId! : accountId!;
         await repo.setTransferFee(id,

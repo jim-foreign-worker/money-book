@@ -89,5 +89,7 @@ flutter {
 dependencies {
     // 영수증 한국어 글자 인식. 플러그인은 이 모델을 compileOnly로만 걸어 두므로 앱이 직접 넣어야 한다.
     implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    // 설치한 경로(Play Install Referrer). MainActivity 가 읽는다.
+    implementation("com.android.installreferrer:installreferrer:2.2")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

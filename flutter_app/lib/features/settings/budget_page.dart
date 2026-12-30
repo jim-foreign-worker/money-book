@@ -12,6 +12,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
+import '../../services/analytics.dart';
 import '../../ui/components.dart';
 import '../../ui/amount_input.dart';
 import 'settings_common.dart';
@@ -67,6 +68,12 @@ class BudgetPage extends ConsumerStatefulWidget {
 }
 
 class _BudgetPageState extends ConsumerState<BudgetPage> {
+  @override
+  void initState() {
+    super.initState();
+    Analytics.instance.featureUsed('budget');
+  }
+
   YearMonth _month = LocalDay.today().yearMonth;
 
   @override

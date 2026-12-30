@@ -13,6 +13,7 @@ import '../../data/providers.dart';
 import '../../l10n/tr.dart';
 import '../../services/analytics.dart';
 import '../../services/cloud_config.dart';
+import '../../services/contact_link.dart';
 import '../../services/mac_updater.dart';
 import '../../ui/components.dart';
 import '../spreadsheet/import_export_page.dart';
@@ -100,6 +101,7 @@ class SettingsPage extends ConsumerWidget {
               SectionFooter(tr(context, '지금은 이 기기에만 저장됩니다. 로그인하면 지금까지의 기록을 계정에 올립니다.')),
           ],
 
+          const _ContactTile(),
           if (CloudConfig.enabled) const _AnalyticsSwitch(),
           const _MacUpdateTile(),
           AboutListTile(
@@ -129,6 +131,47 @@ class SettingsPage extends ConsumerWidget {
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       );
+}
+
+/// 문의하기: 기본 브라우저로 Studio417 문의 페이지를 연다.
+/// 자녀 계정에는 메뉴 대신 안내만 둔다(만 14세 미만의 이메일을 받지 않는다). 역할을 알기 전에는 둘 다 보이지 않는다.
+class _ContactTile extends ConsumerWidget {
+  const _ContactTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(cloudProvider) != null && ref.watch(sessionProvider).user != null) {
+      final role = ref.watch(myRoleProvider);
+      if (role.value == null || role.isLoading) return const SizedBox.shrink(); // 가계부가 아직 다 내려오지 않았다
+      if (role.value == 'child') {
+        return SectionFooter(tr(context, '도움이 필요하면 부모님께 말해 주세요. 부모님이 대신 문의할 수 있어요.'));
+      }
+    }
+    return ListTile(
+      key: const ValueKey('settings.contact'),
+      leading: const Icon(Icons.support_agent),
+      title: Text(tr(context, '문의하기')),
+      trailing: const Icon(Icons.open_in_new),
+      onTap: () => _open(context),
+    );
+  }
+
+  Future<void> _open(BuildContext context) async {
+    Analytics.instance.featureUsed('contact');
+    if (await openContact(Localizations.localeOf(context).languageCode) || !context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr(c, '브라우저를 열지 못했습니다')),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(tr(c, '아래 주소로 메일을 보내 주세요.')),
+          const SizedBox(height: 8),
+          const SelectableText(contactEmail),
+        ]),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '닫기')))],
+      ),
+    );
+  }
 }
 
 /// 업데이트 확인(홈페이지에서 받은 Mac 앱에서만 보인다).

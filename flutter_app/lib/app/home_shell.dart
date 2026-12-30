@@ -77,6 +77,13 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     }
   }
 
+  void _select(int i, Widget page) {
+    setState(() => _index = i);
+    // 탭 화면은 시작할 때 한꺼번에 만들어지므로 눌렀을 때 센다.
+    if (page is StatisticsPage) Analytics.instance.featureUsed('statistics');
+    if (page is ExchangeRatesPage) Analytics.instance.featureUsed('rates');
+  }
+
   /// 오늘이 바뀌었으면 잔액 부족 목록이 다시 계산되고(listen 이 알림을 맞춘다), 아니면 미뤄 둔 알림만 다시 본다.
   void _refreshToday() {
     if (!mounted) return;
@@ -195,7 +202,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         body: Row(children: [
           NavigationRail(
             selectedIndex: index,
-            onDestinationSelected: (i) => setState(() => _index = i),
+            onDestinationSelected: (i) => _select(i, pages[i].$4),
             labelType: NavigationRailLabelType.all,
             destinations: [
               for (final (icon, selected, label, page) in pages)
@@ -213,7 +220,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         labels: [for (final p in pages) p.$3],
         child: NavigationBar(
         selectedIndex: index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: (i) => _select(i, pages[i].$4),
         destinations: [
           for (final (icon, selected, label, page) in pages)
             NavigationDestination(icon: _badged(icon, dot(page)), selectedIcon: _badged(selected, dot(page)), label: label),

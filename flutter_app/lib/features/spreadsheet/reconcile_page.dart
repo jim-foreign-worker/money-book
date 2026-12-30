@@ -14,6 +14,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
+import '../../services/analytics.dart';
 import '../../services/spreadsheet_service.dart';
 import '../../ui/components.dart';
 import '../../ui/search_picker.dart';
@@ -41,6 +42,7 @@ class _ReconcilePageState extends ConsumerState<ReconcilePage> {
   @override
   void initState() {
     super.initState();
+    Analytics.instance.featureUsed('reconcile');
     _reloadRules();
   }
 

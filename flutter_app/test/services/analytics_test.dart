@@ -102,6 +102,59 @@ void main() {
     expect(sent.map((e) => e['name']), ['first_open', 'app_open']);
   });
 
+  test('기능 사용은 기능마다 하루 한 번, 자녀·끈 기기는 보내지 않는다', () async {
+    a.featureUsed('budget');
+    a.featureUsed('budget');
+    a.featureUsed('rates');
+    await a.flush();
+    expect([for (final e in sent) e['props']], [{'feature': 'budget'}, {'feature': 'rates'}]);
+    await prefs.setString('analytics.feature.budget', '2000-1-1');
+    a.featureUsed('budget');
+    await a.flush();
+    expect(sent, hasLength(3));
+
+    a.child = true;
+    a.featureUsed('export');
+    a.child = false;
+    await a.setOff(true);
+    a.featureUsed('export');
+    await a.setOff(false);
+    await a.flush();
+    expect(sent, hasLength(3));
+  });
+
+  test('어떻게 알게 됐는지: 새로 설치한 기기의 첫 거래 뒤 한 번만 묻는다', () async {
+    expect(a.firstOpened(), isTrue);
+    expect(a.firstOpened(), isFalse);
+    expect(a.askHeardFrom.value, isFalse);
+    a.transactionAdded('manual');
+    expect(a.askHeardFrom.value, isTrue);
+
+    // 답하지 않고 앱을 껐다 켜도 다시 묻고, 통계를 끄면 묻지 않는다.
+    a.resetForTest();
+    a.configure(prefs: prefs, send: send, platform: 'test');
+    expect(a.askHeardFrom.value, isTrue);
+    await a.setOff(true);
+    expect(a.askHeardFrom.value, isFalse);
+    a.answerHeardFrom('friend');
+    await a.setOff(false);
+    expect(a.askHeardFrom.value, isTrue);
+
+    a.answerHeardFrom('friend');
+    a.answerHeardFrom('store');
+    a.transactionAdded('manual');
+    expect(a.askHeardFrom.value, isFalse);
+    await a.flush();
+    expect([for (final e in sent) if (e['name'] == 'heard_from') e['props']], [{'answer': 'friend'}]);
+  });
+
+  test('이 버전 전에 설치한 기기에는 묻지 않는다', () async {
+    await prefs.setBool('analytics.once.first_open', true);
+    expect(a.firstOpened(), isFalse);
+    a.transactionAdded('manual');
+    expect(a.askHeardFrom.value, isFalse);
+  });
+
   test('로그인 중(hold)에는 모으기만, 자녀로 밝혀지면 버린다', () async {
     a.hold();
     a.track('login_done');

@@ -13,6 +13,7 @@ import 'l10n/tr.dart';
 import 'services/cloud.dart';
 import 'services/analytics.dart';
 import 'services/cloud_config.dart';
+import 'services/install_source.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +26,7 @@ Future<void> main() async {
   // 사용 통계: 서버가 있는 빌드에서만(로그인하지 않아도 보낸다). 언어는 MoneyBookApp 이 맞춘다.
   Analytics.instance.configure(prefs: prefs, send: cloud?.trackEvents);
   Analytics.instance.lang = (language.locale ?? WidgetsBinding.instance.platformDispatcher.locale).languageCode;
-  Analytics.instance.trackOnce('first_open');
+  if (Analytics.instance.firstOpened()) unawaited(trackInstallSource());
   final deps = SessionDeps(db: db, cloud: cloud, prefs: prefs);
   final initial = await SessionController.start(deps);
   if (initial.repo case final repo?) await seedDemoIfRequested(repo); // 디버그 빌드에서 예시 데이터를 요청했을 때만

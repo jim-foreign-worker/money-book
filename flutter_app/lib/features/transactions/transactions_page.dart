@@ -19,6 +19,7 @@ import '../settings/pending_cancellations_page.dart';
 import 'billing_pending_page.dart';
 import 'refund_pending_page.dart';
 import 'attachments.dart';
+import 'heard_from_card.dart';
 import 'ledger_tabs.dart';
 import 'message_paste_page.dart';
 import 'transaction_editor.dart';
@@ -356,6 +357,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     void edit(Txn t) => _openEditor(item: t);
 
     final children = <Widget>[
+      if (!widget._single) const HeardFromCard(),
       if (pending.isNotEmpty) ...[
         ListTile(
           leading: const Icon(Icons.feedback_outlined, color: Colors.orange),

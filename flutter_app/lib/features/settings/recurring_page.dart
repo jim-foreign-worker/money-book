@@ -12,6 +12,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/repository.dart';
 import '../../l10n/tr.dart';
+import '../../services/analytics.dart';
 import '../../ui/components.dart';
 import '../../ui/day_picker.dart';
 import '../../ui/search_picker.dart';
@@ -44,6 +45,12 @@ class RecurringRulesPage extends ConsumerStatefulWidget {
 }
 
 class _RecurringRulesPageState extends ConsumerState<RecurringRulesPage> {
+  @override
+  void initState() {
+    super.initState();
+    Analytics.instance.featureUsed('recurring');
+  }
+
   /// 밀어서 지운 규칙: 되돌리기 시간 동안 숨겨 둔다(Dismissible 은 목록에서 바로 빠져야 한다).
   final _hidden = <String>{};
 

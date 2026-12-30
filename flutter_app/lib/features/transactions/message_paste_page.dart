@@ -178,7 +178,7 @@ class _MessagePastePageState extends ConsumerState<MessagePastePage> {
       });
       if (toDelete.isNotEmpty) await repo.deleteTransactions(toDelete);
       for (var i = 0; i < saved - toDelete.length; i++) {
-        Analytics.instance.track('transaction_added', {'source': 'message'});
+        Analytics.instance.transactionAdded('message');
       }
       for (final row in rows.where((r) => r.include && r.cancels != null)) {
         await matching!.rememberCancellation(row.draft.original);

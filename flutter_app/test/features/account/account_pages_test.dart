@@ -9,7 +9,10 @@ import 'package:money_book/data/providers.dart';
 import 'package:money_book/features/account/family_page.dart';
 import 'package:money_book/features/account/login_page.dart';
 import 'package:money_book/features/settings/settings_page.dart';
+import 'package:money_book/features/transactions/heard_from_card.dart';
+import 'package:money_book/services/analytics.dart';
 import 'package:money_book/services/cloud.dart';
+import 'package:money_book/services/contact_link.dart';
 import 'package:money_book/ui/google_logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,6 +57,99 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
   }
+
+  group('문의하기', () {
+    late List<Uri> opened;
+    var works = true;
+    setUp(() {
+      opened = [];
+      works = true;
+      final original = openContactUrl;
+      openContactUrl = (url) async {
+        opened.add(url);
+        return works;
+      };
+      addTearDown(() => openContactUrl = original);
+    });
+    final contact = find.byKey(const ValueKey('settings.contact'));
+    const user = CloudUser(id: 'u1', email: 'me@example.com');
+
+    testWidgets('문의 페이지를 열고, 계정 정보는 주소에 넣지 않는다', (tester) async {
+      await _pump(tester, FakeCloud(), const SettingsPage(), user: user, role: 'owner');
+      await tester.scrollUntilVisible(contact, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(contact);
+      await tester.pumpAndSettle();
+      expect(opened.single.host, 'studio417.com');
+      expect(opened.single.path, endsWith('/contact/'));
+      expect(opened.single.toString(), isNot(anyOf(contains('u1'), contains('example'))));
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
+    testWidgets('브라우저를 열지 못하면 메일 주소를 보여 준다', (tester) async {
+      works = false;
+      await _pump(tester, FakeCloud(), const SettingsPage());
+      await tester.scrollUntilVisible(contact, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(contact);
+      await tester.pumpAndSettle();
+      expect(find.text(contactEmail), findsOneWidget);
+    });
+
+    testWidgets('자녀에게는 메뉴 대신 부모님께 말하라는 안내만 있다', (tester) async {
+      await _pump(tester, FakeCloud(), const SettingsPage(), user: user, role: 'child');
+      final help = find.textContaining('부모님께 말해 주세요');
+      await tester.scrollUntilVisible(help, 200, scrollable: find.byType(Scrollable).first);
+      expect(help, findsOneWidget);
+      expect(contact, findsNothing);
+    });
+
+    testWidgets('역할을 아직 모르면 메뉴도 안내도 없다', (tester) async {
+      await _pump(tester, FakeCloud(), const SettingsPage(), user: user);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(contact, findsNothing);
+      expect(find.textContaining('부모님께 말해 주세요'), findsNothing);
+    });
+  });
+
+  group('어떻게 알게 되셨나요?', () {
+    final card = find.byKey(const ValueKey('heardFrom'));
+    late List<Map<String, Object?>> sent;
+    Future<void> ask() async {
+      SharedPreferences.setMockInitialValues({});
+      sent = [];
+      final a = Analytics.instance..resetForTest();
+      a.configure(prefs: await SharedPreferences.getInstance(), send: (e) async => (sent..addAll(e)).length, platform: 'test');
+      a.firstOpened();
+      a.transactionAdded('manual');
+      addTearDown(a.resetForTest);
+    }
+
+    const user = CloudUser(id: 'u1', email: 'me@example.com');
+    const page = Scaffold(body: HeardFromCard());
+
+    testWidgets('답하면 보내고 사라진다', (tester) async {
+      await ask();
+      await _pump(tester, FakeCloud(), page, user: user, role: 'owner');
+      expect(card, findsOneWidget);
+      await tester.tap(find.text('지인 추천'));
+      await tester.pumpAndSettle();
+      expect(card, findsNothing);
+      await Analytics.instance.flush();
+      expect(sent.last['props'], {'answer': 'friend'});
+    });
+
+    testWidgets('자녀나 역할을 모를 때는 보이지 않고, 로그인하지 않았으면 보인다', (tester) async {
+      await ask();
+      await _pump(tester, FakeCloud(), page, user: user, role: 'child');
+      expect(card, findsNothing);
+      await _pump(tester, FakeCloud(), page, user: user);
+      expect(card, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, FakeCloud(), page);
+      expect(card, findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+    });
+  });
 
   testWidgets('이미 가입한 계정은 동의 없이 이메일 코드로 로그인한다', (tester) async {
     final cloud = FakeCloud()..registered = {'me@example.com'};

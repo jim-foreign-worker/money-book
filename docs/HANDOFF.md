@@ -277,8 +277,9 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - **CS와 통계 연결**(12-30, 지시서 https://claude.ai/artifact/XDGGszv6V5uj2cK2SVE7hk, 규격은 `studio417-cs` 저장소의 `docs/APP_CONTRACT.md`). 대시보드 코드는 이 저장소에 넣지 않는다.
   - **서버**(main, 개발 서버에만 있음): `20261230000001_stats_export.sql`(새 이벤트 `install_source`·`heard_from`·`feature_used` 허용, 합계 `stats_export`)과 함수 `stats-export`. 열쇠 `STATS_EXPORT_KEY`(32자 이상)는 아직 어느 서버에도 없어 꺼져 있다(503). 12-30 에 개발 서버에서 임시 열쇠로 끝까지 시험하고(합계 200, 열쇠 없음·틀림 401, 기간 틀림 400, 새 이벤트 3종 저장과 합계 반영) 열쇠를 지웠다. 재방문·단계의 기준을 바꾸면 `admin_retention`·`admin_funnel` 과 함께 바꾼다.
   - **앱**(브랜치 `v1.0.5`): 설정의 문의하기, 유입 경로(Android Play Install Referrer), 첫 거래 뒤 한 번 묻는 카드(새로 설치한 기기만), 기능 사용 기록. Kotlin 은 아직 컴파일하지 않았다.
+  - **유럽 동의**(12-30 사용자 결정, 브랜치 `v1.0.5`): EEA·영국·스위스는 거래 화면의 카드에서 동의한 뒤에만 통계를 모으고 보낸다. 이미 쓰던 기기도 같고, 답하기 전에는 기기 번호도 새로 만들지 않는다. 판단은 `consent_region.dart`(유럽 서머타임을 쓰는 시간대, UTC, 또는 지역 설정)이며 위치 권한은 쓰지 않는다. 1.0.4 이하에는 이 기능이 없다.
   - **홈페이지**(브랜치 `site-channels`, `admin-stats` 를 포함): `?src=cafe` 를 스토어 링크에 넘긴다. App Store 는 `build.py` 의 `APP_STORE_PT` 를 채워야 붙는다.
-  - **나가는 순서**: 머니북 문의 페이지(`studio417.com/moneybook/contact/`, `/ko/moneybook/contact/`, 12-30 현재 404. 열리는지 확인한 뒤 빌드한다)와 새 처리방침 공개 → 운영 서버에 위 마이그레이션 → 1.0.5 빌드·제출. EU 에서 먼저 동의를 받아야 하는지도 그 전에 정한다. 단계마다 승인을 받는다. 1.0.4 는 main 에서 먼저 낸다.
+  - **나가는 순서**: 머니북 문의 페이지(`studio417.com/moneybook/contact/`, `/ko/moneybook/contact/`, 12-30 현재 404. 열리는지 확인한 뒤 빌드한다)와 새 처리방침 공개 → 운영 서버에 위 마이그레이션 → 1.0.5 빌드·제출. 단계마다 승인을 받는다. 1.0.4 는 main 에서 먼저 낸다.
 - **관리자 통계 화면**(12-30): 주간 활성 가계부, 처음 연 주별 재방문율(다음 날·7일째·30일째), 첫 사용 단계, 한 일별 횟수. 새로 모으는 정보는 없다.
   - 서버 계산은 `20261230000000_admin_stats.sql`(`admin_retention`·`admin_weekly_active`, 관리자만). 개발 서버에만 있다. 운영 반영은 승인을 받는다.
   - 화면(`website/src/admin.*`)은 브랜치 `admin-stats` 에 있다. main 에 합치면 홈페이지가 배포되므로 승인을 받고 합친다. 순서는 운영 서버 → 화면. **둘 다 Google Play 심사가 끝난 뒤에 한다**(12-30 사용자 결정).

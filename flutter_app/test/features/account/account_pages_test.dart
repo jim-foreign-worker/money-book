@@ -80,7 +80,7 @@ void main() {
       await tester.tap(contact);
       await tester.pumpAndSettle();
       expect(opened.single.host, 'studio417.com');
-      expect(opened.single.path, endsWith('/contact/'));
+      expect(opened.single.path, endsWith('/moneybook/contact/'));
       expect(opened.single.toString(), isNot(anyOf(contains('u1'), contains('example'))));
       expect(find.byType(AlertDialog), findsNothing);
     });

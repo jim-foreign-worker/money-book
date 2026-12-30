@@ -55,6 +55,12 @@ def cloud_config():
         raise SystemExit(f'MB_SUPABASE_URL 모양이 이상하다: {url}')
     return url, key
 
+# 홍보 링크의 채널 이름(moneybookplus.com/?src=cafe). 목록에 있는 것만 스토어 링크에 넘긴다(src/channel.js).
+# 영문 소문자·숫자·-·_ 40자까지. Studio417 의 다른 앱과 같은 이름을 쓴다.
+CHANNELS = ['blog', 'cafe', 'community', 'facebook', 'instagram', 'kakao', 'threads', 'tiktok', 'youtube']
+# App Store 캠페인 링크의 제공자 번호(pt). App Store Connect 에서 캠페인 링크를 만들면 나온다. 비어 있으면 App Store 링크에는 채널을 붙이지 않는다.
+APP_STORE_PT = ''
+
 DOWNLOADS = [
     {'key': 'android', 'os': 'Android', 'req': 'Android 7.0+', 'label': 'download.android', 'url': None},
     {'key': 'ios', 'os': 'iPhone · iPad', 'req': 'iOS 15.5+', 'label': 'download.ios',
@@ -105,6 +111,7 @@ def render(template, strings, lang, page='', extra=None, langs=None):
         'lang': lang, 'root': root, 'self': home, 'langswitch': lang_links,
         'legal': home if lang in LEGAL_LANGS else root + 'en/',
         'shots': lang if (SRC / 'screens' / lang).is_dir() else 'en',
+        'channels': ' '.join(CHANNELS), 'app_store_pt': APP_STORE_PT,
         'hreflang': hreflang, 'downloads': '\n        '.join(cards), 'effective': LEGAL_EFFECTIVE,
         'year': '2010',
         **(extra or {}),
@@ -181,7 +188,7 @@ def main():
             target.write_text(render(page, strings, lang, f'{name}/', langs=LEGAL_LANGS), encoding='utf-8')
     # 계정·쿠폰 페이지
     url, key = cloud_config()
-    for js in ('auth.js', 'account.js', 'admin.js'):
+    for js in ('auth.js', 'account.js', 'admin.js', 'channel.js'):
         shutil.copy(SRC / js, assets / js)
     account = (SRC / 'account.html').read_text(encoding='utf-8')
     for lang in LANGS:

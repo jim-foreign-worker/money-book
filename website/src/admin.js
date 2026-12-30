@@ -111,10 +111,13 @@
     first_open: '첫 실행', login_shown: '로그인 화면 봄', login_choice: '로그인 방법 고름', email_code_sent: '이메일 코드 보냄',
     login_done: '로그인 성공', login_failed: '로그인 실패', home_ready: '첫 화면 도착', app_open: '앱을 연 날', transaction_added: '거래 추가',
     import_done: '엑셀 가져오기', invite_created: '가족 초대 만듦', invite_accepted: '초대 수락',
+    install_source: '설치한 경로', heard_from: '알게 된 경로', feature_used: '기능 사용',
   };
   const DETAILS = {
     email: '이메일', apple: 'Apple', google: 'Google', skip: '로그인 없이', manual: '직접', quick: '입력줄', receipt: '영수증', message: '카드 문자',
     send: '코드 보내기', verify: '코드 확인',
+    friend: '지인 추천', search: '인터넷 검색', store: '앱 스토어', community: '카페·커뮤니티', social: 'SNS·영상', other: '기타',
+    budget: '예산', statistics: '통계', recurring: '고정 지출', reconcile: '명세서 대사', export: '내보내기', rates: '환율', contact: '문의하기',
   };
 
   async function loadUse() {
@@ -136,7 +139,7 @@
         cell(tr, '').append(bar);
       }, '이 기간에 처음 연 기기가 없습니다.'),
       fill('adm-events', 3, () => rpc('admin_event_counts', { since }), (tr, r) => {
-        cell(tr, (EVENTS[r.name] || r.name) + (r.detail ? ' · ' + (DETAILS[r.detail] || r.detail) : ''));
+        cell(tr, (EVENTS[r.name] || r.name) + (r.detail ? ' · ' + (r.name === 'heard_from' && r.detail === 'skip' ? '답하지 않음' : DETAILS[r.detail] || r.detail) : ''));
         cell(tr, num(r.events));
         cell(tr, num(r.devices));
       }, '이 기간에 기록이 없습니다.'),

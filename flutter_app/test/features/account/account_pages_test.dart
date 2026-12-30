@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import 'package:money_book/features/account/family_page.dart';
 import 'package:money_book/features/account/login_page.dart';
 import 'package:money_book/features/settings/settings_page.dart';
 import 'package:money_book/services/cloud.dart';
+import 'package:money_book/ui/google_logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../feature_test_helpers.dart';
@@ -42,6 +44,17 @@ Future<void> _pump(WidgetTester tester, FakeCloud cloud, Widget page, {CloudUser
 }
 
 void main() {
+  for (final (platform, googleFirst) in [(TargetPlatform.android, true), (TargetPlatform.iOS, false)]) {
+    testWidgets('Google·Apple 로그인이 모두 있고, 그 기기에서 많이 쓰는 것이 먼저다: $platform', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      await _pump(tester, FakeCloud(), const LoginPage(firstRun: true));
+      final google = tester.getCenter(find.text('Google로 계속하기')).dy, apple = tester.getCenter(find.text('Apple로 계속하기')).dy;
+      expect(google < apple, googleFirst);
+      expect(find.byType(GoogleLogo), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
+
   testWidgets('이미 가입한 계정은 동의 없이 이메일 코드로 로그인한다', (tester) async {
     final cloud = FakeCloud()..registered = {'me@example.com'};
     await _pump(tester, cloud, const LoginPage(firstRun: true));

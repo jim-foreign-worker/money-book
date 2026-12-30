@@ -9,6 +9,7 @@ import '../../l10n/tr.dart';
 import '../../services/analytics.dart';
 import '../../services/cloud.dart';
 import '../../services/legal_links.dart';
+import '../../ui/google_logo.dart';
 
 /// 로그인·가입(처음이면 가입). 이메일 코드(또는 메일의 링크), Google, Apple.
 /// 만 14세 미만은 부모에게 받은 자녀 초대 코드가 있어야 가입할 수 있다(법정대리인 동의).
@@ -223,9 +224,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               ],
 
               if (cloud.supportsProviderSignIn) ...[
-                if (cloud.supportsApple)
-                  _providerButton(context, Icons.apple, 'Apple로 계속하기', canProvider ? () => _provider(SignInProvider.apple) : null),
-                _providerButton(context, Icons.g_mobiledata, 'Google로 계속하기', canProvider ? () => _provider(SignInProvider.google) : null),
+                // 그 기기에서 많이 쓰는 계정을 먼저: Android 는 Google, 나머지는 Apple.
+                for (final provider in theme.platform == TargetPlatform.android
+                    ? const [SignInProvider.google, SignInProvider.apple]
+                    : const [SignInProvider.apple, SignInProvider.google])
+                  if (provider == SignInProvider.google)
+                    _providerButton(context, const GoogleLogo(), 'Google로 계속하기', canProvider ? () => _provider(provider) : null)
+                  else if (cloud.supportsApple)
+                    _providerButton(context, const Icon(Icons.apple, size: 24), 'Apple로 계속하기', canProvider ? () => _provider(provider) : null),
                 if (!_childMode) ...[
                   Text(tr(context, '처음이면 계속할 때 만 14세 이상이며 이용약관과 개인정보처리방침에 동의하는 것으로 합니다.'),
                       style: theme.textTheme.bodySmall),
@@ -350,13 +356,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         TextButton(onPressed: () => openLegal(Localizations.localeOf(context).languageCode, LegalPage.privacy), child: Text(tr(context, '개인정보처리방침'))),
       ]);
 
-  Widget _providerButton(BuildContext context, IconData icon, String key, VoidCallback? onPressed) => Padding(
+  Widget _providerButton(BuildContext context, Widget logo, String key, VoidCallback? onPressed) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: OutlinedButton.icon(
           onPressed: onPressed,
-          icon: Icon(icon),
+          // 두 로고의 폭을 맞춰 글자가 같은 자리에서 시작하게 한다.
+          icon: Opacity(opacity: onPressed == null ? 0.4 : 1, child: SizedBox.square(dimension: 24, child: Center(child: logo))),
           label: Text(tr(context, key)),
-          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          // 로고는 상표 색 그대로, 글자는 본문 색(앱 강조색을 입히지 않는다).
+          style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+              iconColor: Theme.of(context).colorScheme.onSurface),
         ),
       );
 }

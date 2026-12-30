@@ -366,15 +366,16 @@ class CenteredListView extends StatelessWidget {
 /// 영수증 + 카메라 아이콘. Material 에는 둘을 합친 아이콘이 없어서 영수증 오른쪽 아래에
 /// 카메라 배지를 얹는다. 배지 뒤에 바탕색 원을 깔아 영수증 선과 겹쳐 보이지 않게 한다.
 class ReceiptCameraIcon extends StatelessWidget {
-  const ReceiptCameraIcon({super.key});
+  const ReceiptCameraIcon({super.key, required this.background});
+
+  /// 아이콘이 놓인 곳의 바탕색. 배지 테두리를 이 색으로 판다.
+  final Color background;
 
   @override
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final size = iconTheme.size ?? 24;
     final badge = size * 0.58;
-    // 앱바 위에서 쓰므로 앱바 바탕색으로 배지 테두리를 판다.
-    final bg = Theme.of(context).appBarTheme.backgroundColor ?? Theme.of(context).colorScheme.surface;
     return SizedBox(
       width: size,
       height: size,
@@ -385,7 +386,7 @@ class ReceiptCameraIcon extends StatelessWidget {
           bottom: -size * 0.12,
           child: Container(
             padding: EdgeInsets.all(size * 0.05),
-            decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: background, shape: BoxShape.circle),
             child: Icon(Icons.photo_camera, size: badge),
           ),
         ),

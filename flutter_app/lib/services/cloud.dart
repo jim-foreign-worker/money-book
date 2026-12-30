@@ -161,7 +161,8 @@ class SupabaseCloud implements CloudService {
   bool get supportsProviderSignIn => _hasDeepLinks;
 
   @override
-  bool get supportsApple => !kIsWeb && (Platform.isIOS || Platform.isMacOS);
+  // 어느 기기에서나 웹 방식이라 Android 에서도 된다. iPhone 에서 Apple 로 가입한 사람이 같은 가계부를 열 수 있다.
+  bool get supportsApple => !kIsWeb && (Platform.isAndroid || Platform.isIOS || Platform.isMacOS);
 
   /// 서버 오류를 화면에 보여 줄 문장으로.
   static Future<T> _guard<T>(Future<T> Function() run) async {

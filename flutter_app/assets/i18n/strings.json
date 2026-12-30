@@ -5699,19 +5699,6 @@
   "tr": "Aynı bütçe defterini tüm cihazlarında kullan, ailenle paylaş",
   "fr": "Utilisez le même carnet sur tous vos appareils et partagez-le en famille"
  },
- "여러 문자를 한꺼번에 붙여넣기": {
-  "en": "Paste many messages at once",
-  "vi": "Dán nhiều tin nhắn cùng lúc",
-  "zh": "一次粘贴多条短信",
-  "ja": "複数のSMSをまとめて貼り付け",
-  "th": "วางหลายข้อความพร้อมกัน",
-  "id": "Tempel banyak SMS sekaligus",
-  "ru": "Вставить много SMS сразу",
-  "es": "Pegar muchos mensajes a la vez",
-  "pt": "Colar várias mensagens de uma vez",
-  "tr": "Çok sayıda mesajı tek seferde yapıştır",
-  "fr": "Coller plusieurs SMS à la fois"
- },
  "연간": {
   "en": "Yearly",
   "vi": "Hàng năm",

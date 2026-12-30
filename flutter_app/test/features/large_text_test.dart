@@ -112,9 +112,9 @@ void main() {
     await tester.drag(find.byType(Dismissible).first, const Offset(-400, 0));
     await tester.pumpAndSettle();
     final undo = tester.getRect(find.byType(SnackBarAction));
-    final bar = tester.getRect(find.byIcon(Icons.playlist_add));
+    final bar = tester.getRect(find.byIcon(Icons.content_paste));
     expect(undo.bottom, lessThanOrEqualTo(bar.top));
-    await tester.tap(find.byIcon(Icons.playlist_add)); // 가려져 있으면 눌리지 않는다
+    await tester.tap(find.byIcon(Icons.add)); // 가려져 있으면 눌리지 않는다
     await tester.pumpAndSettle();
     expect(find.byType(TransactionsPage), findsNothing);
     await tester.pump(const Duration(seconds: 6));

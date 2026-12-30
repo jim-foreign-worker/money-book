@@ -318,20 +318,6 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                   if (result != null) setState(() => filter = result);
                 },
               ),
-              if (scanning)
-                const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)))
-              else
-                PopupMenuButton<String>(
-                  tooltip: tr(context, '영수증'),
-                  icon: const ReceiptCameraIcon(),
-                  onSelected: _scanReceipt,
-                  itemBuilder: (c) => [
-                    if (cameraAvailable)
-                      PopupMenuItem(value: 'camera', child: ListTile(leading: const Icon(Icons.photo_camera_outlined), title: Text(tr(c, '영수증 촬영')))),
-                    PopupMenuItem(value: 'photos', child: ListTile(leading: const Icon(Icons.photo_outlined), title: Text(tr(c, '사진에서 선택')))),
-                    PopupMenuItem(value: 'files', child: ListTile(leading: const Icon(Icons.folder_outlined), title: Text(tr(c, '파일에서 선택')))),
-                  ],
-                ),
             ],
           ),
           body: Column(children: [
@@ -348,7 +334,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               focusNode: quickFocus,
               onSubmit: _submitQuick,
               onPaste: _pasteFromClipboard,
-              onBulk: () => _openPaste(''),
+              scanning: scanning,
+              onReceipt: _scanReceipt,
               onAdd: _addPressed,
             ),
           ]),
@@ -502,7 +489,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
 /// 넓은 화면에서 거래 화면(탭·합계·목록·입력줄)의 최대 폭. 자산 화면과 같다.
 const ledgerMaxWidth = 760.0;
 
-/// 화면 아래 입력줄: "커피 4,000원" 입력 · 문자 붙여넣기 · 모아서 붙여넣기 · 추가.
+/// 화면 아래 입력줄: "커피 4,000원" 입력 · 문자 붙여넣기 · 영수증 · 추가.
+/// 새 거래를 적는 방법은 모두 여기에 두고, 위쪽 막대에는 찾기(검색·필터)만 둔다.
 class _QuickEntryBar extends StatelessWidget {
   const _QuickEntryBar({
     super.key,
@@ -510,7 +498,8 @@ class _QuickEntryBar extends StatelessWidget {
     required this.focusNode,
     required this.onSubmit,
     required this.onPaste,
-    required this.onBulk,
+    required this.scanning,
+    required this.onReceipt,
     required this.onAdd,
   });
 
@@ -518,7 +507,12 @@ class _QuickEntryBar extends StatelessWidget {
   final FocusNode focusNode;
   final VoidCallback onSubmit;
   final VoidCallback onPaste;
-  final VoidCallback onBulk;
+
+  /// 영수증을 읽는 중.
+  final bool scanning;
+
+  /// 영수증 사진을 가져올 곳: camera · photos · files.
+  final ValueChanged<String> onReceipt;
   final VoidCallback onAdd;
 
   @override
@@ -554,7 +548,20 @@ class _QuickEntryBar extends StatelessWidget {
               ),
             ),
             IconButton(tooltip: tr(context, '복사한 카드 문자 붙여넣기'), icon: const Icon(Icons.content_paste), onPressed: onPaste),
-            IconButton(tooltip: tr(context, '여러 문자를 한꺼번에 붙여넣기'), icon: const Icon(Icons.playlist_add), onPressed: onBulk),
+            if (scanning)
+              const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)))
+            else
+              PopupMenuButton<String>(
+                tooltip: tr(context, '영수증'),
+                icon: ReceiptCameraIcon(background: scheme.surfaceContainer),
+                onSelected: onReceipt,
+                itemBuilder: (c) => [
+                  if (cameraAvailable)
+                    PopupMenuItem(value: 'camera', child: ListTile(leading: const Icon(Icons.photo_camera_outlined), title: Text(tr(c, '영수증 촬영')))),
+                  PopupMenuItem(value: 'photos', child: ListTile(leading: const Icon(Icons.photo_outlined), title: Text(tr(c, '사진에서 선택')))),
+                  PopupMenuItem(value: 'files', child: ListTile(leading: const Icon(Icons.folder_outlined), title: Text(tr(c, '파일에서 선택')))),
+                ],
+              ),
             IconButton.filled(
               tooltip: tr(context, '거래 추가'),
               style: IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),

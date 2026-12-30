@@ -7,9 +7,12 @@ import 'package:money_book/core/records.dart';
 import 'package:money_book/data/models.dart';
 import 'package:money_book/data/repository.dart';
 import 'package:money_book/features/transactions/ledger_tabs.dart';
+import 'package:money_book/features/transactions/message_paste_page.dart';
 import 'package:money_book/features/transactions/transaction_editor.dart';
 import 'package:money_book/features/transactions/transactions_page.dart';
+import 'package:money_book/ui/components.dart';
 import 'package:money_book/ui/day_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'feature_test_helpers.dart';
 
@@ -248,6 +251,40 @@ void main() {
       await tester.tap(add);
       await tester.pumpAndSettle();
       expect((text(tester, amount), text(tester, content)), ('', ''));
+    });
+
+    void copied(WidgetTester tester, String text) {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async => call.method == 'Clipboard.getData' ? {'text': text} : null);
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    }
+
+    const message = '[Web발신]\n신한카드(1234)승인 홍*동 4,500원 일시불 12/05 12:30 스타벅스';
+    for (final (name, text, page) in [
+      ('한 건이면 바로 입력 화면', message, TransactionEditorPage),
+      ('여러 건이면 모아서 붙여넣기', '$message\n\n${message.replaceAll('4,500', '9,000')}', MessagePastePage),
+      ('비어 있으면 모아서 붙여넣기', '', MessagePastePage),
+    ]) {
+      testWidgets('붙여넣기 단추 하나로: $name', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        copied(tester, text);
+        final (repo, _, _) = await ledger();
+        await pumpPage(tester, repo, const TransactionsPage(tabs: [LedgerTab.daily]), size: phone);
+        await tester.tap(find.byIcon(Icons.content_paste));
+        await tester.pumpAndSettle();
+        expect(find.byType(page), findsOneWidget);
+      });
+    }
+
+    testWidgets('영수증은 아래 입력줄에 있고 고를 곳을 보여 준다', (tester) async {
+      final (repo, _, _) = await ledger();
+      await pumpPage(tester, repo, const TransactionsPage(tabs: [LedgerTab.daily]), size: phone);
+      final icon = find.byType(ReceiptCameraIcon);
+      expect(find.descendant(of: find.byType(AppBar), matching: icon), findsNothing);
+      expect(tester.getCenter(icon).dy, moreOrLessEquals(tester.getCenter(add).dy, epsilon: 2));
+      await tester.tap(icon);
+      await tester.pumpAndSettle();
+      expect(find.text('사진에서 선택'), findsOneWidget);
     });
 
     testWidgets('계속 입력으로 저장하고 그냥 닫아도 입력줄이 비워진다', (tester) async {

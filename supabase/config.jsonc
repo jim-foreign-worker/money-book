@@ -498,7 +498,8 @@
     "storage-cleanup": { "verify_jwt": false },
     "revenuecat-webhook": { "verify_jwt": false },
     "revenuecat-cleanup": { "verify_jwt": false },
-    "photo-strip": { "verify_jwt": false }
+    "photo-strip": { "verify_jwt": false },
+    "stats-export": { "verify_jwt": false }
   },
 
   "edge_runtime": {

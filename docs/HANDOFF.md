@@ -275,7 +275,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 대사 사양서의 경비정산 대조(R4–R11, X1–X4)는 경비 데이터를 어떻게 받을지 정한 뒤 구현한다.
 - 사용 통계는 자체 수집으로 운영 중이다(12-14 운영 서버 반영). 외부 분석 도구는 쓰지 않는다.
 - **CS와 통계 연결**(12-30, 지시서 https://claude.ai/artifact/XDGGszv6V5uj2cK2SVE7hk, 규격은 `studio417-cs` 저장소의 `docs/APP_CONTRACT.md`). 대시보드 코드는 이 저장소에 넣지 않는다.
-  - **서버**(main, 개발 서버에만 있음): `20261230000001_stats_export.sql`(새 이벤트 `install_source`·`heard_from`·`feature_used` 허용, 합계 `stats_export`)과 함수 `stats-export`. 열쇠 `STATS_EXPORT_KEY`(32자 이상)는 아직 어느 서버에도 없어 꺼져 있다(503). 맞는 열쇠로 부르는 시험은 열쇠를 넣을 때 한다. 재방문·단계의 기준을 바꾸면 `admin_retention`·`admin_funnel` 과 함께 바꾼다.
+  - **서버**(main, 개발 서버에만 있음): `20261230000001_stats_export.sql`(새 이벤트 `install_source`·`heard_from`·`feature_used` 허용, 합계 `stats_export`)과 함수 `stats-export`. 열쇠 `STATS_EXPORT_KEY`(32자 이상)는 아직 어느 서버에도 없어 꺼져 있다(503). 12-30 에 개발 서버에서 임시 열쇠로 끝까지 시험하고(합계 200, 열쇠 없음·틀림 401, 기간 틀림 400, 새 이벤트 3종 저장과 합계 반영) 열쇠를 지웠다. 재방문·단계의 기준을 바꾸면 `admin_retention`·`admin_funnel` 과 함께 바꾼다.
   - **앱**(브랜치 `v1.0.5`): 설정의 문의하기, 유입 경로(Android Play Install Referrer), 첫 거래 뒤 한 번 묻는 카드(새로 설치한 기기만), 기능 사용 기록. Kotlin 은 아직 컴파일하지 않았다.
   - **홈페이지**(브랜치 `site-channels`, `admin-stats` 를 포함): `?src=cafe` 를 스토어 링크에 넘긴다. App Store 는 `build.py` 의 `APP_STORE_PT` 를 채워야 붙는다.
   - **나가는 순서**: 문의 페이지(`studio417.com/contact/`, 12-30 현재 404)와 새 처리방침 공개 → 운영 서버에 위 마이그레이션 → 1.0.5 빌드·제출. EU 에서 먼저 동의를 받아야 하는지도 그 전에 정한다. 단계마다 승인을 받는다. 1.0.4 는 main 에서 먼저 낸다.

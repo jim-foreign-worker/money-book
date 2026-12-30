@@ -21,7 +21,7 @@
 <!-- 관리자 전용. 서버가 관리자 명단(app_admins)으로 막는다. 화면을 숨겨도 권한은 서버가 정한다. -->
 <main class="legal account admin" id="admin" data-url="{{supabase_url}}" data-key="{{supabase_key}}">
   <article class="wrap">
-    <h1>쿠폰·광고 관리</h1>
+    <h1>관리</h1>
     <p class="acc-error" id="adm-off" hidden>Supabase 설정이 없어 쓸 수 없습니다.</p>
     <noscript><p class="acc-error">JavaScript가 켜져 있어야 합니다.</p></noscript>
 
@@ -48,6 +48,52 @@
 
     <div id="adm-main" hidden>
       <p class="acc-who"><span id="adm-who"></span> <button class="link" id="adm-signout" type="button">로그아웃</button></p>
+
+      <section class="acc-card" id="adm-stats">
+        <h2>사용 통계</h2>
+        <p class="acc-note">사람이 아니라 기기를 셉니다. 자녀 계정과 '사용 통계 보내기'를 끈 기기는 빠지고, 앱을 다시 깔면 새 기기로 셉니다. 기기가 100대쯤 모이기 전에는 비율이 크게 흔들립니다.</p>
+
+        <h3>주간 활성</h3>
+        <p class="acc-note">가계부: 그 주에 거래를 1건 이상 적은 가계부입니다. 자동으로 적힌 고정 지출은 빼고, 로그인하지 않은 가계부는 서버에 없어 빠집니다. 한 주는 월요일에 시작합니다.</p>
+        <div class="adm-table-wrap">
+          <table class="adm-table adm-num">
+            <thead><tr><th>주</th><th>활성 가계부</th><th>앱을 연 기기</th><th>새 기기</th></tr></thead>
+            <tbody id="adm-weekly"></tbody>
+          </table>
+        </div>
+
+        <h3>재방문율(처음 연 주별)</h3>
+        <p class="acc-note">다시 연 기기 / 그 날짜까지 지난 기기입니다. 아직 그만큼 지나지 않았으면 –로 나옵니다.</p>
+        <div class="adm-table-wrap">
+          <table class="adm-table adm-num">
+            <thead><tr><th>처음 연 주</th><th>새 기기</th><th>다음 날</th><th>7일째</th><th>30일째</th></tr></thead>
+            <tbody id="adm-retention"></tbody>
+          </table>
+        </div>
+
+        <h3>첫 사용 단계</h3>
+        <label class="acc-field adm-period"><span>처음 연 때</span>
+          <select id="adm-period">
+            <option value="30">최근 30일</option>
+            <option value="90">최근 90일</option>
+            <option value="395">전체(최대 13개월)</option>
+          </select></label>
+        <div class="adm-table-wrap">
+          <table class="adm-table adm-num">
+            <thead><tr><th>단계</th><th>기기</th><th>첫 실행 대비</th><th></th></tr></thead>
+            <tbody id="adm-funnel"></tbody>
+          </table>
+        </div>
+
+        <h3>어떻게 쓰나</h3>
+        <p class="acc-note">위에서 고른 기간에 일어난 일입니다.</p>
+        <div class="adm-table-wrap">
+          <table class="adm-table adm-num">
+            <thead><tr><th>한 일</th><th>횟수</th><th>기기</th></tr></thead>
+            <tbody id="adm-events"></tbody>
+          </table>
+        </div>
+      </section>
 
       <div class="adm-grid">
         <section class="acc-card">

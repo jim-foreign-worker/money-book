@@ -1,4 +1,4 @@
-// 쿠폰·광고 관리(관리자 전용). 권한은 서버(app_admins)가 정하고, 이 화면은 보여 주기만 한다.
+// 사용 통계·쿠폰·광고 관리(관리자 전용). 권한은 서버(app_admins)가 정하고, 이 화면은 보여 주기만 한다.
 // 화면에는 textContent 로만 쓴다(쿠폰 메모·이메일을 HTML 로 넣지 않는다).
 (() => {
   'use strict';
@@ -37,6 +37,7 @@
   function serverError(e) {
     const m = e.message || '';
     if (e.status === 0) return TEXT.network;
+    if (e.status === 404) return '서버에 아직 없는 기능입니다. 서버 반영이 필요합니다.';
     if (m.includes('admin only')) return '관리자만 할 수 있습니다.';
     if (m.includes('no user with that email')) return '그 이메일로 가입한 사람이 없습니다. 가입한 뒤에만 줄 수 있습니다.';
     if (m.includes('how_many')) return '장수는 1~100장으로 넣어 주세요.';
@@ -66,7 +67,7 @@
     }
     $('adm-who').textContent = s.email + ' (관리자)';
     show('adm-main', true);
-    await Promise.all([loadCoupons(), loadGrants(), loadNoAds()]);
+    await Promise.all([loadWeekly(), loadRetention(), loadUse(), loadCoupons(), loadGrants(), loadNoAds()]);
   }
 
   function cell(tr, text, cls) {
@@ -76,6 +77,72 @@
     tr.append(td);
     return td;
   }
+
+  // ───── 사용 통계 ─────
+  const num = n => Number(n).toLocaleString('ko');
+  const rate = (n, base) => Number(base) ? Math.round(n / base * 100) + '% (' + num(n) + '/' + num(base) + ')' : '–';
+  const week = d => { const [y, m, dd] = d.split('-'); return y + '. ' + Number(m) + '. ' + Number(dd) + '. ~'; };
+
+  // 표 하나를 채운다. 한 표가 실패해도 나머지는 보이게 오류는 그 표 안에 적는다.
+  async function fill(id, cols, load, row, empty) {
+    const body = $(id);
+    const note = text => { const tr = document.createElement('tr'); cell(tr, text, 'dim').colSpan = cols; body.replaceChildren(tr); };
+    try {
+      const rows = await load();
+      if (!rows.length) { note(empty); return; }
+      body.replaceChildren(...rows.map(r => { const tr = document.createElement('tr'); row(tr, r); return tr; }));
+    } catch (e) { if (e.message !== 'signed out') note(serverError(e)); }
+  }
+
+  const loadWeekly = () => fill('adm-weekly', 4, () => rpc('admin_weekly_active', { weeks: 12 }), (tr, r) => {
+    cell(tr, week(r.week));
+    for (const n of [r.books, r.devices, r.new_devices]) cell(tr, num(n));
+  }, '아직 기록이 없습니다.');
+
+  const loadRetention = () => fill('adm-retention', 5, () => rpc('admin_retention', { weeks: 12 }), (tr, r) => {
+    cell(tr, week(r.week));
+    cell(tr, num(r.devices));
+    cell(tr, rate(r.d1, r.d1_base));
+    cell(tr, rate(r.d7, r.d7_base));
+    cell(tr, rate(r.d30, r.d30_base));
+  }, '최근 12주에 처음 연 기기가 없습니다.');
+
+  const EVENTS = {
+    first_open: '첫 실행', login_shown: '로그인 화면 봄', login_choice: '로그인 방법 고름', email_code_sent: '이메일 코드 보냄',
+    login_done: '로그인 성공', login_failed: '로그인 실패', home_ready: '첫 화면 도착', app_open: '앱을 연 날', transaction_added: '거래 추가',
+    import_done: '엑셀 가져오기', invite_created: '가족 초대 만듦', invite_accepted: '초대 수락',
+  };
+  const DETAILS = {
+    email: '이메일', apple: 'Apple', google: 'Google', skip: '로그인 없이', manual: '직접', quick: '입력줄', receipt: '영수증', message: '카드 문자',
+    send: '코드 보내기', verify: '코드 확인',
+  };
+
+  async function loadUse() {
+    const since = new Date(Date.now() - Number($('adm-period').value) * 86400000).toISOString();
+    let first = 0;
+    await Promise.all([
+      fill('adm-funnel', 4, async () => {
+        const rows = await rpc('admin_funnel', { since });
+        first = rows.length ? Number(rows[0].devices) : 0;
+        return first ? rows : [];
+      }, (tr, r) => {
+        cell(tr, r.step);
+        cell(tr, num(r.devices));
+        cell(tr, Math.round(r.devices / first * 100) + '%');
+        const bar = document.createElement('progress');
+        bar.max = first;
+        bar.value = r.devices;
+        bar.setAttribute('aria-hidden', 'true'); // 옆 칸의 숫자와 같은 내용
+        cell(tr, '').append(bar);
+      }, '이 기간에 처음 연 기기가 없습니다.'),
+      fill('adm-events', 3, () => rpc('admin_event_counts', { since }), (tr, r) => {
+        cell(tr, (EVENTS[r.name] || r.name) + (r.detail ? ' · ' + (DETAILS[r.detail] || r.detail) : ''));
+        cell(tr, num(r.events));
+        cell(tr, num(r.devices));
+      }, '이 기간에 기록이 없습니다.'),
+    ]);
+  }
+  $('adm-period').addEventListener('change', loadUse);
 
   async function loadCoupons() {
     const body = $('adm-coupons');

@@ -239,3 +239,13 @@ section { padding: 96px 0; }
 .admin .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
 .admin .ok { color: #1a7f37; font-weight: 600; }
 .admin .dim { color: var(--ink-2); }
+.admin .acc-card h3 { font-size: 1.05rem; margin: 1.8em 0 .3em; }
+.admin .adm-num td:not(:first-child), .admin .adm-num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.admin .adm-num progress { width: 100%; min-width: 120px; accent-color: var(--red); }
+@media (max-width: 640px) {
+  .admin .acc-card { padding: 20px 16px; }
+  .admin .adm-num th, .admin .adm-num td { min-width: 0; padding: 8px 6px; font-size: .84rem; }
+  .admin #adm-funnel td:nth-child(4), .admin .adm-num th:empty { display: none; }
+}
+.admin .adm-period { max-width: 260px; margin: 10px 0; }
+.admin .adm-period select { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #d5d5da; border-radius: 12px; background: #fff; }

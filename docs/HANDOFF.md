@@ -275,14 +275,14 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 대사 사양서의 경비정산 대조(R4–R11, X1–X4)는 경비 데이터를 어떻게 받을지 정한 뒤 구현한다.
 - 사용 통계는 자체 수집으로 운영 중이다(12-14 운영 서버 반영). 외부 분석 도구는 쓰지 않는다.
 - **CS와 통계 연결**(12-30, 지시서 https://claude.ai/artifact/XDGGszv6V5uj2cK2SVE7hk, 규격은 `studio417-cs` 저장소의 `docs/APP_CONTRACT.md`). 대시보드 코드는 이 저장소에 넣지 않는다.
-  - **서버**(main, 개발 서버에만 있음): `20261230000001_stats_export.sql`(새 이벤트 `install_source`·`heard_from`·`feature_used` 허용, 합계 `stats_export`)과 함수 `stats-export`. 열쇠 `STATS_EXPORT_KEY`(32자 이상)는 아직 어느 서버에도 없어 꺼져 있다(503). 12-30 에 개발 서버에서 임시 열쇠로 끝까지 시험하고(합계 200, 열쇠 없음·틀림 401, 기간 틀림 400, 새 이벤트 3종 저장과 합계 반영) 열쇠를 지웠다. 재방문·단계의 기준을 바꾸면 `admin_retention`·`admin_funnel` 과 함께 바꾼다.
-  - **앱**(브랜치 `v1.0.5`): 설정의 문의하기, 유입 경로(Android Play Install Referrer), 첫 거래 뒤 한 번 묻는 카드(새로 설치한 기기만), 기능 사용 기록. Kotlin 은 아직 컴파일하지 않았다.
+  - **서버**(main, 개발·운영 모두 반영, 운영은 12-31 확인): `20261230000001_stats_export.sql`(새 이벤트 `install_source`·`heard_from`·`feature_used` 허용, 합계 `stats_export`)과 함수 `stats-export`. 열쇠 `STATS_EXPORT_KEY`(32자 이상)는 아직 어느 서버에도 없어 꺼져 있다(503). 운영 열쇠는 사용자가 직접 넣는다. 12-30 에 개발 서버에서 임시 열쇠로 끝까지 시험하고(합계 200, 열쇠 없음·틀림 401, 기간 틀림 400, 새 이벤트 3종 저장과 합계 반영) 열쇠를 지웠다. 재방문·단계의 기준을 바꾸면 `admin_retention`·`admin_funnel` 과 함께 바꾼다.
+  - **앱**(브랜치 `v1.0.5`): 설정의 문의하기, 유입 경로(Android Play Install Referrer), 첫 거래 뒤 한 번 묻는 카드(새로 설치한 기기만), 기능 사용 기록. Kotlin 은 아직 컴파일하지 않았다. iPhone 은 1.0.5 (15) 가 TestFlight 에 있다(12-30).
   - **유럽 동의**(12-30 사용자 결정, 브랜치 `v1.0.5`): EEA·영국·스위스는 거래 화면의 카드에서 동의한 뒤에만 통계를 모으고 보낸다. 이미 쓰던 기기도 같고, 답하기 전에는 기기 번호도 새로 만들지 않는다. 판단은 `consent_region.dart`(유럽 서머타임을 쓰는 시간대, UTC, 또는 지역 설정)이며 위치 권한은 쓰지 않는다. 1.0.4 이하에는 이 기능이 없다.
   - **홈페이지**(브랜치 `site-channels`, `admin-stats` 를 포함): `?src=cafe` 를 스토어 링크에 넘긴다. App Store 는 `build.py` 의 `APP_STORE_PT` 를 채워야 붙는다.
-  - **나가는 순서**: 머니북 문의 페이지(`studio417.com/moneybook/contact/`, `/ko/moneybook/contact/`, 12-30 현재 404. 열리는지 확인한 뒤 빌드한다)와 새 처리방침 공개 → 운영 서버에 위 마이그레이션 → 1.0.5 빌드·제출. 단계마다 승인을 받는다. 1.0.4 는 main 에서 먼저 낸다.
+  - **나가는 순서**: 머니북 문의 페이지(`studio417.com/moneybook/contact/`, `/ko/moneybook/contact/`, 12-30 에 열리는 것을 확인했다)와 새 처리방침 공개 → 1.0.5 제출(운영 서버의 마이그레이션은 끝났다). 단계마다 승인을 받는다. 1.0.4 는 main 에서 먼저 낸다.
 - **관리자 통계 화면**(12-30): 주간 활성 가계부, 처음 연 주별 재방문율(다음 날·7일째·30일째), 첫 사용 단계, 한 일별 횟수. 새로 모으는 정보는 없다.
-  - 서버 계산은 `20261230000000_admin_stats.sql`(`admin_retention`·`admin_weekly_active`, 관리자만). 개발 서버에만 있다. 운영 반영은 승인을 받는다.
-  - 화면(`website/src/admin.*`)은 브랜치 `admin-stats` 에 있다. main 에 합치면 홈페이지가 배포되므로 승인을 받고 합친다. 순서는 운영 서버 → 화면. **둘 다 Google Play 심사가 끝난 뒤에 한다**(12-30 사용자 결정).
+  - 서버 계산은 `20261230000000_admin_stats.sql`(`admin_retention`·`admin_weekly_active`, 관리자만). 개발·운영 모두 반영했다(대시보드 세션이 사용자 승인을 받아 `20261230000001` 과 함께 올림, 12-31 확인). 남은 것은 화면 공개뿐이다.
+  - 화면(`website/src/admin.*`)은 브랜치 `admin-stats` 에 있다. main 에 합치면 홈페이지가 배포되므로 승인을 받고 합친다. 운영 서버는 끝났고, **화면은 Google Play 심사가 끝난 뒤에 공개한다**(12-30 사용자 결정).
 
 ---
 
@@ -344,7 +344,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
    - 내용 자동완성은 `ui/suggest_field.dart` + `data/content_suggestions.dart`. 전에 쓴 내용이면 그때 가장 많이 쓴 분류도 고른다. 직접 고른 분류는 바꾸지 않는다.
    - 「저장하고 계속 입력」은 구분·날짜·자산·통화만 남기고 비운다. 날짜는 누르면 바로 정해진다(`ui/day_picker.dart`). 입력줄에 글이 있으면 + 단추가 Enter 와 같다. "저장했습니다"는 제목 줄 자리에 작게 뜬다(`ui/top_notice.dart`).
    - iPhone·Mac Spotlight 에 "가계부·용돈기입장" 같은 말을 등록한다(`services/app_search.dart`, 네이티브 `AppSearchIndex`). Swift 는 문법 검사만 했다. **1.0.4 를 빌드하면 기기에서 확인한다.** Android·Windows 는 앱 이름으로만 찾아 넣지 않았다.
-   - 코드리뷰(12-28) 4건도 함께 고쳤다. RevenueCat 쪽은 개발 서버에만 반영했다: `20261228000003`, 함수 `revenuecat-webhook`·`revenuecat-cleanup`. 운영에는 구독을 켜기 전 `20261228000000`·`…01`·`…03` 과 함수 둘을 같이 넣는다(`--include-all`).
+   - 코드리뷰(12-28) 4건도 함께 고쳤다. RevenueCat 쪽은 개발 서버에만 반영했다: `20261228000003`, 함수 `revenuecat-webhook`·`revenuecat-cleanup`. 운영에는 구독을 켜기 전 `20261228000000`·`…01`·`…03` 과 함수 둘을 같이 넣는다. 운영의 마지막 번호(`20261230000001`)보다 앞이라 `db push` 에 `--include-all` 이 필요하다.
 
 9. **영수증 사진 저장 선택**(12-30, 코드만. TestFlight 1.0.4(13)에는 없다): 영수증 입력 화면의 「영수증 사진도 저장」 스위치. 처음에는 꺼져 있고 마지막 선택을 기기에 기억한다(`ReceiptPhotoChoice`). 글자를 못 읽는 기기(Windows)는 사진을 붙이는 것이 전부라 늘 붙인다. 촬영한 임시 원본도 바로 지운다. 이미 저장한 영수증 사진은 그대로다.
 

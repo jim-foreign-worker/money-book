@@ -8,6 +8,7 @@ import 'app/app_settings.dart';
 import 'app/demo_seed.dart';
 import 'app/money_book_app.dart';
 import 'app/session.dart';
+import 'app/theme_color.dart';
 import 'data/providers.dart';
 import 'l10n/tr.dart';
 import 'services/cloud.dart';
@@ -43,6 +44,7 @@ Future<void> main() async {
     repositoryProvider.overrideWith((ref) => ref.watch(sessionProvider).repo ?? (throw StateError('가계부가 아직 없다'))),
     initialLanguageProvider.overrideWithValue(language),
     initialWeekStartProvider.overrideWithValue(weekStart),
+    initialThemeColorProvider.overrideWithValue(ThemeColor.fromName(prefs.getString(ThemeColor.storageKey))),
   ]);
   // 로그인(메일 링크·Google·Apple 포함)·로그아웃을 세션에 알린다.
   cloud?.userChanges.listen((user) => unawaited(container.read(sessionProvider.notifier).authChanged(user)));

@@ -11,6 +11,7 @@ import 'plus.dart';
 import '../services/analytics.dart';
 import '../services/app_search.dart';
 import 'session.dart';
+import 'theme_color.dart';
 import 'update_gate.dart';
 
 class MoneyBookApp extends ConsumerWidget {
@@ -23,12 +24,12 @@ class MoneyBookApp extends ConsumerWidget {
     final Locale shownLocale = ref.watch(languageProvider).locale ?? ref.watch(deviceLocaleProvider);
     Analytics.instance.lang = shownLocale.languageCode;
     AppSearch.register(shownLocale.languageCode); // 언어가 바뀔 때만 다시 등록한다
-    final seed = Colors.teal;
+    final color = ref.watch(themeColorProvider);
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
-      darkTheme: ThemeData(colorSchemeSeed: seed, brightness: Brightness.dark, useMaterial3: true),
+      theme: color.theme(Brightness.light),
+      darkTheme: color.theme(Brightness.dark),
       locale: ref.watch(languageProvider).locale,
       // material_ui 위젯은 material_ui 의 번역 형식을 찾는다. 생성된 목록(flutter_localizations)의
       // 것은 형식이 달라 한국어·베트남어에서 날짜 선택기 등이 번역을 못 찾으므로 직접 넣는다.

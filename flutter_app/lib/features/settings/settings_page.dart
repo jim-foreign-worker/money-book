@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_settings.dart';
+import '../../app/home_shell.dart' show isDesktop;
 import '../../app/session.dart';
+import '../../app/theme_color.dart';
 import '../account/account_page.dart';
 import '../account/rejected_uploads_page.dart';
 import '../account/family_page.dart';
@@ -25,6 +27,7 @@ import 'received_messages_page.dart';
 import 'recurring_page.dart';
 import 'reset_ledger_page.dart';
 import 'settings_common.dart';
+import 'theme_color_page.dart';
 
 /// 설정. Swift SettingsView 대응.
 class SettingsPage extends ConsumerWidget {
@@ -63,6 +66,16 @@ class SettingsPage extends ConsumerWidget {
           ],
 
           const _LanguageSection(),
+          // 휴대폰부터 연다(2027-01-01 사용자 결정). PC 는 나중에.
+          if (!isDesktop)
+            ListTile(
+              key: const ValueKey('settings.theme'),
+              leading: const Icon(Icons.palette_outlined),
+              title: Text(tr(context, '테마 색')),
+              subtitle: Text(tr(context, ref.watch(themeColorProvider).title)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => push(const ThemeColorPage()),
+            ),
 
           if (ref.watch(cloudProvider) == null) ...[
             SectionHeader(tr(context, '동기화')),

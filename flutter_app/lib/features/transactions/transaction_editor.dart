@@ -12,6 +12,7 @@ import '../../core/receipt/receipt_parser.dart';
 import '../../core/rates/exchange_rate_table.dart';
 import '../../core/records.dart';
 import '../../data/account_usage.dart';
+import '../../data/card_bills.dart' show todayProvider;
 import '../../data/content_suggestions.dart';
 import '../../data/ledger_snapshot.dart';
 import '../../data/message_matching.dart';
@@ -29,8 +30,11 @@ import '../../ui/day_picker.dart';
 import '../../ui/search_picker.dart';
 import '../../ui/suggest_field.dart';
 import '../../ui/top_notice.dart';
+import '../settings/categories_page.dart';
 import '../settings/recurring_page.dart';
 import 'attachments.dart';
+import 'category_grid.dart';
+import 'receipt_scan_button.dart';
 
 /// 새 거래를 미리 채울 값(빠른 입력줄, 카드 문자, 달력에서 고른 날짜).
 class TransactionPrefill {
@@ -96,7 +100,19 @@ String budgetWarningText(BuildContext context, List<BudgetWarning> warnings) => 
 
 /// 거래 추가·수정. Swift TransactionEditorView 대응.
 class TransactionEditorPage extends ConsumerStatefulWidget {
-  const TransactionEditorPage({super.key, this.item, this.prefill, this.scan, this.keepReceiptPhoto = false, this.onSaved});
+  const TransactionEditorPage({super.key, this.item, this.prefill, this.scan, this.keepReceiptPhoto = false, this.onSaved})
+      : embedded = false;
+
+  /// 휴대폰의 첫 화면('입력' 탭): 닫히지 않고, 저장하면 비워서 다음 거래를 기다린다. 분류는 칸으로 늘어놓는다.
+  const TransactionEditorPage.tab({super.key})
+      : item = null,
+        prefill = null,
+        scan = null,
+        keepReceiptPhoto = false,
+        onSaved = null,
+        embedded = true;
+
+  final bool embedded;
 
   final Txn? item;
   final TransactionPrefill? prefill;
@@ -175,6 +191,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   List<EditorPhoto> photos = [];
   String sourceMessage = '';
   bool loaded = false;
+
+  /// '입력' 탭의 스크롤(저장하면 맨 위로 돌아간다).
+  final scroll = ScrollController();
   bool saving = false;
 
   @override
@@ -187,6 +206,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   @override
   void dispose() {
     amountFocus.dispose();
+    scroll.dispose();
     for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController, billedController]) {
       c.dispose();
     }
@@ -569,7 +589,13 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       }
       showTopNotice(context, tr(context, '저장했습니다'));
       setState(() => _startNext(snap));
-      amountFocus.requestFocus();
+      if (widget.embedded) {
+        // 한 건만 적고 다른 탭으로 가는 일이 많다: 키보드를 내리고 맨 위로.
+        FocusManager.instance.primaryFocus?.unfocus();
+        if (scroll.hasClients) scroll.jumpTo(0);
+      } else {
+        amountFocus.requestFocus();
+      }
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -751,31 +777,46 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   }
 
   /// "2026년 12월 26일 (토)". 다른 칸의 값과 같은 자리·크기로 보여 준다.
-  Widget _dateField(BuildContext context, LedgerSnapshot snap) => _row(
-        context,
-        tr(context, '날짜'),
-        InkWell(
+  Widget _dateField(BuildContext context, LedgerSnapshot snap) {
+    final field = _dateValue(context, snap);
+    if (!widget.embedded) return _row(context, tr(context, '날짜'), field);
+    Widget step(String label, IconData icon, int by) => IconButton(
+        tooltip: tr(context, label), icon: Icon(icon), onPressed: () => _setDay(snap, day.addingDays(by)));
+    return _row(context, tr(context, '날짜'), Row(children: [
+      Expanded(child: field),
+      step('전날', Icons.chevron_left, -1),
+      step('다음 날', Icons.chevron_right, 1),
+    ]));
+  }
+
+  void _setDay(LedgerSnapshot snap, LocalDay value) => setState(() {
+        day = value;
+        _fillBilled(snap);
+      });
+
+  Widget _dateValue(BuildContext context, LedgerSnapshot snap) => InkWell(
           key: const Key('editor.date'),
           onTap: () async {
             final picked = await pickDay(context, day);
             if (picked == null || !mounted) return;
-            setState(() {
-              day = picked;
-              _fillBilled(snap);
-            });
+            _setDay(snap, picked);
           },
           child: InputDecorator(
             decoration: _decoration(
-              suffixIcon: Padding(
+              suffixIcon: widget.embedded ? null : Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Icon(Icons.calendar_today_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
-            child: Text(DateFormat.yMMMEd(localeOf(context)).format(day.startDate),
-                style: _valueStyle(context)?.copyWith(fontWeight: FontWeight.w600)),
+            // 앞뒤 단추와 나란히 있을 때도 날짜가 두 줄로 갈라지지 않게 한다.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(DateFormat.yMMMEd(localeOf(context)).format(day.startDate),
+                  style: _valueStyle(context)?.copyWith(fontWeight: FontWeight.w600)),
+            ),
           ),
-        ),
-      );
+        );
 
   Widget _accountField(LedgerSnapshot snap, String label, String? value, ValueChanged<String?> onChanged) {
     final visible = snap.accounts.where((a) => !a.isHidden || a.id == value).toList();
@@ -791,6 +832,28 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       onChanged: (v) => setState(() => onChanged(v)),
     ));
   }
+
+  Widget _kindPicker(BuildContext context, LedgerSnapshot snap, Account? account) => SegmentedButton<TransactionKind>(
+      segments: [
+        for (final k in TransactionKind.values) ButtonSegment(value: k, label: Text(tr(context, k.title))),
+      ],
+      selected: {kind},
+      onSelectionChanged: (s) => setState(() {
+        kind = s.first;
+        if (snap.categoryById[categoryId]?.kind != kind) {
+          categoryId = null;
+          categoryChosen = false;
+          categoryFrom = null;
+          _matchCategory(snap);
+        }
+        // 계좌를 직접 고르지 않았으면 새 구분에서 자주 쓰는 계좌로(통화는 그대로).
+        if (!accountChosen) {
+          accountId = _frequent(snap, account?.currency) ?? accountId;
+          if (counterAccountId == accountId) counterAccountId = null;
+        }
+        _accountOrKindChanged(snap);
+      }),
+    );
 
   /// 쓰는 통화: 기준 통화가 맨 앞, 그다음 자산 화면 순서.
   List<CurrencyCode> _currencies(LedgerSnapshot snap, Account? account) {
@@ -928,8 +991,16 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       if (past.isLoading && !past.hasValue) return const Scaffold(body: Center(child: CircularProgressIndicator()));
       history = past.value ?? const [];
     }
+    if (widget.embedded) {
+      history = past.value ?? history;
+      // 켜 둔 채 날이 바뀌면 오늘로(다른 날짜를 골라 두었으면 그대로).
+      ref.listen(todayProvider, (before, now) {
+        if (day == before) setState(() => day = now);
+      });
+    }
     return SnapshotBuilder(builder: (context, snap) {
         _load(snap);
+        if (widget.embedded) _refreshChoices(snap);
         final message = validationMessage(context, snap);
         final account = snap.accountById[accountId];
         final counter = snap.accountById[counterAccountId];
@@ -943,7 +1014,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           });
         }
         return Scaffold(
-          appBar: AppBar(
+          appBar: widget.embedded ? AppBar(titleSpacing: 16, title: SizedBox(width: double.infinity, child: _kindPicker(context, snap, account))) : AppBar(
             title: Text(tr(context, widget.item == null ? '거래 추가' : '거래 수정')),
             actions: [
               if (widget.item != null)
@@ -955,7 +1026,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
             ],
           ),
           body: Column(children: [
-            Expanded(child: CenteredListView(maxWidth: 640, bottom: 32, children: [
+            Expanded(child: _scrolled(CenteredListView(maxWidth: 640, bottom: 32, children: [
             if (widget.scan != null && !continued) 
               ReceiptSection(
                 scan: widget.scan!,
@@ -963,29 +1034,9 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 keepPhoto: _keepsReceipt,
                 onKeepPhoto: _keepsReceipt || photos.length < PhotoTools.maxPhotos ? _setKeepReceipt : null,
               ),
-            Padding(
+            if (!widget.embedded) Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: SegmentedButton<TransactionKind>(
-                segments: [
-                  for (final k in TransactionKind.values) ButtonSegment(value: k, label: Text(tr(context, k.title))),
-                ],
-                selected: {kind},
-                onSelectionChanged: (s) => setState(() {
-                  kind = s.first;
-                  if (snap.categoryById[categoryId]?.kind != kind) {
-                    categoryId = null;
-                    categoryChosen = false;
-                    categoryFrom = null;
-                    _matchCategory(snap);
-                  }
-                  // 계좌를 직접 고르지 않았으면 새 구분에서 자주 쓰는 계좌로(통화는 그대로).
-                  if (!accountChosen) {
-                    accountId = _frequent(snap, account?.currency) ?? accountId;
-                    if (counterAccountId == accountId) counterAccountId = null;
-                  }
-                  _accountOrKindChanged(snap);
-                }),
-              ),
+              child: _kindPicker(context, snap, account),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1005,7 +1056,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   controller: amountController,
                   focusNode: amountFocus,
                   style: _valueStyle(context),
-                  autofocus: widget.item == null && amountController.text.isEmpty,
+                  autofocus: !widget.embedded && widget.item == null && amountController.text.isEmpty,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                   decoration: _decoration(suffixIcon: _currencyButton(context, snap, account)),
@@ -1029,7 +1080,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                     )),
                   if (needsIncomingAmount(snap) && counter != null && account != null) _rateSummary(context, snap, account, counter),
                   if (account != null) ..._feeFields(context, account, counter),
-                ] else
+                ] else if (!widget.embedded)
                   _row(context, tr(context, '분류'), SearchPickerField(
                     key: const Key('editor.category'),
                     title: tr(context, '분류'),
@@ -1055,7 +1106,24 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   style: _valueStyle(context),
                   decoration: _decoration(),
                 )),
-                if (widget.item == null)
+                if (widget.embedded && kind != TransactionKind.transfer)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: CategoryGrid(
+                      snap: snap,
+                      kind: kind,
+                      value: categoryId,
+                      onChanged: (v) {
+                        HapticFeedback.selectionClick();
+                        setState(() {
+                          categoryId = v;
+                          categoryChosen = true;
+                        });
+                      },
+                      onManage: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const CategoriesPage())),
+                    ),
+                  ),
+                if (widget.item == null && !widget.embedded)
                   Padding(
                     padding: const EdgeInsets.only(top: 14),
                     child: SizedBox(
@@ -1114,16 +1182,85 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                 child: SelectableText(sourceMessage, style: Theme.of(context).textTheme.bodyMedium),
               ),
             ],
-            if (message != null)
+            if (message != null && !widget.embedded)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: Text(message, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.red)),
               ),
-            ])),
-            if (amountFocus.hasFocus && MediaQuery.viewInsetsOf(context).bottom > 0) _currencyBar(context, snap, account),
+            ]))),
+            // '입력' 탭은 바깥 화면이 키보드 높이를 이미 뺐으므로 높이로는 알 수 없다.
+            if (amountFocus.hasFocus && (widget.embedded || MediaQuery.viewInsetsOf(context).bottom > 0)) _currencyBar(context, snap, account),
+            if (widget.embedded) _saveBar(context, snap, message),
           ]),
         );
       });
+  }
+
+  Widget _scrolled(Widget list) => widget.embedded ? PrimaryScrollController(controller: scroll, child: list) : list;
+
+  /// '입력' 탭 아래에 늘 보이는 저장 단추와 영수증 단추. 빠진 것이 있으면 무엇인지 알려 준다.
+  Widget _saveBar(BuildContext context, LedgerSnapshot snap, String? message) {
+    final scheme = Theme.of(context).colorScheme;
+    return TextFieldTapRegion(
+      child: Material(
+        color: scheme.surfaceContainer,
+        child: SafeArea(
+          top: false,
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                child: Row(children: [
+                  Expanded(
+                    child: FilledButton(
+                      key: const Key('editor.save'),
+                      onPressed: saving
+                          ? null
+                          : () {
+                              if (message == null) {
+                                _trySave(snap, keepOpen: true);
+                                return;
+                              }
+                              showTopNotice(context, message);
+                              if ((amount ?? Decimal.zero) <= Decimal.zero) amountFocus.requestFocus();
+                            },
+                      child: Text(tr(context, '저장')),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  ReceiptScanButton(background: scheme.surfaceContainer, onScanned: _openScan),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openScan(ReceiptScan scan, bool keepPhoto) async {
+    final saved = await Navigator.push(
+      context,
+      MaterialPageRoute<bool>(builder: (_) => TransactionEditorPage(scan: scan, keepReceiptPhoto: keepPhoto), fullscreenDialog: true),
+    );
+    if (saved == true && mounted) showTopNotice(context, tr(context, '저장했습니다'));
+  }
+
+  /// '입력' 탭은 계속 떠 있다: 그사이 계좌나 분류가 지워지거나(숨기거나) 늦게 내려오면 다시 고른다.
+  void _refreshChoices(LedgerSnapshot snap) {
+    bool usable(String? id) => snap.accountById[id]?.isHidden == false;
+    if (!usable(accountId)) {
+      accountChosen = false;
+      accountId = _frequent(snap, currencyPick) ?? _frequent(snap, null);
+      _accountOrKindChanged(snap);
+    }
+    if (!usable(counterAccountId)) counterAccountId = null;
+    if (categoryId != null && !snap.categoryById.containsKey(categoryId)) {
+      categoryId = null;
+      categoryChosen = false;
+    }
   }
 
   /// 영수증 사진이 저장할 사진에 들어 있는지. 사진 구역에서 지워도 스위치가 함께 꺼진다.

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +17,7 @@ import '../features/settings/settings_page.dart';
 import '../features/spreadsheet/import_export_page.dart';
 import '../features/statistics/statistics_page.dart';
 import '../features/transactions/ledger_tabs.dart' show LedgerTab;
+import '../features/transactions/transaction_editor.dart';
 import '../features/transactions/transactions_page.dart';
 import '../l10n/tr.dart';
 import '../services/rate_sync.dart';
@@ -29,8 +30,12 @@ import '../ui/house_ad_banner.dart';
 import '../ui/components.dart';
 import 'session.dart';
 
+/// 테스트는 Mac 에서 돌므로 휴대폰 화면을 시험할 때 바꾼다.
+@visibleForTesting
+bool? debugIsDesktop;
+
 /// 데스크톱(Mac·Windows)에는 엑셀 탭을 따로 둔다. 휴대폰은 설정 안에서 연다(Swift 와 같음).
-bool get isDesktop => !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+bool get isDesktop => debugIsDesktop ?? !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
 
 /// 하단 탭(휴대폰) / 왼쪽 레일(태블릿·Mac·Windows). 폭 기준으로 자동 전환.
 /// Swift RootView 대응: 시작·복귀 때 고정 거래를 채우고 하루 한 번 환율을 받는다.
@@ -78,6 +83,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   }
 
   void _select(int i, Widget page) {
+    FocusManager.instance.primaryFocus?.unfocus(); // 입력 탭의 키보드가 다른 탭까지 따라오지 않게
     setState(() => _index = i);
     // 탭 화면은 시작할 때 한꺼번에 만들어지므로 눌렀을 때 센다.
     if (page is StatisticsPage) Analytics.instance.featureUsed('statistics');
@@ -145,8 +151,12 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
             const TransactionsPage(tabs: [LedgerTab.daily, LedgerTab.monthly])),
         (Icons.calendar_month_outlined, Icons.calendar_month, tr(context, '달력'),
             const TransactionsPage(tabs: [LedgerTab.calendar])),
-      ] else
+      ] else ...[
+        // 휴대폰은 열자마자 적을 수 있게 입력이 첫 화면이다. 가계부를 바꾸면 적던 것을 버리고 새로 시작한다.
+        (Icons.edit_outlined, Icons.edit, tr(context, '입력'),
+            TransactionEditorPage.tab(key: ValueKey('entry.${ref.watch(repositoryProvider).householdId}'))),
         (Icons.list_alt_outlined, Icons.list_alt, tr(context, '거래'), const TransactionsPage()),
+      ],
       (Icons.account_balance_wallet_outlined, Icons.account_balance_wallet, tr(context, '자산'), const AccountsPage()),
       (Icons.pie_chart_outline, Icons.pie_chart, tr(context, '통계'), const StatisticsPage()),
       (Icons.currency_exchange_outlined, Icons.currency_exchange, tr(context, '환율'), const ExchangeRatesPage()),

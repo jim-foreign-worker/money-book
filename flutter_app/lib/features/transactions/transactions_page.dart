@@ -19,10 +19,10 @@ import '../settings/pending_cancellations_page.dart';
 import 'billing_pending_page.dart';
 import 'refund_pending_page.dart';
 import 'analytics_consent_card.dart';
-import 'attachments.dart';
 import 'heard_from_card.dart';
 import 'ledger_tabs.dart';
 import 'message_paste_page.dart';
+import 'receipt_scan_button.dart';
 import 'transaction_editor.dart';
 import 'transaction_filter.dart';
 
@@ -48,7 +48,6 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   LocalDay? selectedDay;
   String search = '';
   bool searching = false;
-  bool scanning = false;
 
   /// 밀어서 지운 거래: DB에서 지워져 목록이 다시 올 때까지 바로 숨긴다(Dismissible은 즉시 빠져야 한다).
   final dismissed = <String>{};
@@ -239,35 +238,6 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   Future<void> _openPaste(String text) => Navigator.push(
       context, MaterialPageRoute<bool>(builder: (_) => MessagePastePage(initialText: text), fullscreenDialog: true));
 
-  Future<void> _scanReceipt(String source) async {
-    try {
-      final data = await pickImages(context, source: source, multiple: false);
-      if (data.isEmpty) return;
-      setState(() => scanning = true);
-      final scan = await ReceiptScanner.scan(data.first);
-      final keepPhoto = await ReceiptPhotoChoice.load();
-      if (!mounted) return;
-      setState(() => scanning = false);
-      await _openEditor(scan: scan, keepReceiptPhoto: keepPhoto);
-    } on ReceiptScanException {
-      if (mounted) _scanError(tr(context, '사진을 열 수 없습니다.'));
-    } catch (e) {
-      debugPrint('receipt scan failed: $e');
-      if (mounted) _scanError(tr(context, '다시 시도하거나 거래를 직접 입력해 주세요. 카메라나 사진 권한이 꺼져 있는지도 확인해 주세요.'));
-    } finally {
-      if (mounted) setState(() => scanning = false);
-    }
-  }
-
-  void _scanError(String message) => showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: Text(tr(c, '영수증을 읽지 못했습니다')),
-          content: Text(message),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr(c, '확인')))],
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
     final allItems = ref.watch(allTransactionsProvider);
@@ -336,8 +306,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               focusNode: quickFocus,
               onSubmit: _submitQuick,
               onPaste: _pasteFromClipboard,
-              scanning: scanning,
-              onReceipt: _scanReceipt,
+              onReceipt: (scan, keepPhoto) => _openEditor(scan: scan, keepReceiptPhoto: keepPhoto),
               onAdd: _addPressed,
             ),
           ]),
@@ -501,7 +470,6 @@ class _QuickEntryBar extends StatelessWidget {
     required this.focusNode,
     required this.onSubmit,
     required this.onPaste,
-    required this.scanning,
     required this.onReceipt,
     required this.onAdd,
   });
@@ -511,11 +479,7 @@ class _QuickEntryBar extends StatelessWidget {
   final VoidCallback onSubmit;
   final VoidCallback onPaste;
 
-  /// 영수증을 읽는 중.
-  final bool scanning;
-
-  /// 영수증 사진을 가져올 곳: camera · photos · files.
-  final ValueChanged<String> onReceipt;
+  final void Function(ReceiptScan scan, bool keepPhoto) onReceipt;
   final VoidCallback onAdd;
 
   @override
@@ -551,20 +515,7 @@ class _QuickEntryBar extends StatelessWidget {
               ),
             ),
             IconButton(tooltip: tr(context, '복사한 카드 문자 붙여넣기'), icon: const Icon(Icons.content_paste), onPressed: onPaste),
-            if (scanning)
-              const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)))
-            else
-              PopupMenuButton<String>(
-                tooltip: tr(context, '영수증'),
-                icon: ReceiptCameraIcon(background: scheme.surfaceContainer),
-                onSelected: onReceipt,
-                itemBuilder: (c) => [
-                  if (cameraAvailable)
-                    PopupMenuItem(value: 'camera', child: ListTile(leading: const Icon(Icons.photo_camera_outlined), title: Text(tr(c, '영수증 촬영')))),
-                  PopupMenuItem(value: 'photos', child: ListTile(leading: const Icon(Icons.photo_outlined), title: Text(tr(c, '사진에서 선택')))),
-                  PopupMenuItem(value: 'files', child: ListTile(leading: const Icon(Icons.folder_outlined), title: Text(tr(c, '파일에서 선택')))),
-                ],
-              ),
+            ReceiptScanButton(background: scheme.surfaceContainer, onScanned: onReceipt),
             IconButton.filled(
               tooltip: tr(context, '거래 추가'),
               style: IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),

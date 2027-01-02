@@ -223,7 +223,8 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 ## 9. 남은 일
 
 ### 바로 할 일
-- **1.0.5 에 더한 것(2027-01-01, `v1.0.5` 브랜치 1e1a88d, TestFlight 에는 아직 없음)**: 휴대폰 첫 화면을 「입력」 탭으로(`TransactionEditorPage.tab`, 분류는 `category_grid.dart` 칸으로, 저장하면 비우고 계속), 설정 > 테마 색 11가지(`theme_color.dart`, 기기에만 저장). 둘 다 휴대폰·태블릿에서만 보이고 Mac·Windows 는 그대로다. 테마 색은 "모바일부터"가 사용자 결정.
+- **1.0.5 에 더한 것(2027-01-01, `v1.0.5` 브랜치 1e1a88d, TestFlight 1.0.5 (16))**: 휴대폰 첫 화면을 「입력」 탭으로(`TransactionEditorPage.tab`, 분류는 `category_grid.dart` 칸으로, 저장하면 비우고 계속), 설정 > 테마 색 11가지(`theme_color.dart`, 기기에만 저장). 둘 다 휴대폰·태블릿에서만 보이고 Mac·Windows 는 그대로다. 테마 색은 "모바일부터"가 사용자 결정.
+- **키패드 닫기(2027-01-02, `v1.0.5` 4ffe520, TestFlight 에는 아직 없음)**: 빌드 16 을 써 본 사용자 요청. 분류를 고르면 키패드를 닫고(휴대폰만), 숫자 칸마다 키패드 위에 파란 「✓ 완료」를 둔다(`editor.keypadDone`).
 - **Google 지원 티켓**: 12-31 에 사용자가 심사 지연 문의를 작성했다. 접수 여부와 답장은 아직 확인하지 못했다(Play Console 로그아웃됨. 답장은 Play Console 계정의 메일로 온다).
 1. **Google Play 심사 결과 확인**: Play Console → 게시 개요. Google 안내로는 보통 7일 이내. 승인되면 스토어의 등급·"인앱 구매" 표시를 보고, 거절되면 사유부터 확인한다.
 2. **AdMob 계정 승인(보류, 12-25 사용자 결정)**: 지금은 아무것도 하지 않는다. 사용자가 다시 시작하자고 하면 AdMob 계정 메일로 온 Google 안내에 사유가 있는지 먼저 본다 → 정책 확인란에 동의하고 "다시 제출"(정책 동의라 **사용자 승인 필요**) → 승인되면 iOS 앱 검토 상태를 보고, Play 출시 뒤 Android 앱에 스토어를 연결한다. 승인 전에는 광고가 정상적으로 나가지 않는다고 보고, 광고 코드를 먼저 고치지 않는다.
@@ -278,7 +279,7 @@ sh ../supabase/tests/run.sh                    # 서버 권한(RLS) SQL 테스�
 - 사용 통계는 자체 수집으로 운영 중이다(12-14 운영 서버 반영). 외부 분석 도구는 쓰지 않는다.
 - **CS와 통계 연결**(12-30, 지시서 https://claude.ai/artifact/XDGGszv6V5uj2cK2SVE7hk, 규격은 `studio417-cs` 저장소의 `docs/APP_CONTRACT.md`). 대시보드 코드는 이 저장소에 넣지 않는다.
   - **서버**(main, 개발·운영 모두 반영, 운영은 12-31 확인): `20261230000001_stats_export.sql`(새 이벤트 `install_source`·`heard_from`·`feature_used` 허용, 합계 `stats_export`)과 함수 `stats-export`. 열쇠 `STATS_EXPORT_KEY`(32자 이상)는 아직 어느 서버에도 없어 꺼져 있다(503). 운영 열쇠는 사용자가 직접 넣는다. 12-30 에 개발 서버에서 임시 열쇠로 끝까지 시험하고(합계 200, 열쇠 없음·틀림 401, 기간 틀림 400, 새 이벤트 3종 저장과 합계 반영) 열쇠를 지웠다. 재방문·단계의 기준을 바꾸면 `admin_retention`·`admin_funnel` 과 함께 바꾼다.
-  - **앱**(브랜치 `v1.0.5`): 설정의 문의하기, 유입 경로(Android Play Install Referrer), 첫 거래 뒤 한 번 묻는 카드(새로 설치한 기기만), 기능 사용 기록. Kotlin 은 아직 컴파일하지 않았다. iPhone 은 1.0.5 (15) 가 TestFlight 에 있다(12-30).
+  - **앱**(브랜치 `v1.0.5`): 설정의 문의하기, 유입 경로(Android Play Install Referrer), 첫 거래 뒤 한 번 묻는 카드(새로 설치한 기기만), 기능 사용 기록. Kotlin 은 아직 컴파일하지 않았다. iPhone 은 1.0.5 (16) 이 TestFlight 에 있다(2027-01-01).
   - **유럽 동의**(12-30 사용자 결정, 브랜치 `v1.0.5`): EEA·영국·스위스는 거래 화면의 카드에서 동의한 뒤에만 통계를 모으고 보낸다. 이미 쓰던 기기도 같고, 답하기 전에는 기기 번호도 새로 만들지 않는다. 판단은 `consent_region.dart`(유럽 서머타임을 쓰는 시간대, UTC, 또는 지역 설정)이며 위치 권한은 쓰지 않는다. 1.0.4 이하에는 이 기능이 없다.
   - **홈페이지**(브랜치 `site-channels`, `admin-stats` 를 포함): `?src=cafe` 를 스토어 링크에 넘긴다. App Store 는 `build.py` 의 `APP_STORE_PT` 를 채워야 붙는다.
   - **나가는 순서**: 머니북 문의 페이지(`studio417.com/moneybook/contact/`, `/ko/moneybook/contact/`, 12-30 에 열리는 것을 확인했다)와 새 처리방침 공개 → 1.0.5 제출(운영 서버의 마이그레이션은 끝났다). 단계마다 승인을 받는다. 1.0.4 는 main 에서 먼저 낸다.

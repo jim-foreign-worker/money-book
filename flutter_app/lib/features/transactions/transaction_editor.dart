@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -145,6 +146,10 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   LocalDay day = LocalDay.today();
   final amountController = TextEditingController();
   final amountFocus = FocusNode();
+
+  /// 금액 말고 숫자 키패드가 나오는 칸들. 키패드에는 닫는 단추가 없어 이 칸들에도 '완료' 줄을 보인다.
+  final billedFocus = FocusNode(), incomingFocus = FocusNode(), rateFocus = FocusNode(), feeFocus = FocusNode();
+  late final numberFocuses = [amountFocus, billedFocus, incomingFocus, rateFocus, feeFocus];
   final incomingController = TextEditingController();
   final contentController = TextEditingController();
   final memoController = TextEditingController();
@@ -199,13 +204,17 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   @override
   void initState() {
     super.initState();
-    // 금액 칸에 있을 때만 키보드 위에 통화 줄을 보인다.
-    amountFocus.addListener(() => setState(() {}));
+    // 숫자 칸에 있을 때만 키패드 위에 통화와 '완료' 줄을 보인다.
+    for (final f in numberFocuses) {
+      f.addListener(() => setState(() {}));
+    }
   }
 
   @override
   void dispose() {
-    amountFocus.dispose();
+    for (final f in numberFocuses) {
+      f.dispose();
+    }
     scroll.dispose();
     for (final c in [amountController, incomingController, contentController, memoController, tagsController, rateController, feeController, billedController]) {
       c.dispose();
@@ -401,6 +410,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       _row(context, tr(context, billingPending ? '청구 예상' : '청구 금액'), TextField(
         key: const Key('editor.billed'),
         controller: billedController,
+        focusNode: billedFocus,
         style: _valueStyle(context),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
@@ -663,6 +673,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         key: const Key('editor.rate'),
         style: _valueStyle(context),
         controller: rateController,
+        focusNode: rateFocus,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
         decoration: _decoration(
@@ -721,6 +732,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
         key: const Key('editor.fee'),
         style: _valueStyle(context),
         controller: feeController,
+        focusNode: feeFocus,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
         decoration: _decoration(suffix: feeAccount.currency.code),
@@ -887,7 +899,13 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     amountFocus.requestFocus();
   }
 
-  /// 금액을 넣는 동안 키보드 바로 위에 붙는 줄: 쓰는 통화와 키보드 닫기(숫자 키보드에는 닫는 버튼이 없다).
+  /// 휴대폰에서 분류를 고르면 입력이 끝난 것이므로 키보드를 내린다. PC 에서는 Tab 으로 이어 가게 그대로 둔다.
+  void _closeKeyboard() {
+    if (defaultTargetPlatform != TargetPlatform.iOS && defaultTargetPlatform != TargetPlatform.android) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  /// 숫자를 넣는 동안 키패드 바로 위에 붙는 줄: 쓰는 통화(금액 칸만)와 '완료'(숫자 키패드에는 닫는 단추가 없다).
   Widget _currencyBar(BuildContext context, LedgerSnapshot snap, Account? account) {
     final scheme = Theme.of(context).colorScheme;
     final current = foreignOf(snap) ?? account?.currency;
@@ -899,7 +917,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
           height: MediaQuery.textScalerOf(context).scale(48).clamp(48, 72).toDouble(),
           child: Row(children: [
             Expanded(
-              child: ListView(scrollDirection: Axis.horizontal, children: [
+              child: !amountFocus.hasFocus ? const SizedBox.shrink() : ListView(scrollDirection: Axis.horizontal, children: [
                 for (final c in _currencies(snap, account))
                   Semantics(
                     button: true,
@@ -932,10 +950,21 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                   ),
               ]),
             ),
-            IconButton(
-              tooltip: tr(context, '완료'),
-              icon: const Icon(Icons.keyboard_hide_outlined),
-              onPressed: amountFocus.unfocus,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: FilledButton.icon(
+                key: const Key('editor.keypadDone'),
+                style: FilledButton.styleFrom(
+                  // 테마 색과 상관없이 iPhone 의 완료 단추처럼 파란색(흰 글자와 대비 4.5 이상).
+                  backgroundColor: const Color(0xFF0068D6),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  minimumSize: const Size(48, 40),
+                ),
+                onPressed: () => FocusManager.instance.primaryFocus?.unfocus(),
+                icon: const Icon(Icons.check),
+                label: Text(tr(context, '완료'), maxLines: 1),
+              ),
             ),
           ]),
         ),
@@ -1073,6 +1102,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                       key: const Key('editor.incoming'),
                       style: _valueStyle(context),
                       controller: incomingController,
+                      focusNode: incomingFocus,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       inputFormatters: [AmountInputFormatter(AmountSeparators.of(context))],
                       decoration: _decoration(suffix: counter.currency.code),
@@ -1091,10 +1121,13 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                       PickerOption(null, tr(context, '미분류')),
                       for (final c in options) PickerOption(c.id, c.name, parent: snap.categoryById[c.parentId]?.name),
                     ],
-                    onChanged: (v) => setState(() {
-                      categoryId = v;
-                      categoryChosen = true;
-                    }),
+                    onChanged: (v) {
+                      _closeKeyboard();
+                      setState(() {
+                        categoryId = v;
+                        categoryChosen = true;
+                      });
+                    },
                   )),
                 _row(context, tr(context, '내용'), SuggestField<ContentSuggestion>(
                   fieldKey: const Key('editor.content'),
@@ -1115,6 +1148,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                       value: categoryId,
                       onChanged: (v) {
                         HapticFeedback.selectionClick();
+                        _closeKeyboard();
                         setState(() {
                           categoryId = v;
                           categoryChosen = true;
@@ -1189,7 +1223,7 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
               ),
             ]))),
             // '입력' 탭은 바깥 화면이 키보드 높이를 이미 뺐으므로 높이로는 알 수 없다.
-            if (amountFocus.hasFocus && (widget.embedded || MediaQuery.viewInsetsOf(context).bottom > 0)) _currencyBar(context, snap, account),
+            if (numberFocuses.any((f) => f.hasFocus) && (widget.embedded || MediaQuery.viewInsetsOf(context).bottom > 0)) _currencyBar(context, snap, account),
             if (widget.embedded) _saveBar(context, snap, message),
           ]),
         );

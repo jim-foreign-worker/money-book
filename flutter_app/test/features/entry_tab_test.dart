@@ -56,6 +56,60 @@ void main() {
     expect(repo.txns.map((t) => t.categoryId), contains(null)); // 앞 거래의 분류가 남지 않는다
   });
 
+  testWidgets('금액을 넣고 분류를 고르면 키패드가 닫히고 금액은 남는다', (tester) async {
+    final repo = FakeRepo();
+    await tab(tester, repo);
+    final done = find.byKey(const Key('editor.keypadDone'));
+    expect(done, findsNothing);
+    await tester.showKeyboard(amount);
+    await tester.enterText(amount, '4000');
+    await tester.pumpAndSettle();
+    expect(done, findsOneWidget);
+    await tester.ensureVisible(category(repo, '기타'));
+    await tester.pumpAndSettle();
+    await tester.tap(category(repo, '기타'));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(done, findsNothing);
+    expect(tester.widget<TextField>(amount).controller!.text, '4,000');
+  });
+
+  testWidgets('키패드 위의 완료를 누르면 금액은 남고 키패드만 닫힌다', (tester) async {
+    await tab(tester, FakeRepo());
+    await tester.showKeyboard(amount);
+    await tester.enterText(amount, '4000');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('editor.keypadDone')));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(find.byKey(const Key('editor.currencyBar')), findsNothing);
+    expect(tester.widget<TextField>(amount).controller!.text, '4,000');
+  });
+
+  testWidgets('수수료 칸의 키패드에도 완료가 있고, 통화는 금액 칸에서만 나온다', (tester) async {
+    await tab(tester, FakeRepo());
+    await tester.tap(find.text('이체'));
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(find.byKey(const Key('editor.fee')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('editor.currencyBar.KRW')), findsNothing);
+    await tester.tap(find.byKey(const Key('editor.keypadDone')));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
+
+  testWidgets('거래 추가 창에서도 분류를 고르면 키패드가 닫힌다', (tester) async {
+    await pumpPage(tester, FakeRepo(), const TransactionEditorPage(), size: phone);
+    await tester.enterText(amount, '4000');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('editor.category')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('기타').last);
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(tester.widget<TextField>(amount).controller!.text, '4,000');
+  });
+
   testWidgets('금액 없이 저장을 누르면 저장하지 않고 이유를 알린다', (tester) async {
     final repo = FakeRepo();
     await tab(tester, repo);
@@ -97,6 +151,9 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tab(tester, FakeRepo(), size: Size(width, 800));
+      await tester.showKeyboard(amount);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('editor.keypadDone')), findsOneWidget);
       expect(tester.takeException(), isNull);
       await pumpPage(tester, FakeRepo(), const ThemeColorPage(), size: Size(width, 800));
       expect(tester.takeException(), isNull);

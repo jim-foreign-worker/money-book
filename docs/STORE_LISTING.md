@@ -744,7 +744,7 @@ Conditions d'utilisation : https://studio417.com/terms/
 
 ## 4-4. 언어별 개인정보 처리방침 주소 (2026-12-28 새 주소로 변경)
 
-⚠️ **아직 반영 전.** 이 문서의 설명문과 아래 주소는 새 주소지만, 스토어에는 아직 예전 주소(`moneybookplus.com`)가 들어 있다. 새 빌드가 스토어에 배포된 뒤 사용자 승인을 받고 바꾼다(다른 스토어에서 심사 중이면 그 심사가 끝난 뒤). 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다.
+**App Store 는 1.0.5 제출(2027-01-02)에 새 주소를 넣었다(통과하면 반영).** ⚠️ **Google Play 는 아직 반영 전.** 이 문서의 설명문과 아래 주소는 새 주소지만, 스토어에는 아직 예전 주소(`moneybookplus.com`)가 들어 있다. 새 빌드가 스토어에 배포된 뒤 사용자 승인을 받고 바꾼다(다른 스토어에서 심사 중이면 그 심사가 끝난 뒤). 예전 페이지는 배포된 앱과 스토어가 쓰므로 지우지 않는다.
 
 처리방침·약관·고객 지원·데이터 삭제 문서의 원본은 `studio417-homepage` 저장소에만 있다(2026-12-28 확정). 이 저장소에서 문서를 따로 만들거나 고치지 않고, 앱과 다르면 문구·실제 동작·근거·제안 문구를 정리해 사용자에게 준다.
 
@@ -868,6 +868,66 @@ App Store 는 1.0.2, Android 는 1.0.2(3) 뒤의 변경이다. es 는 es-ES·es-
 · Repérez les comptes inutilisés depuis longtemps et masquez-les en une fois.
 · Le lieu de prise de vue et les données de l'appareil sont retirés des photos jointes.
 · Petites corrections et améliorations.
+
+## 4-6. 1.0.5 업데이트 내용 (2027-01-02 App Store 제출)
+
+App Store 에는 아래 줄 뒤에 4-5 를 이어 붙였다(1.0.2 다음 버전이라 1.0.3·1.0.4 변경도 포함). zh·th·ru·pt 는 App Store 에 없어 만들지 않았다. Play 에 낼 때 500자에 맞춰 줄이고 나머지 언어를 더한다.
+
+### ko
+
+· 앱을 열면 바로 입력 화면이 나옵니다. 금액을 적고 분류를 그림에서 고르면 끝입니다.
+· 설정에서 테마 색을 11가지 중에 고를 수 있습니다.
+· 영수증을 읽은 뒤 사진을 저장할지 고를 수 있습니다.
+· 설정에 「문의하기」를 추가했습니다.
+
+### en
+
+· The app now opens on the entry screen: type an amount, tap a category, done.
+· Pick from 11 theme colors in Settings.
+· Choose whether to keep the photo after scanning a receipt.
+· New "Contact us" in Settings.
+
+### vi
+
+· Mở ứng dụng là vào ngay màn hình nhập: gõ số tiền, chạm danh mục là xong.
+· Chọn 1 trong 11 màu giao diện trong Cài đặt.
+· Chọn có lưu ảnh hay không sau khi quét hóa đơn.
+· Thêm mục liên hệ trong Cài đặt.
+
+### ja
+
+· アプリを開くとすぐに入力画面が表示されます。金額を入れて分類をタップするだけです。
+· 設定でテーマカラーを11色から選べます。
+· レシートを読み取ったあと、写真を保存するかどうかを選べます。
+· 設定にお問い合わせを追加しました。
+
+### id
+
+· Aplikasi kini langsung membuka layar input: ketik jumlah, ketuk kategori, selesai.
+· Pilih dari 11 warna tema di Pengaturan.
+· Pilih apakah foto disimpan setelah memindai struk.
+· Menu hubungi kami yang baru di Pengaturan.
+
+### es
+
+· La app se abre en la pantalla de registro: escribe el importe, toca una categoría y listo.
+· Elige entre 11 colores de tema en Ajustes.
+· Decide si guardas la foto después de escanear un recibo.
+· Nueva opción de contacto en Ajustes.
+
+### tr
+
+· Uygulama artık doğrudan giriş ekranıyla açılıyor: tutarı yaz, kategoriye dokun, tamam.
+· Ayarlar'da 11 tema renginden birini seç.
+· Fiş taradıktan sonra fotoğrafın saklanıp saklanmayacağını seç.
+· Ayarlar'a iletişim seçeneği eklendi.
+
+### fr
+
+· L'application s'ouvre directement sur l'écran de saisie : entrez le montant, touchez une catégorie, c'est tout.
+· Choisissez parmi 11 couleurs de thème dans Réglages.
+· Choisissez de garder ou non la photo après avoir scanné un reçu.
+· Nouvelle option de contact dans Réglages.
 
 ## 5. 개인정보 답변
 
